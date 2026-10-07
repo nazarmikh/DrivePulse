@@ -218,3 +218,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DrivePulse frontend dependencies and generated output
+node_modules/
+.next/
+/frontend/out/
+*.tsbuildinfo
+
+# Local environment overrides; keep example configuration in version control
+.env.*
+!.env.example
+
+# Keep the frontend source directory despite the Python template's lib/ rule
+!/frontend/src/lib/
+!/frontend/src/lib/**
+
+# Generated knowledge and evaluation artifacts
+/knowledge/processed/
+/evaluation/results/*
+!/evaluation/results/.gitkeep

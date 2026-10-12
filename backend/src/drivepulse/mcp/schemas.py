@@ -27,6 +27,8 @@ class FailurePrediction(BaseModel):
     reason: str | None = None
     date: str | None = None
     risk_score: float | None = None
+    threshold: float | None = None
+    flagged: bool | None = None
     window_days: int | None = None
     model_version: str | None = None
 
@@ -78,6 +80,8 @@ class ModelPerformance(BaseModel):
     reason: str | None = None
     model_version: str | None = None
     drive_model: str | None = None
+    horizon_days: int | None = None
+    threshold: float | None = None
     metrics: ModelMetrics | None = None
     evaluated_on: str | None = None
     limitations: list[str] = Field(default_factory=list)

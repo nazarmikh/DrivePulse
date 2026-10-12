@@ -36,6 +36,8 @@ class ToolBackend(Protocol):
 
 
 SAMPLE_MODEL_VERSION = "sample-0"
+SAMPLE_THRESHOLD = 0.5
+SAMPLE_HORIZON_DAYS = 7
 SAMPLE_SOURCE = "sample-data (not real Backblaze telemetry)"
 
 _SMART_NAMES = {5: "Reallocated Sectors Count", 187: "Reported Uncorrectable Errors"}
@@ -79,7 +81,9 @@ class SampleBackend:
             drive_id=drive_id,
             date=drive["date"],
             risk_score=drive["risk_score"],
-            window_days=7,
+            threshold=SAMPLE_THRESHOLD,
+            flagged=drive["risk_score"] >= SAMPLE_THRESHOLD,
+            window_days=SAMPLE_HORIZON_DAYS,
             model_version=SAMPLE_MODEL_VERSION,
         )
 
@@ -146,6 +150,8 @@ class SampleBackend:
         return ModelPerformance(
             found=True,
             model_version=SAMPLE_MODEL_VERSION,
+            horizon_days=SAMPLE_HORIZON_DAYS,
+            threshold=SAMPLE_THRESHOLD,
             metrics=None,
             evaluated_on=None,
             limitations=["No evaluation results: the predictive model is not integrated."],

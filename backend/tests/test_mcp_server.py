@@ -9,8 +9,8 @@ from drivepulse.mcp.backends import SampleBackend
 from drivepulse.mcp.server import build_server
 
 EXPECTED_TOOLS = {
-    "search_knowledge_base",
-    "get_failure_prediction",
+    "search_knowledge",
+    "get_prediction",
     "explain_prediction",
     "get_smart_history",
     "get_model_performance",
@@ -32,7 +32,7 @@ async def test_server_lists_expected_tools_with_descriptions(server):
 async def test_prediction_tool_call_returns_structured_result(server):
     async with Client(server) as client:
         result = await client.call_tool(
-            "get_failure_prediction", {"drive_id": "SAMPLE-FAILING-1"}
+            "get_prediction", {"drive_id": "SAMPLE-FAILING-1"}
         )
     assert not result.is_error
     payload = result.structured_content or json.loads(result.content[0].text)
@@ -43,7 +43,7 @@ async def test_prediction_tool_call_returns_structured_result(server):
 async def test_out_of_range_argument_error_names_the_problem(server):
     async with Client(server) as client:
         result = await client.call_tool(
-            "search_knowledge_base", {"query": "smart", "top_k": 50}
+            "search_knowledge", {"query": "smart", "top_k": 50}
         )
     assert result.is_error
     assert "top_k must be between 1 and 10" in result.content[0].text
@@ -52,7 +52,7 @@ async def test_out_of_range_argument_error_names_the_problem(server):
 async def test_invalid_date_error_names_the_expected_format(server):
     async with Client(server) as client:
         result = await client.call_tool(
-            "get_failure_prediction", {"drive_id": "SAMPLE-FAILING-1", "date": "31/01/2025"}
+            "get_prediction", {"drive_id": "SAMPLE-FAILING-1", "date": "31/01/2025"}
         )
     assert result.is_error
     assert "YYYY-MM-DD" in result.content[0].text

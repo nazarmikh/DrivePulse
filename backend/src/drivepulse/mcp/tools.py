@@ -45,7 +45,7 @@ def _require_drive_id(drive_id: str) -> str:
     return drive_id
 
 
-def search_knowledge_base(
+def search_knowledge(
     backend: ToolBackend, query: str, top_k: int = 5
 ) -> KnowledgeSearchResult:
     if not query.strip():
@@ -54,7 +54,7 @@ def search_knowledge_base(
     return backend.search_knowledge(query.strip(), top_k)
 
 
-def get_failure_prediction(
+def get_prediction(
     backend: ToolBackend, drive_id: str, date: str | None = None
 ) -> FailurePrediction:
     return backend.failure_prediction(_require_drive_id(drive_id), _require_iso_date(date))

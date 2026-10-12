@@ -8,8 +8,10 @@ version = "0.1.0"
 description = "DrivePulse backend"
 readme = "README.md"
 dependencies = [
+    "anthropic>=1",
     "mcp>=2,<3",
     "pydantic>=2",
+    "pydantic-settings>=2",
 ]
 
 [project.optional-dependencies]

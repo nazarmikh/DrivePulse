@@ -22,8 +22,16 @@ model. `config.py` loads and validates the settings and fails at startup with a 
 message if the key is missing. `chat/llm.py` builds the Anthropic client from them.
 Keep local secrets out of version control.
 
+## MCP tools
+
+`src/drivepulse/mcp/` holds the investigation tools. Tool logic is in `tools.py`,
+MCP wiring in `server.py`, and data access behind the `ToolBackend` protocol in
+`backends.py`. `SampleBackend` serves clearly marked sample data until the real
+retrieval and prediction integrations exist.
+
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -e ".[dev]"   # Windows; use .venv/bin/python elsewhere
-.venv/Scripts/python -m pytest
+.venv/Scripts/python -m pytest                     # run the tests
+.venv/Scripts/python -m drivepulse.mcp             # run the MCP server over stdio
 ```

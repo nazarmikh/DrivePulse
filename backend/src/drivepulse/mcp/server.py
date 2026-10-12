@@ -1,0 +1,65 @@
+"""MCP server wiring. Tool logic lives in `tools.py`."""
+
+from mcp.server.mcpserver import MCPServer
+
+from drivepulse.mcp import tools
+from drivepulse.mcp.backends import SampleBackend, ToolBackend
+from drivepulse.mcp.schemas import (
+    FailurePrediction,
+    KnowledgeSearchResult,
+    ModelPerformance,
+    PredictionExplanation,
+    SmartHistory,
+)
+
+
+def build_server(backend: ToolBackend | None = None) -> MCPServer:
+    backend = backend or SampleBackend()
+    server = MCPServer(
+        "drivepulse",
+        instructions=(
+            "Read-only tools for investigating HDD health. Keep model estimates, "
+            "observed telemetry and retrieved documents distinct in answers, and "
+            "state when evidence is missing."
+        ),
+    )
+
+    @server.tool()
+    def search_knowledge_base(query: str, top_k: int = 5) -> KnowledgeSearchResult:
+        """Search reference documents (SMART attribute docs, Backblaze docs, model
+        documentation) for passages about a concept. Use for questions about what
+        something means, not for a specific drive's data. If no_relevant_results is
+        true, the documents do not cover the question. Max top_k is 10."""
+        return tools.search_knowledge_base(backend, query, top_k)
+
+    @server.tool()
+    def get_failure_prediction(drive_id: str, date: str | None = None) -> FailurePrediction:
+        """Get the predictive model's failure-risk estimate for one drive (probability
+        of failing within window_days). This is a model estimate, not an observation.
+        date is ISO (YYYY-MM-DD); omit for the latest."""
+        return tools.get_failure_prediction(backend, drive_id, date)
+
+    @server.tool()
+    def explain_prediction(
+        drive_id: str, date: str | None = None, top_n: int = 5
+    ) -> PredictionExplanation:
+        """Get the features that contributed most to a drive's risk prediction (SHAP).
+        Describes the model's reasoning only, not physical failure causes. Max top_n
+        is 15."""
+        return tools.explain_prediction(backend, drive_id, date, top_n)
+
+    @server.tool()
+    def get_smart_history(
+        drive_id: str, attributes: list[int], days: int = 30
+    ) -> SmartHistory:
+        """Get observed SMART telemetry for one drive over recent days. attributes are
+        SMART attribute IDs (for example 5, 187); at most 10. Max days is 90."""
+        return tools.get_smart_history(backend, drive_id, attributes, days)
+
+    @server.tool()
+    def get_model_performance(drive_model: str | None = None) -> ModelPerformance:
+        """Get the predictive model's evaluation metrics and known limitations. Use to
+        judge how far a prediction can be trusted."""
+        return tools.get_model_performance(backend, drive_model)
+
+    return server

@@ -1,0 +1,145 @@
+"""Data access behind the tools.
+
+Real retrieval and prediction integrations implement `ToolBackend`. Until they
+exist, `SampleBackend` serves clearly marked sample data so the tool contracts
+can be exercised and tested.
+"""
+
+from typing import Protocol
+
+from drivepulse.mcp.schemas import (
+    FailurePrediction,
+    FeatureContribution,
+    KnowledgeSearchResult,
+    ModelMetrics,
+    ModelPerformance,
+    PredictionExplanation,
+    SmartHistory,
+    SmartPoint,
+    SmartSeries,
+)
+
+
+class ToolBackend(Protocol):
+    def search_knowledge(self, query: str, top_k: int) -> KnowledgeSearchResult: ...
+
+    def failure_prediction(self, drive_id: str, date: str | None) -> FailurePrediction: ...
+
+    def explain_prediction(
+        self, drive_id: str, date: str | None, top_n: int
+    ) -> PredictionExplanation: ...
+
+    def smart_history(
+        self, drive_id: str, attributes: list[int], days: int
+    ) -> SmartHistory: ...
+
+    def model_performance(self, drive_model: str | None) -> ModelPerformance: ...
+
+
+SAMPLE_MODEL_VERSION = "sample-0"
+SAMPLE_SOURCE = "sample-data (not real Backblaze telemetry)"
+
+_SMART_NAMES = {5: "Reallocated Sectors Count", 187: "Reported Uncorrectable Errors"}
+
+_SAMPLE_DRIVES: dict[str, dict] = {
+    "SAMPLE-HEALTHY-1": {
+        "date": "2025-01-31",
+        "risk_score": 0.02,
+        "features": [("smart_5_raw_delta_7d", 5, -0.01, "decreases_risk")],
+        "history": {5: [0.0, 0.0, 0.0], 187: [0.0, 0.0, 0.0]},
+    },
+    "SAMPLE-FAILING-1": {
+        "date": "2025-01-31",
+        "risk_score": 0.91,
+        "features": [
+            ("smart_5_raw_delta_7d", 5, 0.42, "increases_risk"),
+            ("smart_187_raw", 187, 0.31, "increases_risk"),
+            ("smart_9_raw", 9, 0.02, "increases_risk"),
+        ],
+        "history": {5: [0.0, 8.0, 96.0], 187: [0.0, 1.0, 12.0]},
+    },
+}
+
+
+class SampleBackend:
+    """Serves fixed sample data; the knowledge base is empty."""
+
+    def search_knowledge(self, query: str, top_k: int) -> KnowledgeSearchResult:
+        return KnowledgeSearchResult(query=query, results=[], no_relevant_results=True)
+
+    def failure_prediction(self, drive_id: str, date: str | None) -> FailurePrediction:
+        drive = _SAMPLE_DRIVES.get(drive_id)
+        if drive is None:
+            return FailurePrediction(found=False, drive_id=drive_id, reason="unknown drive")
+        return FailurePrediction(
+            found=True,
+            drive_id=drive_id,
+            date=date or drive["date"],
+            risk_score=drive["risk_score"],
+            window_days=7,
+            model_version=SAMPLE_MODEL_VERSION,
+        )
+
+    def explain_prediction(
+        self, drive_id: str, date: str | None, top_n: int
+    ) -> PredictionExplanation:
+        drive = _SAMPLE_DRIVES.get(drive_id)
+        if drive is None:
+            return PredictionExplanation(found=False, drive_id=drive_id, reason="unknown drive")
+        features = [
+            FeatureContribution(
+                feature=name,
+                smart_attribute_id=attribute_id,
+                shap_value=value,
+                direction=direction,
+            )
+            for name, attribute_id, value, direction in drive["features"][:top_n]
+        ]
+        return PredictionExplanation(
+            found=True,
+            drive_id=drive_id,
+            date=date or drive["date"],
+            model_version=SAMPLE_MODEL_VERSION,
+            features=features,
+        )
+
+    def smart_history(self, drive_id: str, attributes: list[int], days: int) -> SmartHistory:
+        drive = _SAMPLE_DRIVES.get(drive_id)
+        if drive is None:
+            return SmartHistory(found=False, drive_id=drive_id, reason="unknown drive")
+        series = []
+        for attribute_id in attributes:
+            values = drive["history"].get(attribute_id)
+            if values is None:
+                continue
+            points = [
+                SmartPoint(date=f"2025-01-{29 + index:02d}", raw=value)
+                for index, value in enumerate(values)
+            ][-days:]
+            series.append(
+                SmartSeries(
+                    attribute_id=attribute_id,
+                    name=_SMART_NAMES.get(attribute_id, f"SMART {attribute_id}"),
+                    points=points,
+                )
+            )
+        if not series:
+            return SmartHistory(
+                found=False, drive_id=drive_id, reason="no data for requested attributes"
+            )
+        return SmartHistory(found=True, drive_id=drive_id, source=SAMPLE_SOURCE, series=series)
+
+    def model_performance(self, drive_model: str | None) -> ModelPerformance:
+        if drive_model is not None:
+            return ModelPerformance(
+                found=False,
+                reason="no per-drive-model results available",
+                drive_model=drive_model,
+            )
+        return ModelPerformance(
+            found=True,
+            model_version=SAMPLE_MODEL_VERSION,
+            metrics=ModelMetrics(precision=0.0, recall=0.0, pr_auc=0.0),
+            evaluated_on="no evaluation yet (placeholder values)",
+            limitations=["Sample values only; the predictive model is not integrated."],
+        )

@@ -14,5 +14,19 @@ Place backend tests in `tests/`. The entry point and configuration module are
 placeholders; select a framework and add dependencies before running the application.
 `pyproject.toml` defines the package metadata and source layout.
 
+## MCP tools
+
+`src/drivepulse/mcp/` holds the investigation tools. Tool logic is in `tools.py`,
+MCP wiring in `server.py`, and data access behind the `ToolBackend` protocol in
+`backends.py`. `SampleBackend` serves clearly marked sample data until the real
+retrieval and prediction integrations exist.
+
+```bash
+python -m venv .venv
+.venv/Scripts/python -m pip install -e ".[dev]"   # Windows; use .venv/bin/python elsewhere
+.venv/Scripts/python -m pytest                     # run the tests
+.venv/Scripts/python -m drivepulse.mcp             # run the MCP server over stdio
+```
+
 Copy `.env.example` to `.env` when configuration is needed. Keep local secrets out
 of version control.

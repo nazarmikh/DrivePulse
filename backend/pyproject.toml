@@ -7,7 +7,20 @@ name = "drivepulse"
 version = "0.1.0"
 description = "DrivePulse backend"
 readme = "README.md"
-dependencies = []
+dependencies = [
+    "mcp>=2,<3",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=1",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

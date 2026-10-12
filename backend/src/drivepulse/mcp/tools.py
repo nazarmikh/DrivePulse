@@ -4,6 +4,8 @@ Limits are enforced here, not only in the prompt. Invalid arguments raise
 `ValueError`, which MCP reports to the caller as a tool error.
 """
 
+from datetime import date as _date
+
 from drivepulse.mcp.backends import ToolBackend
 from drivepulse.mcp.schemas import (
     FailurePrediction,
@@ -22,6 +24,18 @@ MAX_HISTORY_DAYS = 90
 def _require_range(name: str, value: int, maximum: int) -> None:
     if not 1 <= value <= maximum:
         raise ValueError(f"{name} must be between 1 and {maximum}, got {value}")
+
+
+def _require_iso_date(value: str | None) -> str | None:
+    if value is None:
+        return None
+    try:
+        if len(value) != 10:
+            raise ValueError
+        _date.fromisoformat(value)
+    except ValueError:
+        raise ValueError(f"date must be an ISO date (YYYY-MM-DD), got {value!r}") from None
+    return value
 
 
 def _require_drive_id(drive_id: str) -> str:
@@ -43,14 +57,14 @@ def search_knowledge_base(
 def get_failure_prediction(
     backend: ToolBackend, drive_id: str, date: str | None = None
 ) -> FailurePrediction:
-    return backend.failure_prediction(_require_drive_id(drive_id), date)
+    return backend.failure_prediction(_require_drive_id(drive_id), _require_iso_date(date))
 
 
 def explain_prediction(
     backend: ToolBackend, drive_id: str, date: str | None = None, top_n: int = 5
 ) -> PredictionExplanation:
     _require_range("top_n", top_n, MAX_EXPLANATION_FEATURES)
-    return backend.explain_prediction(_require_drive_id(drive_id), date, top_n)
+    return backend.explain_prediction(_require_drive_id(drive_id), _require_iso_date(date), top_n)
 
 
 def get_smart_history(

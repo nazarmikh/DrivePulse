@@ -85,7 +85,29 @@ def test_smart_history_rejects_out_of_range_days(days):
         tools.get_smart_history(backend, "SAMPLE-FAILING-1", [5], days=days)
 
 
-def test_model_performance_states_limitations():
+@pytest.mark.parametrize("bad_date", ["31/01/2025", "2025-1-31", "20250131", "2025-02-30", ""])
+def test_invalid_dates_are_rejected(bad_date):
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        tools.get_failure_prediction(backend, "SAMPLE-FAILING-1", bad_date)
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        tools.explain_prediction(backend, "SAMPLE-FAILING-1", bad_date)
+
+
+def test_date_without_a_prediction_is_not_found_instead_of_echoed():
+    prediction = tools.get_failure_prediction(backend, "SAMPLE-FAILING-1", "2024-06-01")
+    explanation = tools.explain_prediction(backend, "SAMPLE-FAILING-1", "2024-06-01")
+    assert not prediction.found and prediction.risk_score is None
+    assert not explanation.found and explanation.features == []
+
+
+def test_matching_date_returns_the_prediction():
+    result = tools.get_failure_prediction(backend, "SAMPLE-FAILING-1", "2025-01-31")
+    assert result.found
+    assert result.date == "2025-01-31"
+
+
+def test_model_performance_has_no_fabricated_metrics():
     result = tools.get_model_performance(backend)
     assert result.found
+    assert result.metrics is None
     assert result.limitations

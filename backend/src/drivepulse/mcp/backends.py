@@ -11,7 +11,6 @@ from drivepulse.mcp.schemas import (
     FailurePrediction,
     FeatureContribution,
     KnowledgeSearchResult,
-    ModelMetrics,
     ModelPerformance,
     PredictionExplanation,
     SmartHistory,
@@ -71,10 +70,14 @@ class SampleBackend:
         drive = _SAMPLE_DRIVES.get(drive_id)
         if drive is None:
             return FailurePrediction(found=False, drive_id=drive_id, reason="unknown drive")
+        if date is not None and date != drive["date"]:
+            return FailurePrediction(
+                found=False, drive_id=drive_id, reason=f"no sample prediction for {date}"
+            )
         return FailurePrediction(
             found=True,
             drive_id=drive_id,
-            date=date or drive["date"],
+            date=drive["date"],
             risk_score=drive["risk_score"],
             window_days=7,
             model_version=SAMPLE_MODEL_VERSION,
@@ -86,6 +89,10 @@ class SampleBackend:
         drive = _SAMPLE_DRIVES.get(drive_id)
         if drive is None:
             return PredictionExplanation(found=False, drive_id=drive_id, reason="unknown drive")
+        if date is not None and date != drive["date"]:
+            return PredictionExplanation(
+                found=False, drive_id=drive_id, reason=f"no sample prediction for {date}"
+            )
         features = [
             FeatureContribution(
                 feature=name,
@@ -98,7 +105,7 @@ class SampleBackend:
         return PredictionExplanation(
             found=True,
             drive_id=drive_id,
-            date=date or drive["date"],
+            date=drive["date"],
             model_version=SAMPLE_MODEL_VERSION,
             features=features,
         )
@@ -139,7 +146,7 @@ class SampleBackend:
         return ModelPerformance(
             found=True,
             model_version=SAMPLE_MODEL_VERSION,
-            metrics=ModelMetrics(precision=0.0, recall=0.0, pr_auc=0.0),
-            evaluated_on="no evaluation yet (placeholder values)",
-            limitations=["Sample values only; the predictive model is not integrated."],
+            metrics=None,
+            evaluated_on=None,
+            limitations=["No evaluation results: the predictive model is not integrated."],
         )

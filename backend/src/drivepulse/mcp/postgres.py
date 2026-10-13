@@ -1,7 +1,7 @@
 """Source-scoped stored investigation evidence; no inference or SHAP on reads."""
 from drivepulse.mcp.schemas import (
     FailurePrediction, KnowledgeSearchResult, ModelPerformance,
-    PredictionExplanation, SmartHistory, SmartPoint, SmartSeries,
+    PredictionExplanation, SmartHistory, SmartPoint, SmartSeries, DriveEvidence, FeatureContribution,
 )
 from drivepulse.storage.database import connect
 from drivepulse.storage.repository import PredictionRepository
@@ -16,22 +16,31 @@ class PostgresBackend:
         self.source_id = source_id
         self.demo_date = demo_date
         self.stream_id = stream_id
+        self.dataset = self.repository.dataset(source_id)
+        if self.dataset and demo_date != self.dataset["demo_date"].isoformat():
+            raise ValueError("Configured date must match the dataset's fixed historical today")
         with connect(url) as conn:
             stream = conn.execute("SELECT 1 FROM alert_streams WHERE source_id=%s AND stream_id=%s", (source_id, stream_id)).fetchone()
             if stream is None:
                 raise ValueError("Configured alert stream does not belong to the source")
 
-    def _stored(self, drive_id, date=None):
-        selected = date or self.demo_date
+    def _date(self, value=None):
+        from datetime import date
+        selected = value or self.demo_date
+        if date.fromisoformat(selected).isoformat() != selected:
+            raise ValueError("An ISO calendar date is required")
         if selected > self.demo_date:
             raise ValueError("Requested date is after the configured historical context date")
-        return self.repository.prediction(drive_id, selected, source_id=self.source_id, stream_id=self.stream_id)
+        return selected
+
+    def _stored(self, drive_id, date=None, snapshot_id=None):
+        return self.repository.prediction(drive_id, self._date(date), source_id=self.source_id, stream_id=self.stream_id, snapshot_id=snapshot_id)
 
     def search_knowledge(self, query, top_k):
         return KnowledgeSearchResult(query=query, results=[], no_relevant_results=True)
 
-    def failure_prediction(self, drive_id, date):
-        stored = self._stored(drive_id, date)
+    def failure_prediction(self, drive_id, date, snapshot_id=None):
+        stored = self._stored(drive_id, date, snapshot_id)
         if stored is None:
             return FailurePrediction(found=False, drive_id=drive_id, reason="No stored prediction for this source and date")
         p, d = stored["prediction"], stored["alert_decision"]
@@ -44,17 +53,48 @@ class PostgresBackend:
             suppressed_by_cooldown=None if d is None else d["suppressed_by_cooldown"],
             decision_id=None if d is None else d["decision_id"], stream_id=self.stream_id,
             research_policy_id=None if d is None else d["research_policy_id"], policy_sha256=None if d is None else d["policy_sha256"],
-            source_id=self.source_id, source_kind=stored["source_kind"], provenance=stored["provenance"])
+            source_id=self.source_id, source_kind=stored["source_kind"], provenance=stored["provenance"],
+            research_policy_version=None if d is None else d.get("research_policy_version"),
+            status_origin=None if d is None else d.get("status_origin"),
+            operational_provenance=None if d is None else d.get("operational_provenance"))
 
-    def explain_prediction(self, drive_id, date, top_n):
-        stored = self._stored(drive_id, date)
+    def explain_prediction(self, drive_id, date, top_n, snapshot_id=None):
+        if not 1 <= top_n <= 15:
+            raise ValueError("top_n must be between 1 and 15")
+        stored = self._stored(drive_id, date, snapshot_id)
+        explanation = None if stored is None else self.repository.explanation(stored["prediction"], stored["snapshot"])
+        if explanation is not None:
+            import re
+            ranked = sorted(explanation["features"], key=lambda t: (-abs(t["shap_value"]), t["feature_index"]))[:top_n]
+            features = []
+            for term in ranked:
+                smart = re.search(r"(?:^|__)smart_(\d+)_", term["feature"])
+                value = term["shap_value"]
+                features.append(FeatureContribution(feature=term["feature"], feature_index=term["feature_index"],
+                    feature_value=term["feature_value"], shap_value=value,
+                    smart_attribute_id=None if smart is None else int(smart.group(1)),
+                    direction="increases_model_output" if value > 0 else "decreases_model_output" if value < 0 else "no_effect"))
+            return PredictionExplanation(found=True, drive_id=drive_id, date=explanation["prediction_date"],
+                explanation_id=explanation["explanation_id"], prediction_id=explanation["prediction_id"],
+                snapshot_id=explanation["snapshot_id"], snapshot_sha256=explanation["snapshot_sha256"],
+                model_version=explanation["model_version"], model_sha256=explanation["model_sha256"],
+                pipeline_version=explanation["pipeline_version"], contract_sha256=explanation["contract_sha256"],
+                method=explanation["method"], output_scale=explanation["output_scale"], baseline=explanation["baseline"],
+                raw_margin=explanation["raw_margin"], contribution_sum=explanation["contribution_sum"],
+                uncalibrated_score=explanation["stored_uncalibrated_score"], feature_count=79, returned_feature_count=len(features),
+                features=features, interpretation=explanation["interpretation"])
         return PredictionExplanation(found=False, drive_id=drive_id,
-            reason="No stored explanation for this exact prediction/snapshot; SHAP calculation is outside this milestone",
+            reason="No matching stored explanation for this exact prediction/snapshot/model; run explicit explanation preparation",
             date=date or self.demo_date, prediction_id=None if stored is None else stored["prediction"]["prediction_id"],
-            snapshot_id=None if stored is None else stored["prediction"]["snapshot_id"])
+            snapshot_id=None if stored is None else stored["prediction"]["snapshot_id"],
+            snapshot_sha256=None if stored is None else stored["snapshot"]["snapshot_sha256"])
 
-    def smart_history(self, drive_id, attributes, days):
-        rows = self.repository.telemetry(drive_id, source_id=self.source_id, through_date=self.demo_date, days=days)
+    def smart_history(self, drive_id, attributes, days, date=None, snapshot_id=None):
+        selected = self._date(date)
+        stored = self._stored(drive_id, selected, snapshot_id)
+        if snapshot_id is not None and stored is None:
+            return SmartHistory(found=False, drive_id=drive_id, reason="No matching drive/date/source/snapshot context")
+        rows = self.repository.telemetry(drive_id, source_id=self.source_id, through_date=selected, days=days)
         series = []
         for attribute in attributes:
             key = f"smart_{attribute}_raw"
@@ -65,7 +105,18 @@ class PostgresBackend:
             return SmartHistory(found=False, drive_id=drive_id, reason="No stored telemetry for requested source, window and attributes")
         origins = sorted({r["record"].get("history_origin", "source telemetry; completeness not established") for r in rows})
         return SmartHistory(found=True, drive_id=drive_id, source=f"{self.source_id} ({rows[0]['source_kind']}); {'; '.join(origins)}",
-                            series=series, source_id=self.source_id, source_kind=rows[0]["source_kind"], provenance=rows[0]["provenance"])
+                            series=series, source_id=self.source_id, source_kind=rows[0]["source_kind"], provenance=rows[0]["provenance"],
+                            as_of_date=selected, snapshot_id=None if stored is None else stored["snapshot"]["snapshot_id"],
+                            prediction_id=None if stored is None else stored["prediction"]["prediction_id"],
+                            visible_start=None if self.dataset is None else self.dataset["visible_start"].isoformat(),
+                            visible_end=None if self.dataset is None else self.dataset["visible_end"].isoformat())
+
+    def drive_evidence(self, drive_id, date=None, snapshot_id=None):
+        selected = self._date(date)
+        evidence = self.repository.drive_evidence(drive_id, selected, source_id=self.source_id, stream_id=self.stream_id, snapshot_id=snapshot_id)
+        if evidence is None:
+            return DriveEvidence(found=False, drive_id=drive_id, date=selected, reason="No matching stored drive/date/source/snapshot context")
+        return DriveEvidence(found=True, drive_id=drive_id, date=selected, source_id=self.source_id, **evidence)
 
     def model_performance(self, drive_model):
         with connect(self.repository.url) as conn:
@@ -78,6 +129,6 @@ class PostgresBackend:
             horizon_days=7, threshold=None if drive_model is None else policy["thresholds"][drive_model],
             research_policy_id=policy["policy_id"], limitations=[
                 "Uncalibrated seven-day score; not a failure probability or physical diagnosis",
-                "Verification fixtures are illustrative and not a statistical evaluation",
+                "Fixtures/demonstrations are curated samples, not representative fleet evaluation",
                 "No additional model-driven maintenance intervention supported robustly",
                 "Evaluation metrics are not loaded by this storage milestone"])

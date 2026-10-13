@@ -13,6 +13,7 @@ from drivepulse.mcp.schemas import (
     ModelPerformance,
     PredictionExplanation,
     SmartHistory,
+    DriveEvidence,
 )
 
 MAX_TOP_K = 10
@@ -55,25 +56,35 @@ def search_knowledge(
 
 
 def get_prediction(
-    backend: ToolBackend, drive_id: str, date: str | None = None
+    backend: ToolBackend, drive_id: str, date: str | None = None, snapshot_id: str | None = None
 ) -> FailurePrediction:
-    return backend.failure_prediction(_require_drive_id(drive_id), _require_iso_date(date))
+    return backend.failure_prediction(_require_drive_id(drive_id), _require_iso_date(date), _snapshot_id(snapshot_id))
+
+
+def _snapshot_id(value):
+    if value is not None and (not isinstance(value, str) or not value.strip() or value != value.strip()):
+        raise ValueError("snapshot_id must be a nonempty exact stored identifier")
+    return value
 
 
 def explain_prediction(
-    backend: ToolBackend, drive_id: str, date: str | None = None, top_n: int = 5
+    backend: ToolBackend, drive_id: str, date: str | None = None, top_n: int = 5, snapshot_id: str | None = None
 ) -> PredictionExplanation:
     _require_range("top_n", top_n, MAX_EXPLANATION_FEATURES)
-    return backend.explain_prediction(_require_drive_id(drive_id), _require_iso_date(date), top_n)
+    return backend.explain_prediction(_require_drive_id(drive_id), _require_iso_date(date), top_n, _snapshot_id(snapshot_id))
 
 
 def get_smart_history(
-    backend: ToolBackend, drive_id: str, attributes: list[int], days: int = 30
+    backend: ToolBackend, drive_id: str, attributes: list[int], days: int = 30, date: str | None = None, snapshot_id: str | None = None
 ) -> SmartHistory:
     if not 1 <= len(attributes) <= MAX_SMART_ATTRIBUTES:
         raise ValueError(f"attributes must contain 1 to {MAX_SMART_ATTRIBUTES} SMART IDs")
     _require_range("days", days, MAX_HISTORY_DAYS)
-    return backend.smart_history(_require_drive_id(drive_id), attributes, days)
+    return backend.smart_history(_require_drive_id(drive_id), attributes, days, _require_iso_date(date), _snapshot_id(snapshot_id))
+
+
+def get_drive_evidence(backend: ToolBackend, drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> DriveEvidence:
+    return backend.drive_evidence(_require_drive_id(drive_id), _require_iso_date(date), _snapshot_id(snapshot_id))
 
 
 def get_model_performance(

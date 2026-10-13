@@ -14,6 +14,7 @@ EXPECTED_TOOLS = {
     "explain_prediction",
     "get_smart_history",
     "get_model_performance",
+    "get_drive_evidence",
 }
 
 

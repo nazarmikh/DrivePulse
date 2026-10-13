@@ -22,7 +22,7 @@ def fixture_telemetry():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["verify", "score", "migrate", "import", "import-fixture", "get"])
+    parser.add_argument("command", choices=["verify", "verify-demo", "score", "migrate", "import", "import-fixture", "import-demo", "prepare-explanations", "get"])
     parser.add_argument("path", nargs="?")
     parser.add_argument("--telemetry")
     parser.add_argument("--provenance", help="Required JSON provenance file for external imports")
@@ -33,6 +33,7 @@ def main():
     parser.add_argument("--date")
     parser.add_argument("--stream-id")
     parser.add_argument("--prediction-id")
+    parser.add_argument("--snapshot-id")
     args = parser.parse_args()
     if args.command == "verify":
         from .verification import verify
@@ -44,6 +45,12 @@ def main():
         scorer = SnapshotScorer()
         print(json.dumps([asdict(p) for p in scorer.score(scorer.snapshots(load_json(args.path)))], indent=2))
         return
+    if args.command == "verify-demo":
+        if not args.path:
+            parser.error("verify-demo requires the demo ZIP path")
+        from .demo import load_demo, verify_demo
+        print(json.dumps(verify_demo(load_demo(args.path)), indent=2))
+        return
     url = os.environ.get("DRIVEPULSE_DATABASE_URL")
     if not url:
         parser.error("Set DRIVEPULSE_DATABASE_URL (no LLM key required)")
@@ -52,10 +59,19 @@ def main():
         print("Migrations applied")
         return
     repository = PredictionRepository(url)
-    if args.command == "get":
+    if args.command == "prepare-explanations":
+        from .explanations import DEMO_DATE, DEMO_SOURCE, prepare
+        if args.path or args.telemetry or args.provenance or args.initialization_date or args.snapshot_id or args.prediction_id or args.drive_id or args.source_kind or args.stream_id:
+            parser.error("prepare-explanations reads all 266 stored demo predictions; no external inputs or individual-drive overrides")
+        result = prepare(url, source_id=args.source_id or DEMO_SOURCE, prediction_date=args.date or DEMO_DATE)
+    elif args.command == "get":
         if not args.drive_id or not args.source_id:
             parser.error("get requires --drive-id and --source-id")
-        result = repository.prediction(args.drive_id, args.date, source_id=args.source_id, stream_id=args.stream_id, prediction_id=args.prediction_id)
+        result = repository.prediction(args.drive_id, args.date, source_id=args.source_id, stream_id=args.stream_id, prediction_id=args.prediction_id, snapshot_id=args.snapshot_id)
+    elif args.command == "import-demo":
+        if not args.path or args.initialization_date or args.source_id or args.source_kind or args.provenance or args.telemetry:
+            parser.error("import-demo requires the ZIP path and its recorded identities/statuses; no context or cold-start overrides")
+        result = repository.import_demo(args.path)
     elif args.command == "import-fixture":
         scorer = SnapshotScorer()
         result = repository.import_snapshots(load_json(ARTIFACT_ROOT / "fixture/snapshots.json"),

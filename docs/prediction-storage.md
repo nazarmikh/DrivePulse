@@ -4,6 +4,12 @@ This is the contract B milestone of issue #7: offline inference on precomputed c
 feature snapshots, immutable scores, separate research-alert decisions, and stored
 retrieval. It needs no Databricks credentials, Spark runtime or LLM API calls.
 
+The fixed **15 May 2026** dataset now uses this same storage layer. See
+[demo dataset integration](demo-dataset.md) for migration 002, the verified Parquet ZIP,
+preserved exported IDs, saved-status provenance and application/evaluation separation.
+The SHA256 record-ID rules below apply to generic snapshot imports; demo imports
+preserve their package IDs instead.
+
 The target is recorded failure at t+1 through t+7. Scores are **uncalibrated**, not
 failure probabilities or physical diagnoses. Research flags are not maintenance
 recommendations. The documented economic decision remains **no additional
@@ -161,13 +167,14 @@ contract; the importer never silently assumes no earlier alerts.
 
 Telemetry input is an array with `serial_number`, `date`, `model` and all 15 nullable
 raw SMART columns from `handoff/contracts/raw_telemetry.json`. Optional fields:
-`capacity_bytes`, `source_file`, `source_quarter`, `history_origin`. Unique key:
+`capacity_bytes`, `source_file`, `source_quarter`, `history_origin`, and
+`smart_191_raw` for exploration only. Unique key:
 source/drive/date. Provenance is a nonempty JSON object, immutable for that source ID.
 Missing telemetry is stored as absent, never reconstructed from feature-stream gaps.
 `docs/telemetry-example.json` contains one labelled recovered fixture observation
 matching the stored prediction example; it is not the pending authoritative export.
 
-The pending export must contain the chosen date and bounded drive list, authoritative
+Additional exports must contain the chosen date and bounded drive list, authoritative
 telemetry with provenance/completeness limits, corrected causal 79-feature snapshots
 with checksums and pipeline identity, and justified alert-state context. Supply all
 legitimate prior observations required by the feature contract; delta30 needs 30
@@ -210,5 +217,5 @@ Spark partition/window ordering, consecutive calendar histories, shifted deltas 
 observations), rolling NULL aggregation, positive-change and last-increase semantics,
 and strict 7/30 finite-observation OLS slopes. Preserve the authoritative frozen Spark
 block and separate slope guard as references. The small pandas oracle verifies
-fixtures; it is not an application feature-generation pipeline. Complete authoritative
-history for the chosen demo also remains pending.
+fixtures; it is not an application feature-generation pipeline. The authoritative
+bounded May-15 demo histories are now available through the versioned dataset importer.

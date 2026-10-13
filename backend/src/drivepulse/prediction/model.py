@@ -37,9 +37,15 @@ def load_json(path):
                       parse_constant=reject_constant, object_pairs_hook=unique_pairs)
 
 
-def verify_artifacts(root=ARTIFACT_ROOT):
+def verify_artifacts(root=ARTIFACT_ROOT, *, inference_only=False):
     manifest = load_json(root / "manifest.json")
-    for name, expected in manifest["files"].items():
+    names = manifest["files"] if not inference_only else (
+        "inference/contract.json", "inference/runtime.py", "inference/score_snapshots.py",
+        "contracts/feature_schema.json", "models/identity.json", "models/environment.json",
+        "models/lightgbm_toshiba_cutoff_correct_v1.txt", "policy/research_operational_0p5.json",
+    )
+    for name in names:
+        expected = manifest["files"][name]
         path = (root / name).resolve()
         if not path.is_relative_to(root.resolve()):
             raise ValueError("Artifact path escapes handoff directory")
@@ -93,8 +99,8 @@ def drive_id(serial):
 
 
 class SnapshotScorer:
-    def __init__(self):
-        self.manifest = verify_artifacts()
+    def __init__(self, *, inference_only=False):
+        self.manifest = verify_artifacts(inference_only=inference_only)
         self.identity = load_json(ARTIFACT_ROOT / "models/identity.json")
         self.policy = load_json(ARTIFACT_ROOT / "policy/research_operational_0p5.json")
         self.policy_sha256 = hashlib.sha256((ARTIFACT_ROOT / "policy/research_operational_0p5.json").read_bytes()).hexdigest()

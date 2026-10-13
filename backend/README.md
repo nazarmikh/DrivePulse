@@ -34,6 +34,16 @@ setup](../docs/prediction-storage.md) for dependencies, local PostgreSQL, migrat
 verification, import/retrieval commands and explicit historical MCP context.
 Offline prediction commands do not require an Anthropic key or Databricks credentials.
 
+The fixed-date **15 May 2026** demo is imported through that same storage layer.
+See [demo dataset setup and evidence boundaries](../docs/demo-dataset.md) for the
+`demo` dependency extra, additive migration 002, verified ZIP import, saved statuses,
+warm-up separation and exact drive/date/snapshot MCP context.
+
+For explicit native LightGBM SHAP preparation and stored MCP explanation retrieval,
+see [stored explanations](../docs/stored-explanations.md). Migration 003 persists all
+79 signed contributions plus the baseline against exact prediction/snapshot references;
+chat reads do not calculate explanations.
+
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -e ".[dev]"   # Windows; use .venv/bin/python elsewhere

@@ -51,13 +51,18 @@ class FailurePrediction(BaseModel):
     source_id: str | None = None
     source_kind: str | None = None
     provenance: dict | None = None
+    research_policy_version: str | None = None
+    status_origin: str | None = None
+    operational_provenance: dict | None = None
 
 
 class FeatureContribution(BaseModel):
     feature: str
     smart_attribute_id: int | None = None
     shap_value: float
-    direction: str  # "increases_risk" or "decreases_risk"
+    direction: str  # Stored explanations use increases_model_output/decreases_model_output/no_effect.
+    feature_value: str | int | float | None = None
+    feature_index: int | None = None
 
 
 class PredictionExplanation(BaseModel):
@@ -69,6 +74,20 @@ class PredictionExplanation(BaseModel):
     features: list[FeatureContribution] = Field(default_factory=list)
     prediction_id: str | None = None
     snapshot_id: str | None = None
+    snapshot_sha256: str | None = None
+    explanation_id: str | None = None
+    model_sha256: str | None = None
+    pipeline_version: str | None = None
+    contract_sha256: str | None = None
+    method: str | None = None
+    output_scale: str | None = None
+    baseline: float | None = None
+    raw_margin: float | None = None
+    contribution_sum: float | None = None
+    uncalibrated_score: float | None = None
+    feature_count: int | None = None
+    returned_feature_count: int | None = None
+    interpretation: str | None = None
 
 
 class SmartPoint(BaseModel):
@@ -89,6 +108,27 @@ class SmartHistory(BaseModel):
     reason: str | None = None
     source: str | None = None
     series: list[SmartSeries] = Field(default_factory=list)
+    source_id: str | None = None
+    source_kind: str | None = None
+    provenance: dict | None = None
+    as_of_date: str | None = None
+    snapshot_id: str | None = None
+    prediction_id: str | None = None
+    warmup_excluded: bool = True
+    visible_start: str | None = None
+    visible_end: str | None = None
+
+
+class DriveEvidence(BaseModel):
+    found: bool
+    drive_id: str
+    date: str | None = None
+    reason: str | None = None
+    prediction_id: str | None = None
+    snapshot_id: str | None = None
+    snapshot_sha256: str | None = None
+    drive_metadata: dict | None = None
+    observable_notes: dict | None = None
     source_id: str | None = None
     source_kind: str | None = None
     provenance: dict | None = None

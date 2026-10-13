@@ -30,10 +30,21 @@ class PrivateConnection(str):
 
 @pytest.fixture(scope="module")
 def stored_database():
-    url = os.environ.get("DRIVEPULSE_SHAP_TEST_DATABASE_URL")
+    url = os.environ.get("DRIVEPULSE_TEST_DATABASE_URL")
     if not url:
-        pytest.skip("Set DRIVEPULSE_SHAP_TEST_DATABASE_URL to a local test DB with the stored 266-drive demo")
-    return PrivateConnection(url)
+        pytest.skip("Set DRIVEPULSE_TEST_DATABASE_URL to a local PostgreSQL test database")
+    schema = "shap_seed_" + uuid.uuid4().hex
+    with psycopg.connect(url, autocommit=True) as conn:
+        conn.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
+    isolated = PrivateConnection(make_conninfo(url, options=f"-c search_path={schema}"))
+    try:
+        migrate(isolated)
+        from drivepulse.prediction.demo import DATASET_ROOT
+        PredictionRepository(isolated).import_demo(DATASET_ROOT)
+        yield isolated
+    finally:
+        cleanup(url, schema)
+
 
 
 def clone_stored_dataset(url):
@@ -44,9 +55,11 @@ def clone_stored_dataset(url):
     migrate(isolated)
     tables = ["sources", "artifact_versions", "drives", "feature_snapshots", "source_snapshots", "predictions",
               "datasets", "alert_streams", "alert_decisions"]
+    with connect(url) as source:
+        source_schema = source.execute("SELECT current_schema() AS name").fetchone()["name"]
     with connect(isolated) as conn:
         for table in tables:
-            conn.execute(sql.SQL("INSERT INTO {} SELECT * FROM public.{}").format(sql.Identifier(table), sql.Identifier(table)))
+            conn.execute(sql.SQL("INSERT INTO {} SELECT * FROM {}.{}").format(sql.Identifier(table), sql.Identifier(source_schema), sql.Identifier(table)))
     return schema, isolated
 
 

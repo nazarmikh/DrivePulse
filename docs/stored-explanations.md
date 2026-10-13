@@ -93,13 +93,13 @@ Every explanation must satisfy absolute raw-margin error <= **1e-8** and absolut
 stored-score reconstruction error <= **1e-12**. Stored reads may perform checksum and
 scalar reconstruction checks; they never load the model, infer scores or compute SHAP.
 
-Focused PostgreSQL tests use `DRIVEPULSE_SHAP_TEST_DATABASE_URL` pointing to a **local
-test database with the already-stored demo in its public schema**. They clone required
-stored application tables into disposable schemas, without reading any archive/outcome
-data or changing the source evidence. No database URL means these tests explicitly skip.
+Focused PostgreSQL tests use `DRIVEPULSE_TEST_DATABASE_URL` pointing to a **local
+test database**. They seed the shipped application dataset in an isolated schema,
+then clone stored records for explanation checks. No archive, existing laptop
+records or external export is required. No database URL means explicit skips.
 
 ```powershell
-$env:DRIVEPULSE_SHAP_TEST_DATABASE_URL = $env:DRIVEPULSE_DATABASE_URL
+$env:DRIVEPULSE_TEST_DATABASE_URL = $env:DRIVEPULSE_DATABASE_URL
 python -m pytest tests/test_stored_explanations.py tests/test_mcp_server.py tests/test_tools.py
 ```
 
@@ -112,3 +112,6 @@ preparation. See `shap-verification.md` for actual results.
 This adds SHAP preparation and stored retrieval only. It does not implement frontend,
 chat orchestration, RAG, feature generation, threshold changes, daily monitoring or
 deployment, and it does not make the curated demo representative of a fleet.
+
+SHAP integration tests seed shipped application data into an isolated schema;
+no prepopulated laptop database or export archive is required.

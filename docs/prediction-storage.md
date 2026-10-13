@@ -5,7 +5,7 @@ feature snapshots, immutable scores, separate research-alert decisions, and stor
 retrieval. It needs no Databricks credentials, Spark runtime or LLM API calls.
 
 The fixed **15 May 2026** dataset now uses this same storage layer. See
-[demo dataset integration](demo-dataset.md) for migration 002, the verified Parquet ZIP,
+[demo dataset integration](demo-dataset.md) for migration 002, the verified versioned Parquet directory,
 preserved exported IDs, saved-status provenance and application/evaluation separation.
 The SHA256 record-ID rules below apply to generic snapshot imports; demo imports
 preserve their package IDs instead.

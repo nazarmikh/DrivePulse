@@ -46,10 +46,8 @@ def main():
         print(json.dumps([asdict(p) for p in scorer.score(scorer.snapshots(load_json(args.path)))], indent=2))
         return
     if args.command == "verify-demo":
-        if not args.path:
-            parser.error("verify-demo requires the demo ZIP path")
-        from .demo import load_demo, verify_demo
-        print(json.dumps(verify_demo(load_demo(args.path)), indent=2))
+        from .demo import DATASET_ROOT, load_demo, verify_demo
+        print(json.dumps(verify_demo(load_demo(args.path or DATASET_ROOT)), indent=2))
         return
     url = os.environ.get("DRIVEPULSE_DATABASE_URL")
     if not url:
@@ -69,9 +67,10 @@ def main():
             parser.error("get requires --drive-id and --source-id")
         result = repository.prediction(args.drive_id, args.date, source_id=args.source_id, stream_id=args.stream_id, prediction_id=args.prediction_id, snapshot_id=args.snapshot_id)
     elif args.command == "import-demo":
-        if not args.path or args.initialization_date or args.source_id or args.source_kind or args.provenance or args.telemetry:
-            parser.error("import-demo requires the ZIP path and its recorded identities/statuses; no context or cold-start overrides")
-        result = repository.import_demo(args.path)
+        if args.initialization_date or args.source_id or args.source_kind or args.provenance or args.telemetry:
+            parser.error("import-demo requires the dataset directory and its recorded identities/statuses; no context or cold-start overrides")
+        from .demo import DATASET_ROOT
+        result = repository.import_demo(args.path or DATASET_ROOT)
     elif args.command == "import-fixture":
         scorer = SnapshotScorer()
         result = repository.import_snapshots(load_json(ARTIFACT_ROOT / "fixture/snapshots.json"),

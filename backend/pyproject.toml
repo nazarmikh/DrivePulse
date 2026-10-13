@@ -32,7 +32,7 @@ dev = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-"drivepulse.prediction" = ["handoff/**/*", "handoff/*.json", "handoff/*.md", "handoff/*.txt", "handoff/*.py"]
+"drivepulse.prediction" = ["datasets/**/*", "handoff/**/*", "handoff/*.json", "handoff/*.md", "handoff/*.txt", "handoff/*.py"]
 "drivepulse.storage" = ["migrations/*.sql"]
 
 [tool.pytest.ini_options]

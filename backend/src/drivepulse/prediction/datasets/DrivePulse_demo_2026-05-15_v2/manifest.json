@@ -1,0 +1,71 @@
+{
+  "dataset_id": "DrivePulse_demo_2026-05-15_v2",
+  "demo_date": "2026-05-15",
+  "visible_dates": [
+    "2026-04-16",
+    "2026-05-15"
+  ],
+  "warmup_dates": [
+    "2026-04-15",
+    "2026-04-15"
+  ],
+  "source_table": "workspace.default.backblaze_toshiba_silver",
+  "source_table_version": 3,
+  "saved_scores_path": "/Volumes/workspace/default/backblaze_raw/_models/validation_confirmation_2026_20261005_v1/q2_scores",
+  "saved_features_path": "/Volumes/workspace/default/backblaze_raw/_models/validation_confirmation_2026_20261005_v1/q2_features",
+  "format": "drivepulse-unpacked-dataset-v1",
+  "files": {
+    "application/drives.parquet": {
+      "sha256": "8823f85a59c659d14ef77ce68a3bb5f651b495890cb96dc1cedcb5c6a7d69b99",
+      "bytes": 6653
+    },
+    "application/feature_snapshots.parquet": {
+      "sha256": "1ba36ecdcfadfb68d51046e298525fd12ee18e8f14a36d469d2d1a482964a8db",
+      "bytes": 85621
+    },
+    "application/feature_warmup.parquet": {
+      "sha256": "63e11417b320d58b9524b5807af0d3529d7b882948f7f42e122c465bfbe2ceca",
+      "bytes": 21672
+    },
+    "application/observable_case_notes.parquet": {
+      "sha256": "a09c2806b327ba39df0592d9c5c556d5cc215df24e641f5ab89d5d9cc4c74560",
+      "bytes": 6308
+    },
+    "application/operational_emissions.parquet": {
+      "sha256": "bc0969ad2c3ad7bda380d39349bc2ce653e9832888e754b29a6dabcb793dda56",
+      "bytes": 5257
+    },
+    "application/predictions.parquet": {
+      "sha256": "68a36815fc6ebd5e905067997c5ba6401cb36f6d349fda329e5b35faf3e65db9",
+      "bytes": 25818
+    },
+    "application/telemetry.parquet": {
+      "sha256": "822ee85549e24dd3eb58ef9324c850568df8c3acca357dd89d135c4bd5c8d42f",
+      "bytes": 140657
+    }
+  },
+  "artifact_references": {
+    "contracts/feature_schema.json": {
+      "sha256": "bd00c043413526e8d41e123e4dbe41cdb64424ae77e0f87579b472a6491fb6ac",
+      "bytes": 52472
+    },
+    "contracts/raw_telemetry.json": {
+      "sha256": "bfa0c9f906853355fdf777ad87f65cd8921cb6be1f428817a200fdefe38b34f8",
+      "bytes": 4821
+    },
+    "models/identity.json": {
+      "sha256": "1dc1ef17da302ab4f78b0cb50e8a11569237850ddd74a841f34d55246ed6b4c6",
+      "bytes": 909
+    },
+    "models/lightgbm_toshiba_cutoff_correct_v1.txt": {
+      "sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+      "bytes": 423190
+    },
+    "policy/research_operational_0p5.json": {
+      "sha256": "0add14bcefbf9f84e149ea74e4b95f8ea8928cc24aefc312d158b81c3a13b93f",
+      "bytes": 2509
+    }
+  },
+  "historical_archive_sha256": "c4afeb0812c8efb96c376c4c2bec398e69e2fe579897f687f35f6c1c1500c603",
+  "historical_manifest_sha256": "8682b71cb0384618f30cb7ba2b3a7e470bcfa5f2f67235a3e1744b480f5cff14"
+}

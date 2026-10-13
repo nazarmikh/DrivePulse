@@ -108,7 +108,7 @@ class PredictionRepository:
             # Bounded offline imports serialize state updates, including overlapping sources.
             conn.execute("SELECT pg_advisory_xact_lock(7017002)")
             if _demo is None and conn.execute("SELECT 1 FROM datasets WHERE source_id=%s", (source_id,)).fetchone():
-                raise ValueError("Verified datasets require the archive importer; no reconstructed replay")
+                raise ValueError("Verified datasets require the dataset importer; no reconstructed replay")
             immutable(conn, "sources", "source_id", {"source_id": source_id, "kind": source_kind, "provenance": provenance})
             if _demo is not None:
                 from drivepulse.prediction.demo import DEMO_DATE, VISIBLE_START, WARMUP_DATE

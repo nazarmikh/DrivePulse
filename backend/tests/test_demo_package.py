@@ -1,4 +1,4 @@
-"""Fixed-date demo checks against the archive and real isolated PostgreSQL schemas."""
+"""Fixed-date demo checks against the dataset and real isolated PostgreSQL schemas."""
 import copy
 from datetime import date
 import hashlib
@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 import uuid
-import zipfile
+import shutil
 
 import pytest
 pytest.importorskip("pyarrow", reason="Install the demo extra for Parquet integration checks")
@@ -17,7 +17,7 @@ from psycopg import sql
 from psycopg.conninfo import make_conninfo
 from mcp import Client
 
-from drivepulse.prediction.demo import APPLICATION_FILES, DATASET_ID, load_demo, verify_demo
+from drivepulse.prediction.demo import APPLICATION_FILES, DATASET_ID, DATASET_ROOT, load_demo, verify_demo
 from drivepulse.prediction.model import SnapshotScorer, drive_id
 from drivepulse.storage.database import connect, migrate
 from drivepulse.storage.repository import ImportConflict, PredictionRepository
@@ -26,16 +26,14 @@ from drivepulse.mcp.server import build_server
 
 
 @pytest.fixture(scope="module")
-def archive():
-    path = Path(os.environ.get("DRIVEPULSE_DEMO_PACKAGE", Path(__file__).resolve().parents[2] / "DrivePulse_demo_2026-05-15_v2.zip"))
-    if not path.is_file():
-        pytest.skip("Provide DRIVEPULSE_DEMO_PACKAGE or the repository-root demo ZIP")
-    return path
+def dataset():
+    assert DATASET_ROOT.is_dir(), "Versioned demo data must ship with the application"
+    return DATASET_ROOT
 
 
 @pytest.fixture(scope="module")
-def package(archive):
-    return load_demo(archive)
+def package(dataset):
+    return load_demo(dataset)
 
 
 @pytest.fixture(scope="module")
@@ -59,31 +57,31 @@ def drop_schema(url, schema):
 
 
 @pytest.fixture(scope="module")
-def seeded(archive, scorer):
+def seeded(dataset, scorer):
     url, schema, isolated = schema_url()
     try:
         migrate(isolated)
         migrate(isolated)
         repo = PredictionRepository(isolated)
-        imported = repo.import_demo(archive, scorer=scorer)
+        imported = repo.import_demo(dataset, scorer=scorer)
         yield isolated, repo, imported
     finally:
         drop_schema(url, schema)
 
 
-def rewrite_archive(path, destination, changes):
-    with zipfile.ZipFile(path) as original:
-        entries = {n: original.read(n) for n in original.namelist()}
-    entries.update(changes)
-    manifest = json.loads(entries["manifest.json"])
+def rewrite_dataset(path, destination, changes):
+    # Directory mutation retains the same adversarial integrity/column tests.
+    shutil.copytree(path, destination)
+    manifest = json.loads((destination / "manifest.json").read_text())
     for name, body in changes.items():
-        if name != "manifest.json":
-            manifest["files"][name] = {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body),
-                                        "access": "evaluation_only" if name.startswith("evaluation_only/") else "application_or_technical_provenance"}
-    entries["manifest.json"] = json.dumps(manifest).encode()
-    with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as target:
-        for name, body in entries.items():
-            target.writestr(name, body)
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+        if name == "manifest.json":
+            manifest = json.loads(body)
+        else:
+            manifest["files"][name] = {"sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)}
+    (destination / "manifest.json").write_text(json.dumps(manifest))
     return destination
 
 
@@ -93,9 +91,9 @@ def parquet_bytes(table):
     return buffer.getvalue().to_pybytes()
 
 
-def test_archive_verifies_all_features_scores_and_types(package, scorer):
+def test_dataset_verifies_all_features_scores_and_types(package, scorer):
     result = verify_demo(package, scorer)
-    assert result["manifest_files"] == 22 and result["source_feature_comparisons"] == 266
+    assert result["manifest_files"] == 7 and result["source_feature_comparisons"] == 266
     assert result["score_max_abs_error"] <= 1e-12
     for r in package.tables[APPLICATION_FILES[1]]:
         assert type(r["prediction_date"]) is date
@@ -103,7 +101,7 @@ def test_archive_verifies_all_features_scores_and_types(package, scorer):
     assert any(r["days_since_last_increase_30d__smart_5_reallocated_sectors_raw"] is None for r in package.tables[APPLICATION_FILES[1]])
 
 
-def test_initial_counts_and_identical_repeat_do_not_score_or_replay(seeded, archive, scorer, monkeypatch):
+def test_initial_counts_and_identical_repeat_do_not_score_or_replay(seeded, dataset, scorer, monkeypatch):
     _, repo, imported = seeded
     assert imported["snapshots"] == imported["predictions"] == imported["alert_decisions"] == 266
     assert imported["visible_telemetry"] == 7779 and imported["warmup_telemetry"] == 261
@@ -112,7 +110,7 @@ def test_initial_counts_and_identical_repeat_do_not_score_or_replay(seeded, arch
         raise AssertionError("Repeat import or saved status reconstruction triggered inference/replay")
     monkeypatch.setattr(scorer, "score", unexpected)
     monkeypatch.setattr(scorer, "decisions", unexpected)
-    repeated = repo.import_demo(archive, scorer=scorer)
+    repeated = repo.import_demo(dataset, scorer=scorer)
     assert all(repeated[k] == 0 for k in ["snapshots", "predictions", "alert_decisions", "telemetry", "visible_telemetry", "warmup_telemetry", "drive_metadata", "observable_notes"])
 
 
@@ -200,18 +198,16 @@ async def test_mcp_multiple_drive_exact_context_reads_without_inference(seeded, 
     assert not backend.failure_prediction(drive_id(selected[0]["serial_number"]), "2026-05-14").found
 
 
-def test_evaluation_payload_and_manifest_curation_never_become_evidence(archive, package, seeded, tmp_path):
+def test_evaluation_payload_and_manifest_curation_never_become_evidence(dataset, package, seeded, tmp_path):
     sentinel = "PRIVATE_FUTURE_OUTCOME_SENTINEL"
-    with zipfile.ZipFile(archive) as z:
-        manifest = json.loads(z.read("manifest.json"))
+    manifest = json.loads((dataset / "manifest.json").read_text())
     manifest["date_selection_rule"] = sentinel
-    changed = rewrite_archive(archive, tmp_path / "private-evaluation.zip", {
+    changed = rewrite_dataset(dataset, tmp_path / "private-evaluation.directory", {
         "manifest.json": json.dumps(manifest).encode(), "evaluation_only/case_definitions.json": json.dumps({"failure_within_7d": sentinel}).encode()})
-    isolated = load_demo(changed)
-    assert sentinel not in json.dumps(isolated.source_provenance)
-    assert set(isolated.tables) == set(APPLICATION_FILES)
+    with pytest.raises(ValueError, match="curation/evaluation"):
+        load_demo(changed)
     url, repo, _ = seeded
-    with pytest.raises(ImportConflict):
+    with pytest.raises(ValueError):
         repo.import_demo(changed)
     with connect(url) as conn:
         for table, column in [("sources", "provenance"), ("predictions", "record"), ("feature_snapshots", "record"),
@@ -224,30 +220,29 @@ def test_evaluation_payload_and_manifest_curation_never_become_evidence(archive,
             repo.import_snapshots(package.snapshot_records(), source_id="forbidden", source_kind="historical_demo", provenance=provenance)
 
 
-def test_extra_outcome_columns_files_and_bad_hashes_are_rejected(archive, tmp_path):
-    with zipfile.ZipFile(archive) as z:
-        table = pq.read_table(pa.BufferReader(z.read(APPLICATION_FILES[3])))
+def test_extra_outcome_columns_files_and_bad_hashes_are_rejected(dataset, tmp_path):
+    table = pq.read_table(dataset / APPLICATION_FILES[3])
     poisoned = table.append_column("recorded_failure_date", pa.array([None] * len(table), type=pa.date32()))
-    changed = rewrite_archive(archive, tmp_path / "outcome-column.zip", {APPLICATION_FILES[3]: parquet_bytes(poisoned)})
+    changed = rewrite_dataset(dataset, tmp_path / "outcome-column.directory", {APPLICATION_FILES[3]: parquet_bytes(poisoned)})
     with pytest.raises(ValueError, match="columns"):
         load_demo(changed)
-    extra = rewrite_archive(archive, tmp_path / "outcome-file.zip", {"application/outcomes.parquet": b"forbidden"})
+    extra = rewrite_dataset(dataset, tmp_path / "outcome-file.directory", {"application/outcomes.parquet": b"forbidden"})
     with pytest.raises(ValueError, match="allowlist"):
         load_demo(extra)
-    with zipfile.ZipFile(archive) as z, zipfile.ZipFile(tmp_path / "corrupt.zip", "w") as out:
-        for n in z.namelist():
-            out.writestr(n, z.read(n) + (b"corruption" if n == APPLICATION_FILES[6] else b""))
+    corrupt = tmp_path / "corrupt"
+    shutil.copytree(dataset, corrupt)
+    target = corrupt / APPLICATION_FILES[6]
+    target.write_bytes(target.read_bytes() + b"corruption")
     with pytest.raises(ValueError, match="checksum mismatch"):
-        load_demo(tmp_path / "corrupt.zip")
+        load_demo(corrupt)
 
 
-def test_bad_saved_score_rolls_back_after_telemetry_inserts(archive, tmp_path):
-    with zipfile.ZipFile(archive) as z:
-        table = pq.read_table(pa.BufferReader(z.read(APPLICATION_FILES[5])))
+def test_bad_saved_score_rolls_back_after_telemetry_inserts(dataset, tmp_path):
+    table = pq.read_table(dataset / APPLICATION_FILES[5])
     values = table.column("uncalibrated_score").to_pylist()
     values[0] = 1.0
     table = table.set_column(table.schema.get_field_index("uncalibrated_score"), table.schema.field("uncalibrated_score"), pa.array(values, type=pa.float64()))
-    changed = rewrite_archive(archive, tmp_path / "conflicting-score.zip", {APPLICATION_FILES[5]: parquet_bytes(table)})
+    changed = rewrite_dataset(dataset, tmp_path / "conflicting-score.directory", {APPLICATION_FILES[5]: parquet_bytes(table)})
     url, schema, isolated = schema_url()
     try:
         migrate(isolated)
@@ -272,11 +267,61 @@ def test_additive_migration_preserves_previous_evidence_and_statuses(package):
             conn.execute("INSERT INTO sources VALUES ('old-fixture','fixture','{}')")
             conn.execute("INSERT INTO drives VALUES ('old-drive','old-serial','TOSHIBA MG07ACA14TA')")
             conn.execute("INSERT INTO telemetry VALUES ('old-telemetry','old-fixture','old-drive','2026-03-01','{\"smart_5_raw\":0}')")
+            conn.execute("INSERT INTO feature_snapshots VALUES ('old-snapshot','old-drive','2026-03-01','old-pipeline','old-hash','{}')")
+            conn.execute("INSERT INTO source_snapshots VALUES ('old-fixture','old-snapshot')")
+            conn.execute("INSERT INTO predictions VALUES ('old-prediction','old-snapshot','old-model','old-contract',0.25,'{\"uncalibrated_score\":0.25}')")
+            conn.execute("INSERT INTO alert_streams VALUES ('old-stream','old-fixture','{}',NULL)")
+            conn.execute("INSERT INTO alert_decisions VALUES ('old-decision','old-prediction','old-stream','{\"emitted_research_alert\":false}')")
         migrate(isolated)
         migrate(isolated)
         with connect(isolated) as conn:
             old = conn.execute("SELECT record,observation_scope FROM telemetry WHERE telemetry_id='old-telemetry'").fetchone()
             assert old == {"record": {"smart_5_raw": 0}, "observation_scope": "visible"}
-            assert conn.execute("SELECT count(*) AS n FROM schema_migrations").fetchone()["n"] == 2
+            assert conn.execute("SELECT record FROM predictions WHERE prediction_id='old-prediction'").fetchone()["record"] == {"uncalibrated_score": 0.25}
+            assert conn.execute("SELECT record FROM alert_decisions WHERE decision_id='old-decision'").fetchone()["record"] == {"emitted_research_alert": False}
+            assert conn.execute("SELECT snapshot_id FROM source_snapshots WHERE source_id='old-fixture'").fetchone()["snapshot_id"] == "old-snapshot"
+            assert conn.execute("SELECT state FROM alert_streams WHERE stream_id='old-stream'").fetchone()["state"] is None
+            applied = conn.execute("SELECT name,sha256 FROM schema_migrations ORDER BY name").fetchall()
+            expected = sorted(migration_root.glob("*.sql"))
+            assert [p.name for p in expected] == ["001_prediction_evidence.sql", "002_fixed_date_datasets.sql", "003_stored_explanations.sql"]
+            assert applied == [{"name": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in expected]
     finally:
         drop_schema(url, schema)
+
+
+@pytest.mark.parametrize("reference", ["contracts/feature_schema.json", "contracts/raw_telemetry.json", "models/identity.json", "models/lightgbm_toshiba_cutoff_correct_v1.txt", "policy/research_operational_0p5.json"])
+def test_each_shared_artifact_reference_is_verified(dataset, tmp_path, reference):
+    manifest = json.loads((dataset / "manifest.json").read_text())
+    manifest["artifact_references"][reference]["sha256"] = "0" * 64
+    changed = rewrite_dataset(dataset, tmp_path / "bad-reference", {"manifest.json": json.dumps(manifest).encode()})
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        load_demo(changed)
+
+
+def test_unpacked_integrity_and_historical_provenance_are_distinct(dataset, package):
+    manifest_bytes = (dataset / "manifest.json").read_bytes()
+    manifest = json.loads(manifest_bytes)
+    assert package.archive_sha256 == manifest["historical_archive_sha256"]
+    assert package.manifest_sha256 == manifest["historical_manifest_sha256"]
+    assert package.source_provenance["dataset_manifest_sha256"] == hashlib.sha256(manifest_bytes).hexdigest()
+    assert package.source_provenance["dataset_format"] == "drivepulse-unpacked-dataset-v1"
+    assert package.manifest_sha256 != package.source_provenance["dataset_manifest_sha256"]
+    assert package.verified_files == 7
+
+
+def test_conflicting_valid_directory_reimport_preserves_all_records(dataset, seeded, tmp_path):
+    url, repo, _ = seeded
+    table = pq.read_table(dataset / APPLICATION_FILES[0])
+    values = table.column("capacity_bytes").to_pylist()
+    values[0] += 1
+    table = table.set_column(table.schema.get_field_index("capacity_bytes"), table.schema.field("capacity_bytes"), pa.array(values, type=pa.int64()))
+    changed = rewrite_dataset(dataset, tmp_path / "conflicting-directory", {APPLICATION_FILES[0]: parquet_bytes(table)})
+    load_demo(changed)  # Valid types/references/checksums; immutable identity conflict.
+    tables = ["sources", "datasets", "drives", "telemetry", "feature_snapshots", "source_snapshots", "predictions", "alert_streams", "alert_decisions", "dataset_drive_metadata", "observable_notes"]
+    def contents():
+        with connect(url) as conn:
+            return {name: sorted(json.dumps(row, sort_keys=True, default=str) for row in conn.execute(sql.SQL("SELECT * FROM {}").format(sql.Identifier(name))).fetchall()) for name in tables}
+    before = contents()
+    with pytest.raises(ImportConflict):
+        repo.import_demo(changed)
+    assert contents() == before

@@ -1,6 +1,6 @@
-"""Read a verified archive through an exact application allowlist, preserving Arrow types.
+"""Read a verified versioned directory through an exact application allowlist, preserving Arrow types.
 
-The archive/manifest are technical provenance. Neither evaluation data nor curation
+Archive hashes are historical provenance; directory hashes validate current bytes. Neither evaluation data nor curation
 rules become application records. Saved emissions are imported, never replayed.
 """
 from dataclasses import dataclass
@@ -8,7 +8,6 @@ from datetime import date
 import hashlib
 import json
 from pathlib import Path
-import zipfile
 
 import numpy as np
 import pandas as pd
@@ -24,6 +23,7 @@ APPLICATION_FILES = (
     "application/telemetry.parquet",
 )
 DATASET_ID = "DrivePulse_demo_2026-05-15_v2"
+DATASET_ROOT = Path(__file__).parent / "datasets" / DATASET_ID
 DEMO_DATE = "2026-05-15"
 VISIBLE_START = "2026-04-16"
 WARMUP_DATE = "2026-04-15"
@@ -87,35 +87,35 @@ def _schema(table, expected, name):
         raise ValueError(f"Unexpected Arrow logical types: {name}")
 
 
-def load_demo(path):
-    body = Path(path).read_bytes()
-    with zipfile.ZipFile(Path(path)) as archive:
-        names = archive.namelist()
-        if len(names) != len(set(names)):
-            raise ValueError("Duplicate ZIP entries")
-        manifest_body = archive.read("manifest.json")
-        manifest = json.loads(manifest_body)
-        if manifest["dataset_id"] != DATASET_ID or manifest["demo_date"] != DEMO_DATE:
-            raise ValueError("Unsupported demo dataset/version")
-        if manifest["visible_dates"] != [VISIBLE_START, DEMO_DATE] or manifest["warmup_dates"] != [WARMUP_DATE, WARMUP_DATE]:
-            raise ValueError("Unexpected exploration/warm-up boundaries")
-        if manifest["source_table"] != "workspace.default.backblaze_toshiba_silver" or type(manifest["source_table_version"]) is not int or manifest["source_table_version"] != 3:
-            raise ValueError("Unexpected demo source provenance")
-        if set(n for n in names if n.startswith("application/")) != set(APPLICATION_FILES):
-            raise ValueError("Application files must match the explicit allowlist")
-        if set(names) != set(manifest["files"]) | {"manifest.json"}:
-            raise ValueError("Unmanifested or missing archive entries")
-        for name, expected in manifest["files"].items():
-            payload = archive.read(name)
+def load_demo(path=DATASET_ROOT):
+    root = Path(path)
+    manifest_body = (root / "manifest.json").read_bytes()
+    manifest = json.loads(manifest_body)
+    allowed_fields = {"dataset_id", "demo_date", "visible_dates", "warmup_dates", "source_table", "source_table_version", "saved_scores_path", "saved_features_path", "format", "files", "artifact_references", "historical_archive_sha256", "historical_manifest_sha256"}
+    if set(manifest) != allowed_fields or manifest["format"] != "drivepulse-unpacked-dataset-v1":
+        raise ValueError("Unexpected dataset manifest fields; curation/evaluation forbidden")
+    if manifest["dataset_id"] != DATASET_ID or manifest["demo_date"] != DEMO_DATE:
+        raise ValueError("Unsupported demo dataset/version")
+    if manifest["visible_dates"] != [VISIBLE_START, DEMO_DATE] or manifest["warmup_dates"] != [WARMUP_DATE, WARMUP_DATE]:
+        raise ValueError("Unexpected exploration/warm-up boundaries")
+    if manifest["source_table"] != "workspace.default.backblaze_toshiba_silver" or type(manifest["source_table_version"]) is not int or manifest["source_table_version"] != 3:
+        raise ValueError("Unexpected demo source provenance")
+    actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+    if set(manifest["files"]) != set(APPLICATION_FILES) or actual != set(APPLICATION_FILES) | {"manifest.json"}:
+        raise ValueError("Dataset files must match the explicit application allowlist")
+    references = {"contracts/feature_schema.json", "contracts/raw_telemetry.json", "models/identity.json", "models/lightgbm_toshiba_cutoff_correct_v1.txt", "policy/research_operational_0p5.json"}
+    if set(manifest["artifact_references"]) != references:
+        raise ValueError("Unexpected model/contracts/policy references")
+    for base, entries in [(root, manifest["files"]), (ARTIFACT_ROOT, manifest["artifact_references"])]:
+        for name, expected in entries.items():
+            target = base / name
+            if target.is_symlink():
+                raise ValueError("Dataset symlinks forbidden")
+            payload = target.read_bytes()
             if len(payload) != expected["bytes"] or hashlib.sha256(payload).hexdigest() != expected["sha256"]:
                 raise ValueError(f"Demo checksum mismatch: {name}")
-        # Never parse or return evaluation_only, technical README, or curation metadata.
-        feature_contract = load_json(ARTIFACT_ROOT / "contracts/feature_schema.json")
-        for name in ["contracts/feature_schema.json", "contracts/raw_telemetry.json", "models/identity.json",
-                     "models/lightgbm_toshiba_cutoff_correct_v1.txt", "policy/research_operational_0p5.json"]:
-            if archive.read(name) != (ARTIFACT_ROOT / name).read_bytes():
-                raise ValueError(f"Demo differs from frozen model handoff: {name}")
-        tables = {n: pq.read_table(pa.BufferReader(archive.read(n))) for n in APPLICATION_FILES}
+    feature_contract = load_json(ARTIFACT_ROOT / "contracts/feature_schema.json")
+    tables = {n: pq.read_table(pa.BufferReader((root / n).read_bytes())) for n in APPLICATION_FILES}
     string, integer, double, boolean, day = pa.string(), pa.int64(), pa.float64(), pa.bool_(), pa.date32()
     raw = load_json(ARTIFACT_ROOT / "contracts/raw_telemetry.json")["raw_to_readable"]
     telemetry_schema = {"serial_number": string, "date": day, "model": string, "capacity_bytes": integer,
@@ -148,7 +148,9 @@ def load_demo(path):
     identity = load_json(ARTIFACT_ROOT / "models/identity.json")
     policy = load_json(ARTIFACT_ROOT / "policy/research_operational_0p5.json")
     provenance = {
-        "dataset_id": DATASET_ID, "archive_sha256": hashlib.sha256(body).hexdigest(),
+        "dataset_manifest_sha256": hashlib.sha256(manifest_body).hexdigest(),
+        "dataset_format": manifest["format"],
+        "dataset_id": DATASET_ID, "archive_sha256": manifest["historical_archive_sha256"],
         "demo_date": DEMO_DATE, "visible_dates": [VISIBLE_START, DEMO_DATE],
         "warmup_dates": [WARMUP_DATE, WARMUP_DATE],
         "source_table": manifest["source_table"], "source_table_version": manifest["source_table_version"],
@@ -157,7 +159,7 @@ def load_demo(path):
         "all_flags_scope": "All flags in saved eligible scoring population; not every possible raw-fleet drive",
         "score_semantics": "Uncalibrated seven-day score; no maintenance recommendation",
     }
-    package = DemoPackage(DATASET_ID, provenance["archive_sha256"], hashlib.sha256(manifest_body).hexdigest(),
+    package = DemoPackage(DATASET_ID, provenance["archive_sha256"], manifest["historical_manifest_sha256"],
                           records, identity, policy, features, provenance, len(manifest["files"]))
     validate_demo(package)
     return package

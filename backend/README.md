@@ -36,7 +36,7 @@ Offline prediction commands do not require an Anthropic key or Databricks creden
 
 The fixed-date **15 May 2026** demo is imported through that same storage layer.
 See [demo dataset setup and evidence boundaries](../docs/demo-dataset.md) for the
-`demo` dependency extra, additive migration 002, verified ZIP import, saved statuses,
+`demo` dependency extra, additive migration 002, verified versioned-directory import, saved statuses,
 warm-up separation and exact drive/date/snapshot MCP context.
 
 For explicit native LightGBM SHAP preparation and stored MCP explanation retrieval,
@@ -50,3 +50,7 @@ python -m venv .venv
 .venv/Scripts/python -m pytest                     # run the tests
 .venv/Scripts/python -m drivepulse.mcp             # run the MCP server over stdio
 ```
+
+This branch is Related to #7, not a closure of the full issue. It supports exported
+snapshot scoring, fixed-date demo storage and stored SHAP (subsequently explicitly
+approved). Production raw-telemetry feature generation remains deferred.

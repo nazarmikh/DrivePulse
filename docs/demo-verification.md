@@ -1,5 +1,8 @@
 # Demo integration verification — 2026-10-13
 
+This records the historical initial milestone. Current directory setup, full-suite
+checks and reproducibility supersede it in [review-fix verification](review-fix-verification.md).
+
 Current checkout was inspected before editing: branch `feat/7-hdd-model-integration`,
 previous local milestone commit `4e24a21`. Existing `.gitignore` changes, the supplied
 archives and untracked `frontend/next-env.d.ts` were preserved. No frontend edits or

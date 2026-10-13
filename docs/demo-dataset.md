@@ -1,6 +1,6 @@
 # Fixed-date dataset integration: 15 May 2026
 
-`DrivePulse_demo_2026-05-15_v2.zip` is a versioned, outcome-curated investigation
+`backend/src/drivepulse/prediction/datasets/DrivePulse_demo_2026-05-15_v2/` is a versioned, outcome-curated investigation
 sample. Historical today is **2026-05-15**. It is not a representative fleet,
 performance estimate or daily monitoring pipeline. “All flagged” covers flags in the
 saved eligible reference-scored population, not every possible raw-fleet drive.
@@ -19,10 +19,10 @@ From `backend/`, install the pinned Parquet extra alongside inference dependenci
 
 ```powershell
 uv pip install --python .venv\Scripts\python.exe -e ".[prediction,demo,dev]"
-.\.venv\Scripts\python.exe -m drivepulse.prediction verify-demo ..\DrivePulse_demo_2026-05-15_v2.zip
+.\.venv\Scripts\python.exe -m drivepulse.prediction verify-demo
 .\.venv\Scripts\python.exe -m drivepulse.prediction migrate
-.\.venv\Scripts\python.exe -m drivepulse.prediction import-demo ..\DrivePulse_demo_2026-05-15_v2.zip
-.\.venv\Scripts\python.exe -m drivepulse.prediction import-demo ..\DrivePulse_demo_2026-05-15_v2.zip
+.\.venv\Scripts\python.exe -m drivepulse.prediction import-demo
+.\.venv\Scripts\python.exe -m drivepulse.prediction import-demo
 ```
 
 Set `DRIVEPULSE_DATABASE_URL` in the shell to your local PostgreSQL URI. Credentials
@@ -30,14 +30,21 @@ stay outside version control. No Databricks or LLM credentials are required. The
 import result supplies the alert stream ID. Identical repeats insert zero records;
 existing scores and statuses are reused without rescoring or replay.
 
-The supplied ZIP remains unchanged in the repository root. The importer reads it
-directly without extracting its evaluation files into the application. Dataset ID and
-source ID are both `DrivePulse_demo_2026-05-15_v2`. The complete archive SHA256 and
-manifest SHA256 are stored as provenance. All 22 manifest file sizes/hashes are
-validated before decoding application records. Model, schema and policy bytes must
-match the already-imported frozen model handoff. Any altered archive under the same
-dataset identity is rejected rather than overwriting historical evidence; even a
-repacked ZIP has different archive provenance and needs an explicit new version.
+The versioned directory ships in source and wheels. Seven original application
+Parquet files are preserved byte-for-byte, including Arrow logical types, NULLs,
+zeros and exported identifiers. Its sanitized manifest validates every file size
+and SHA256 plus five references to existing handoff model/contracts/policy files;
+those artifacts are not duplicated. No evaluation-only files or technical curation
+metadata ship in this dataset. Unknown files, columns and manifest fields are rejected.
+
+The original archive and original technical-manifest hashes remain explicitly
+historical provenance in the existing database columns. The current unpacked
+manifest SHA256 and format are separately recorded in source provenance; this is
+not a reconstructed ZIP hash. Its integrity covers seven data files and five
+artifact references, not the original 22 archive entries. Imports are transactional
+and identical directory reimports are no-ops. Existing imports from the ZIP have
+different source provenance and intentionally conflict: use a fresh demo database
+or schema rather than silently updating immutable evidence.
 
 ## Migration implications
 
@@ -157,9 +164,9 @@ verification code, not a production feature generator. Saved operational records
 checked and preserved; historical emissions are not recomputed from incomplete state.
 
 Run real PostgreSQL tests with `DRIVEPULSE_TEST_DATABASE_URL` set to a local test
-database. Tests create/remove isolated schemas. `DRIVEPULSE_DEMO_PACKAGE` can specify
-the ZIP path; otherwise tests look in the repository root. Install the `demo` extra
-to run them. Tests without that dependency/archive or database URL explicitly skip.
+database. Tests create/remove isolated schemas and use the shipped dataset.
+Install `[prediction,demo,dev]`; no ZIP or prepopulated database is required.
+Without the Parquet dependency or database URL, tests explicitly skip.
 See `demo-verification.md` for the actual run results and temporary-server lifecycle.
 
 Production raw-to-feature adaptation remains a requirement of issue #7 and is outside
@@ -168,3 +175,13 @@ daily replay/ingestion, retraining, tuning, hosting, RAG, chat and frontend work
 outside its scope. The authoritative bounded demo export
 is now available and integrated; it does not establish full-fleet completeness or
 provide a resumable operational-state handoff for future monitoring.
+
+## Completed and deferred issue scope
+
+This branch is **Related to #7**; it does not close the full issue. It implements
+exported-snapshot scoring, fixed-date demo storage and stored native SHAP
+explanations. SHAP was explicitly approved after the original issue excluded it.
+Production raw-telemetry-to-feature generation remains unimplemented. The fixture
+oracle verifies exported snapshots and is not a production feature pipeline.
+Daily ingestion/replay, frontend/chat orchestration, RAG and deployment remain
+outside this branch's verified milestone.

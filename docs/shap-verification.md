@@ -1,5 +1,8 @@
 # Stored SHAP verification — 2026-10-13
 
+This records the historical initial milestone. Current directory setup, full-suite
+checks and reproducibility supersede it in [review-fix verification](review-fix-verification.md).
+
 Verified on `feat/7-hdd-model-integration`, retaining HEAD `4e24a21` and all pre-existing
 uncommitted demo work. SHAP changes add migration 003; migrations 001/002 and the
 frontend are unchanged. No staging, commits, pushes, branch/worktree operations,

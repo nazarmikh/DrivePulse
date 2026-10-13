@@ -1,0 +1,21 @@
+{
+  "model_id": "lightgbm_toshiba_cutoff_correct_v1",
+  "model_version": "cutoff_correct_h1_20261001_v1",
+  "sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+  "trees": 246,
+  "feature_count": 79,
+  "training_library": "lightgbm==4.6.0",
+  "seed": 42,
+  "source_path": "/Volumes/workspace/default/backblaze_raw/_models/cutoff_correct_h1_20261001_v1/lightgbm_toshiba_cutoff_correct_v1.txt",
+  "categorical_feature": "model",
+  "categorical_feature_index": 0,
+  "pandas_categorical": [
+    [
+      "TOSHIBA MG07ACA14TA",
+      "TOSHIBA MG08ACA16TA"
+    ]
+  ],
+  "training_representation": "historical Gold-v1; verified strict-slope scope does not affect Jan-Apr training",
+  "serving_representation": "Gold-v1-strict-slope-NULL-v1",
+  "selected_from": "reference metadata, native feature order/categories, original fit and Q1 saved inference/experiment records; not filename alone"
+}

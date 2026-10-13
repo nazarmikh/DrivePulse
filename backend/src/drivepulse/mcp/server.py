@@ -42,11 +42,13 @@ def build_server(backend: ToolBackend) -> MCPServer:
 
     @server.tool()
     def get_prediction(drive_id: str, date: str | None = None) -> FailurePrediction:
-        """Get the predictive model's failure-risk estimate for one drive: risk_score,
-        the threshold used, and whether the drive was flagged (risk_score >= threshold)
-        for failure within window_days. This is a model estimate, not an observation;
-        failures are rare, so use get_model_performance to judge how reliable a flag
-        is. date is ISO (YYYY-MM-DD); omit for the latest."""
+        """Read a stored seven-day prediction; never trigger inference. The score is
+        uncalibrated, not a failure probability or physical diagnosis. A threshold
+        crossing differs from an emitted research alert after cooldown; null emitted
+        flags mean state is unknown. Research flags are not maintenance recommendations.
+        drive_id is the stable stored asset ID; date is ISO (YYYY-MM-DD). In PostgreSQL
+        mode omit date for the configured historical context date. Sample mode serves
+        labelled samples using legacy risk_score/flagged fields."""
         return _reported(tools.get_prediction, backend, drive_id, date)
 
     @server.tool()

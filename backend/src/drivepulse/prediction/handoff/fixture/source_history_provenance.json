@@ -1,0 +1,23 @@
+{
+  "status": "SNAPSHOT_INFERENCE_READY_DIRECT_RAW_HISTORY_EXPORT_PARTIAL",
+  "cases": 8,
+  "snapshots": 581,
+  "families": [
+    "TOSHIBA MG07ACA14TA",
+    "TOSHIBA MG08ACA16TA"
+  ],
+  "recovered_anchor_history_rows": 220,
+  "authoritative_raw_anchors": 4,
+  "authoritative_raw_rows": 120,
+  "all_recovered_anchor_79_feature_parity": true,
+  "missing_snapshot_dates_not_raw_gaps": true,
+  "compute_blockers": [
+    "New notebook runs temporarily disabled for organization; no export job started",
+    "Targeted read-only warehouse request could not be processed"
+  ],
+  "fresh_case_Silver_history_export_complete": false,
+  "no_full_fleet_rescoring": true,
+  "no_new_SHAP": true,
+  "no_fitting": true,
+  "selection": "Preexisting illustrative groups only; deterministic first anchor with independently supported79feature parity; not performance selection"
+}

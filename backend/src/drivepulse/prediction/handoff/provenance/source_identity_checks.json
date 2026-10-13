@@ -1,0 +1,12 @@
+{
+  "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+  "model_metadata_sha256": "cfba805c298e200b96a3a67e889e8de202b597a9a21fb1fa7e86ddb100bf9fd4",
+  "native_source_order_and_category_verified": true,
+  "original_contract_sha256": "af2f2aad605a33293d334333389c9028b6cb970a470fab4f51ef9030208e9f39",
+  "original_feature_block_sha256": "726d229e3dd1d8be3b3e7fb69b24d8c28532958224b592a5de5f00f4749b3f8e",
+  "Q1_threshold_table_sha256": "ad3e6a4a5a1f5ce30e3da008a503de5bbfd92e50e66d8504aefaf02eb0ced418",
+  "Q1_policy_freeze_sha256": "99baed8a0a92090737d0ee25293fd959bdc319a52901f6e78afdd93515c39d43",
+  "source_bundle_sha256": "bba4c07682af696645325e40fd730ddef16c8f2fafbd4421f1a324a453c398b3",
+  "source_bundle_CRC_PASS": true,
+  "live_model_and_metadata_downloaded_2026_10_12": true
+}

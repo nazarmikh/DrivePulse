@@ -31,6 +31,26 @@ class FailurePrediction(BaseModel):
     flagged: bool | None = None
     window_days: int | None = None
     model_version: str | None = None
+    # Legacy risk_score/flagged remain for SampleBackend compatibility only.
+    prediction_id: str | None = None
+    snapshot_id: str | None = None
+    snapshot_sha256: str | None = None
+    model_sha256: str | None = None
+    contract_sha256: str | None = None
+    pipeline_version: str | None = None
+    uncalibrated_score: float | None = None
+    score_semantics: str = "uncalibrated seven-day score; not a failure probability"
+    decision_id: str | None = None
+    stream_id: str | None = None
+    research_policy_id: str | None = None
+    policy_sha256: str | None = None
+    threshold_crossing: bool | None = None
+    emitted_research_alert: bool | None = None
+    suppressed_by_cooldown: bool | None = None
+    maintenance_recommendation: str | None = None
+    source_id: str | None = None
+    source_kind: str | None = None
+    provenance: dict | None = None
 
 
 class FeatureContribution(BaseModel):
@@ -47,11 +67,13 @@ class PredictionExplanation(BaseModel):
     date: str | None = None
     model_version: str | None = None
     features: list[FeatureContribution] = Field(default_factory=list)
+    prediction_id: str | None = None
+    snapshot_id: str | None = None
 
 
 class SmartPoint(BaseModel):
     date: str
-    raw: float | None = None
+    raw: int | float | None = None
     normalized: float | None = None
 
 
@@ -67,6 +89,9 @@ class SmartHistory(BaseModel):
     reason: str | None = None
     source: str | None = None
     series: list[SmartSeries] = Field(default_factory=list)
+    source_id: str | None = None
+    source_kind: str | None = None
+    provenance: dict | None = None
 
 
 class ModelMetrics(BaseModel):
@@ -85,3 +110,4 @@ class ModelPerformance(BaseModel):
     metrics: ModelMetrics | None = None
     evaluated_on: str | None = None
     limitations: list[str] = Field(default_factory=list)
+    research_policy_id: str | None = None

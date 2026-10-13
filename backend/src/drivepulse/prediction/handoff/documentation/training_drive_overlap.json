@@ -1,0 +1,42 @@
+{
+  "q1": [
+    {
+      "scope": "ALL",
+      "eligible_HDDs": 77294,
+      "reference_training_overlap": 54051,
+      "reference_seen_failures": 139
+    },
+    {
+      "scope": "MG07",
+      "eligible_HDDs": 37260,
+      "reference_training_overlap": 26081,
+      "reference_seen_failures": 63
+    },
+    {
+      "scope": "MG08",
+      "eligible_HDDs": 40034,
+      "reference_training_overlap": 27970,
+      "reference_seen_failures": 76
+    }
+  ],
+  "q2": [
+    {
+      "scope": "ALL",
+      "eligible_HDDs": 77098,
+      "reference_training_overlap": 53905,
+      "reference_seen_failures": 185
+    },
+    {
+      "scope": "MG07",
+      "eligible_HDDs": 37168,
+      "reference_training_overlap": 26014,
+      "reference_seen_failures": 117
+    },
+    {
+      "scope": "MG08",
+      "eligible_HDDs": 39930,
+      "reference_training_overlap": 27891,
+      "reference_seen_failures": 68
+    }
+  ]
+}

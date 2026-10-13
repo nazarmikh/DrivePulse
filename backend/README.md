@@ -8,10 +8,11 @@ Python source lives in `src/drivepulse/`:
 - `chat/`: LLM interaction and orchestration.
 - `rag/`: document ingestion and retrieval.
 - `mcp/`: MCP server and tool definitions.
-- `storage/`: conversation persistence.
+- `storage/`: PostgreSQL prediction evidence, migrations and stored retrieval.
+- `prediction/`: offline snapshot scoring and frozen handoff artifacts.
 
-Place backend tests in `tests/`. The entry point and configuration module are
-placeholders; select a framework and add dependencies before running the application.
+Place backend tests in `tests/`. The HTTP application entry point remains a
+placeholder; the MCP server and offline prediction commands run independently.
 `pyproject.toml` defines the package metadata and source layout.
 
 ## Configuration
@@ -26,8 +27,12 @@ Keep local secrets out of version control.
 
 `src/drivepulse/mcp/` holds the investigation tools. Tool logic is in `tools.py`,
 MCP wiring in `server.py`, and data access behind the `ToolBackend` protocol in
-`backends.py`. `SampleBackend` serves clearly marked sample data until the real
-retrieval and prediction integrations exist.
+`backends.py`. `SampleBackend` serves clearly marked sample data. The optional
+`PostgresBackend` reads
+stored historical predictions and telemetry. See [snapshot scoring and storage
+setup](../docs/prediction-storage.md) for dependencies, local PostgreSQL, migrations,
+verification, import/retrieval commands and explicit historical MCP context.
+Offline prediction commands do not require an Anthropic key or Databricks credentials.
 
 ```bash
 python -m venv .venv

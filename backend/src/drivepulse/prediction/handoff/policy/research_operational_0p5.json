@@ -1,0 +1,45 @@
+{
+  "policy_id": "Q1_2026_frozen_family_policy:Reference:operational_0.5",
+  "upstream_policy_version": "Q1_2026_frozen_family_policy",
+  "operating_point": "operational_0.5",
+  "model_id": "lightgbm_toshiba_cutoff_correct_v1",
+  "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+  "thresholds": {
+    "TOSHIBA MG07ACA14TA": 0.9745427188595972,
+    "TOSHIBA MG08ACA16TA": 0.9672219389952779
+  },
+  "calibration_prediction_dates": [
+    "2026-01-01",
+    "2026-03-24"
+  ],
+  "outcome_cutoff": "2026-03-31",
+  "freeze_utc": "2026-10-05T21:14:11Z",
+  "threshold_table_sha256": "ad3e6a4a5a1f5ce30e3da008a503de5bbfd92e50e66d8504aefaf02eb0ced418",
+  "freeze_record_sha256": "99baed8a0a92090737d0ee25293fd959bdc319a52901f6e78afdd93515c39d43",
+  "selection_rule": {
+    "family_specific": true,
+    "shared_MG07_selected_once_for_both_systems": true,
+    "main": "Same99 thresholds0.01..0.99 plus negative quantiles. Max raw-event F2 with unique false-alert HDD denominator; tie fewer false HDDs, lower threshold.",
+    "raw": "Negative-score order statistic, floor(n_negative*budget/1000), nextafter boundary upward, strict-tie-safe <=budget.",
+    "operational": "Same55 geomspace negative rates1e-5..0.05 plus0.001/0.005/0.01, raw-derived thresholds, plusnextafter1. Max official detections under family emitted false/1000 budget; tie longer mean official lead,fewer emitted false alerts,higher threshold.",
+    "raw_budgets": [
+      1.0,
+      5.0,
+      10.0
+    ],
+    "operational_budgets": [
+      0.1,
+      0.5,
+      1.0
+    ],
+    "denominator": "Family-specific known-negative prediction drive-days, NOT all daily rows or unique drives.",
+    "unattainable": "Report conservative nextafter1 no-alert point where appropriate; never loosen budget to manufacture gain."
+  },
+  "units": "emitted false research alerts per1000 known-negative drive-days; target0.5, not a guarantee of transferred burden",
+  "rationale": "Saved family-specific reference policy used by existing verified local inference, both families; do not substitute historical global thresholds or economic MG08-off policy",
+  "cooldown": "emit t; suppress t+1..t+7; next t+8; explicit cold start or restored persisted per-serial state; no monthly resets",
+  "score_semantics": "uncalibrated seven-day classifier score",
+  "replacement_instruction": false,
+  "economic_decision": "No additional model-driven intervention supported robustly",
+  "currently_all_scored_periods_inspected_development": true
+}

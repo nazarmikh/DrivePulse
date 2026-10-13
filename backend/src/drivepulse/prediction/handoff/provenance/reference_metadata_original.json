@@ -1,0 +1,245 @@
+{
+  "best_iteration": 246,
+  "training_seconds": null,
+  "parameters": {
+    "boosting_type": "gbdt",
+    "colsample_bytree": 0.8,
+    "learning_rate": 0.03,
+    "max_depth": 5,
+    "min_child_samples": 100,
+    "n_estimators": 1000,
+    "n_jobs": -1,
+    "num_leaves": 15,
+    "objective": "binary",
+    "random_state": 42,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.0,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "verbosity": -1
+  },
+  "feature_columns": [
+    "model",
+    "history_days_available",
+    "has_7d_history",
+    "has_30d_history",
+    "smart_3_spin_up_time_raw",
+    "smart_4_start_stop_count_raw",
+    "smart_5_reallocated_sectors_raw",
+    "smart_9_power_on_hours_raw",
+    "smart_12_power_cycle_count_raw",
+    "smart_192_power_off_retract_count_raw",
+    "smart_193_load_cycle_count_raw",
+    "smart_194_temperature_raw",
+    "smart_196_reallocation_event_count_raw",
+    "smart_197_pending_sectors_raw",
+    "smart_198_offline_uncorrectable_raw",
+    "smart_199_udma_crc_errors_raw",
+    "smart_220_disk_shift_raw",
+    "smart_222_loaded_hours_raw",
+    "smart_226_load_in_time_raw",
+    "delta_1d__smart_5_reallocated_sectors_raw",
+    "delta_7d__smart_5_reallocated_sectors_raw",
+    "delta_30d__smart_5_reallocated_sectors_raw",
+    "slope_7d__smart_5_reallocated_sectors_raw",
+    "slope_30d__smart_5_reallocated_sectors_raw",
+    "positive_changes_7d__smart_5_reallocated_sectors_raw",
+    "positive_changes_30d__smart_5_reallocated_sectors_raw",
+    "days_since_last_increase_30d__smart_5_reallocated_sectors_raw",
+    "delta_1d__smart_193_load_cycle_count_raw",
+    "delta_7d__smart_193_load_cycle_count_raw",
+    "delta_30d__smart_193_load_cycle_count_raw",
+    "slope_7d__smart_193_load_cycle_count_raw",
+    "slope_30d__smart_193_load_cycle_count_raw",
+    "positive_changes_7d__smart_193_load_cycle_count_raw",
+    "positive_changes_30d__smart_193_load_cycle_count_raw",
+    "days_since_last_increase_30d__smart_193_load_cycle_count_raw",
+    "delta_1d__smart_196_reallocation_event_count_raw",
+    "delta_7d__smart_196_reallocation_event_count_raw",
+    "delta_30d__smart_196_reallocation_event_count_raw",
+    "slope_7d__smart_196_reallocation_event_count_raw",
+    "slope_30d__smart_196_reallocation_event_count_raw",
+    "positive_changes_7d__smart_196_reallocation_event_count_raw",
+    "positive_changes_30d__smart_196_reallocation_event_count_raw",
+    "days_since_last_increase_30d__smart_196_reallocation_event_count_raw",
+    "delta_1d__smart_197_pending_sectors_raw",
+    "delta_7d__smart_197_pending_sectors_raw",
+    "delta_30d__smart_197_pending_sectors_raw",
+    "slope_7d__smart_197_pending_sectors_raw",
+    "slope_30d__smart_197_pending_sectors_raw",
+    "positive_changes_7d__smart_197_pending_sectors_raw",
+    "positive_changes_30d__smart_197_pending_sectors_raw",
+    "days_since_last_increase_30d__smart_197_pending_sectors_raw",
+    "mean_7d__smart_3_spin_up_time_raw",
+    "mean_30d__smart_3_spin_up_time_raw",
+    "max_7d__smart_3_spin_up_time_raw",
+    "max_30d__smart_3_spin_up_time_raw",
+    "std_7d__smart_3_spin_up_time_raw",
+    "std_30d__smart_3_spin_up_time_raw",
+    "mean_7d__smart_194_temperature_raw",
+    "mean_30d__smart_194_temperature_raw",
+    "max_7d__smart_194_temperature_raw",
+    "max_30d__smart_194_temperature_raw",
+    "std_7d__smart_194_temperature_raw",
+    "std_30d__smart_194_temperature_raw",
+    "delta_7d__smart_4_start_stop_count_raw",
+    "delta_30d__smart_4_start_stop_count_raw",
+    "delta_7d__smart_9_power_on_hours_raw",
+    "delta_30d__smart_9_power_on_hours_raw",
+    "delta_7d__smart_12_power_cycle_count_raw",
+    "delta_30d__smart_12_power_cycle_count_raw",
+    "delta_7d__smart_192_power_off_retract_count_raw",
+    "delta_30d__smart_192_power_off_retract_count_raw",
+    "delta_7d__smart_222_loaded_hours_raw",
+    "delta_30d__smart_222_loaded_hours_raw",
+    "delta_1d__smart_198_offline_uncorrectable_raw",
+    "delta_7d__smart_198_offline_uncorrectable_raw",
+    "delta_30d__smart_198_offline_uncorrectable_raw",
+    "delta_1d__smart_199_udma_crc_errors_raw",
+    "delta_7d__smart_199_udma_crc_errors_raw",
+    "delta_30d__smart_199_udma_crc_errors_raw"
+  ],
+  "positive_multiplier": 181.29568106312297,
+  "early_stopping_rounds": 75,
+  "early_stopping_metrics": "original default binary_logloss plus average_precision; first_metric_only default False",
+  "serialization_recovery": "Complete native best-iteration trees from first fit; categorical metadata restored by single write; no refit",
+  "runtime_limitation": "Fit elapsed time not persisted before save failure; do not invent it",
+  "original_fit_task_id": 725252873481469,
+  "original_fit_error": "OSError 29 Illegal seek appending pandas_categorical on Volume",
+  "thresholds": [
+    {
+      "name": "main",
+      "budget_type": "validation_event_f2",
+      "budget": null,
+      "threshold": 0.87
+    },
+    {
+      "name": "raw_1.0",
+      "budget_type": "raw",
+      "budget": 1.0,
+      "threshold": 0.9852493634523574
+    },
+    {
+      "name": "raw_5.0",
+      "budget_type": "raw",
+      "budget": 5.0,
+      "threshold": 0.9169717985231536
+    },
+    {
+      "name": "raw_10.0",
+      "budget_type": "raw",
+      "budget": 10.0,
+      "threshold": 0.764630756970802
+    },
+    {
+      "name": "operational_0.1",
+      "budget_type": "operational",
+      "budget": 0.1,
+      "threshold": 0.9915851608918299
+    },
+    {
+      "name": "operational_0.5",
+      "budget_type": "operational",
+      "budget": 0.5,
+      "threshold": 0.9608339196771318
+    },
+    {
+      "name": "operational_1.0",
+      "budget_type": "operational",
+      "budget": 1.0,
+      "threshold": 0.9169717985231536
+    }
+  ],
+  "feature_version": "Gold_v1 unchanged, 79 inputs",
+  "information_cutoffs": {
+    "train": "2025-04-30",
+    "validation": "2025-05-31"
+  },
+  "prediction_periods": {
+    "train": "2025-01-01..2025-04-23",
+    "validation": "2025-05-01..2025-05-24"
+  },
+  "sampling": {
+    "seed": 42,
+    "negative_dates_per_drive": 1,
+    "first_negative_drive_count": 54570,
+    "negative_order": "xxhash64(serial_number,prediction_date,42)",
+    "negative_limit": 120000,
+    "all_purged_train_positives": true,
+    "sample_rebuilt_from_purged_population": true
+  },
+  "weights": {
+    "before": [
+      {
+        "model": "ALL",
+        "rows": 56564,
+        "drives": 54605,
+        "positive_rows": 1988,
+        "negative_rows": 54576,
+        "failed_drives": 301
+      },
+      {
+        "model": "TOSHIBA MG07ACA14TA",
+        "rows": 27506,
+        "drives": 26392,
+        "positive_rows": 1132,
+        "negative_rows": 26374,
+        "failed_drives": 176
+      },
+      {
+        "model": "TOSHIBA MG08ACA16TA",
+        "rows": 29058,
+        "drives": 28213,
+        "positive_rows": 856,
+        "negative_rows": 28202,
+        "failed_drives": 125
+      }
+    ],
+    "after": [
+      {
+        "model": "ALL",
+        "rows": 56518,
+        "drives": 54599,
+        "positive_rows": 1948,
+        "negative_rows": 54570,
+        "failed_drives": 301
+      },
+      {
+        "model": "TOSHIBA MG07ACA14TA",
+        "rows": 27478,
+        "drives": 26392,
+        "positive_rows": 1104,
+        "negative_rows": 26374,
+        "failed_drives": 176
+      },
+      {
+        "model": "TOSHIBA MG08ACA16TA",
+        "rows": 29040,
+        "drives": 28207,
+        "positive_rows": 844,
+        "negative_rows": 28196,
+        "failed_drives": 125
+      }
+    ],
+    "positive_event_base_weight": 300.99999999999994,
+    "positive_multiplier": 181.29568106312297,
+    "old_positive_multiplier": 181.3156146179402,
+    "shared_sample_keys": 53321,
+    "new_sample_keys": 3197,
+    "removed_sample_keys": 3243
+  },
+  "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+  "source_versions": {
+    "workspace.default.backblaze_toshiba_gold_v1": 2,
+    "workspace.default.backblaze_toshiba_gold_q3_v1": 0,
+    "workspace.default.backblaze_toshiba_silver": 1
+  },
+  "cooldown": "cold start period boundary; emit t then suppress t+1..t+7; next t+8",
+  "false_denominator": "all known-label negative prediction rows, including eventually failing HDDs",
+  "event_dates": "actual Silver failure dates; official D-7..D-1, early-only separate, partial coverage included",
+  "pr_auc_definition": "sklearn average_precision_score, not trapezoidal integration",
+  "Q4_performance_inspected": false,
+  "2026_accessed": false,
+  "probabilities_calibrated": false,
+  "attribution_warning": "Purge changes sample, weights, iteration and thresholds; not a single isolated causal effect"
+}

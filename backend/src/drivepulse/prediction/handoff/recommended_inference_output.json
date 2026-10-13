@@ -1,0 +1,14 @@
+{
+  "serial_number": "10B0A0VUF97G",
+  "prediction_date": "2026-03-14",
+  "model_id": "lightgbm_toshiba_cutoff_correct_v1",
+  "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+  "pipeline_version": "Gold-v1-strict-slope-NULL-v1",
+  "research_policy_id": "Q1_2026_frozen_family_policy:Reference:operational_0.5",
+  "uncalibrated_score": 0.9911438440838362,
+  "threshold": 0.9745427188595972,
+  "threshold_crossing": true,
+  "emitted_research_alert": true,
+  "suppressed_by_cooldown": false,
+  "maintenance_recommendation": null
+}

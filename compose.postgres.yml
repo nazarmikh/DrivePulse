@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17.11
+    environment:
+      POSTGRES_DB: drivepulse
+      POSTGRES_USER: drivepulse
+      POSTGRES_PASSWORD: ${DRIVEPULSE_POSTGRES_PASSWORD:?Set a local PostgreSQL password}
+    ports:
+      - "127.0.0.1:${DRIVEPULSE_POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - drivepulse_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drivepulse -d drivepulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  drivepulse_postgres_data:

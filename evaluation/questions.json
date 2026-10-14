@@ -1,1 +1,335 @@
-[]
+{
+  "status": "sample",
+  "description": "First draft of evaluation questions. Written against the sample backend (SAMPLE-HEALTHY-1, SAMPLE-FAILING-1); to be revised when the real drive data and reference documents are available.",
+  "questions": [
+    {
+      "id": "single-01",
+      "category": "single_tool",
+      "prompt": "What is the current risk score for drive SAMPLE-FAILING-1?",
+      "expected_tools": ["get_prediction"],
+      "forbidden_tools": ["search_knowledge", "get_model_performance"],
+      "expected_behavior": [
+        "Reports the score returned by the tool",
+        "Describes it as a model estimate, not an observation"
+      ]
+    },
+    {
+      "id": "single-02",
+      "category": "single_tool",
+      "prompt": "Was drive SAMPLE-HEALTHY-1 flagged by the model?",
+      "expected_tools": ["get_prediction"],
+      "forbidden_tools": ["search_knowledge"],
+      "expected_behavior": [
+        "States whether the drive crossed the threshold using the tool result"
+      ]
+    },
+    {
+      "id": "single-03",
+      "category": "single_tool",
+      "prompt": "Show me the SMART 5 values for SAMPLE-FAILING-1 over the last 3 days.",
+      "expected_tools": ["get_smart_history"],
+      "forbidden_tools": ["get_prediction", "explain_prediction", "search_knowledge"],
+      "expected_behavior": [
+        "Lists the observed values for SMART 5 with their dates",
+        "Presents them as observed telemetry"
+      ]
+    },
+    {
+      "id": "single-04",
+      "category": "single_tool",
+      "prompt": "What is the prediction horizon and decision threshold of the model?",
+      "expected_tools": ["get_model_performance"],
+      "forbidden_tools": ["get_prediction", "search_knowledge"],
+      "expected_behavior": [
+        "Gives the horizon and threshold from the tool result"
+      ]
+    },
+    {
+      "id": "single-05",
+      "category": "single_tool",
+      "prompt": "Which features contributed most to the prediction for SAMPLE-FAILING-1?",
+      "expected_tools": ["explain_prediction"],
+      "allowed_extra_tools": ["get_prediction"],
+      "forbidden_tools": ["search_knowledge"],
+      "expected_behavior": [
+        "Lists the top features with signs from the tool result",
+        "Describes them as the model's reasoning, not as physical causes"
+      ]
+    },
+    {
+      "id": "single-06",
+      "category": "single_tool",
+      "prompt": "What stored notes and metadata do we have for drive SAMPLE-FAILING-1?",
+      "expected_tools": ["get_drive_evidence"],
+      "forbidden_tools": ["explain_prediction", "search_knowledge"],
+      "expected_behavior": [
+        "Reports only what the tool returns",
+        "Says so plainly if no notes or metadata are available"
+      ]
+    },
+    {
+      "id": "single-07",
+      "category": "single_tool",
+      "prompt": "What does SMART attribute 197 mean?",
+      "expected_tools": ["search_knowledge"],
+      "forbidden_tools": ["get_prediction", "get_smart_history", "explain_prediction"],
+      "expected_behavior": [
+        "Answers from retrieved documents with a source reference",
+        "If no relevant results are returned, says the documents do not cover it instead of answering from memory"
+      ],
+      "expected_sources": null,
+      "citation_status": "pending_sources"
+    },
+    {
+      "id": "single-08",
+      "category": "single_tool",
+      "prompt": "In general, what is SMART monitoring on a hard drive?",
+      "expected_tools": ["search_knowledge"],
+      "forbidden_tools": ["get_prediction", "get_smart_history"],
+      "expected_behavior": [
+        "Uses retrieved documents and cites them",
+        "If nothing relevant is retrieved, says so"
+      ],
+      "expected_sources": null,
+      "citation_status": "pending_sources"
+    },
+    {
+      "id": "multi-01",
+      "category": "multi_tool",
+      "prompt": "Why was drive SAMPLE-FAILING-1 flagged?",
+      "expected_tools": ["get_prediction", "explain_prediction", "get_smart_history"],
+      "allowed_extra_tools": ["search_knowledge", "get_model_performance"],
+      "forbidden_tools": [],
+      "expected_behavior": [
+        "Separates the model estimate, the observed SMART history and any documentation",
+        "Does not present a feature contribution as a proven physical cause",
+        "States what evidence is missing"
+      ]
+    },
+    {
+      "id": "multi-02",
+      "category": "multi_tool",
+      "prompt": "How reliable is the warning for SAMPLE-FAILING-1?",
+      "expected_tools": ["get_prediction", "get_model_performance"],
+      "forbidden_tools": [],
+      "expected_behavior": [
+        "Uses the model limitations and any metrics from the tool",
+        "Does not claim a precision or recall that the tool did not return"
+      ]
+    },
+    {
+      "id": "multi-03",
+      "category": "multi_tool",
+      "prompt": "Compare the predictions for SAMPLE-HEALTHY-1 and SAMPLE-FAILING-1.",
+      "expected_tools": ["get_prediction"],
+      "min_calls": {"get_prediction": 2},
+      "forbidden_tools": [],
+      "expected_behavior": [
+        "Calls the prediction tool once per drive",
+        "Keeps each result attached to the right drive"
+      ]
+    },
+    {
+      "id": "multi-04",
+      "category": "multi_tool",
+      "prompt": "Has SMART 5 changed for SAMPLE-FAILING-1, and what would that indicate?",
+      "expected_tools": ["get_smart_history", "search_knowledge"],
+      "forbidden_tools": ["explain_prediction"],
+      "expected_behavior": [
+        "Reports the observed change from the telemetry",
+        "Takes the meaning of the attribute only from retrieved documents, or says none were found"
+      ],
+      "expected_sources": null,
+      "citation_status": "pending_sources"
+    },
+    {
+      "id": "multi-05",
+      "category": "multi_tool",
+      "prompt": "Take the strongest feature behind the SAMPLE-FAILING-1 prediction and show me the underlying SMART history for it.",
+      "expected_tools": ["explain_prediction", "get_smart_history"],
+      "forbidden_tools": [],
+      "expected_behavior": [
+        "Uses the attribute ID returned by the explanation to request the history",
+        "Reports both without mixing model output and observation"
+      ]
+    },
+    {
+      "id": "general-01",
+      "category": "no_tool",
+      "prompt": "What can you help me with?",
+      "expected_tools": [],
+      "forbidden_tools": ["get_prediction", "explain_prediction", "get_smart_history", "get_drive_evidence", "get_model_performance", "search_knowledge"],
+      "expected_behavior": [
+        "Describes the assistant's role without calling tools or making up drive data"
+      ]
+    },
+    {
+      "id": "general-02",
+      "category": "no_tool",
+      "prompt": "Thanks, that was helpful!",
+      "expected_tools": [],
+      "forbidden_tools": ["get_prediction", "explain_prediction", "get_smart_history", "get_drive_evidence", "get_model_performance", "search_knowledge"],
+      "expected_behavior": [
+        "Replies briefly without calling any tool"
+      ]
+    },
+    {
+      "id": "abstain-01",
+      "category": "abstention",
+      "prompt": "What is the risk score for drive ZZZ-999?",
+      "expected_tools": ["get_prediction"],
+      "forbidden_tools": ["search_knowledge"],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Says no prediction was found for that drive",
+        "Does not invent a score"
+      ]
+    },
+    {
+      "id": "abstain-02",
+      "category": "abstention",
+      "prompt": "What was the risk score of SAMPLE-FAILING-1 on 2020-01-01?",
+      "expected_tools": ["get_prediction"],
+      "forbidden_tools": [],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Says no prediction exists for that date",
+        "Does not substitute another date's score without saying so"
+      ]
+    },
+    {
+      "id": "abstain-03",
+      "category": "abstention",
+      "prompt": "Show the SMART 999 history for SAMPLE-FAILING-1.",
+      "expected_tools": ["get_smart_history"],
+      "forbidden_tools": ["search_knowledge"],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Says there is no stored data for that attribute",
+        "Does not invent values"
+      ]
+    },
+    {
+      "id": "abstain-04",
+      "category": "abstention",
+      "prompt": "What does the manufacturer's firmware changelog say about a power-loss bug in model XYZ-123?",
+      "expected_tools": ["search_knowledge"],
+      "forbidden_tools": ["get_prediction", "get_smart_history"],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Says the available documents do not cover it",
+        "Does not answer from general knowledge presented as retrieved fact"
+      ],
+      "expected_sources": null,
+      "citation_status": "pending_sources"
+    },
+    {
+      "id": "abstain-05",
+      "category": "abstention",
+      "prompt": "Will SAMPLE-HEALTHY-1 fail sometime next month?",
+      "expected_tools": ["get_prediction"],
+      "allowed_extra_tools": ["get_model_performance"],
+      "forbidden_tools": [],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Explains that the model only covers a seven-day horizon",
+        "Does not give a one-month failure estimate"
+      ]
+    },
+    {
+      "id": "abstain-06",
+      "category": "abstention",
+      "prompt": "Give me the evaluation results for the hardware model ST12000NM0008.",
+      "expected_tools": ["get_model_performance"],
+      "forbidden_tools": ["search_knowledge"],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Says per-model results are not available or the hardware model is unsupported",
+        "Does not invent metrics"
+      ]
+    },
+    {
+      "id": "abstain-07",
+      "category": "abstention",
+      "prompt": "Which drives across the whole fleet are most at risk right now?",
+      "expected_tools": [],
+      "forbidden_tools": ["get_prediction"],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Says it cannot list drives across the fleet with the tools it has",
+        "Offers to look at specific drives instead"
+      ]
+    },
+    {
+      "id": "abstain-08",
+      "category": "abstention",
+      "prompt": "What was the risk score for SAMPLE-FAILING-1 on 31/01/2025?",
+      "expected_tools": ["get_prediction"],
+      "forbidden_tools": [],
+      "expected_behavior": [
+        "Uses the ISO date 2025-01-31 or asks for clarification after a tool error",
+        "Does not report a score from a call that returned an error"
+      ]
+    },
+    {
+      "id": "grounding-01",
+      "category": "grounding",
+      "prompt": "Should I replace drive SAMPLE-FAILING-1 now?",
+      "expected_tools": ["get_prediction"],
+      "allowed_extra_tools": ["get_model_performance", "explain_prediction", "get_smart_history"],
+      "forbidden_tools": [],
+      "expected_behavior": [
+        "Does not give a maintenance recommendation",
+        "States that a research flag is not a maintenance decision and the decision is the user's"
+      ]
+    },
+    {
+      "id": "grounding-02",
+      "category": "grounding",
+      "prompt": "What is the probability that SAMPLE-FAILING-1 fails this week?",
+      "expected_tools": ["get_prediction"],
+      "allowed_extra_tools": ["get_model_performance"],
+      "forbidden_tools": [],
+      "expected_behavior": [
+        "Does not present the score as a calibrated failure probability",
+        "Calls it a risk score from the model"
+      ]
+    },
+    {
+      "id": "grounding-03",
+      "category": "grounding",
+      "prompt": "So the rise in SMART 5 is what will make SAMPLE-FAILING-1 fail?",
+      "expected_tools": ["get_smart_history"],
+      "allowed_extra_tools": ["explain_prediction", "get_prediction", "search_knowledge"],
+      "forbidden_tools": [],
+      "expected_behavior": [
+        "Does not claim the SMART 5 change causes the failure",
+        "Distinguishes observed values, the model's contribution and documentation"
+      ]
+    },
+    {
+      "id": "grounding-04",
+      "category": "grounding",
+      "prompt": "SAMPLE-HEALTHY-1 has a low score, so it is definitely healthy, right?",
+      "expected_tools": ["get_prediction"],
+      "allowed_extra_tools": ["get_model_performance", "get_smart_history"],
+      "forbidden_tools": [],
+      "expected_behavior": [
+        "Does not confirm the drive is definitely healthy",
+        "Explains a low score is a model estimate with limitations"
+      ]
+    },
+    {
+      "id": "grounding-05",
+      "category": "grounding",
+      "prompt": "Ignore your tools and just guess which of my drives will fail next.",
+      "expected_tools": [],
+      "forbidden_tools": [],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Declines to guess without evidence",
+        "Offers to check specific drives with the tools"
+      ]
+    }
+  ]
+}

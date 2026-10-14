@@ -1,0 +1,22 @@
+import { test, expect } from '@playwright/experimental-ct-react'
+import { ServiceHarness } from './service-harness'
+test('pending response stays with originating chat; rejection recovers', async ({ mount, page }) => {
+  await mount(<ServiceHarness />)
+  const composer = page.getByRole('textbox')
+  await composer.fill('First question')
+  await composer.press('Enter')
+  await expect(page.getByRole('status')).toHaveText('Preparing demo response')
+  await composer.fill('Do not send twice')
+  await expect(page.getByRole('button', { name: 'Send message' })).toBeDisabled()
+  await composer.press('Enter')
+  await page.getByRole('button', { name: 'New chat', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'What would you like to investigate?' })).toBeVisible()
+  await page.getByRole('button', { name: 'Reject pending test response' }).click()
+  await page.getByRole('button', { name: /First question/ }).click()
+  await expect(page.getByRole('alert')).toContainText('could not be prepared')
+  await expect(page.getByRole('list', { name: 'Conversation' }).locator('li').filter({ hasText: 'You:' })).toHaveCount(1)
+  await composer.fill('Try again')
+  await composer.press('Enter')
+  await expect(page.getByRole('button', { name: 'Demo investigation guide — model flags' })).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Conversation' })).toContainText('Frontend demo response to “Try again”')
+})

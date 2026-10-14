@@ -106,3 +106,66 @@ checks establish frontend fixture behavior only, not backend or production behav
 
 Next dev generated untracked `AGENTS.md` and `CLAUDE.md`; they are framework-generated
 file noise, not part of the workspace implementation.
+
+## Interaction and accessibility regression checks
+
+This independent task is based on local frontend commit `2e3f053` on
+`test/frontend-interactions-accessibility`. It contains no retrieval/backend changes.
+
+Run from `frontend/`:
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
+pnpm typecheck
+pnpm test:e2e
+pnpm test:components
+pnpm build
+```
+
+Playwright and its React component runner are pinned development dependencies:
+they exercise actual Chromium interactions and mount the existing service interface
+with a deterministic rejected promise, without a test route or production test flag.
+The component runner uses Vite only for the isolated test harness. Axe adds automated
+WCAG A/AA checks; it does not establish complete accessibility conformance.
+No backend, model, retrieval, paid service or production persistence is involved.
+
+E2E owns loopback port 3187 and `.next-test/`; component tests own port 3188.
+Both runners stop their own servers. They deliberately refuse to reuse another
+server. `DRIVEPULSE_TEST_DIST_DIR` selects separate Next output when needed;
+normal development continues to use `.next/`. For an isolated production build:
+
+```powershell
+$env:DRIVEPULSE_TEST_DIST_DIR = '.next-test-build'
+pnpm build
+Remove-Item Env:DRIVEPULSE_TEST_DIST_DIR
+```
+
+Checks cover general questions; flagged/unflagged multi-selection; no submission or
+new chat on selection; immutable earlier message/source context; cards collapsing;
+removing chips; choosing drives during a conversation; chat reopening; fixture
+source passages and prediction/snapshot IDs; keyboard focus trapping/return;
+Space, Tab, Enter and Shift+Enter; loading, duplicate-send prevention, rejected
+responses and recovery. Tests check runtime/console errors and horizontal overflow.
+Desktop is 1280x900, mobile 360x800, with additional dialog checks at 320x800.
+Screenshots and failure traces are local ignored test output, not brittle snapshots.
+
+Fixes preserve the existing palette/fonts: selected chips are an ARIA group;
+removing a chip focuses its next/previous removal control or Choose drives when
+empty; navigation has a description; picker/source content clears the close button.
+
+The established one-pending-submission policy across all chats is preserved. You
+can draft and navigate while a response is pending; sending waits for completion.
+Per-chat concurrent sending would require a separate product decision. Reload
+still resets all demo conversations. Source buttons display supporting fixture
+content, not externally retrieved documents. The existing Documentation navigation
+points to `/docs`, which this frontend base does not implement; this unrelated
+navigation destination is unchanged.
+
+Verification on 14 October 2026: eight real-browser E2E tests and one service-state
+component test passed; standalone TypeScript and an isolated production build
+passed. The build still skips its own type validation, so the independent typecheck
+is required. Automated WCAG A/AA checks passed on empty chat, drive picker and
+source dialog after waiting for their actual opening transitions. No accessibility
+rules were disabled. Physical mobile keyboards, screen-reader announcements and
+Firefox/WebKit remain unverified.

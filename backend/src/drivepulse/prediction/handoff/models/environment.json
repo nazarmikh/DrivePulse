@@ -1,0 +1,12 @@
+{
+  "python": "3.10.18 | packaged by Anaconda, Inc. | (main, Jun  5 2025, 13:08:55) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "lightgbm": "4.6.0",
+  "numpy": "1.26.4",
+  "pandas": "2.1.4",
+  "scipy": "1.11.4",
+  "CPU_threads": 4,
+  "GPU_required": false,
+  "Spark_required_for_snapshot_scoring": false,
+  "runtime_compatible_versions_pinned_not_a_claim_other_versions_cannot_work": true
+}

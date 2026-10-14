@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "negative_dates_per_drive": 1,
+  "first_negative_drive_count": 54570,
+  "negative_order": "xxhash64(serial_number,prediction_date,42)",
+  "negative_limit": 120000,
+  "all_purged_train_positives": true,
+  "sample_rebuilt_from_purged_population": true
+}

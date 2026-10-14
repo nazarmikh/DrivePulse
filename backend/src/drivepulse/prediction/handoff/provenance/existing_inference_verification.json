@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "supported_system": "Reference",
+  "sample_rows": 672,
+  "sample_drives": 10,
+  "max_score_abs_error": 0.0,
+  "saved_alert_key_parity": true,
+  "batch_serialized_state_parity": true,
+  "synthetic_month_boundary_next_t_plus8": true,
+  "invalid_input_rejections": [
+    "wrong_order",
+    "unsupported_family",
+    "string_numeric",
+    "infinity",
+    "fractional_history",
+    "null_history",
+    "bad_history_flag",
+    "rolling_without_history"
+  ],
+  "explanation_examples": 11,
+  "maximum_explanation_margin_error": 1.0380585280245214e-14,
+  "explanation_scale": "raw fitted-model log-odds, not calibrated probability",
+  "model_fits": 0
+}

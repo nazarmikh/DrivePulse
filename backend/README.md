@@ -8,10 +8,11 @@ Python source lives in `src/drivepulse/`:
 - `chat/`: LLM interaction and orchestration.
 - `rag/`: document ingestion and retrieval.
 - `mcp/`: MCP server and tool definitions.
-- `storage/`: conversation persistence.
+- `storage/`: PostgreSQL prediction evidence, migrations and stored retrieval.
+- `prediction/`: offline snapshot scoring and frozen handoff artifacts.
 
-Place backend tests in `tests/`. The entry point and configuration module are
-placeholders; select a framework and add dependencies before running the application.
+Place backend tests in `tests/`. The HTTP application entry point remains a
+placeholder; the MCP server and offline prediction commands run independently.
 `pyproject.toml` defines the package metadata and source layout.
 
 ## Configuration
@@ -26,8 +27,22 @@ Keep local secrets out of version control.
 
 `src/drivepulse/mcp/` holds the investigation tools. Tool logic is in `tools.py`,
 MCP wiring in `server.py`, and data access behind the `ToolBackend` protocol in
-`backends.py`. `SampleBackend` serves clearly marked sample data until the real
-retrieval and prediction integrations exist.
+`backends.py`. `SampleBackend` serves clearly marked sample data. The optional
+`PostgresBackend` reads
+stored historical predictions and telemetry. See [snapshot scoring and storage
+setup](../docs/prediction-storage.md) for dependencies, local PostgreSQL, migrations,
+verification, import/retrieval commands and explicit historical MCP context.
+Offline prediction commands do not require an Anthropic key or Databricks credentials.
+
+The fixed-date **15 May 2026** demo is imported through that same storage layer.
+See [demo dataset setup and evidence boundaries](../docs/demo-dataset.md) for the
+`demo` dependency extra, additive migration 002, verified versioned-directory import, saved statuses,
+warm-up separation and exact drive/date/snapshot MCP context.
+
+For explicit native LightGBM SHAP preparation and stored MCP explanation retrieval,
+see [stored explanations](../docs/stored-explanations.md). Migration 003 persists all
+79 signed contributions plus the baseline against exact prediction/snapshot references;
+chat reads do not calculate explanations.
 
 ```bash
 python -m venv .venv
@@ -35,3 +50,7 @@ python -m venv .venv
 .venv/Scripts/python -m pytest                     # run the tests
 .venv/Scripts/python -m drivepulse.mcp             # run the MCP server over stdio
 ```
+
+This branch is Related to #7, not a closure of the full issue. It supports exported
+snapshot scoring, fixed-date demo storage and stored SHAP (subsequently explicitly
+approved). Production raw-telemetry feature generation remains deferred.

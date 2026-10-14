@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "independent_calendar_future_check": [
+    {
+      "split": "train",
+      "information_cutoff": "2025-04-30",
+      "model": "TOSHIBA MG08ACA16TA",
+      "checked_rows": 3172065,
+      "invalid_labels": 0
+    },
+    {
+      "split": "train",
+      "information_cutoff": "2025-04-30",
+      "model": "TOSHIBA MG07ACA14TA",
+      "checked_rows": 2966145,
+      "invalid_labels": 0
+    },
+    {
+      "split": "validation",
+      "information_cutoff": "2025-05-31",
+      "model": "TOSHIBA MG07ACA14TA",
+      "checked_rows": 120572,
+      "invalid_labels": 0
+    },
+    {
+      "split": "validation",
+      "information_cutoff": "2025-05-31",
+      "model": "TOSHIBA MG08ACA16TA",
+      "checked_rows": 142563,
+      "invalid_labels": 0
+    }
+  ],
+  "features_recomputed": false,
+  "source_versions": {
+    "workspace.default.backblaze_toshiba_gold_v1": 2,
+    "workspace.default.backblaze_toshiba_gold_q3_v1": 0,
+    "workspace.default.backblaze_toshiba_silver": 1
+  }
+}

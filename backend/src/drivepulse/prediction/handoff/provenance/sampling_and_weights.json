@@ -1,0 +1,60 @@
+{
+  "before": [
+    {
+      "model": "ALL",
+      "rows": 56564,
+      "drives": 54605,
+      "positive_rows": 1988,
+      "negative_rows": 54576,
+      "failed_drives": 301
+    },
+    {
+      "model": "TOSHIBA MG07ACA14TA",
+      "rows": 27506,
+      "drives": 26392,
+      "positive_rows": 1132,
+      "negative_rows": 26374,
+      "failed_drives": 176
+    },
+    {
+      "model": "TOSHIBA MG08ACA16TA",
+      "rows": 29058,
+      "drives": 28213,
+      "positive_rows": 856,
+      "negative_rows": 28202,
+      "failed_drives": 125
+    }
+  ],
+  "after": [
+    {
+      "model": "ALL",
+      "rows": 56518,
+      "drives": 54599,
+      "positive_rows": 1948,
+      "negative_rows": 54570,
+      "failed_drives": 301
+    },
+    {
+      "model": "TOSHIBA MG07ACA14TA",
+      "rows": 27478,
+      "drives": 26392,
+      "positive_rows": 1104,
+      "negative_rows": 26374,
+      "failed_drives": 176
+    },
+    {
+      "model": "TOSHIBA MG08ACA16TA",
+      "rows": 29040,
+      "drives": 28207,
+      "positive_rows": 844,
+      "negative_rows": 28196,
+      "failed_drives": 125
+    }
+  ],
+  "positive_event_base_weight": 300.99999999999994,
+  "positive_multiplier": 181.29568106312297,
+  "old_positive_multiplier": 181.3156146179402,
+  "shared_sample_keys": 53321,
+  "new_sample_keys": 3197,
+  "removed_sample_keys": 3243
+}

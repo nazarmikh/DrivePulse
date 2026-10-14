@@ -1,0 +1,86 @@
+{
+  "before": [
+    {
+      "split": "train",
+      "model": "TOSHIBA MG07ACA14TA",
+      "rows": 3149208,
+      "drives": 26392,
+      "positive_rows": 1132,
+      "failed_drives": 176,
+      "min_date": "2025-01-01",
+      "max_date": "2025-04-30"
+    },
+    {
+      "split": "train",
+      "model": "TOSHIBA MG08ACA16TA",
+      "rows": 3367687,
+      "drives": 28213,
+      "positive_rows": 856,
+      "failed_drives": 125,
+      "min_date": "2025-01-01",
+      "max_date": "2025-04-30"
+    },
+    {
+      "split": "validation",
+      "model": "TOSHIBA MG07ACA14TA",
+      "rows": 160034,
+      "drives": 5667,
+      "positive_rows": 151,
+      "failed_drives": 29,
+      "min_date": "2025-05-01",
+      "max_date": "2025-05-31"
+    },
+    {
+      "split": "validation",
+      "model": "TOSHIBA MG08ACA16TA",
+      "rows": 184869,
+      "drives": 6082,
+      "positive_rows": 243,
+      "failed_drives": 37,
+      "min_date": "2025-05-01",
+      "max_date": "2025-05-31"
+    }
+  ],
+  "after": [
+    {
+      "split": "train",
+      "model": "TOSHIBA MG07ACA14TA",
+      "rows": 2966145,
+      "drives": 26392,
+      "positive_rows": 1104,
+      "failed_drives": 176,
+      "min_date": "2025-01-01",
+      "max_date": "2025-04-23"
+    },
+    {
+      "split": "train",
+      "model": "TOSHIBA MG08ACA16TA",
+      "rows": 3172065,
+      "drives": 28207,
+      "positive_rows": 844,
+      "failed_drives": 125,
+      "min_date": "2025-01-01",
+      "max_date": "2025-04-23"
+    },
+    {
+      "split": "validation",
+      "model": "TOSHIBA MG07ACA14TA",
+      "rows": 120572,
+      "drives": 5667,
+      "positive_rows": 134,
+      "failed_drives": 29,
+      "min_date": "2025-05-01",
+      "max_date": "2025-05-24"
+    },
+    {
+      "split": "validation",
+      "model": "TOSHIBA MG08ACA16TA",
+      "rows": 142563,
+      "drives": 6080,
+      "positive_rows": 179,
+      "failed_drives": 37,
+      "min_date": "2025-05-01",
+      "max_date": "2025-05-24"
+    }
+  ]
+}

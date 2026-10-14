@@ -11,6 +11,7 @@ from drivepulse.mcp.schemas import (
     ModelPerformance,
     PredictionExplanation,
     SmartHistory,
+    DriveEvidence,
 )
 
 
@@ -41,30 +42,50 @@ def build_server(backend: ToolBackend) -> MCPServer:
         return _reported(tools.search_knowledge, backend, query, top_k)
 
     @server.tool()
-    def get_prediction(drive_id: str, date: str | None = None) -> FailurePrediction:
-        """Get the predictive model's failure-risk estimate for one drive: risk_score,
-        the threshold used, and whether the drive was flagged (risk_score >= threshold)
-        for failure within window_days. This is a model estimate, not an observation;
-        failures are rare, so use get_model_performance to judge how reliable a flag
-        is. date is ISO (YYYY-MM-DD); omit for the latest."""
-        return _reported(tools.get_prediction, backend, drive_id, date)
+    def get_prediction(drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> FailurePrediction:
+        """Read a stored seven-day prediction; never trigger inference. The score is
+        uncalibrated, not a failure probability or physical diagnosis. A threshold
+        crossing differs from an emitted research alert after cooldown; null emitted
+        flags mean state is unknown. Research flags are not maintenance recommendations.
+        drive_id is the stable stored asset ID; date is ISO (YYYY-MM-DD). In PostgreSQL
+        mode omit date for the configured historical context date. Sample mode serves
+        labelled samples using legacy risk_score/flagged fields. Pass snapshot_id to
+        pin exact evidence. Compare selected drives through separate bounded calls;
+        retain each drive/date/snapshot context. Curated demos do not establish fleet
+        precision; all flags means flags in the saved eligible scoring population."""
+        return _reported(tools.get_prediction, backend, drive_id, date, snapshot_id)
 
     @server.tool()
     def explain_prediction(
-        drive_id: str, date: str | None = None, top_n: int = 5
+        drive_id: str, date: str | None = None, top_n: int = 5, snapshot_id: str | None = None
     ) -> PredictionExplanation:
-        """Get the features that contributed most to a drive's risk prediction (SHAP).
-        Describes the model's reasoning only, not physical failure causes. Max top_n
-        is 15."""
-        return _reported(tools.explain_prediction, backend, drive_id, date, top_n)
+        """Read stored native LightGBM SHAP contributions for the exact prediction.
+        Return top_n by absolute contribution, preserving signs. Baseline and shap_value
+        are raw log-odds, not probability percentage points or SMART units. Baseline
+        plus ALL 79 contributions reconstructs the raw margin; the returned subset
+        alone does not. Attribution describes model output, not physical failure causes
+        or maintenance actions. Max top_n is 15. Pin snapshot_id for exact context;
+        unavailable explanations never trigger calculation on a read."""
+        return _reported(tools.explain_prediction, backend, drive_id, date, top_n, snapshot_id)
 
     @server.tool()
     def get_smart_history(
-        drive_id: str, attributes: list[int], days: int = 30
+        drive_id: str, attributes: list[int], days: int = 30, date: str | None = None, snapshot_id: str | None = None
     ) -> SmartHistory:
         """Get observed SMART telemetry for one drive over recent days. attributes are
-        SMART attribute IDs (for example 5, 187); at most 10. Max days is 90."""
-        return _reported(tools.get_smart_history, backend, drive_id, attributes, days)
+        SMART attribute IDs (for example 5, 191, 197); at most 10. Max days is 90,
+        limited to the dataset's advertised visible window. Feature warm-up rows are
+        excluded. NULL means missing measurement; absent dates stay absent; zero is
+        a real observation. Pin date/snapshot_id to the selected historical context."""
+        return _reported(tools.get_smart_history, backend, drive_id, attributes, days, date, snapshot_id)
+
+    @server.tool()
+    def get_drive_evidence(drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> DriveEvidence:
+        """Read stored source metadata and observable notes for one exact drive/date/
+        snapshot. Notes describe observations, not physical failure diagnoses or
+        future outcomes. Use separate calls for each selected drive. No inference,
+        explanations, RAG or outcome lookup is performed."""
+        return _reported(tools.get_drive_evidence, backend, drive_id, date, snapshot_id)
 
     @server.tool()
     def get_model_performance(drive_model: str | None = None) -> ModelPerformance:

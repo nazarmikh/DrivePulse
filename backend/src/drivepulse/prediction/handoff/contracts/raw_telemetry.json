@@ -1,0 +1,137 @@
+{
+  "contract": "A:validated_raw_telemetry_for_offline_generation",
+  "application_initially_uses": "contract B instead",
+  "source_table": "workspace.default.backblaze_toshiba_silver",
+  "required_metadata": {
+    "date": "DATE, observation calendar date",
+    "serial_number": "STRING, physical asset key, non-null",
+    "model": "STRING, one of the two supported families"
+  },
+  "raw_columns": [
+    {
+      "name": "smart_3_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Spin-up time",
+      "units_encoding": "vendor-specific raw time encoding; milliseconds NOT established"
+    },
+    {
+      "name": "smart_4_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Start/stop count",
+      "units_encoding": "event count, approximate usage counter"
+    },
+    {
+      "name": "smart_5_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Reallocated sectors",
+      "units_encoding": "sector-count-like; encoding/vendor dependence remains"
+    },
+    {
+      "name": "smart_9_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Power-on hours",
+      "units_encoding": "nominal hours; vendor encoding not independently established"
+    },
+    {
+      "name": "smart_12_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Power-cycle count",
+      "units_encoding": "event count"
+    },
+    {
+      "name": "smart_192_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Power-off retract count",
+      "units_encoding": "vendor event encoding; not evidence of repair"
+    },
+    {
+      "name": "smart_193_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Load-cycle count",
+      "units_encoding": "cycle count; decreases may occur and are not cleaned"
+    },
+    {
+      "name": "smart_194_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Temperature",
+      "units_encoding": "temperature-like raw value; commonly Celsius, firmware-specific packing not verified"
+    },
+    {
+      "name": "smart_196_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Reallocation-event count",
+      "units_encoding": "event count; vendor-specific details"
+    },
+    {
+      "name": "smart_197_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Pending sectors",
+      "units_encoding": "sector-count-like state; not a guaranteed cumulative counter"
+    },
+    {
+      "name": "smart_198_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Offline uncorrectable",
+      "units_encoding": "vendor-dependent error/sector-count-like state"
+    },
+    {
+      "name": "smart_199_raw",
+      "type": "BIGINT nullable",
+      "meaning": "UDMA CRC errors",
+      "units_encoding": "interface error-event count; not necessarily media degradation"
+    },
+    {
+      "name": "smart_220_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Disk shift",
+      "units_encoding": "vendor-specific measurement, units unknown"
+    },
+    {
+      "name": "smart_222_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Loaded hours",
+      "units_encoding": "usage-like raw counter; vendor details uncertain"
+    },
+    {
+      "name": "smart_226_raw",
+      "type": "BIGINT nullable",
+      "meaning": "Load-in time",
+      "units_encoding": "vendor-specific raw time encoding, units unknown"
+    }
+  ],
+  "raw_to_readable": {
+    "smart_3_raw": "smart_3_spin_up_time_raw",
+    "smart_4_raw": "smart_4_start_stop_count_raw",
+    "smart_5_raw": "smart_5_reallocated_sectors_raw",
+    "smart_9_raw": "smart_9_power_on_hours_raw",
+    "smart_12_raw": "smart_12_power_cycle_count_raw",
+    "smart_192_raw": "smart_192_power_off_retract_count_raw",
+    "smart_193_raw": "smart_193_load_cycle_count_raw",
+    "smart_194_raw": "smart_194_temperature_raw",
+    "smart_196_raw": "smart_196_reallocation_event_count_raw",
+    "smart_197_raw": "smart_197_pending_sectors_raw",
+    "smart_198_raw": "smart_198_offline_uncorrectable_raw",
+    "smart_199_raw": "smart_199_udma_crc_errors_raw",
+    "smart_220_raw": "smart_220_disk_shift_raw",
+    "smart_222_raw": "smart_222_loaded_hours_raw",
+    "smart_226_raw": "smart_226_load_in_time_raw"
+  },
+  "normalized_SMART": "Not loaded or used; _raw maps to current readable raw value, NOT _normalized",
+  "optional_metadata": [
+    "capacity_bytes",
+    "source_quarter",
+    "source_file"
+  ],
+  "not_prediction_inputs": [
+    "failure",
+    "failure_date",
+    "failure_within_7d",
+    "split",
+    "serial_number",
+    "date",
+    "capacity_bytes",
+    "smart_191_raw"
+  ],
+  "history": "All legitimate prior observations needed for available features, plus current day;30 preceding calendar days required for delta30; do not trim at quarter boundary or fabricate missing rows",
+  "constraints": "Unique serial/date; validated types/finite nullable BIGINT; no imputation; dates ordered and real; model stable for a physical serial"
+}

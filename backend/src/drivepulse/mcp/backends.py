@@ -16,23 +16,25 @@ from drivepulse.mcp.schemas import (
     SmartHistory,
     SmartPoint,
     SmartSeries,
+    DriveEvidence,
 )
 
 
 class ToolBackend(Protocol):
     def search_knowledge(self, query: str, top_k: int) -> KnowledgeSearchResult: ...
 
-    def failure_prediction(self, drive_id: str, date: str | None) -> FailurePrediction: ...
+    def failure_prediction(self, drive_id: str, date: str | None, snapshot_id: str | None = None) -> FailurePrediction: ...
 
     def explain_prediction(
-        self, drive_id: str, date: str | None, top_n: int
+        self, drive_id: str, date: str | None, top_n: int, snapshot_id: str | None = None
     ) -> PredictionExplanation: ...
 
     def smart_history(
-        self, drive_id: str, attributes: list[int], days: int
+        self, drive_id: str, attributes: list[int], days: int, date: str | None = None, snapshot_id: str | None = None
     ) -> SmartHistory: ...
 
     def model_performance(self, drive_model: str | None) -> ModelPerformance: ...
+    def drive_evidence(self, drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> DriveEvidence: ...
 
 
 SAMPLE_MODEL_VERSION = "sample-0"
@@ -68,7 +70,9 @@ class SampleBackend:
     def search_knowledge(self, query: str, top_k: int) -> KnowledgeSearchResult:
         return KnowledgeSearchResult(query=query, results=[], no_relevant_results=True)
 
-    def failure_prediction(self, drive_id: str, date: str | None) -> FailurePrediction:
+    def failure_prediction(self, drive_id: str, date: str | None, snapshot_id: str | None = None) -> FailurePrediction:
+        if snapshot_id is not None:
+            return FailurePrediction(found=False, drive_id=drive_id, reason="Sample mode has no stored snapshot references")
         drive = _SAMPLE_DRIVES.get(drive_id)
         if drive is None:
             return FailurePrediction(found=False, drive_id=drive_id, reason="unknown drive")
@@ -88,8 +92,10 @@ class SampleBackend:
         )
 
     def explain_prediction(
-        self, drive_id: str, date: str | None, top_n: int
+        self, drive_id: str, date: str | None, top_n: int, snapshot_id: str | None = None
     ) -> PredictionExplanation:
+        if snapshot_id is not None:
+            return PredictionExplanation(found=False, drive_id=drive_id, reason="Sample mode has no stored snapshot references")
         drive = _SAMPLE_DRIVES.get(drive_id)
         if drive is None:
             return PredictionExplanation(found=False, drive_id=drive_id, reason="unknown drive")
@@ -114,10 +120,14 @@ class SampleBackend:
             features=features,
         )
 
-    def smart_history(self, drive_id: str, attributes: list[int], days: int) -> SmartHistory:
+    def smart_history(self, drive_id: str, attributes: list[int], days: int, date: str | None = None, snapshot_id: str | None = None) -> SmartHistory:
+        if snapshot_id is not None:
+            return SmartHistory(found=False, drive_id=drive_id, reason="Sample mode has no stored snapshot references")
         drive = _SAMPLE_DRIVES.get(drive_id)
         if drive is None:
             return SmartHistory(found=False, drive_id=drive_id, reason="unknown drive")
+        if date is not None and date != drive["date"]:
+            return SmartHistory(found=False, drive_id=drive_id, reason="No sample telemetry context for requested date")
         series = []
         for attribute_id in attributes:
             values = drive["history"].get(attribute_id)
@@ -139,6 +149,9 @@ class SampleBackend:
                 found=False, drive_id=drive_id, reason="no data for requested attributes"
             )
         return SmartHistory(found=True, drive_id=drive_id, source=SAMPLE_SOURCE, series=series)
+
+    def drive_evidence(self, drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> DriveEvidence:
+        return DriveEvidence(found=False, drive_id=drive_id, date=date, reason="No stored metadata/notes in sample mode")
 
     def model_performance(self, drive_model: str | None) -> ModelPerformance:
         if drive_model is not None:

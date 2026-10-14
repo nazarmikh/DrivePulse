@@ -1,0 +1,65 @@
+{
+  "found": true,
+  "drive_id": "ce1186ecf0dd2ecb88cd017faee9506ba05af557646c7074849d78c37c6f97db",
+  "reason": null,
+  "date": "2026-05-15",
+  "model_version": "cutoff_correct_h1_20261001_v1",
+  "features": [
+    {
+      "feature": "smart_197_pending_sectors_raw",
+      "smart_attribute_id": 197,
+      "shap_value": 4.091991199140836,
+      "direction": "increases_model_output",
+      "feature_value": 1.0,
+      "feature_index": 13
+    },
+    {
+      "feature": "days_since_last_increase_30d__smart_197_pending_sectors_raw",
+      "smart_attribute_id": 197,
+      "shap_value": 1.2606932165642635,
+      "direction": "increases_model_output",
+      "feature_value": 2,
+      "feature_index": 50
+    },
+    {
+      "feature": "mean_7d__smart_194_temperature_raw",
+      "smart_attribute_id": 194,
+      "shap_value": -0.41701218472177626,
+      "direction": "decreases_model_output",
+      "feature_value": 23.142857142857142,
+      "feature_index": 57
+    },
+    {
+      "feature": "smart_222_loaded_hours_raw",
+      "smart_attribute_id": 222,
+      "shap_value": 0.2608720284967188,
+      "direction": "increases_model_output",
+      "feature_value": 50623.0,
+      "feature_index": 17
+    },
+    {
+      "feature": "positive_changes_30d__smart_197_pending_sectors_raw",
+      "smart_attribute_id": 197,
+      "shap_value": 0.13565719441480797,
+      "direction": "increases_model_output",
+      "feature_value": 1,
+      "feature_index": 49
+    }
+  ],
+  "prediction_id": "01a27ef055363a77875fdeaa",
+  "snapshot_id": "d4129315979f6ff7ec7d9fa7",
+  "snapshot_sha256": "932b1ac3cc81599d62ddcf8bce989797a82d98e25d6447134bf0e9d06ed2ea77",
+  "explanation_id": "a222832b77b9f826067e4ddbe6cdb4da45bc3f9a62f73f767d4c468e24c38506",
+  "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+  "pipeline_version": "Gold-v1-strict-slope-NULL-v1",
+  "contract_sha256": "c836e59819a82703dd465b3fff72bbdced5c64d7803985f0fd619abb61bb8c57",
+  "method": "native-lightgbm-tree-shap-v1",
+  "output_scale": "raw_log_odds",
+  "baseline": -1.933512674000045,
+  "raw_margin": 3.687108336257598,
+  "contribution_sum": 5.620621010257641,
+  "uncalibrated_score": 0.9755675761910564,
+  "feature_count": 79,
+  "returned_feature_count": 5,
+  "interpretation": "Model-output attribution in raw log-odds; not probability points, SMART units, physical failure causes or maintenance actions"
+}

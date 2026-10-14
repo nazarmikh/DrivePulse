@@ -1,0 +1,514 @@
+[
+  {
+    "model": "TOSHIBA MG07ACA14TA",
+    "hardware_family": "MG07",
+    "uncalibrated_score": 0.9911438440838362,
+    "threshold": 0.9745427188595972,
+    "daily_alert": true,
+    "algorithm": "LightGBM",
+    "system_version": "frozen_2026_confirmation_20261005_reference",
+    "operating_point": "operational_0.5",
+    "policy_version": "Q1_2026_frozen_family_policy",
+    "feature_block_sha256": "726d229e3dd1d8be3b3e7fb69b24d8c28532958224b592a5de5f00f4749b3f8e",
+    "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+    "method": "Native LightGBM TreeSHAP; raw log-odds, not score/probability units",
+    "baseline_log_odds": -1.933512674000045,
+    "raw_margin": 4.717746873273539,
+    "contribution_sum": 6.651259547273584,
+    "reconstruction_abs_error": 0.0,
+    "history_days_available": 1,
+    "null_feature_count": 60,
+    "top_contributions": [
+      {
+        "feature": "smart_197_pending_sectors_raw",
+        "log_odds_contribution": 3.275447658733071
+      },
+      {
+        "feature": "smart_196_reallocation_event_count_raw",
+        "log_odds_contribution": 0.790856165774472
+      },
+      {
+        "feature": "smart_198_offline_uncorrectable_raw",
+        "log_odds_contribution": 0.31195912576771107
+      },
+      {
+        "feature": "smart_226_load_in_time_raw",
+        "log_odds_contribution": 0.2957183653191759
+      },
+      {
+        "feature": "smart_222_loaded_hours_raw",
+        "log_odds_contribution": 0.2660977033089536
+      },
+      {
+        "feature": "smart_5_reallocated_sectors_raw",
+        "log_odds_contribution": 0.23251912012487397
+      },
+      {
+        "feature": "mean_7d__smart_194_temperature_raw",
+        "log_odds_contribution": 0.1811501220875569
+      },
+      {
+        "feature": "mean_7d__smart_3_spin_up_time_raw",
+        "log_odds_contribution": 0.1398600699361408
+      }
+    ],
+    "caution": "Model attribution is not a causal explanation of failure or evidence of maintenance.",
+    "serial_number": "10B0A0VUF97G",
+    "prediction_date": "2026-03-14",
+    "emitted_alert": true,
+    "suppressed_by_cooldown": false,
+    "cooldown_context": "Complete eligible Q1 scoring stream for this serial, initialized cold January1",
+    "source_contract_sha256": "af2f2aad605a33293d334333389c9028b6cb970a470fab4f51ef9030208e9f39",
+    "snapshot_sha256": "d131bd4097cf030b77b337f23e17264a6ae80a40dc1155b5c88127a32d377ba1",
+    "pipeline_version": "Gold-v1-strict-slope-NULL-v1",
+    "provenance": "Existing saved example; no new SHAP computation"
+  },
+  {
+    "model": "TOSHIBA MG07ACA14TA",
+    "hardware_family": "MG07",
+    "uncalibrated_score": 0.047984786705003085,
+    "threshold": 0.9745427188595972,
+    "daily_alert": false,
+    "algorithm": "LightGBM",
+    "system_version": "frozen_2026_confirmation_20261005_reference",
+    "operating_point": "operational_0.5",
+    "policy_version": "Q1_2026_frozen_family_policy",
+    "feature_block_sha256": "726d229e3dd1d8be3b3e7fb69b24d8c28532958224b592a5de5f00f4749b3f8e",
+    "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+    "method": "Native LightGBM TreeSHAP; raw log-odds, not score/probability units",
+    "baseline_log_odds": -1.933512674000045,
+    "raw_margin": -2.987696997990699,
+    "contribution_sum": -1.0541843239906512,
+    "reconstruction_abs_error": 3.1086244689504383e-15,
+    "history_days_available": 30,
+    "null_feature_count": 4,
+    "top_contributions": [
+      {
+        "feature": "mean_30d__smart_3_spin_up_time_raw",
+        "log_odds_contribution": -0.261749014586755
+      },
+      {
+        "feature": "smart_9_power_on_hours_raw",
+        "log_odds_contribution": -0.22865261793898373
+      },
+      {
+        "feature": "max_30d__smart_3_spin_up_time_raw",
+        "log_odds_contribution": -0.15193762836197622
+      },
+      {
+        "feature": "std_30d__smart_194_temperature_raw",
+        "log_odds_contribution": -0.14330904237912143
+      },
+      {
+        "feature": "smart_197_pending_sectors_raw",
+        "log_odds_contribution": -0.13477549397017333
+      },
+      {
+        "feature": "smart_4_start_stop_count_raw",
+        "log_odds_contribution": 0.0951433892555415
+      },
+      {
+        "feature": "smart_193_load_cycle_count_raw",
+        "log_odds_contribution": -0.08881770527086215
+      },
+      {
+        "feature": "model",
+        "log_odds_contribution": 0.07417535526546701
+      }
+    ],
+    "caution": "Model attribution is not a causal explanation of failure or evidence of maintenance.",
+    "serial_number": "10G0A004F97G",
+    "prediction_date": "2026-03-18",
+    "emitted_alert": false,
+    "suppressed_by_cooldown": false,
+    "cooldown_context": "Complete eligible Q1 scoring stream for this serial, initialized cold January1",
+    "source_contract_sha256": "af2f2aad605a33293d334333389c9028b6cb970a470fab4f51ef9030208e9f39",
+    "snapshot_sha256": "b56a534c90371960008859da6c6aba79f3e0576cac208a283d444632083c282b",
+    "pipeline_version": "Gold-v1-strict-slope-NULL-v1",
+    "provenance": "Existing saved example; no new SHAP computation"
+  },
+  {
+    "model": "TOSHIBA MG07ACA14TA",
+    "hardware_family": "MG07",
+    "uncalibrated_score": 0.03975318860179274,
+    "threshold": 0.9745427188595972,
+    "daily_alert": false,
+    "algorithm": "LightGBM",
+    "system_version": "frozen_2026_confirmation_20261005_reference",
+    "operating_point": "operational_0.5",
+    "policy_version": "Q1_2026_frozen_family_policy",
+    "feature_block_sha256": "726d229e3dd1d8be3b3e7fb69b24d8c28532958224b592a5de5f00f4749b3f8e",
+    "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+    "method": "Native LightGBM TreeSHAP; raw log-odds, not score/probability units",
+    "baseline_log_odds": -1.933512674000045,
+    "raw_margin": -3.184500292344559,
+    "contribution_sum": -1.2509876183445117,
+    "reconstruction_abs_error": 2.6645352591003757e-15,
+    "history_days_available": 30,
+    "null_feature_count": 4,
+    "top_contributions": [
+      {
+        "feature": "std_30d__smart_194_temperature_raw",
+        "log_odds_contribution": -0.28343562594863625
+      },
+      {
+        "feature": "mean_30d__smart_3_spin_up_time_raw",
+        "log_odds_contribution": -0.2609307663202351
+      },
+      {
+        "feature": "smart_226_load_in_time_raw",
+        "log_odds_contribution": 0.16458663809173346
+      },
+      {
+        "feature": "smart_9_power_on_hours_raw",
+        "log_odds_contribution": -0.15037707396942754
+      },
+      {
+        "feature": "max_30d__smart_3_spin_up_time_raw",
+        "log_odds_contribution": -0.14354449667663802
+      },
+      {
+        "feature": "smart_197_pending_sectors_raw",
+        "log_odds_contribution": -0.14187767616493507
+      },
+      {
+        "feature": "smart_4_start_stop_count_raw",
+        "log_odds_contribution": -0.12761677125603627
+      },
+      {
+        "feature": "model",
+        "log_odds_contribution": 0.07408065478170246
+      }
+    ],
+    "caution": "Model attribution is not a causal explanation of failure or evidence of maintenance.",
+    "serial_number": "1030A001F97G",
+    "prediction_date": "2026-03-24",
+    "emitted_alert": false,
+    "suppressed_by_cooldown": false,
+    "cooldown_context": "Complete eligible Q1 scoring stream for this serial, initialized cold January1",
+    "source_contract_sha256": "af2f2aad605a33293d334333389c9028b6cb970a470fab4f51ef9030208e9f39",
+    "snapshot_sha256": "0829b8eaaf6525cd3c6ea99ba30ade12899a49197d1aef1093f57111433968ca",
+    "pipeline_version": "Gold-v1-strict-slope-NULL-v1",
+    "provenance": "Existing saved example; no new SHAP computation"
+  },
+  {
+    "model": "TOSHIBA MG08ACA16TA",
+    "hardware_family": "MG08",
+    "uncalibrated_score": 0.9675272276460195,
+    "threshold": 0.9672219389952779,
+    "daily_alert": true,
+    "algorithm": "LightGBM",
+    "system_version": "frozen_2026_confirmation_20261005_reference",
+    "operating_point": "operational_0.5",
+    "policy_version": "Q1_2026_frozen_family_policy",
+    "feature_block_sha256": "726d229e3dd1d8be3b3e7fb69b24d8c28532958224b592a5de5f00f4749b3f8e",
+    "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+    "method": "Native LightGBM TreeSHAP; raw log-odds, not score/probability units",
+    "baseline_log_odds": -1.933512674000045,
+    "raw_margin": 3.3943416022942503,
+    "contribution_sum": 5.327854276294301,
+    "reconstruction_abs_error": 5.329070518200751e-15,
+    "history_days_available": 30,
+    "null_feature_count": 4,
+    "top_contributions": [
+      {
+        "feature": "smart_197_pending_sectors_raw",
+        "log_odds_contribution": 2.480295168326489
+      },
+      {
+        "feature": "slope_30d__smart_197_pending_sectors_raw",
+        "log_odds_contribution": 1.195744595689128
+      },
+      {
+        "feature": "smart_198_offline_uncorrectable_raw",
+        "log_odds_contribution": 0.6598198386396369
+      },
+      {
+        "feature": "mean_7d__smart_3_spin_up_time_raw",
+        "log_odds_contribution": -0.39858401524923964
+      },
+      {
+        "feature": "positive_changes_30d__smart_197_pending_sectors_raw",
+        "log_odds_contribution": -0.24041059802198764
+      },
+      {
+        "feature": "smart_226_load_in_time_raw",
+        "log_odds_contribution": 0.238440053911233
+      },
+      {
+        "feature": "slope_7d__smart_197_pending_sectors_raw",
+        "log_odds_contribution": 0.1987050556595919
+      },
+      {
+        "feature": "delta_30d__smart_222_loaded_hours_raw",
+        "log_odds_contribution": 0.19711387116283663
+      }
+    ],
+    "caution": "Model attribution is not a causal explanation of failure or evidence of maintenance.",
+    "serial_number": "1270A14UFVKG",
+    "prediction_date": "2026-03-20",
+    "emitted_alert": true,
+    "suppressed_by_cooldown": false,
+    "cooldown_context": "Complete eligible Q1 scoring stream for this serial, initialized cold January1",
+    "source_contract_sha256": "af2f2aad605a33293d334333389c9028b6cb970a470fab4f51ef9030208e9f39",
+    "snapshot_sha256": "cd6ea6f81afac0b89bba1da270eeab28daa0c41c759ae46bd5ffbdc839680698",
+    "pipeline_version": "Gold-v1-strict-slope-NULL-v1",
+    "provenance": "Existing saved example; no new SHAP computation"
+  },
+  {
+    "model": "TOSHIBA MG08ACA16TA",
+    "hardware_family": "MG08",
+    "uncalibrated_score": 0.3982734718384017,
+    "threshold": 0.9672219389952779,
+    "daily_alert": false,
+    "algorithm": "LightGBM",
+    "system_version": "frozen_2026_confirmation_20261005_reference",
+    "operating_point": "operational_0.5",
+    "policy_version": "Q1_2026_frozen_family_policy",
+    "feature_block_sha256": "726d229e3dd1d8be3b3e7fb69b24d8c28532958224b592a5de5f00f4749b3f8e",
+    "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+    "method": "Native LightGBM TreeSHAP; raw log-odds, not score/probability units",
+    "baseline_log_odds": -1.933512674000045,
+    "raw_margin": -0.41266418543840117,
+    "contribution_sum": 1.5208484885616542,
+    "reconstruction_abs_error": 1.0380585280245214e-14,
+    "history_days_available": 30,
+    "null_feature_count": 4,
+    "top_contributions": [
+      {
+        "feature": "smart_197_pending_sectors_raw",
+        "log_odds_contribution": 2.703168647043468
+      },
+      {
+        "feature": "smart_196_reallocation_event_count_raw",
+        "log_odds_contribution": 0.5710876444422395
+      },
+      {
+        "feature": "positive_changes_30d__smart_197_pending_sectors_raw",
+        "log_odds_contribution": -0.3877071210403384
+      },
+      {
+        "feature": "mean_30d__smart_194_temperature_raw",
+        "log_odds_contribution": -0.22515670793596548
+      },
+      {
+        "feature": "mean_30d__smart_3_spin_up_time_raw",
+        "log_odds_contribution": -0.1821323369582336
+      },
+      {
+        "feature": "smart_9_power_on_hours_raw",
+        "log_odds_contribution": -0.15725745719944642
+      },
+      {
+        "feature": "max_30d__smart_3_spin_up_time_raw",
+        "log_odds_contribution": -0.1336428194931697
+      },
+      {
+        "feature": "smart_226_load_in_time_raw",
+        "log_odds_contribution": -0.103599001647476
+      }
+    ],
+    "caution": "Model attribution is not a causal explanation of failure or evidence of maintenance.",
+    "serial_number": "1270A0HBFVKG",
+    "prediction_date": "2026-02-17",
+    "emitted_alert": false,
+    "suppressed_by_cooldown": false,
+    "cooldown_context": "Complete eligible Q1 scoring stream for this serial, initialized cold January1",
+    "source_contract_sha256": "af2f2aad605a33293d334333389c9028b6cb970a470fab4f51ef9030208e9f39",
+    "snapshot_sha256": "3c4281e28c52eafe21ce2c1502e917eda84fc58204b1be21e30849a2b92094b9",
+    "pipeline_version": "Gold-v1-strict-slope-NULL-v1",
+    "provenance": "Existing saved example; no new SHAP computation"
+  },
+  {
+    "model": "TOSHIBA MG08ACA16TA",
+    "hardware_family": "MG08",
+    "uncalibrated_score": 0.9853335116196908,
+    "threshold": 0.9672219389952779,
+    "daily_alert": true,
+    "algorithm": "LightGBM",
+    "system_version": "frozen_2026_confirmation_20261005_reference",
+    "operating_point": "operational_0.5",
+    "policy_version": "Q1_2026_frozen_family_policy",
+    "feature_block_sha256": "726d229e3dd1d8be3b3e7fb69b24d8c28532958224b592a5de5f00f4749b3f8e",
+    "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+    "method": "Native LightGBM TreeSHAP; raw log-odds, not score/probability units",
+    "baseline_log_odds": -1.933512674000045,
+    "raw_margin": 4.207414985051862,
+    "contribution_sum": 6.140927659051912,
+    "reconstruction_abs_error": 5.329070518200751e-15,
+    "history_days_available": 30,
+    "null_feature_count": 1,
+    "top_contributions": [
+      {
+        "feature": "smart_197_pending_sectors_raw",
+        "log_odds_contribution": 2.9559386252862327
+      },
+      {
+        "feature": "days_since_last_increase_30d__smart_197_pending_sectors_raw",
+        "log_odds_contribution": 1.018390467716599
+      },
+      {
+        "feature": "days_since_last_increase_30d__smart_196_reallocation_event_count_raw",
+        "log_odds_contribution": 1.0110420601347114
+      },
+      {
+        "feature": "smart_196_reallocation_event_count_raw",
+        "log_odds_contribution": 0.7200404730522474
+      },
+      {
+        "feature": "days_since_last_increase_30d__smart_5_reallocated_sectors_raw",
+        "log_odds_contribution": 0.2625517563505973
+      },
+      {
+        "feature": "smart_226_load_in_time_raw",
+        "log_odds_contribution": 0.19675450026722116
+      },
+      {
+        "feature": "smart_5_reallocated_sectors_raw",
+        "log_odds_contribution": 0.1623661802334145
+      },
+      {
+        "feature": "positive_changes_30d__smart_197_pending_sectors_raw",
+        "log_odds_contribution": 0.11956113601122254
+      }
+    ],
+    "caution": "Model attribution is not a causal explanation of failure or evidence of maintenance.",
+    "serial_number": "13N0A06DFVKG",
+    "prediction_date": "2026-03-05",
+    "emitted_alert": true,
+    "suppressed_by_cooldown": false,
+    "cooldown_context": "Complete eligible Q1 scoring stream for this serial, initialized cold January1",
+    "source_contract_sha256": "af2f2aad605a33293d334333389c9028b6cb970a470fab4f51ef9030208e9f39",
+    "snapshot_sha256": "5a64fda77915aa34be3d81e79847844615a4024827e8494659ab539dff3fa18e",
+    "pipeline_version": "Gold-v1-strict-slope-NULL-v1",
+    "provenance": "Existing saved example; no new SHAP computation"
+  },
+  {
+    "model": "TOSHIBA MG08ACA16TA",
+    "hardware_family": "MG08",
+    "uncalibrated_score": 0.9741325892078558,
+    "threshold": 0.9672219389952779,
+    "daily_alert": true,
+    "algorithm": "LightGBM",
+    "system_version": "frozen_2026_confirmation_20261005_reference",
+    "operating_point": "operational_0.5",
+    "policy_version": "Q1_2026_frozen_family_policy",
+    "feature_block_sha256": "726d229e3dd1d8be3b3e7fb69b24d8c28532958224b592a5de5f00f4749b3f8e",
+    "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+    "method": "Native LightGBM TreeSHAP; raw log-odds, not score/probability units",
+    "baseline_log_odds": -1.933512674000045,
+    "raw_margin": 3.6285635170832338,
+    "contribution_sum": 5.562076191083279,
+    "reconstruction_abs_error": 4.440892098500626e-16,
+    "history_days_available": 30,
+    "null_feature_count": 3,
+    "top_contributions": [
+      {
+        "feature": "smart_197_pending_sectors_raw",
+        "log_odds_contribution": 3.9061009513914398
+      },
+      {
+        "feature": "days_since_last_increase_30d__smart_197_pending_sectors_raw",
+        "log_odds_contribution": 1.213391224216628
+      },
+      {
+        "feature": "positive_changes_30d__smart_197_pending_sectors_raw",
+        "log_odds_contribution": 0.18585254501736764
+      },
+      {
+        "feature": "smart_12_power_cycle_count_raw",
+        "log_odds_contribution": 0.11317595438241236
+      },
+      {
+        "feature": "positive_changes_7d__smart_197_pending_sectors_raw",
+        "log_odds_contribution": 0.08997660974878616
+      },
+      {
+        "feature": "max_30d__smart_3_spin_up_time_raw",
+        "log_odds_contribution": 0.08099348988077675
+      },
+      {
+        "feature": "smart_193_load_cycle_count_raw",
+        "log_odds_contribution": -0.07197485671321145
+      },
+      {
+        "feature": "smart_222_loaded_hours_raw",
+        "log_odds_contribution": 0.07041619817778313
+      }
+    ],
+    "caution": "Model attribution is not a causal explanation of failure or evidence of maintenance.",
+    "serial_number": "1270A06JFVKG",
+    "prediction_date": "2026-01-12",
+    "emitted_alert": true,
+    "suppressed_by_cooldown": false,
+    "cooldown_context": "Complete eligible Q1 scoring stream for this serial, initialized cold January1",
+    "source_contract_sha256": "af2f2aad605a33293d334333389c9028b6cb970a470fab4f51ef9030208e9f39",
+    "snapshot_sha256": "fb618ccd3fa612e461f82ba50230b2ee11f3a53662868b0847239e4509415624",
+    "pipeline_version": "Gold-v1-strict-slope-NULL-v1",
+    "provenance": "Existing saved example; no new SHAP computation"
+  },
+  {
+    "model": "TOSHIBA MG08ACA16TA",
+    "hardware_family": "MG08",
+    "uncalibrated_score": 0.09813600687373865,
+    "threshold": 0.9672219389952779,
+    "daily_alert": false,
+    "algorithm": "LightGBM",
+    "system_version": "frozen_2026_confirmation_20261005_reference",
+    "operating_point": "operational_0.5",
+    "policy_version": "Q1_2026_frozen_family_policy",
+    "feature_block_sha256": "726d229e3dd1d8be3b3e7fb69b24d8c28532958224b592a5de5f00f4749b3f8e",
+    "model_sha256": "3724c4ee1f767f4d4fe617accab20186c28239e86448a543f6a300fe35415061",
+    "method": "Native LightGBM TreeSHAP; raw log-odds, not score/probability units",
+    "baseline_log_odds": -1.933512674000045,
+    "raw_margin": -2.2181093832464187,
+    "contribution_sum": -0.28459670924637054,
+    "reconstruction_abs_error": 3.1086244689504383e-15,
+    "history_days_available": 30,
+    "null_feature_count": 4,
+    "top_contributions": [
+      {
+        "feature": "smart_9_power_on_hours_raw",
+        "log_odds_contribution": 0.5847757419330857
+      },
+      {
+        "feature": "smart_226_load_in_time_raw",
+        "log_odds_contribution": -0.4492800991933861
+      },
+      {
+        "feature": "max_7d__smart_194_temperature_raw",
+        "log_odds_contribution": -0.1856460829289646
+      },
+      {
+        "feature": "smart_12_power_cycle_count_raw",
+        "log_odds_contribution": -0.15839236425044598
+      },
+      {
+        "feature": "smart_197_pending_sectors_raw",
+        "log_odds_contribution": -0.12961740722777274
+      },
+      {
+        "feature": "max_30d__smart_3_spin_up_time_raw",
+        "log_odds_contribution": 0.11732323203997176
+      },
+      {
+        "feature": "smart_222_loaded_hours_raw",
+        "log_odds_contribution": 0.11016863867414747
+      },
+      {
+        "feature": "smart_4_start_stop_count_raw",
+        "log_odds_contribution": -0.09706591933149188
+      }
+    ],
+    "caution": "Model attribution is not a causal explanation of failure or evidence of maintenance.",
+    "serial_number": "11A0A002FVKG",
+    "prediction_date": "2026-03-24",
+    "emitted_alert": false,
+    "suppressed_by_cooldown": false,
+    "cooldown_context": "Complete eligible Q1 scoring stream for this serial, initialized cold January1",
+    "source_contract_sha256": "af2f2aad605a33293d334333389c9028b6cb970a470fab4f51ef9030208e9f39",
+    "snapshot_sha256": "96fab65ef192d651143df460179e27f647c0e1d31f452133dabaf6df59967eea",
+    "pipeline_version": "Gold-v1-strict-slope-NULL-v1",
+    "provenance": "Existing saved example; no new SHAP computation"
+  }
+]

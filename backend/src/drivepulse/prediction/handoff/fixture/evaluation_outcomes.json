@@ -1,0 +1,2976 @@
+{
+  "DO_NOT_READ_DURING_INFERENCE_OR_REPLAY_EXPLANATIONS": true,
+  "case_outcomes": [
+    {
+      "case_id": "case_001",
+      "serial_number": "10B0A0VUF97G",
+      "illustrative_outcome_group": "detected",
+      "recorded_failure_date": "2026-03-15",
+      "outcome_cutoff": "2026-03-31",
+      "no_recorded_failure_is_not_never_failed": true
+    },
+    {
+      "case_id": "case_002",
+      "serial_number": "10G0A004F97G",
+      "illustrative_outcome_group": "genuine_miss",
+      "recorded_failure_date": "2026-03-19",
+      "outcome_cutoff": "2026-03-31",
+      "no_recorded_failure_is_not_never_failed": true
+    },
+    {
+      "case_id": "case_003",
+      "serial_number": "1030A001F97G",
+      "illustrative_outcome_group": "quiet_control",
+      "recorded_failure_date": null,
+      "outcome_cutoff": "2026-03-31",
+      "no_recorded_failure_is_not_never_failed": true
+    },
+    {
+      "case_id": "case_004",
+      "serial_number": "1270A14UFVKG",
+      "illustrative_outcome_group": "detected",
+      "recorded_failure_date": "2026-03-21",
+      "outcome_cutoff": "2026-03-31",
+      "no_recorded_failure_is_not_never_failed": true
+    },
+    {
+      "case_id": "case_005",
+      "serial_number": "1270A0HBFVKG",
+      "illustrative_outcome_group": "genuine_miss",
+      "recorded_failure_date": "2026-02-18",
+      "outcome_cutoff": "2026-03-31",
+      "no_recorded_failure_is_not_never_failed": true
+    },
+    {
+      "case_id": "case_006",
+      "serial_number": "13N0A06DFVKG",
+      "illustrative_outcome_group": "early_only",
+      "recorded_failure_date": "2026-03-31",
+      "outcome_cutoff": "2026-03-31",
+      "no_recorded_failure_is_not_never_failed": true
+    },
+    {
+      "case_id": "case_007",
+      "serial_number": "1270A06JFVKG",
+      "illustrative_outcome_group": "repeated_false_alert",
+      "recorded_failure_date": null,
+      "outcome_cutoff": "2026-03-31",
+      "no_recorded_failure_is_not_never_failed": true
+    },
+    {
+      "case_id": "case_008",
+      "serial_number": "11A0A002FVKG",
+      "illustrative_outcome_group": "quiet_control",
+      "recorded_failure_date": null,
+      "outcome_cutoff": "2026-03-31",
+      "no_recorded_failure_is_not_never_failed": true
+    }
+  ],
+  "row_labels": [
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-29",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-30",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-01-31",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-02-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1030A001F97G",
+      "prediction_date": "2026-03-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-29",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-30",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-01-31",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-02-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10B0A0VUF97G",
+      "prediction_date": "2026-03-14",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-29",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-30",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-01-31",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-02-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-12",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-13",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-14",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-15",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-16",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-17",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "10G0A004F97G",
+      "prediction_date": "2026-03-18",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-29",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-30",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-01-31",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-02-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "11A0A002FVKG",
+      "prediction_date": "2026-03-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-29",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-30",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-01-31",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-02-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A06JFVKG",
+      "prediction_date": "2026-03-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-29",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-30",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-01-31",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-11",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-12",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-13",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-14",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-15",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-16",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A0HBFVKG",
+      "prediction_date": "2026-02-17",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-29",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-30",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-01-31",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-02-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-14",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-15",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-16",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-17",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-18",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-19",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "1270A14UFVKG",
+      "prediction_date": "2026-03-20",
+      "failure_within_7d": 1
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-29",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-30",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-01-31",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-24",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-25",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-26",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-27",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-02-28",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-01",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-02",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-03",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-04",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-05",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-06",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-07",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-08",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-09",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-10",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-11",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-12",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-13",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-14",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-15",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-16",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-17",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-18",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-19",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-20",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-21",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-22",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-23",
+      "failure_within_7d": 0
+    },
+    {
+      "serial_number": "13N0A06DFVKG",
+      "prediction_date": "2026-03-24",
+      "failure_within_7d": 1
+    }
+  ]
+}

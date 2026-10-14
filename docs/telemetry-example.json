@@ -1,0 +1,24 @@
+[
+  {
+    "serial_number": "10B0A0VUF97G",
+    "date": "2026-03-14",
+    "smart_3_raw": 8019,
+    "smart_4_raw": 21,
+    "smart_5_raw": 7,
+    "smart_9_raw": 47453,
+    "smart_12_raw": 20,
+    "smart_192_raw": 6,
+    "smart_193_raw": 29,
+    "smart_194_raw": 38,
+    "smart_196_raw": 7,
+    "smart_197_raw": 2,
+    "smart_198_raw": 15,
+    "smart_199_raw": 0,
+    "smart_220_raw": 131073,
+    "smart_222_raw": 46826,
+    "smart_226_raw": 582,
+    "model": "TOSHIBA MG07ACA14TA",
+    "history_origin": "recovered_fixture_partial_not_authoritative_Silver",
+    "source_file": "fixture/recovered_anchor_histories.json"
+  }
+]

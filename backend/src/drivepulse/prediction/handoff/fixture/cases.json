@@ -1,0 +1,90 @@
+[
+  {
+    "case_id": "case_001",
+    "serial_number": "10B0A0VUF97G",
+    "anchor_date": "2026-03-14",
+    "model": "TOSHIBA MG07ACA14TA",
+    "history_days_available": 1,
+    "history_source": "observed raw-current values recovered losslessly from saved Gold fixture, not a fresh Silver read",
+    "source_history_complete_Silver_export": false,
+    "independent_79_feature_parity": true,
+    "short_run_proof_limitation": true
+  },
+  {
+    "case_id": "case_002",
+    "serial_number": "10G0A004F97G",
+    "anchor_date": "2026-03-18",
+    "model": "TOSHIBA MG07ACA14TA",
+    "history_days_available": 30,
+    "history_source": "observed raw-current values recovered losslessly from saved Gold fixture, not a fresh Silver read",
+    "source_history_complete_Silver_export": false,
+    "independent_79_feature_parity": true,
+    "short_run_proof_limitation": false
+  },
+  {
+    "case_id": "case_003",
+    "serial_number": "1030A001F97G",
+    "anchor_date": "2026-03-22",
+    "model": "TOSHIBA MG07ACA14TA",
+    "history_days_available": 30,
+    "history_source": "observed raw-current values recovered losslessly from saved Gold fixture, not a fresh Silver read",
+    "source_history_complete_Silver_export": false,
+    "independent_79_feature_parity": true,
+    "short_run_proof_limitation": false
+  },
+  {
+    "case_id": "case_004",
+    "serial_number": "1270A14UFVKG",
+    "anchor_date": "2026-03-20",
+    "model": "TOSHIBA MG08ACA16TA",
+    "history_days_available": 30,
+    "history_source": "observed raw-current values recovered losslessly from saved Gold fixture, not a fresh Silver read",
+    "source_history_complete_Silver_export": false,
+    "independent_79_feature_parity": true,
+    "short_run_proof_limitation": false
+  },
+  {
+    "case_id": "case_005",
+    "serial_number": "1270A0HBFVKG",
+    "anchor_date": "2026-02-17",
+    "model": "TOSHIBA MG08ACA16TA",
+    "history_days_available": 30,
+    "history_source": "observed raw-current values recovered losslessly from saved Gold fixture, not a fresh Silver read",
+    "source_history_complete_Silver_export": false,
+    "independent_79_feature_parity": true,
+    "short_run_proof_limitation": false
+  },
+  {
+    "case_id": "case_006",
+    "serial_number": "13N0A06DFVKG",
+    "anchor_date": "2026-01-31",
+    "model": "TOSHIBA MG08ACA16TA",
+    "history_days_available": 30,
+    "history_source": "observed raw-current values recovered losslessly from saved Gold fixture, not a fresh Silver read",
+    "source_history_complete_Silver_export": false,
+    "independent_79_feature_parity": true,
+    "short_run_proof_limitation": false
+  },
+  {
+    "case_id": "case_007",
+    "serial_number": "1270A06JFVKG",
+    "anchor_date": "2026-02-05",
+    "model": "TOSHIBA MG08ACA16TA",
+    "history_days_available": 30,
+    "history_source": "observed raw-current values recovered losslessly from saved Gold fixture, not a fresh Silver read",
+    "source_history_complete_Silver_export": false,
+    "independent_79_feature_parity": true,
+    "short_run_proof_limitation": false
+  },
+  {
+    "case_id": "case_008",
+    "serial_number": "11A0A002FVKG",
+    "anchor_date": "2026-02-01",
+    "model": "TOSHIBA MG08ACA16TA",
+    "history_days_available": 30,
+    "history_source": "observed raw-current values recovered losslessly from saved Gold fixture, not a fresh Silver read",
+    "source_history_complete_Silver_export": false,
+    "independent_79_feature_parity": true,
+    "short_run_proof_limitation": false
+  }
+]

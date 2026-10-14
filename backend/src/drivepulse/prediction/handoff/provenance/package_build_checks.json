@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "model_iteration": 246,
+  "features": 79,
+  "max_saved_score_abs_error": 0.0,
+  "saved_emitted_key_parity": true,
+  "cases": 8,
+  "snapshots": 581,
+  "source_case_anchor_parity": true,
+  "historical_artifacts_modified": false,
+  "model_fits": 0,
+  "full_fleet_scores": 0,
+  "new_SHAP": 0,
+  "case_raw_source_status": "partial recovery explicitly documented"
+}

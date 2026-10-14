@@ -47,12 +47,14 @@ def _require_drive_id(drive_id: str) -> str:
 
 
 def search_knowledge(
-    backend: ToolBackend, query: str, top_k: int = 5
+    backend: ToolBackend, query: str, top_k: int = 5, drive_model: str | None = None
 ) -> KnowledgeSearchResult:
-    if not query.strip():
-        raise ValueError("query must not be empty")
+    if not query.strip() or len(query) > 512:
+        raise ValueError("query must not be empty and must be at most 512 characters")
     _require_range("top_k", top_k, MAX_TOP_K)
-    return backend.search_knowledge(query.strip(), top_k)
+    if drive_model is None:
+        return backend.search_knowledge(query.strip(), top_k)
+    return backend.search_knowledge(query.strip(), top_k, drive_model)
 
 
 def get_prediction(

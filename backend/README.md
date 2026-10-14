@@ -54,3 +54,8 @@ python -m venv .venv
 This branch is Related to #7, not a closure of the full issue. It supports exported
 snapshot scoring, fixed-date demo storage and stored SHAP (subsequently explicitly
 approved). Production raw-telemetry feature generation remains deferred.
+
+
+Reviewed reference retrieval is available as an optional CPU-only integration.
+See [knowledge setup and contracts](../knowledge/README.md) and
+[verification and upstream regression limitation](../knowledge/verification.md).

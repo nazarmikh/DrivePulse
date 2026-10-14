@@ -22,4 +22,13 @@ if __name__ == "__main__":
         print("drivepulse MCP: reading stored historical evidence", file=sys.stderr)
     else:
         raise SystemExit("DRIVEPULSE_BACKEND must be sample or postgres")
+    knowledge_path = os.environ.get("DRIVEPULSE_KNOWLEDGE_INDEX")
+    if knowledge_path:
+        from pathlib import Path
+        from drivepulse.knowledge.backend import RetrievalBackend
+        from drivepulse.knowledge.embedding import Embedder
+        from drivepulse.knowledge.index import KnowledgeIndex
+        model_dir = os.environ.get("DRIVEPULSE_EMBEDDING_DIR", str(Path(knowledge_path).parent / "model"))
+        backend = RetrievalBackend(backend, KnowledgeIndex(knowledge_path, Embedder(model_dir)))
+        print("drivepulse MCP: reviewed local document index enabled", file=sys.stderr)
     build_server(backend).run()

@@ -21,7 +21,7 @@ from drivepulse.mcp.schemas import (
 
 
 class ToolBackend(Protocol):
-    def search_knowledge(self, query: str, top_k: int) -> KnowledgeSearchResult: ...
+    def search_knowledge(self, query: str, top_k: int, drive_model: str | None = None) -> KnowledgeSearchResult: ...
 
     def failure_prediction(self, drive_id: str, date: str | None, snapshot_id: str | None = None) -> FailurePrediction: ...
 
@@ -67,8 +67,8 @@ _SAMPLE_DRIVES: dict[str, dict] = {
 class SampleBackend:
     """Serves fixed sample data; the knowledge base is empty."""
 
-    def search_knowledge(self, query: str, top_k: int) -> KnowledgeSearchResult:
-        return KnowledgeSearchResult(query=query, results=[], no_relevant_results=True)
+    def search_knowledge(self, query: str, top_k: int, drive_model: str | None = None) -> KnowledgeSearchResult:
+        return KnowledgeSearchResult(query=query, results=[], no_relevant_results=True, reason="knowledge_retrieval_not_configured; not proof no source exists")
 
     def failure_prediction(self, drive_id: str, date: str | None, snapshot_id: str | None = None) -> FailurePrediction:
         if snapshot_id is not None:

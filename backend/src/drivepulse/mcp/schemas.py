@@ -13,12 +13,24 @@ class Passage(BaseModel):
     section: str | None = None
     passage: str
     score: float
+    chunk_id: str | None = None
+    url: str | None = None
+    local_reference: str | None = None
+    page: int | None = None
+    publisher: str | None = None
+    version: str | None = None
+    hardware: list[str] = Field(default_factory=list)
+    reuse_constraints: str | None = None
+    score_semantics: str = "hybrid retrieval ranking signal, not factual confidence"
 
 
 class KnowledgeSearchResult(BaseModel):
     query: str
     results: list[Passage] = Field(default_factory=list)
     no_relevant_results: bool
+    reason: str | None = None
+    corpus_version: str | None = None
+    searched_hardware: list[str] = Field(default_factory=list)
 
 
 class FailurePrediction(BaseModel):

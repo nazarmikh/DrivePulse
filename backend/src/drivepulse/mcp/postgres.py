@@ -36,8 +36,8 @@ class PostgresBackend:
     def _stored(self, drive_id, date=None, snapshot_id=None):
         return self.repository.prediction(drive_id, self._date(date), source_id=self.source_id, stream_id=self.stream_id, snapshot_id=snapshot_id)
 
-    def search_knowledge(self, query, top_k):
-        return KnowledgeSearchResult(query=query, results=[], no_relevant_results=True)
+    def search_knowledge(self, query, top_k, drive_model=None):
+        return KnowledgeSearchResult(query=query, results=[], no_relevant_results=True, reason="knowledge_retrieval_not_configured; not proof no source exists")
 
     def failure_prediction(self, drive_id, date, snapshot_id=None):
         stored = self._stored(drive_id, date, snapshot_id)

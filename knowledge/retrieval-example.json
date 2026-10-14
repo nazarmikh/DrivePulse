@@ -1,0 +1,29 @@
+{
+  "query": "What sector format does MG07ACA14TA use?",
+  "results": [
+    {
+      "source_id": "toshiba-mg07-manual-r02",
+      "title": "Toshiba MG07 enterprise capacity HDD product manual",
+      "section": "MODEL NUMBERS (p.3); capacity footnote [2] (p.2)",
+      "passage": "Model-number table, selected row:\nModel | Interface | Formatted capacity | Sector format\nMG07ACA14TA | SATA-3.3 | 14 TB | 4Kn\nCapacity uses decimal TB (10^12 bytes). This exact A-suffix model uses 4Kn; do not substitute the TE/512e variant.",
+      "score": 0.6659375190734864,
+      "chunk_id": "toshiba-mg07-manual-r02:model-table",
+      "url": "https://toshiba-semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/data-center-enterprise/eHDD-MG07ACA-Product-Manual_r2.pdf",
+      "local_reference": null,
+      "page": 3,
+      "publisher": "Toshiba Electronic Devices & Storage Corporation",
+      "version": "Rev. 02, 2020-11",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA"
+      ],
+      "reuse_constraints": "Copyright Toshiba; public download, no explicit redistribution license identified. Only short reviewed factual table transcriptions/paraphrases are shipped; full PDF stays in ignored local cache. Consult original terms before redistribution.",
+      "score_semantics": "hybrid retrieval ranking signal, not factual confidence"
+    }
+  ],
+  "no_relevant_results": false,
+  "reason": null,
+  "corpus_version": "48adceceb3e23141984902e335eeea7f110a360629b898c8d1c29744659dad1d",
+  "searched_hardware": [
+    "TOSHIBA MG07ACA14TA"
+  ]
+}

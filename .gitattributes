@@ -1,0 +1,4 @@
+# Artifacts and migrations are verified by checksum, so every platform must keep
+# their exact committed bytes (no CRLF conversion on Windows).
+backend/src/drivepulse/prediction/** -text
+backend/src/drivepulse/storage/migrations/*.sql -text

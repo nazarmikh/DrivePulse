@@ -2,7 +2,8 @@
 
 Verified on `feat/13-reference-retrieval`, created from fetched `origin/main` at
 `f8891c2`. The existing frontend branch/commit `2e3f053` was preserved. No staging,
-commits, pushes, PR/issue edits, Databricks modifications or cloud provisioning.
+pushes, PR/issue edits, Databricks modifications or cloud provisioning during verification.
+The implementation was subsequently committed locally as `b7ec427`.
 
 ## Completed retrieval checks
 
@@ -59,9 +60,15 @@ from the existing frozen artifact mismatch:
   were deliberately left unchanged. Restoring agreement between the authoritative
   CSV bytes and manifest is separate model/artifact work, outside this task.
 
-The retrieval-specific milestone is independently verified, but the branch is **not
-claimed full-suite green or globally commit-ready**. No commit message is suggested
-until the upstream regression blocker is resolved or separately accepted for handoff.
+The retrieval-specific milestone is independently verified; the branch is **not
+claimed full-suite green**. The user accepted a local retrieval commit with this
+pre-existing limitation documented; the frozen artifact remains outside scope.
+
+A final installed-wheel check from a new independent corpus/index directory passed:
+model artifact validation, 31 initial inserts, zero repeat inserts, and 25/25
+retrieval cases. This used the installed package outside the backend source tree
+and reused only the checksum-verified embedding model cache. No PostgreSQL server
+was needed or started for this final package check.
 
 ## Operational and scope handoff
 

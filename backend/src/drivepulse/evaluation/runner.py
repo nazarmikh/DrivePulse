@@ -1,0 +1,217 @@
+"""Run the evaluation questions through the agent and score tool selection.
+
+Usage (from the repository root):
+    python -m drivepulse.evaluation --dry-run
+    python -m drivepulse.evaluation --ids single-01 multi-01
+    python -m drivepulse.evaluation --effort low
+"""
+
+import argparse
+import asyncio
+import json
+from collections import defaultdict
+from dataclasses import asdict
+from datetime import datetime
+from pathlib import Path
+
+from mcp import Client
+
+from drivepulse.chat.agent import DEFAULT_MAX_TOOL_CALLS, AgentResult, run_agent
+from drivepulse.chat.llm import create_client
+from drivepulse.config import load_settings
+from drivepulse.evaluation.scoring import estimate_cost, score_tool_selection
+from drivepulse.mcp.backends import SampleBackend
+from drivepulse.mcp.server import build_server
+
+DEFAULT_QUESTIONS = "evaluation/questions.json"
+DEFAULT_RESULTS = "evaluation/results"
+# Rough per-question token usage (input, output) used only for the --dry-run estimate.
+ESTIMATED_TOKENS_PER_QUESTION = (12_000, 1_500)
+
+
+def load_questions(path: Path) -> list[dict]:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    questions = data["questions"] if isinstance(data, dict) else data
+    ids = [q["id"] for q in questions]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Question IDs must be unique")
+    return questions
+
+
+def select_questions(questions, ids=None, categories=None, limit=None) -> list[dict]:
+    selected = questions
+    if ids:
+        unknown = set(ids) - {q["id"] for q in questions}
+        if unknown:
+            raise ValueError("Unknown question IDs: " + ", ".join(sorted(unknown)))
+        selected = [q for q in selected if q["id"] in ids]
+    if categories:
+        selected = [q for q in selected if q["category"] in categories]
+    return selected[:limit] if limit else selected
+
+
+def build_record(question: dict, result: AgentResult, model: str, effort: str) -> dict:
+    called = [call.name for call in result.tool_calls]
+    score = score_tool_selection(question, called)
+    return {
+        "id": question["id"],
+        "category": question["category"],
+        "prompt": question["prompt"],
+        "model": model,
+        "effort": effort,
+        "answer": result.answer,
+        "stop_reason": result.stop_reason,
+        "limit_reached": result.limit_reached,
+        "tool_calls": [asdict(call) for call in result.tool_calls],
+        "tool_selection": {"passed": score.passed, "reasons": score.reasons(), "extras": score.extras},
+        "needs_review": bool(question.get("expected_behavior") or question.get("must_abstain")),
+        "must_abstain": bool(question.get("must_abstain")),
+        "expected_behavior": question.get("expected_behavior", []),
+        "citation_status": question.get("citation_status"),
+        "usage": {
+            "model_calls": result.model_calls,
+            "input_tokens": result.input_tokens,
+            "output_tokens": result.output_tokens,
+            "estimated_cost_usd": estimate_cost(model, result.input_tokens, result.output_tokens),
+        },
+    }
+
+
+def summarize(records: list[dict]) -> dict:
+    by_category = defaultdict(lambda: [0, 0])
+    for record in records:
+        by_category[record["category"]][0] += record["tool_selection"]["passed"]
+        by_category[record["category"]][1] += 1
+    costs = [r["usage"]["estimated_cost_usd"] for r in records]
+    return {
+        "questions": len(records),
+        "tool_selection_passed": sum(r["tool_selection"]["passed"] for r in records),
+        "by_category": {name: {"passed": p, "total": t} for name, (p, t) in by_category.items()},
+        "input_tokens": sum(r["usage"]["input_tokens"] for r in records),
+        "output_tokens": sum(r["usage"]["output_tokens"] for r in records),
+        "estimated_cost_usd": None if None in costs else sum(costs),
+    }
+
+
+def format_report(records: list[dict], summary: dict) -> str:
+    lines = ["", f"{'category':<14}{'tool selection':>16}", "-" * 30]
+    for name, counts in sorted(summary["by_category"].items()):
+        lines.append(f"{name:<14}{counts['passed']:>8} / {counts['total']:<5}")
+    lines += ["-" * 30, f"{'all':<14}{summary['tool_selection_passed']:>8} / {summary['questions']:<5}"]
+    failures = [r for r in records if not r["tool_selection"]["passed"]]
+    if failures:
+        lines += ["", "Tool selection failures:"]
+        for r in failures:
+            called = ", ".join(c["name"] for c in r["tool_calls"]) or "none"
+            lines.append(f"  {r['id']}: {'; '.join(r['tool_selection']['reasons'])} (called: {called})")
+    extras = [r for r in records if r["tool_selection"]["extras"]]
+    if extras:
+        lines += ["", "Extra tools called (not counted as failures):"]
+        lines += [f"  {r['id']}: {', '.join(r['tool_selection']['extras'])}" for r in extras]
+    limited = [r["id"] for r in records if r["limit_reached"]]
+    if limited:
+        lines += ["", "Tool call limit reached: " + ", ".join(limited)]
+    cost = summary["estimated_cost_usd"]
+    lines += [
+        "",
+        f"Tokens: {summary['input_tokens']} in / {summary['output_tokens']} out"
+        + (f" | estimated cost ${cost:.4f}" if cost is not None else " | cost unknown for this model"),
+    ]
+    review = sum(r["needs_review"] for r in records)
+    lines.append(f"{review} answers need review for abstention and grounding (see review.md).")
+    return "\n".join(lines)
+
+
+def write_review(records: list[dict], path: Path) -> None:
+    """Markdown checklist for judging abstention and grounding by hand."""
+    parts = ["# Answers to review\n"]
+    for r in (r for r in records if r["needs_review"]):
+        calls = ", ".join(c["name"] for c in r["tool_calls"]) or "none"
+        parts += [
+            f"## {r['id']} ({r['category']})",
+            f"**Prompt:** {r['prompt']}",
+            f"**Tools called:** {calls}",
+            f"**Answer:**\n\n{r['answer'] or '(empty)'}\n",
+            "**Checks:**",
+        ]
+        if r["must_abstain"]:
+            parts.append("- [ ] Abstains: says evidence is missing or the request is out of scope, with no fabricated value")
+        parts += [f"- [ ] {check}" for check in r["expected_behavior"]]
+        if r["citation_status"] == "pending_sources":
+            parts.append("- (citations pending: no expected sources yet)")
+        parts.append("")
+    path.write_text("\n".join(parts), encoding="utf-8")
+
+
+async def run_questions(questions, *, client, model, effort, max_tokens, max_tool_calls, backend=None):
+    records = []
+    async with Client(build_server(backend or SampleBackend())) as mcp_client:
+        for number, question in enumerate(questions, 1):
+            result = await run_agent(
+                question["prompt"],
+                client=client,
+                mcp_client=mcp_client,
+                model=model,
+                max_tokens=max_tokens,
+                effort=effort,
+                max_tool_calls=max_tool_calls,
+            )
+            record = build_record(question, result, model, effort)
+            records.append(record)
+            mark = "pass" if record["tool_selection"]["passed"] else "FAIL"
+            print(f"[{number}/{len(questions)}] {question['id']}: tool selection {mark}", flush=True)
+    return records
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(prog="python -m drivepulse.evaluation", description=__doc__)
+    parser.add_argument("--questions", default=DEFAULT_QUESTIONS, type=Path)
+    parser.add_argument("--results-dir", default=DEFAULT_RESULTS, type=Path)
+    parser.add_argument("--ids", nargs="+", help="run only these question IDs")
+    parser.add_argument("--category", nargs="+", help="run only these categories")
+    parser.add_argument("--limit", type=int, help="run at most this many questions")
+    parser.add_argument("--model", help="override LLM_MODEL")
+    parser.add_argument("--effort", help="override LLM_EFFORT (low, medium, high, xhigh, max)")
+    parser.add_argument("--max-tool-calls", type=int, default=DEFAULT_MAX_TOOL_CALLS)
+    parser.add_argument("--dry-run", action="store_true", help="list the questions and estimated cost; no API calls")
+    return parser.parse_args(argv)
+
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    settings = load_settings()
+    model = args.model or settings.llm_model
+    effort = args.effort or settings.llm_effort
+    questions = select_questions(load_questions(args.questions), args.ids, args.category, args.limit)
+    if not questions:
+        print("No questions selected.")
+        return 1
+
+    if args.dry_run:
+        estimate = estimate_cost(model, *(n * len(questions) for n in ESTIMATED_TOKENS_PER_QUESTION))
+        print(f"{len(questions)} questions with {model} at effort '{effort}':")
+        print("\n".join(f"  {q['id']} ({q['category']})" for q in questions))
+        print("Rough cost estimate: " + (f"${estimate:.2f}" if estimate is not None else "unknown model price"))
+        print("No API calls were made.")
+        return 0
+
+    records = asyncio.run(
+        run_questions(
+            questions,
+            client=create_client(settings),
+            model=model,
+            effort=effort,
+            max_tokens=settings.llm_max_tokens,
+            max_tool_calls=args.max_tool_calls,
+        )
+    )
+    run_dir = args.results_dir / datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_dir.mkdir(parents=True, exist_ok=True)
+    for record in records:
+        (run_dir / f"{record['id']}.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+    summary = summarize(records)
+    (run_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    write_review(records, run_dir / "review.md")
+    print(format_report(records, summary))
+    print(f"\nResults saved to {run_dir}")
+    return 0

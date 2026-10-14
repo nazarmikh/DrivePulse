@@ -9,6 +9,7 @@ Usage (from the repository root):
 import argparse
 import asyncio
 import json
+import logging
 from collections import defaultdict
 from dataclasses import asdict
 from datetime import datetime
@@ -179,6 +180,8 @@ def parse_args(argv=None):
 
 def main(argv=None) -> int:
     args = parse_args(argv)
+    for name in ("httpx", "httpx2"):  # the Anthropic SDK logs every API call at INFO
+        logging.getLogger(name).setLevel(logging.WARNING)
     settings = load_settings()
     model = args.model or settings.llm_model
     effort = args.effort or settings.llm_effort

@@ -44,6 +44,22 @@ see [stored explanations](../docs/stored-explanations.md). Migration 003 persist
 79 signed contributions plus the baseline against exact prediction/snapshot references;
 chat reads do not calculate explanations.
 
+## Evaluation runner
+
+`chat/agent.py` is the agent loop that lets the model call the MCP tools, and
+`evaluation/` runs the question set (`evaluation/questions.json`) through it and scores
+tool selection. Run it from the repository root with the backend virtual environment:
+
+```bash
+backend/.venv/Scripts/python -m drivepulse.evaluation --dry-run               # list questions, estimate cost, no API calls
+backend/.venv/Scripts/python -m drivepulse.evaluation --ids single-01 multi-01
+backend/.venv/Scripts/python -m drivepulse.evaluation --effort low
+```
+
+Real runs call the Anthropic API with the key from `.env` and cost money. Transcripts, a
+summary and a `review.md` checklist for the abstention and grounding checks are written to
+`evaluation/results/<timestamp>/` (git-ignored).
+
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -e ".[dev]"   # Windows; use .venv/bin/python elsewhere

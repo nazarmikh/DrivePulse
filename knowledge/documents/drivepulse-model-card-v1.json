@@ -3,7 +3,7 @@
     "id": "intended-use",
     "section": "Intended use",
     "page": null,
-    "text": "The retained shared seven-day LightGBM model serves precomputed causal Gold-v1 feature snapshots for TOSHIBA MG07ACA14TA and TOSHIBA MG08ACA16TA. Outputs are uncalibrated scores, not failure probabilities, physical diagnosis, remaining useful life or maintenance recommendations.",
+    "text": "The retained shared seven-day LightGBM model uses precomputed as-of Gold-v1 feature snapshots for TOSHIBA MG07ACA14TA and MG08ACA16TA. Its score is uncalibrated: a high score is not a percentage chance of drive failure. It does not estimate remaining useful life. Raw SMART observations, model-derived features and SHAP model attribution do not establish physical failure causes or maintenance recommendations.",
     "topics": [
       "model_limits"
     ],
@@ -16,7 +16,7 @@
     "id": "limitations",
     "section": "Main results under THIS policy: limitations",
     "page": null,
-    "text": "The model card does not claim calibrated probabilities, physical causes, causal maintenance benefit or proven financial savings. Public recorded failure does not establish repairs or maintenance history. Retain the economic decision of no additional model-driven maintenance action.",
+    "text": "Whether a particular drive was repaired is unknown: public recorded failure does not establish repairs or maintenance history. The model card does not claim calibrated probabilities, physical failure causes, causal maintenance benefit or proven financial savings. Retain the economic decision of no additional model-driven maintenance action. Research flags cannot determine what to replace.",
     "topics": [
       "model_limits"
     ],

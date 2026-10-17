@@ -8,3 +8,6 @@ knowledge/documents/*.json -text
 knowledge/sources.json -text
 knowledge/embedding-model.json -text
 knowledge/evaluation-questions.json -text
+
+# Frozen retrieval coverage evaluation uses an explicit pre-tuning hash.
+knowledge/coverage-evaluation.json -text

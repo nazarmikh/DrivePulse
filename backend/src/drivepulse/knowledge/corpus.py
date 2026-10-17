@@ -8,6 +8,7 @@ HARDWARE = ("TOSHIBA MG07ACA14TA", "TOSHIBA MG08ACA16TA")
 SOURCE_IDS = (
     "toshiba-mg07-manual-r02", "toshiba-mg08-manual-r03", "smartmontools-smartctl-7-5",
     "drivepulse-model-card-v1", "drivepulse-feature-dictionary-v1", "drivepulse-shap-contract-v1",
+    "drivepulse-demo-evidence-v1",
 )
 SOURCE_FIELDS = {"source_id", "title", "publisher", "url", "version", "reviewed_on", "hardware",
                  "topics", "reuse_constraints", "review_status", "document", "document_sha256",
@@ -30,7 +31,7 @@ def reviewed_corpus(root):
     root = Path(root)
     sources = json.loads((root / "sources.json").read_text(encoding="utf-8"))
     if not isinstance(sources, list) or len(sources) != len(SOURCE_IDS) or {s["source_id"] for s in sources} != set(SOURCE_IDS):
-        raise ValueError("Corpus must use the six explicitly reviewed sources")
+        raise ValueError("Corpus must use the explicitly registered reviewed sources")
     chunks = []
     for source in sources:
         if set(source) != SOURCE_FIELDS:

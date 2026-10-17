@@ -80,7 +80,7 @@
     "publisher": "DrivePulse frozen model handoff",
     "url": null,
     "version": "cutoff_correct_h1_20261001_v1",
-    "reviewed_on": "2026-10-14",
+    "reviewed_on": "2026-10-16",
     "hardware": [
       "TOSHIBA MG07ACA14TA",
       "TOSHIBA MG08ACA16TA"
@@ -92,7 +92,7 @@
     "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
     "review_status": "reviewed",
     "document": "documents/drivepulse-model-card-v1.json",
-    "document_sha256": "b76ed7334e59ec45b00dba0387f5d8a2f72a2baa5ed2316721aa533ae8f190c4",
+    "document_sha256": "84d8e96cf89053aac7630dd37d422ecd959eb892d4827d39a181ccd6601d4a00",
     "original_sha256": "4e513ec7e15c07ece8848771f6d6d57a1536662e6f457d6cc881467eb83ddcf2",
     "original_url": null,
     "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/model_card.md",
@@ -104,7 +104,7 @@
     "publisher": "DrivePulse frozen model handoff",
     "url": null,
     "version": "cutoff_correct_h1_20261001_v1",
-    "reviewed_on": "2026-10-14",
+    "reviewed_on": "2026-10-16",
     "hardware": [
       "TOSHIBA MG07ACA14TA",
       "TOSHIBA MG08ACA16TA"
@@ -117,7 +117,7 @@
     "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
     "review_status": "reviewed",
     "document": "documents/drivepulse-feature-dictionary-v1.json",
-    "document_sha256": "f2258446da6fc6aa8d54f2c15b8686fa559965ae20d69cbf596e7aac8f3d2ea7",
+    "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
     "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
     "original_url": null,
     "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
@@ -145,5 +145,31 @@
     "original_url": null,
     "local_reference": "docs/stored-explanations.md",
     "extraction": "reviewed selected interpretation and reference-contract paraphrases"
+  },
+  {
+    "source_id": "drivepulse-demo-evidence-v1",
+    "title": "DrivePulse fixed-date application evidence contract",
+    "publisher": "DrivePulse project",
+    "url": null,
+    "version": "fixed-date-demo-contract-v1",
+    "reviewed_on": "2026-10-16",
+    "hardware": [
+      "TOSHIBA MG07ACA14TA",
+      "TOSHIBA MG08ACA16TA"
+    ],
+    "topics": [
+      "demo_context",
+      "feature_history",
+      "model_limits",
+      "smart_units"
+    ],
+    "reuse_constraints": "Internal project documentation; reviewed application contract only, not manufacturer authority or fleet outcome evidence.",
+    "review_status": "reviewed",
+    "document": "documents/drivepulse-demo-evidence-v1.json",
+    "document_sha256": "c5565c199bdf7a1ae3321caa2d546102a14103324cb44612f522b6397352a9a7",
+    "original_sha256": "ae069b5721f807d91fe98e32d85a25e03f5a064fe76dccf4cf7ac692544beb32",
+    "original_url": null,
+    "local_reference": "docs/demo-dataset.md",
+    "extraction": "Reviewed application semantics only: calendar boundaries, missing values, immutable references, telemetry/model distinction and saved statuses. No drive records or retrospective outcomes are indexed."
   }
 ]

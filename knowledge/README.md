@@ -3,13 +3,13 @@
 This issue #13 milestone supplies bounded documentation passages to the existing
 `search_knowledge` MCP tool. It does not implement the issue #12 agent loop, frontend,
 model inference, telemetry storage, SHAP calculation or a production RAG service.
-The historical demo date remains 15 May 2026; document review occurred 14 October 2026.
+The historical demo date remains 15 May 2026; document reviews occurred 14–16 October 2026.
 
 ## Reviewed coverage
 
-`sources.json` records six stable sources: publisher, URL or local reference,
+`sources.json` records seven stable sources: publisher, URL or local reference,
 version/revision, original SHA256, reviewed-file SHA256, hardware, topics and reuse
-constraints. `documents/` contains 31 short reviewed passages/table rows with stable
+constraints. `documents/` contains 41 short reviewed passages/table rows with stable
 chunk IDs, exact SMART identifiers, units, caveats, and one-based PDF page/section
 references. These files are **selected transcriptions and reviewed paraphrases**,
 not full-text copies of manuals. They preserve uncertainty instead of filling gaps.
@@ -20,7 +20,8 @@ not full-text copies of manuals. They preserve uncertainty instead of filling ga
 | `toshiba-mg08-manual-r03` | MG08ACA16TA capacity/sector row (p.3), ambient operating range (p.2), workload (p.3) | Manufacturer manual Rev.03, Jul 2021; exact TA variant, not TE/512e or SAS |
 | `smartmontools-smartctl-7-5` | Raw vs normalized units, Pre-fail/threshold caveats, diagnostic self-test logs | Tool-author manual, release 7.5 pinned commit; generic ATA guidance, not Toshiba firmware encoding |
 | `drivepulse-model-card-v1` | Intended use, research limitations, strict consecutive-history slope contract | Internal model documentation; not a manufacturer encoding specification; outcome/performance tables excluded |
-| `drivepulse-feature-dictionary-v1` | Fifteen raw SMART features, units/encoding uncertainty, history and delta rules | Internal approximate vendor-aware semantics; not physical diagnosis or independently verified raw-unit decoding |
+| `drivepulse-feature-dictionary-v1` | Fifteen raw SMART features, units/encoding uncertainty, history, delta, OLS, rolling aggregate, transition-count and recency rules | Internal approximate vendor-aware semantics; not physical diagnosis or independently verified raw-unit decoding |
+| `drivepulse-demo-evidence-v1` | Fixed-date window/warm-up, missing rows/NULLs/zeros, telemetry/model distinction and saved alert statuses | Internal application contract only; no individual drive records or future outcomes indexed |
 | `drivepulse-shap-contract-v1` | Raw log-odds, baseline/all-79 reconstruction, exact stored references | Internal interpretation contract only; no stored per-drive scores, explanations or measurements indexed |
 
 The precise original URLs and reuse constraints are in the manifest. Toshiba PDFs
@@ -51,11 +52,11 @@ cloud resource, GPU, PostgreSQL extension or paid embedding service is required:
 uv pip install --python .venv\Scripts\python.exe -e ".[retrieval,dev]"
 .\.venv\Scripts\python.exe -m drivepulse.knowledge setup-model --corpus ..\knowledge
 .\.venv\Scripts\python.exe -m drivepulse.knowledge verify-sources --corpus ..\knowledge
-.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge
-.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge
-.\.venv\Scripts\python.exe -m drivepulse.knowledge evaluate --corpus ..\knowledge
-.\.venv\Scripts\python.exe -m drivepulse.knowledge search --corpus ..\knowledge --query "What sector format does MG07ACA14TA use?" --drive-model "TOSHIBA MG07ACA14TA" --top-k 3
-.\.venv\Scripts\python.exe -m drivepulse.knowledge resolve --corpus ..\knowledge --chunk-id "toshiba-mg07-manual-r02:model-table"
+.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge evaluate --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge search --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3 --query "What sector format does MG07ACA14TA use?" --drive-model "TOSHIBA MG07ACA14TA" --top-k 3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge resolve --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3 --chunk-id "toshiba-mg07-manual-r02:model-table"
 ```
 
 `setup-model` is the only embedding download operation. It fetches two pinned files
@@ -68,7 +69,7 @@ local source hashes. A changed upstream document requires a new manual review; i
 is not silently substituted. Normal ingestion uses the shipped reviewed passages,
 so document hosting availability is not a runtime dependency.
 
-Only six manifest IDs and their exact reviewed files can be ingested; there is no
+Only seven manifest IDs and their exact reviewed files can be ingested; there is no
 repository crawl. Export manifests, evaluation-only outcomes, curation labels,
 credentials, conversation histories and structured telemetry/prediction/SHAP records
 are excluded. Adding coverage requires an explicit allowlist/review change, source
@@ -87,8 +88,8 @@ checkouts. Never reformat the documents without updating reviewed hashes/version
 - Chunking version: `reviewed-section-row-v1`. Each short reviewed section/complete
   table row is one chunk; boundaries do not detach identifiers, units or caveats.
   No overlap or free-form automatic table splitting. Maximum 256 chunks, 1,500 text
-  characters per passage. Current corpus has 31 chunks.
-- Index version: `sqlite-f32-cosine-hybrid-v1`. SQLite stores each passage, metadata,
+  characters per passage. Current corpus has 41 chunks.
+- Index version: `sqlite-f32-cosine-hybrid-v2`. SQLite stores each passage, metadata,
   content checksum, little-endian float32 vector and vector checksum. Corpus and
   embedding settings are recorded in immutable configuration. Preparation is one
   transaction; identical re-ingestion verifies records without re-embedding and
@@ -118,7 +119,7 @@ results from one model must not be relabelled as applicable to another.
 ## MCP integration and teammate handoff
 
 ```powershell
-$env:DRIVEPULSE_KNOWLEDGE_INDEX = (Resolve-Path ..\knowledge\processed\index.sqlite3).Path
+$env:DRIVEPULSE_KNOWLEDGE_INDEX = (Resolve-Path ..\knowledge\processed\index-v2.sqlite3).Path
 $env:DRIVEPULSE_EMBEDDING_DIR = (Resolve-Path ..\knowledge\processed\model).Path
 python -m drivepulse.mcp
 ```
@@ -140,12 +141,13 @@ IDs in `evaluation-questions.json` and retain model-specific context per call.
 
 ## Verification
 
-See [verification report](verification.md). Run focused real-embedding tests after
+See the [original verification report](verification.md) and the
+[current coverage audit and verification](coverage-audit.md#verification-and-local-handoff). Run focused real-embedding tests after
 setup (no automatic download/skip when model files are missing):
 
 ```powershell
 uv pip install --python .venv\Scripts\python.exe -e ".[prediction,demo,retrieval,dev]"
-python -m pytest tests/test_knowledge_retrieval.py tests/test_mcp_server.py tests/test_tools.py -q
+python -m pytest tests/test_knowledge_retrieval.py tests/test_knowledge_coverage.py tests/test_mcp_server.py tests/test_tools.py -q
 ```
 
 For the isolated PostgreSQL integration case, set `DRIVEPULSE_TEST_DATABASE_URL` to a
@@ -153,3 +155,28 @@ local disposable-test database. Full existing model/database tests additionally 
 `[prediction,demo,dev]`. An absent database URL produces an explicit integration
 skip; that is not a full pass. Tests seed and clean an isolated schema and do not
 modify production/application records.
+
+## Coverage audit follow-up
+
+See [coverage-audit.md](coverage-audit.md) for the nine-category coverage matrix,
+passage decisions, calculation review, known misses and deferred product decisions.
+The new 42-case authored set and its development/held-out results are in
+`coverage-evaluation.json` and `coverage-results.json`; neither is indexed.
+
+The original immutable v1 index is deliberately incompatible. Build a new
+`--index ..\knowledge\processed\index-v2.sqlite3` as above, then set
+`DRIVEPULSE_KNOWLEDGE_INDEX` to that path for MCP. No SQL migration or automatic
+replacement of an existing index occurs. Identical v2 re-ingestion inserts zero;
+conflicting records/configuration still reject transactionally.
+
+From `backend/`, evaluate evidence coverage (not generated answers):
+
+```powershell
+python -m drivepulse.knowledge evaluate-coverage --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3 --split development
+python -m drivepulse.knowledge evaluate-coverage --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3 --split held_out
+```
+
+Held-out cases must remain unused during future tuning; because this set is now
+reported, a new untouched subset is needed for a subsequent retrieval experiment.
+The numeric score-as-probability wording in development case d03 remains a
+documented retrieval miss; an empty result is not evidence the caveat is absent.

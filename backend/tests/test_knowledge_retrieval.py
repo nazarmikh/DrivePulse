@@ -55,10 +55,10 @@ def changed_corpus(tmp_path, mutate):
 
 def test_repeat_is_noop_without_reembedding(prepared, embedder, monkeypatch):
     path, _, counts = prepared
-    assert counts == {"sources": 6, "chunks": 31, "inserted": 31, "unchanged": 0}
+    assert counts == {"sources": 7, "chunks": 41, "inserted": 41, "unchanged": 0}
     before = rows(path)
     monkeypatch.setattr(embedder, "encode", lambda *args: pytest.fail("identical re-ingestion recomputed embeddings"))
-    assert ingest(CORPUS, path, embedder)["unchanged"] == 31
+    assert ingest(CORPUS, path, embedder)["unchanged"] == 41
     assert rows(path) == before
 
 
@@ -76,7 +76,7 @@ def test_conflicting_ingestion_rolls_back(prepared, embedder, tmp_path):
 def test_reviewed_hashes_references_and_hardware(prepared):
     _, index, _ = prepared
     sources, chunks, _ = reviewed_corpus(CORPUS)
-    assert len(sources) == 6 and len(chunks) == 31
+    assert len(sources) == 7 and len(chunks) == 41
     for chunk in chunks:
         resolved = index.resolve(chunk["chunk_id"])
         assert resolved == chunk

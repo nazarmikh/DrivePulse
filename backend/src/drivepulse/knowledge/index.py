@@ -12,7 +12,7 @@ import numpy as np
 from drivepulse.mcp.schemas import KnowledgeSearchResult, Passage
 from .corpus import canonical, digest, reviewed_corpus, HARDWARE, MAX_CHUNKS, CHUNKING_VERSION
 
-INDEX_VERSION = "sqlite-f32-cosine-hybrid-v1"
+INDEX_VERSION = "sqlite-f32-cosine-hybrid-v2"
 MAX_QUERY = 512
 MIN_COSINE = 0.30
 TOPICS = {
@@ -23,11 +23,13 @@ TOPICS = {
     "smart_units": r"smart|raw|normaliz|attribute|pending|reallocat|crc|encoding|spin.up",
     "smart_thresholds": r"threshold|pre.fail|when.failed",
     "diagnostic": r"smartctl|self.test|diagnostic",
-    "model_limits": r"probabilit|uncalibr|model|failure|maintenance|financial|savings|diagnosis|calibrat|risk",
-    "feature_history": r"history|gap|consecut|slope|ols|delta|missing|null|rolling",
+    "model_limits": r"probabilit|uncalibr|model|failure|maintenance|financial|savings|diagnosis|calibrat|risk|score|chance|repair|flag|alert|cooldown|emission",
+    "feature_history": r"history|gap|consecut|slope|ols|delta|missing|null|rolling|mean_|max_|std_|positive.changes|since.last.increase",
+    "demo_context": r"telemetry|observ|warm.?up|histor|date|window|blank|absent|zero|fleet|population|emitt|emission|cooldown|suppression|next week|future|snapshot|serial",
     "shap_scale": r"shap|log.odds|contribut|baseline|sigmoid",
 }
 SMART = re.compile(r"smart(?:\s+attribute)?[_\s]+(\d+)", re.I)
+RECIPE = re.compile(r"(?:delta_(?:1|7|30)d|slope_(?:7|30)d|(?:mean|max|std|positive_changes)_(?:7|30)d|days_since_last_increase_30d)", re.I)
 MODEL = re.compile(r"\bMG\d{2}[A-Z]{3}\d{2}[A-Z]{2,3}\b", re.I)
 
 
@@ -135,7 +137,8 @@ class KnowledgeIndex:
         attributes = set(SMART.findall(query))
         rows = self._rows()
         available = set(a for c, _ in rows for a in SMART.findall(" ".join(c["identifiers"])))
-        if attributes - available:
+        unknown_attributes = attributes - available
+        if attributes and not attributes & available:
             return empty("requested_SMART_attribute_not_reviewed; vendor encoding unavailable")
         query_vector = self.embedder.encode([query])[0]
         ranked = []
@@ -146,7 +149,9 @@ class KnowledgeIndex:
             if not topics & set(chunk["topics"]):
                 continue
             chunk_attrs = set(SMART.findall(" ".join(chunk["identifiers"])))
-            if attributes and not attributes & chunk_attrs:
+            # Attribute-free interpretation/history contracts can support another part
+            # of a SMART question. Never substitute a different numbered attribute.
+            if attributes and chunk_attrs and not attributes & chunk_attrs:
                 continue
             cosine = float(np.dot(query_vector, vector))
             text = chunk["text"] + " " + chunk["section"]
@@ -154,7 +159,8 @@ class KnowledgeIndex:
             if cosine < MIN_COSINE:
                 continue
             # A retrieval signal, never factual confidence. IDs strengthen exact matching.
-            score = 0.8 * cosine + 0.2 * lexical + (0.15 if attributes else 0)
+            recipe_match = bool(set(RECIPE.findall(query.casefold())) & set(RECIPE.findall(" ".join(chunk["identifiers"]).casefold())))
+            score = 0.8 * cosine + 0.2 * lexical + (0.15 if attributes & chunk_attrs else 0) + (0.15 if recipe_match else 0)
             ranked.append((score, chunk))
         ranked.sort(key=lambda r: (-r[0], r[1]["chunk_id"]))
         passages = []
@@ -167,4 +173,5 @@ class KnowledgeIndex:
         if not passages:
             return empty("no_relevant_passage_above_reviewed_retrieval_cutoff; not proof no source exists")
         return KnowledgeSearchResult(query=query, results=passages, no_relevant_results=False,
+            reason="some_requested_SMART_attributes_not_reviewed; returned evidence is partial" if unknown_attributes else None,
             corpus_version=self.configuration["corpus_sha256"], searched_hardware=sorted(selected) if selected else list(HARDWARE))

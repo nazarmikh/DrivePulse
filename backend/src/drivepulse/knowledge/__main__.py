@@ -9,7 +9,7 @@ from .index import KnowledgeIndex, ingest
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["setup-model", "verify-sources", "ingest", "search", "resolve", "evaluate"])
+    parser.add_argument("command", choices=["setup-model", "verify-sources", "ingest", "search", "resolve", "evaluate", "evaluate-coverage"])
     parser.add_argument("--corpus", type=Path, default=Path("../knowledge"))
     parser.add_argument("--index", type=Path)
     parser.add_argument("--model-dir", type=Path)
@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--drive-model")
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--chunk-id")
+    parser.add_argument("--split", choices=["development", "held_out"], default="development")
     args = parser.parse_args()
     index_path = args.index or args.corpus / "processed" / "index.sqlite3"
     model_dir = args.model_dir or args.corpus / "processed" / "model"
@@ -40,9 +41,12 @@ def main():
                 if not args.chunk_id:
                     parser.error("resolve requires --chunk-id")
                 result = index.resolve(args.chunk_id)
-            else:
+            elif args.command == "evaluate":
                 from .verification import evaluate
                 result = evaluate(index, args.corpus / "evaluation-questions.json")
+            else:
+                from .coverage_evaluation import evaluate_coverage
+                result = evaluate_coverage(index, args.corpus / "coverage-evaluation.json", args.split)
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

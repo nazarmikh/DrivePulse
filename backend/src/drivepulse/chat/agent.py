@@ -12,6 +12,11 @@ LIMIT_MESSAGE = (
     "retrieved and say what is missing."
 )
 
+LIMIT_FALLBACK = (
+    "The investigation stopped because it reached its tool-call limit. "
+    "A final answer could not be completed, and the available evidence may be incomplete."
+)
+
 
 @dataclass
 class ToolCall:
@@ -84,14 +89,18 @@ async def run_agent(
         result.input_tokens += response.usage.input_tokens
         result.output_tokens += response.usage.output_tokens
 
+        answer = _text_of(response.content)
+        if limit_hit and not answer.strip():
+            answer = LIMIT_FALLBACK
+
         requested = [block for block in response.content if block.type == "tool_use"]
         if response.stop_reason != "tool_use" or not requested:
-            result.answer = _text_of(response.content)
+            result.answer = answer
             result.stop_reason = response.stop_reason
             return result
         if limit_hit:  # still asking for tools after being told the limit was reached
             result.limit_reached = True
-            result.answer = _text_of(response.content)
+            result.answer = answer
             result.stop_reason = "max_tool_calls"
             return result
 

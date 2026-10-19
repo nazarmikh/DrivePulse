@@ -1,6 +1,7 @@
 """Agent loop tests: a scripted fake model plus the real MCP tools on the sample backend."""
 
 import json
+import pytest
 from mcp import Client
 
 from drivepulse.chat.agent import LIMIT_MESSAGE, run_agent
@@ -149,3 +150,44 @@ async def test_assistant_turn_is_echoed_back_unchanged():
 
     echoed = fake.requests[1]["messages"][1]
     assert echoed == {"role": "assistant", "content": first.content}
+
+
+@pytest.mark.parametrize("continues_tools", [True, False])
+@pytest.mark.parametrize("final_text", [None, " \n\t", "  Based on retrieved evidence, the investigation is incomplete.\n"])
+async def test_tool_limit_final_answer_and_accounting(monkeypatch, continues_tools, final_text):
+    executions = []
+    original = SampleBackend.model_performance
+
+    def counted(self, drive_model):
+        executions.append(drive_model)
+        return original(self, drive_model)
+
+    monkeypatch.setattr(SampleBackend, "model_performance", counted)
+    final_blocks = [] if final_text is None else [text(final_text)]
+    if continues_tools:
+        final_blocks.append(tool_use("t3", "get_model_performance"))
+    fake = FakeClient(
+        reply(tool_use("t1", "get_model_performance"), tokens=(101, 11)),
+        reply(tool_use("t2", "get_model_performance"), tokens=(202, 22)),
+        reply(*final_blocks, tokens=(303, 33)),
+    )
+    result = await ask(fake, max_tool_calls=1)
+
+    if final_text and final_text.strip():
+        assert result.answer == final_text  # Preserve valid text verbatim.
+    else:
+        assert result.answer == (
+            "The investigation stopped because it reached its tool-call limit. "
+            "A final answer could not be completed, and the available evidence may be incomplete."
+        )
+    assert executions == [None]  # Actual backend executions, not just recorded calls.
+    assert len(result.tool_calls) == 1
+    recorded = result.tool_calls[0]
+    assert recorded.name == "get_model_performance" and recorded.arguments == {}
+    assert json.loads(recorded.result)["found"] is True and not recorded.is_error
+    assert result.limit_reached
+    assert result.stop_reason == ("max_tool_calls" if continues_tools else "end_turn")
+    assert (result.input_tokens, result.output_tokens, result.model_calls) == (606, 66, 3)
+    assert len(fake.requests) == 3  # No extra model request for the fallback.
+    refused = fake.requests[2]["messages"][-1]["content"]
+    assert refused == [{"type": "tool_result", "tool_use_id": "t2", "content": LIMIT_MESSAGE, "is_error": True}]

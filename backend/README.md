@@ -88,3 +88,7 @@ documents. Defaults: 12,288 UTF-8 bytes/result, 65,536 evidence bytes, 12 tool c
 and rejected explicitly if oversized. These are measured workflow bounds, not a new
 two-drive selection cap or an exact tokenizer count. See the contract for reserves,
 provider-capacity verification, offline reproduction and unverified live behavior.
+
+
+Backend CI uses locked Python dependencies and mandatory isolated PostgreSQL tests.
+See [local reproduction, caches and workflow limits](../docs/backend-ci.md).

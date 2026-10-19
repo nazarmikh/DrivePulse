@@ -59,5 +59,15 @@ Each question is scored on up to four dimensions:
    returned by a `search_knowledge` call in the same run. This checks that sources named in the
    answer were retrieved; whether a passage supports the claim is still a manual check.
 
+5. **Number check** (automatic, every answer): every number and date in the answer should appear in
+   the question, the tool calls or results, or the system prompt. Rounded values, percent forms and
+   signed contributions are recognised. A value that equals the difference of two supported numbers,
+   a running sum of the decimals in one result, or a date between two source dates is listed as
+   *derived* with the pair it matches, so a reader can confirm it; derived values do not fail the
+   check. A value found nowhere is *unsupported* and is listed per answer in the report and in
+   `review.md`. Small integers (31 or less) and identifiers such as drive IDs and model numbers are
+   ignored. The check finds invented or misquoted values; it does not judge whether a supported
+   number is used correctly.
+
 A question passes overall when every applicable dimension passes. Report the scores per
 dimension and per category, not only the total.

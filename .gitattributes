@@ -2,3 +2,12 @@
 # their exact committed bytes (no CRLF conversion on Windows).
 backend/src/drivepulse/prediction/** -text
 backend/src/drivepulse/storage/migrations/*.sql -text
+
+# Reviewed corpus files carry byte checksums; preserve them across checkouts.
+knowledge/documents/*.json -text
+knowledge/sources.json -text
+knowledge/embedding-model.json -text
+knowledge/evaluation-questions.json -text
+
+# Frozen retrieval coverage evaluation uses an explicit pre-tuning hash.
+knowledge/coverage-evaluation.json -text

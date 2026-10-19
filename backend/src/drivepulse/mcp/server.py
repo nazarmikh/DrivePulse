@@ -34,12 +34,16 @@ def build_server(backend: ToolBackend) -> MCPServer:
     )
 
     @server.tool()
-    def search_knowledge(query: str, top_k: int = 5) -> KnowledgeSearchResult:
-        """Search reference documents (SMART attribute docs, Backblaze docs, model
-        documentation) for passages about a concept. Use for questions about what
-        something means, not for a specific drive's data. If no_relevant_results is
-        true, the documents do not cover the question. Max top_k is 10."""
-        return _reported(tools.search_knowledge, backend, query, top_k)
+    def search_knowledge(query: str, top_k: int = 5, drive_model: str | None = None) -> KnowledgeSearchResult:
+        """Retrieve bounded reviewed documentation passages, not structured drive data.
+        Optional drive_model pins exact hardware applicability (TOSHIBA MG07ACA14TA
+        or TOSHIBA MG08ACA16TA). Use separate calls per selected model when comparing.
+        Return source/chunk IDs, URL or local reference, page/section and applicability.
+        Scores rank retrieval; they are not factual confidence. no_relevant_results
+        indicates this configured corpus/search did not support the query, not proof
+        that no source exists. Max top_k 10; query 1..512 characters. No paid API,
+        prediction inference or SHAP computation is performed."""
+        return _reported(tools.search_knowledge, backend, query, top_k, drive_model)
 
     @server.tool()
     def get_prediction(drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> FailurePrediction:

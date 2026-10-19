@@ -1,0 +1,44 @@
+[
+  {
+    "id": "vendor-units",
+    "section": "-A / --attributes: raw and normalized attributes",
+    "page": null,
+    "text": "SMART raw-value conversion to physical units is not defined by the SMART standard. Device vendors may use different encodings. Normalized attribute values and vendor thresholds are distinct from raw measurements. smartctl reports these values from the device; it does not calculate them. A generic SMART name does not establish a Toshiba-specific raw unit.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART",
+      "RAW_VALUE",
+      "VALUE",
+      "THRESH"
+    ]
+  },
+  {
+    "id": "pre-fail",
+    "section": "-A / --attributes: TYPE and WHEN_FAILED",
+    "page": null,
+    "text": "The Pre-fail type alone does not mean imminent disk failure. Interpretation also depends on the current normalized value and its manufacturer threshold. The normalized value is compared with that threshold. This device SMART threshold is distinct from the DrivePulse model research-alert threshold.",
+    "topics": [
+      "smart_thresholds"
+    ],
+    "identifiers": [
+      "Pre-fail",
+      "THRESH",
+      "VALUE"
+    ]
+  },
+  {
+    "id": "self-test",
+    "section": "-t / --test and -l selftest",
+    "page": null,
+    "text": "smartctl supports device self-tests and reports the self-test log. Diagnostic test results and logs are device evidence, not a calibrated model probability. This reference does not establish vendor-specific SMART raw encodings or automatic maintenance instructions.",
+    "topics": [
+      "diagnostic"
+    ],
+    "identifiers": [
+      "smartctl",
+      "selftest"
+    ]
+  }
+]

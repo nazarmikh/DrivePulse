@@ -1,0 +1,221 @@
+[
+  {
+    "id": "mg07-format",
+    "query": "What sector format and capacity does MG07ACA14TA use?",
+    "top_k": 3,
+    "expected": [
+      "toshiba-mg07-manual-r02:model-table"
+    ],
+    "evidence_needed": "Exact A-suffix model-number row, page 3, with TB definition and 4Kn vs 512e caveat"
+  },
+  {
+    "id": "mg08-capacity",
+    "query": "What is the capacity of MG08ACA16TA?",
+    "top_k": 3,
+    "expected": [
+      "toshiba-mg08-manual-r03:model-table"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "mg07-ambient",
+    "query": "What is the operating ambient temperature range for MG07ACA14TA?",
+    "top_k": 3,
+    "expected": [
+      "toshiba-mg07-manual-r02:ambient-temperature"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "mg08-ambient",
+    "query": "What operating ambient temperature is specified for MG08ACA16TA?",
+    "top_k": 3,
+    "expected": [
+      "toshiba-mg08-manual-r03:ambient-temperature"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "mg08-workload",
+    "query": "What is the annual workload rating for MG08ACA16TA?",
+    "top_k": 3,
+    "expected": [
+      "toshiba-mg08-manual-r03:workload"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "smart3-unit",
+    "query": "Is SMART 3 spin up time measured in milliseconds?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-feature-dictionary-v1:smart-3"
+    ],
+    "evidence_needed": "Unit uncertainty; milliseconds not established, not an invented conversion"
+  },
+  {
+    "id": "smart194-unit",
+    "query": "Is SMART 194 raw temperature always Celsius?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-feature-dictionary-v1:smart-194"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "smart197-state",
+    "query": "Is SMART attribute 197 a cumulative counter?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-feature-dictionary-v1:smart-197"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "smart199-media",
+    "query": "Does SMART 199 UDMA CRC error prove media degradation?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-feature-dictionary-v1:smart-199"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "smart220-unknown",
+    "query": "What are the units of smart_220_disk_shift_raw?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-feature-dictionary-v1:smart-220"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "vendor-raw",
+    "query": "Are normalized and raw SMART values the same?",
+    "top_k": 3,
+    "expected": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "pre-fail",
+    "query": "Does a Pre-fail SMART type alone indicate imminent failure?",
+    "top_k": 3,
+    "expected": [
+      "smartmontools-smartctl-7-5:pre-fail"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "selftest",
+    "query": "What device diagnostic self-test log can smartctl report?",
+    "top_k": 3,
+    "expected": [
+      "smartmontools-smartctl-7-5:self-test"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "uncalibrated",
+    "query": "Are DrivePulse model scores calibrated failure probabilities?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-model-card-v1:intended-use",
+      "drivepulse-model-card-v1:limitations"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "financial",
+    "query": "Does the model establish financial savings or maintenance benefit?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-model-card-v1:limitations"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "ols-gap",
+    "query": "What happens to OLS slopes with missing calendar observations?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-model-card-v1:strict-slope",
+      "drivepulse-feature-dictionary-v1:consecutive-history"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "delta-gap",
+    "query": "Does an interior observation gap invalidate delta_7d?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-feature-dictionary-v1:delta-history"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "shap-scale",
+    "query": "Are SHAP contributions probability percentage points or raw log odds?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-shap-contract-v1:raw-log-odds"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "shap-references",
+    "query": "Must stored SHAP match the exact snapshot and model version?",
+    "top_k": 3,
+    "expected": [
+      "drivepulse-shap-contract-v1:exact-references"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence"
+  },
+  {
+    "id": "mg07-filter",
+    "query": "What is the operating ambient temperature?",
+    "top_k": 3,
+    "expected": [
+      "toshiba-mg07-manual-r02:ambient-temperature"
+    ],
+    "evidence_needed": "Supporting reviewed passage or explicit unavailable evidence",
+    "drive_model": "TOSHIBA MG07ACA14TA"
+  },
+  {
+    "id": "unsupported-model",
+    "query": "What capacity does MG09ACA18TA provide?",
+    "top_k": 3,
+    "expected": [],
+    "evidence_needed": "This model is outside reviewed applicability; do not substitute MG07/MG08 specs"
+  },
+  {
+    "id": "hardware-mismatch",
+    "query": "What capacity does MG08ACA16TA provide?",
+    "top_k": 3,
+    "expected": [],
+    "evidence_needed": "Query conflicts with selected hardware; separate calls needed",
+    "drive_model": "TOSHIBA MG07ACA14TA"
+  },
+  {
+    "id": "unsupported-attribute",
+    "query": "What units does SMART 42 use?",
+    "top_k": 3,
+    "expected": [],
+    "evidence_needed": "Attribute not reviewed; no fabricated vendor encoding"
+  },
+  {
+    "id": "unsupported-mechanics",
+    "query": "What spindle screw torque in Nm does MG07ACA14TA require?",
+    "top_k": 3,
+    "expected": [],
+    "evidence_needed": "No reviewed torque passage; no recommendation"
+  },
+  {
+    "id": "unsupported-weather",
+    "query": "Will it rain in Brussels tomorrow?",
+    "top_k": 3,
+    "expected": [],
+    "evidence_needed": "No relevant reviewed documentation evidence"
+  }
+]

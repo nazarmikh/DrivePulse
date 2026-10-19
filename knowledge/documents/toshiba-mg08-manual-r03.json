@@ -1,0 +1,44 @@
+[
+  {
+    "id": "model-table",
+    "section": "MODEL NUMBERS (p.3); capacity footnote [2] (p.2)",
+    "page": 3,
+    "text": "Model-number table, selected row:\nModel | Interface | Formatted capacity | Sector format\nMG08ACA16TA | SATA-3.3 | 16 TB | 4Kn\nCapacity uses decimal TB (10^12 bytes). This exact A-suffix model uses 4Kn; do not substitute the TE/512e variant.",
+    "topics": [
+      "capacity",
+      "sector_format"
+    ],
+    "identifiers": [
+      "TOSHIBA MG08ACA16TA",
+      "MG08ACA16TA",
+      "4Kn",
+      "SATA-3.3"
+    ]
+  },
+  {
+    "id": "ambient-temperature",
+    "section": "ENVIRONMENTAL LIMITS",
+    "page": 2,
+    "text": "TOSHIBA MG08ACA16TA: specified operating ambient temperature is 5 to 55 degrees Celsius, with no condensation. This is an ambient operating specification, not a decoding rule for SMART 194 raw temperature values.",
+    "topics": [
+      "temperature"
+    ],
+    "identifiers": [
+      "TOSHIBA MG08ACA16TA",
+      "SMART 194"
+    ]
+  },
+  {
+    "id": "workload",
+    "section": "RELIABILITY / workload table (p.3); workload footnote [5] (p.2)",
+    "page": 3,
+    "text": "TOSHIBA MG08ACA16TA: rated annual workload is 550 TB/year. The manual defines workload as data written, read or verified by host commands. This specification is not a guarantee of a particular drive lifespan.",
+    "topics": [
+      "workload"
+    ],
+    "identifiers": [
+      "TOSHIBA MG08ACA16TA",
+      "550 TB/year"
+    ]
+  }
+]

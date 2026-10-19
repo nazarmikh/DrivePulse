@@ -1,0 +1,34 @@
+[
+  {
+    "id": "raw-log-odds",
+    "section": "Interpretation and stored explanation contract",
+    "page": null,
+    "text": "Native LightGBM SHAP contributions and the fitted baseline are raw log-odds, not probability percentage points or SMART units. Baseline plus all 79 contributions reconstructs the raw model margin. Applying sigmoid gives the stored uncalibrated score; a returned top-N subset alone cannot reconstruct it. Attribution explains model output, not physical failure causes or maintenance actions.",
+    "topics": [
+      "shap_scale"
+    ],
+    "identifiers": [
+      "SHAP",
+      "raw_log_odds",
+      "baseline",
+      "sigmoid",
+      "79"
+    ]
+  },
+  {
+    "id": "exact-references",
+    "section": "Migration and persisted contract / MCP contract",
+    "page": null,
+    "text": "A stored explanation is tied to the exact prediction, feature snapshot checksum, model checksum and pipeline version. Missing matching explanations are explicitly unavailable. Reading a stored explanation does not calculate SHAP or trigger fresh inference.",
+    "topics": [
+      "shap_scale"
+    ],
+    "identifiers": [
+      "SHAP",
+      "prediction_id",
+      "snapshot_id",
+      "model_sha256",
+      "pipeline_version"
+    ]
+  }
+]

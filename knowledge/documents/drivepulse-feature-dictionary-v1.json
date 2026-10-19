@@ -1,0 +1,385 @@
+[
+  {
+    "id": "consecutive-history",
+    "section": "Ordered79 table: features 1-3 and 48-63",
+    "page": null,
+    "text": "history_days_available is min(consecutive calendar observations ending at prediction date t, 30); an absent date restarts the run. has_7d_history and has_30d_history are 1 iff that run has at least 7 or 30 observations, otherwise 0. Observation presence is distinct from a finite measurement: a row with a NULL value still counts as an observation. A full finite consecutive window is separately required for OLS slopes.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "history_days_available",
+      "has_7d_history",
+      "has_30d_history",
+      "NULL"
+    ]
+  },
+  {
+    "id": "delta-history",
+    "section": "Ordered79-feature dictionary / delta rows 19-21, 27-29, 35-37, 43-45, 63-78",
+    "page": null,
+    "text": "A delta_1d, delta_7d or delta_30d is x(t)-x(t-k), k=1,7,30. Both finite endpoints must belong to the same consecutive calendar run; a NULL endpoint or interior absent date makes the delta NULL even if the older endpoint exists. Delta30 needs t-30 through t (31 observation dates), whereas a 30-day aggregate uses t-29 through t. Negative deltas are retained, not interpreted as repairs.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "delta_7d",
+      "delta_30d",
+      "NULL",
+      "delta_1d__smart_5_reallocated_sectors_raw",
+      "delta_7d__smart_5_reallocated_sectors_raw",
+      "delta_30d__smart_5_reallocated_sectors_raw",
+      "delta_1d__smart_193_load_cycle_count_raw",
+      "delta_7d__smart_193_load_cycle_count_raw",
+      "delta_30d__smart_193_load_cycle_count_raw",
+      "delta_1d__smart_196_reallocation_event_count_raw",
+      "delta_7d__smart_196_reallocation_event_count_raw",
+      "delta_30d__smart_196_reallocation_event_count_raw",
+      "delta_1d__smart_197_pending_sectors_raw",
+      "delta_7d__smart_197_pending_sectors_raw",
+      "delta_30d__smart_197_pending_sectors_raw",
+      "delta_7d__smart_4_start_stop_count_raw",
+      "delta_30d__smart_4_start_stop_count_raw",
+      "delta_7d__smart_9_power_on_hours_raw",
+      "delta_30d__smart_9_power_on_hours_raw",
+      "delta_7d__smart_12_power_cycle_count_raw",
+      "delta_30d__smart_12_power_cycle_count_raw",
+      "delta_7d__smart_192_power_off_retract_count_raw",
+      "delta_30d__smart_192_power_off_retract_count_raw",
+      "delta_7d__smart_222_loaded_hours_raw",
+      "delta_30d__smart_222_loaded_hours_raw",
+      "delta_1d__smart_198_offline_uncorrectable_raw",
+      "delta_7d__smart_198_offline_uncorrectable_raw",
+      "delta_30d__smart_198_offline_uncorrectable_raw",
+      "delta_1d__smart_199_udma_crc_errors_raw",
+      "delta_7d__smart_199_udma_crc_errors_raw",
+      "delta_30d__smart_199_udma_crc_errors_raw",
+      "SMART 4",
+      "SMART 5",
+      "SMART 9",
+      "SMART 12",
+      "SMART 192",
+      "SMART 193",
+      "SMART 196",
+      "SMART 197",
+      "SMART 198",
+      "SMART 199",
+      "SMART 222"
+    ]
+  },
+  {
+    "id": "smart-3",
+    "section": "Ordered79 table: feature 4",
+    "page": null,
+    "text": "SMART 3 / smart_3_raw: smart_3_spin_up_time_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-specific raw time encoding; milliseconds NOT established. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 3",
+      "smart_3_spin_up_time_raw",
+      "smart_3_raw"
+    ]
+  },
+  {
+    "id": "smart-4",
+    "section": "Ordered79 table: feature 5",
+    "page": null,
+    "text": "SMART 4 / smart_4_raw: smart_4_start_stop_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: event count, approximate usage counter. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 4",
+      "smart_4_start_stop_count_raw",
+      "smart_4_raw"
+    ]
+  },
+  {
+    "id": "smart-5",
+    "section": "Ordered79 table: feature 6",
+    "page": null,
+    "text": "SMART 5 / smart_5_raw: smart_5_reallocated_sectors_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: sector-count-like; encoding/vendor dependence remains. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 5",
+      "smart_5_reallocated_sectors_raw",
+      "smart_5_raw"
+    ]
+  },
+  {
+    "id": "smart-9",
+    "section": "Ordered79 table: feature 7",
+    "page": null,
+    "text": "SMART 9 / smart_9_raw: smart_9_power_on_hours_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: nominal hours; vendor encoding not independently established. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 9",
+      "smart_9_power_on_hours_raw",
+      "smart_9_raw"
+    ]
+  },
+  {
+    "id": "smart-12",
+    "section": "Ordered79 table: feature 8",
+    "page": null,
+    "text": "SMART 12 / smart_12_raw: smart_12_power_cycle_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: event count. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 12",
+      "smart_12_power_cycle_count_raw",
+      "smart_12_raw"
+    ]
+  },
+  {
+    "id": "smart-192",
+    "section": "Ordered79 table: feature 9",
+    "page": null,
+    "text": "SMART 192 / smart_192_raw: smart_192_power_off_retract_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor event encoding; not evidence of repair. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 192",
+      "smart_192_power_off_retract_count_raw",
+      "smart_192_raw"
+    ]
+  },
+  {
+    "id": "smart-193",
+    "section": "Ordered79 table: feature 10",
+    "page": null,
+    "text": "SMART 193 / smart_193_raw: smart_193_load_cycle_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: cycle count; decreases may occur and are not cleaned. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 193",
+      "smart_193_load_cycle_count_raw",
+      "smart_193_raw"
+    ]
+  },
+  {
+    "id": "smart-194",
+    "section": "Ordered79 table: feature 11",
+    "page": null,
+    "text": "SMART 194 / smart_194_raw: smart_194_temperature_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: temperature-like raw value; commonly Celsius, firmware-specific packing not verified. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 194",
+      "smart_194_temperature_raw",
+      "smart_194_raw"
+    ]
+  },
+  {
+    "id": "smart-196",
+    "section": "Ordered79 table: feature 12",
+    "page": null,
+    "text": "SMART 196 / smart_196_raw: smart_196_reallocation_event_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: event count; vendor-specific details. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 196",
+      "smart_196_reallocation_event_count_raw",
+      "smart_196_raw"
+    ]
+  },
+  {
+    "id": "smart-197",
+    "section": "Ordered79 table: feature 13",
+    "page": null,
+    "text": "SMART 197 / smart_197_raw: smart_197_pending_sectors_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: sector-count-like state; not a guaranteed cumulative counter. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 197",
+      "smart_197_pending_sectors_raw",
+      "smart_197_raw"
+    ]
+  },
+  {
+    "id": "smart-198",
+    "section": "Ordered79 table: feature 14",
+    "page": null,
+    "text": "SMART 198 / smart_198_raw: smart_198_offline_uncorrectable_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-dependent error/sector-count-like state. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 198",
+      "smart_198_offline_uncorrectable_raw",
+      "smart_198_raw"
+    ]
+  },
+  {
+    "id": "smart-199",
+    "section": "Ordered79 table: feature 15",
+    "page": null,
+    "text": "SMART 199 / smart_199_raw: smart_199_udma_crc_errors_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: interface error-event count; not necessarily media degradation. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 199",
+      "smart_199_udma_crc_errors_raw",
+      "smart_199_raw"
+    ]
+  },
+  {
+    "id": "smart-220",
+    "section": "Ordered79 table: feature 16",
+    "page": null,
+    "text": "SMART 220 / smart_220_raw: smart_220_disk_shift_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-specific measurement, units unknown. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 220",
+      "smart_220_disk_shift_raw",
+      "smart_220_raw"
+    ]
+  },
+  {
+    "id": "smart-222",
+    "section": "Ordered79 table: feature 17",
+    "page": null,
+    "text": "SMART 222 / smart_222_raw: smart_222_loaded_hours_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: usage-like raw counter; vendor details uncertain. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 222",
+      "smart_222_loaded_hours_raw",
+      "smart_222_raw"
+    ]
+  },
+  {
+    "id": "smart-226",
+    "section": "Ordered79 table: feature 18",
+    "page": null,
+    "text": "SMART 226 / smart_226_raw: smart_226_load_in_time_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-specific raw time encoding, units unknown. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 226",
+      "smart_226_load_in_time_raw",
+      "smart_226_raw"
+    ]
+  },
+  {
+    "id": "ols-slopes",
+    "section": "Ordered79-feature dictionary / OLS slope rows 22-23, 30-31, 38-39, 46-47",
+    "page": null,
+    "text": "slope_7d uses t-6..t; slope_30d uses t-29..t. Ordinary least squares uses calendar date in days as x: sum((x-mean(x))*(y-mean(y)))/sum((x-mean(x))**2). Require the full 7 or 30 consecutive calendar observations AND 7 or 30 finite measurements; otherwise NULL. Units are the corresponding raw encoding per calendar day, not SHAP log-odds or verified physical units.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "slope_7d__smart_5_reallocated_sectors_raw",
+      "slope_30d__smart_5_reallocated_sectors_raw",
+      "slope_7d__smart_193_load_cycle_count_raw",
+      "slope_30d__smart_193_load_cycle_count_raw",
+      "slope_7d__smart_196_reallocation_event_count_raw",
+      "slope_30d__smart_196_reallocation_event_count_raw",
+      "slope_7d__smart_197_pending_sectors_raw",
+      "slope_30d__smart_197_pending_sectors_raw",
+      "SMART 193",
+      "SMART 196",
+      "SMART 197",
+      "SMART 5"
+    ]
+  },
+  {
+    "id": "rolling-aggregates",
+    "section": "Ordered79-feature dictionary / Aggregate rows 51-62",
+    "page": null,
+    "text": "mean_7d/max_7d/std_7d use t-6..t; 30d variants use t-29..t. Require 7 or 30 consecutive calendar observations. Historical Spark aggregates ignore NULL measurements: mean is the finite-value mean, max the finite maximum; all-NULL windows return NULL. std is sample standard deviation (ddof=1), NULL with fewer than two finite values. These SMART 3/194 features keep the original raw units; they are not physical-unit conversions. A NULL measurement differs from an absent observation date.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "mean_7d__smart_3_spin_up_time_raw",
+      "mean_30d__smart_3_spin_up_time_raw",
+      "max_7d__smart_3_spin_up_time_raw",
+      "max_30d__smart_3_spin_up_time_raw",
+      "std_7d__smart_3_spin_up_time_raw",
+      "std_30d__smart_3_spin_up_time_raw",
+      "mean_7d__smart_194_temperature_raw",
+      "mean_30d__smart_194_temperature_raw",
+      "max_7d__smart_194_temperature_raw",
+      "max_30d__smart_194_temperature_raw",
+      "std_7d__smart_194_temperature_raw",
+      "std_30d__smart_194_temperature_raw",
+      "SMART 194",
+      "SMART 3"
+    ]
+  },
+  {
+    "id": "positive-transitions",
+    "section": "Ordered79-feature dictionary / Positive-change rows 24-25, 32-33, 40-41, 48-49",
+    "page": null,
+    "text": "positive_changes_7d counts positive adjacent finite differences inside t-6..t (6 transitions); positive_changes_30d uses t-29..t (29 transitions). Require 7 or 30 consecutive observations respectively. A NULL adjacent difference counts as not positive, not as a measured zero change. Negative differences do not count positive and are not cleaned. This is a count of positive transitions, not a difference between endpoints or a physical failure count.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "positive_changes_7d__smart_5_reallocated_sectors_raw",
+      "positive_changes_30d__smart_5_reallocated_sectors_raw",
+      "positive_changes_7d__smart_193_load_cycle_count_raw",
+      "positive_changes_30d__smart_193_load_cycle_count_raw",
+      "positive_changes_7d__smart_196_reallocation_event_count_raw",
+      "positive_changes_30d__smart_196_reallocation_event_count_raw",
+      "positive_changes_7d__smart_197_pending_sectors_raw",
+      "positive_changes_30d__smart_197_pending_sectors_raw",
+      "SMART 193",
+      "SMART 196",
+      "SMART 197",
+      "SMART 5"
+    ]
+  },
+  {
+    "id": "increase-recency",
+    "section": "Ordered79-feature dictionary / Last-increase rows 26,34,42,50",
+    "page": null,
+    "text": "days_since_last_increase_30d is calendar days since the most recent positive adjacent change in the 29 transitions ending at t (increase dates t-28..t). Use the available consecutive history if shorter. Output is 0..28, or NULL when no positive finite adjacent change is available. An absent date restarts the consecutive run; NULL is not zero days and does not establish a repair or a healthy drive.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "days_since_last_increase_30d__smart_5_reallocated_sectors_raw",
+      "days_since_last_increase_30d__smart_193_load_cycle_count_raw",
+      "days_since_last_increase_30d__smart_196_reallocation_event_count_raw",
+      "days_since_last_increase_30d__smart_197_pending_sectors_raw",
+      "SMART 193",
+      "SMART 196",
+      "SMART 197",
+      "SMART 5"
+    ]
+  },
+  {
+    "id": "model-input",
+    "section": "Ordered79-feature dictionary / rows 0-18",
+    "page": null,
+    "text": "The saved input has 79 ordered features. model is the native unordered categorical input with a saved two-model category order; history indicators and current raw SMART values are separate fields. Capacity and telemetry SMART 191 are not model inputs. A current raw feature is cast to DOUBLE without normalization; the feature snapshot and its pipeline version define the input. Exported-snapshot verification is not a production raw-to-feature generator.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "model",
+      "history_days_available",
+      "has_7d_history",
+      "has_30d_history"
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "saved-status",
+    "section": "Saved operational statuses",
+    "page": null,
+    "text": "A model threshold crossing and a saved emitted research alert are separate records. Crossing uses the saved family threshold; emission is the recorded operational status from the original stream. A non-emission does not establish cooldown suppression: suppressed_by_cooldown is NULL because it was not exported. The stream is saved_operational_status_only with NULL resumable cooldown state. Do not replay this single day or infer missing state. Scores remain separate from policy decisions.",
+    "topics": [
+      "demo_context",
+      "model_limits"
+    ],
+    "identifiers": [
+      "threshold_crossing",
+      "emitted_research_alert",
+      "suppressed_by_cooldown",
+      "saved_operational_status_only"
+    ]
+  },
+  {
+    "id": "exploration-window",
+    "section": "Types, windows and references",
+    "page": null,
+    "text": "Historical today is 15 May 2026. Visible telemetry exploration is 16 April through 15 May inclusive. Separate 15 April warm-up supports a delta30 endpoint where available; standard MCP history excludes warm-up even for a longer requested window. Earlier saved predictions and daily replay are not supplied by the fixed-date dataset. Historical changes of observed raw measurements require the stored telemetry tool; comparisons of drives require separate bounded calls with exact drive/date/snapshot context.",
+    "topics": [
+      "demo_context",
+      "feature_history"
+    ],
+    "identifiers": [
+      "2026-05-15",
+      "2026-04-16",
+      "2026-04-15",
+      "warmup",
+      "visible"
+    ]
+  },
+  {
+    "id": "missing-data",
+    "section": "Types, windows and references / missing observations",
+    "page": null,
+    "text": "Absent observation dates remain absent: no interpolation or placeholder row is supplied. A present observation can have a NULL measurement. A real measured zero is retained as zero, not substituted for either kind of missing evidence. Missing history is not evidence of health or a physical failure. Row presence and finite values have different derived-feature requirements; consult the feature dictionary and exact stored snapshot.",
+    "topics": [
+      "demo_context",
+      "feature_history"
+    ],
+    "identifiers": [
+      "NULL",
+      "zero",
+      "observation_scope"
+    ]
+  },
+  {
+    "id": "telemetry-features",
+    "section": "Types, windows and references / model versus telemetry",
+    "page": null,
+    "text": "Stored telemetry includes 16 raw SMART measurements, including SMART 191 for investigation. The model has its exact 79-feature snapshot; SMART 191 and capacity are not model inputs and have no model-feature SHAP contribution. Observed raw telemetry, calculated features and model attributions are distinct evidence. Physical units and vendor raw packing remain unverified where the handoff supplies no encoding. A telemetry field name does not establish a physical diagnosis.",
+    "topics": [
+      "demo_context",
+      "smart_units",
+      "feature_history"
+    ],
+    "identifiers": [
+      "SMART 191",
+      "smart_191_raw",
+      "snapshot_id",
+      "prediction_id"
+    ]
+  },
+  {
+    "id": "demo-limits",
+    "section": "Fixed-date dataset integration; Evidence access and MCP",
+    "page": null,
+    "text": "This is a fixed-date investigation sample, not a representative fleet or a daily monitoring pipeline. All flagged means all saved flags in the eligible scoring population, not all drives in the raw fleet. Historical today is 15 May 2026; future outcomes are not application evidence. Reads require the correct source, drive, prediction date and optional exact snapshot; a mismatched context returns missing evidence rather than another record. Research flags do not establish maintenance actions or recorded failures.",
+    "topics": [
+      "demo_context",
+      "model_limits"
+    ],
+    "identifiers": [
+      "source_id",
+      "snapshot_id",
+      "prediction_id",
+      "2026-05-15"
+    ]
+  }
+]

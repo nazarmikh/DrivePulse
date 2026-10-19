@@ -191,3 +191,21 @@ async def test_tool_limit_final_answer_and_accounting(monkeypatch, continues_too
     assert len(fake.requests) == 3  # No extra model request for the fallback.
     refused = fake.requests[2]["messages"][-1]["content"]
     assert refused == [{"type": "tool_result", "tool_use_id": "t2", "content": LIMIT_MESSAGE, "is_error": True}]
+
+
+async def test_optional_output_budget_counts_reported_usage_across_tool_rounds():
+    fake = FakeClient(reply(tool_use('a','get_model_performance'),tokens=(10,7)),
+                      reply(tool_use('b','get_model_performance'),tokens=(10,8)),
+                      reply(text('done'),tokens=(10,5)))
+    result = await ask(fake, max_tokens=20, output_budget=20)
+    assert [r['max_tokens'] for r in fake.requests] == [20,13,5]
+    assert result.output_tokens==20 and result.model_calls==3
+    assert result.stop_reason=='end_turn' and not result.limit_reached
+
+
+async def test_agent_without_cumulative_budget_retains_existing_per_call_allowance():
+    fake = FakeClient(reply(tool_use('a','get_model_performance'),tokens=(10,7)),
+                      reply(text('done'),tokens=(10,8)))
+    result = await ask(fake, max_tokens=10)
+    assert [r['max_tokens'] for r in fake.requests] == [10,10]
+    assert result.output_tokens==15 and result.answer=='done'

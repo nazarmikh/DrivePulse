@@ -37,7 +37,8 @@ def build_server(backend: ToolBackend) -> MCPServer:
     def search_knowledge(query: str, top_k: int = 5, drive_model: str | None = None) -> KnowledgeSearchResult:
         """Retrieve bounded reviewed documentation passages, not structured drive data.
         Optional drive_model pins exact hardware applicability (TOSHIBA MG07ACA14TA
-        or TOSHIBA MG08ACA16TA). Use separate calls per selected model when comparing.
+        or TOSHIBA MG08ACA16TA). Normally request top_k=3; use separate calls
+        per distinct selected model when comparing.
         Return source/chunk IDs, URL or local reference, page/section and applicability.
         Scores rank retrieval; they are not factual confidence. no_relevant_results
         indicates this configured corpus/search did not support the query, not proof
@@ -80,7 +81,15 @@ def build_server(backend: ToolBackend) -> MCPServer:
         SMART attribute IDs (for example 5, 191, 197); at most 10. Max days is 90,
         limited to the dataset's advertised visible window. Feature warm-up rows are
         excluded. NULL means missing measurement; absent dates stay absent; zero is
-        a real observation. Pin date/snapshot_id to the selected historical context."""
+        a real observation. Pin date/snapshot_id to the selected historical context.
+        The fixed May-15 demo exports exactly these 16 raw SMART IDs:
+        3, 4, 5, 9, 12, 192, 193, 194, 196, 197, 198, 199, 220, 222, 226, 191.
+        For ALL measurements over its visible 30 days, request two batches PER drive:
+        [3,4,5,9,12,192,193,194,196,197] then [198,199,220,222,226,191], days=30.
+        Both batches are needed for completeness; report any rejected/missing evidence.
+        For focused prediction explanations, request only relevant SHAP-directed IDs;
+        do not fetch everything for every question or upon selection. Other datasets
+        may expose different attributes; do not infer unavailable IDs or units."""
         return _reported(tools.get_smart_history, backend, drive_id, attributes, days, date, snapshot_id)
 
     @server.tool()

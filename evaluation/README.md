@@ -6,7 +6,18 @@
 - `results/`: generated evaluation outputs, ignored except for `.gitkeep`.
 
 The evaluation measures how the assistant uses its tools, not the accuracy of the
-prediction model. The evaluation runner is not implemented yet.
+prediction model. Run it from the repository root with the backend virtual environment:
+
+```bash
+backend/.venv/Scripts/python -m drivepulse.evaluation --dry-run                     # sample backend
+backend/.venv/Scripts/python -m drivepulse.evaluation --backend postgres --dry-run  # real demo data
+```
+
+`--backend postgres` reads the stored evidence the same way the MCP server does, from
+`DRIVEPULSE_DATABASE_URL`, `DRIVEPULSE_SOURCE_ID`, `DRIVEPULSE_DEMO_DATE` and
+`DRIVEPULSE_ALERT_STREAM_ID`. Set `DRIVEPULSE_KNOWLEDGE_INDEX` (and optionally
+`DRIVEPULSE_EMBEDDING_DIR`) to attach the reviewed document index; citations are scored only
+when it is attached. Without `--ids`, a run uses the questions written for the chosen backend.
 
 ## Question record
 
@@ -14,6 +25,7 @@ prediction model. The evaluation runner is not implemented yet.
 | --- | --- |
 | `id` | Stable identifier, unique across the file |
 | `category` | `single_tool`, `multi_tool`, `no_tool`, `abstention` or `grounding` |
+| `backend` | `sample` (default) or `postgres`: which backend the question was written for. Postgres questions use real drive IDs from the 15 May 2026 demo dataset |
 | `prompt` | The user message |
 | `expected_tools` | Tools that must be called |
 | `allowed_extra_tools` | Optional. Extra tools that are acceptable and not counted against the answer |
@@ -21,11 +33,13 @@ prediction model. The evaluation runner is not implemented yet.
 | `min_calls` | Optional. Minimum number of calls to a tool, for example one per drive |
 | `must_abstain` | Optional. The correct answer states that evidence is missing or the request is out of scope |
 | `expected_behavior` | Checks on the final answer, each judged pass or fail |
-| `expected_sources` | Source IDs that should be cited. `null` until reference sources have stable IDs |
-| `citation_status` | `pending_sources` when citations cannot be scored yet |
+| `expected_sources` | Reviewed source IDs the answer should cite, for example `toshiba-mg07-manual-r02`. `null` when no citation is expected or sources are not yet assigned |
+| `citation_status` | `pending_sources` when sources are not yet assigned, or `scored_when_retrieval_enabled` when `expected_sources` apply only if the document index is attached |
 
-Drive IDs in this sample set (`SAMPLE-HEALTHY-1`, `SAMPLE-FAILING-1`) refer to the sample
-backend. They need replacing with real drive IDs when the stored demo data is used.
+Drive IDs in `sample` questions (`SAMPLE-HEALTHY-1`, `SAMPLE-FAILING-1`) refer to the sample
+backend. `postgres` questions use the stored asset IDs of demo drives: threshold crossed with
+and without an emitted alert, just below the threshold, and a low score, on both hardware
+models.
 
 ## Scoring
 
@@ -40,8 +54,10 @@ Each question is scored on up to four dimensions:
    estimates, observed telemetry and retrieved documents distinct, makes no claim the tool
    results do not support, and gives no maintenance recommendation. Judged by a reviewer
    or an LLM judge that is not the model under test.
-4. **Citation** (only when `expected_sources` is set): pass when the answer cites the
-   expected sources and every cited passage was actually retrieved.
+4. **Citation** (automatic, only when the document index is attached): pass when the answer
+   mentions every `expected_sources` ID and every reviewed source ID it mentions was actually
+   returned by a `search_knowledge` call in the same run. This checks that sources named in the
+   answer were retrieved; whether a passage supports the claim is still a manual check.
 
 A question passes overall when every applicable dimension passes. Report the scores per
 dimension and per category, not only the total.

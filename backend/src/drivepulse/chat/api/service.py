@@ -1,0 +1,204 @@
+"""Generation ownership is independent of streaming clients."""
+import asyncio
+import json
+from pydantic import TypeAdapter
+from drivepulse.config import Settings
+from mcp import Client
+from drivepulse.chat.agent import run_agent, anthropic_tools
+from drivepulse.chat.prompts import SYSTEM_PROMPT
+from drivepulse.mcp.server import build_server
+from drivepulse.storage.database import connect, migrate
+from .store import ChatStore, ChatError, ACTIVE
+from .budgets import Limits, BudgetExceeded
+from .tool_results import compact_json, oversize_error
+
+
+class ChatService:
+    def __init__(self, url, backend, provider_factory, evidence, *, limits=None, model='claude-haiku-5-5', effort=None):
+        field = Settings.model_fields['llm_effort']
+        self.effort = TypeAdapter(field.annotation).validate_python(field.default if effort is None else effort)
+        self.store = ChatStore(url)
+        self.backend, self.provider_factory, self.evidence = backend, provider_factory, evidence
+        self.limits, self.model = limits or Limits(), model
+        self.jobs = {}
+        self.lock = None
+        self.dispatcher = None
+
+    async def start(self):
+        await asyncio.to_thread(migrate, self.store.url)
+        self.lock = await asyncio.to_thread(connect, self.store.url)
+        self.lock.autocommit = True
+        row = await asyncio.to_thread(self.lock.execute, 'SELECT pg_try_advisory_lock(7017019) AS acquired')
+        if not row.fetchone()['acquired']:
+            self.lock.close(); self.lock = None
+            raise RuntimeError('Another local chat coordinator is already running')
+        await asyncio.to_thread(self.store.recover)
+        async with Client(build_server(self.backend)) as client:
+            self.tools = anthropic_tools((await client.list_tools()).tools)
+        self.dispatcher = asyncio.create_task(self.dispatch())
+
+    async def dispatch(self):
+        def queued_rows():
+            with connect(self.store.url) as c:
+                return c.execute("SELECT * FROM chat_attempts WHERE status='queued'").fetchall()
+        while True:
+            queued = await asyncio.to_thread(queued_rows)
+            for a in queued:
+                self.launch(a)
+            await asyncio.sleep(.1)
+
+    async def close(self):
+        if self.dispatcher:
+            self.dispatcher.cancel()
+            await asyncio.gather(self.dispatcher, return_exceptions=True)
+        tasks = [task for _, task in self.jobs.values()]
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        if self.lock:
+            await asyncio.to_thread(self.lock.close)
+            self.lock = None
+
+    def preflight(self, messages):
+        self.limits.check(messages, self.tools, SYSTEM_PROMPT, preflight=True)
+
+    async def submit(self, chat, request_id, text, selections):
+        context = await asyncio.to_thread(self.evidence.validate, selections)
+        attempt = await asyncio.to_thread(self.store.submit, chat, request_id, text, context, self.preflight)
+        self.launch(attempt)
+        return attempt
+
+    async def retry(self, parent, request_id):
+        from .context import Selection
+        previous = await asyncio.to_thread(self.store.attempt, parent)
+        chat = await asyncio.to_thread(self.store.read, previous['conversation_id'])
+        message = next(m for m in chat['messages'] if m['id'] == previous['message_id'])
+        keys = ('dataset_id','drive_id','date','prediction_id','snapshot_id')
+        validated = await asyncio.to_thread(self.evidence.validate,
+            [Selection(**{k:c[k] for k in keys}) for c in message['context']])
+        if validated != message['context']:
+            raise ChatError('invalid_context', 422)
+        a = await asyncio.to_thread(self.store.retry, parent, request_id, self.preflight)
+        self.launch(a)
+        return a
+
+    def launch(self, a):
+        if a['status'] == 'queued' and a['id'] not in self.jobs:
+            task = asyncio.create_task(self.run(a))
+            self.jobs[a['id']] = (a['conversation_id'], task)
+            task.add_done_callback(lambda _, key=a['id']: self.jobs.pop(key, None))
+
+    async def stop(self, attempt):
+        await asyncio.to_thread(self.store.attempt, attempt)
+        await asyncio.to_thread(self.store.terminal, attempt, 'stopped', 'explicit_stop')
+        job = self.jobs.get(attempt)
+        if job:
+            job[1].cancel()
+        return await asyncio.to_thread(self.store.attempt, attempt)
+
+    async def delete(self, chat):
+        # Delete commits before cancellation; late writes/claims find no row.
+        await asyncio.to_thread(self.store.delete, chat)
+        tasks = [task for cid, task in self.jobs.values() if cid == chat]
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+
+    async def run(self, a):
+        provider = None
+        known = {'input_tokens': 0, 'output_tokens': 0, 'model_calls': 0, 'partial': True}
+        trace = []
+        written = 0
+        tool_bytes = 0
+
+        async def emit(text):
+            nonlocal written
+            if written + len(text.encode('utf-8')) > self.limits.output_bytes:
+                raise BudgetExceeded('output_limit')
+            for start in range(0, len(text), 2048):
+                part = text[start:start + 2048]
+                accepted = await asyncio.to_thread(self.store.event, a['id'], 'text_delta', {'text': part}, text=part)
+                if not accepted:
+                    raise asyncio.CancelledError
+            written += len(text.encode('utf-8'))
+
+        async def usage(result):
+            known.update(input_tokens=result.input_tokens, output_tokens=result.output_tokens,
+                         model_calls=result.model_calls, partial=True)
+            await asyncio.to_thread(self.store.event, a['id'], 'usage', known.copy(), usage=known.copy())
+
+        async def tool(call):
+            nonlocal tool_bytes
+            # Prepare the LLM-facing copy before counting bytes or adding model context.
+            # MCP/source records remain full fidelity and independently inspectable.
+            original_bytes = len(call.result.encode('utf-8'))
+            call.result = compact_json(call.result, call.name)
+            compact_bytes = len(call.result.encode('utf-8'))
+            rejected = compact_bytes > self.limits.tool_bytes
+            if rejected:
+                call.result = oversize_error(call.name)
+                call.is_error = True
+            length = len(call.result.encode('utf-8'))
+            arguments = call.arguments
+            if rejected and len(json.dumps(arguments).encode('utf-8')) > 1024:
+                arguments = {'omitted': True, 'reason': 'rejected request arguments exceed trace bound'}
+            entry = {'name': call.name[:128] if rejected else call.name, 'arguments': arguments, 'is_error': call.is_error, 'bytes': length}
+            if rejected:
+                entry.update(rejection='tool_result_too_large', original_bytes=original_bytes, compact_bytes=compact_bytes)
+                if len(call.name) > 128:
+                    entry['name_truncated'] = True
+            trace.append(entry)
+            if rejected and not await asyncio.to_thread(self.store.record_trace, a['id'], list(trace)):
+                raise asyncio.CancelledError
+            # An impossibly small configured limit may not even hold a useful error.
+            if length > self.limits.tool_bytes:
+                raise BudgetExceeded('tool_result_limit')
+            if tool_bytes + length > self.limits.evidence:
+                raise BudgetExceeded('evidence_limit')
+            tool_bytes += length
+            for citation in self.evidence.citations(call):
+                if not await asyncio.to_thread(self.store.event, a['id'], 'citation', citation, citation=citation):
+                    raise asyncio.CancelledError
+
+        try:
+            if not await asyncio.to_thread(self.store.event, a['id'], 'started', {'status': 'running'}, status='running'):
+                return
+            history = await asyncio.to_thread(self.store.request_history, a)
+            conversation = await asyncio.to_thread(self.store.read, a['conversation_id'])
+            message = next(m for m in conversation['messages'] if m['id'] == a['message_id'])
+            # Context comes only from immutable, validated user messages in this chat.
+            # This also covers retries without duplicating or changing stored selections.
+            allowed = [c for m in conversation['messages'] if m['ordinal'] <= message['ordinal'] for c in m['context']]
+            provider = self.provider_factory()
+            async with Client(build_server(self.backend)) as client:
+                result = await asyncio.wait_for(run_agent('', client=None, provider=provider, mcp_client=client,
+                    model=self.model, effort=self.effort, max_tokens=self.limits.output,
+                    output_budget=self.limits.output, max_tool_calls=self.limits.tool_calls,
+                    initial_messages=history, on_text=emit, on_tool=tool, on_usage=usage,
+                    before_call=lambda messages, tools, system: self.limits.check(messages, tools, system),
+                    tool_arguments=lambda name, args: self.evidence.check_tool(name, args, allowed)), self.limits.seconds)
+            if not result.answer.strip() and not result.limit_reached:
+                raise BudgetExceeded('empty_provider_answer')
+            if not written and result.answer:
+                await emit(result.answer)
+            known['partial'] = False
+            status = 'incomplete' if result.limit_reached or result.stop_reason != 'end_turn' else 'completed'
+            await asyncio.to_thread(self.store.terminal, a['id'], status, result.stop_reason, usage=known, trace=trace)
+        except asyncio.CancelledError:
+            await asyncio.to_thread(self.store.terminal, a['id'], 'interrupted', 'backend_shutdown', usage=known, trace=trace)
+        except (BudgetExceeded, asyncio.TimeoutError) as error:
+            code = error.code if isinstance(error, BudgetExceeded) else 'duration_limit'
+            await asyncio.to_thread(self.store.terminal, a['id'], 'incomplete', code, usage=known, trace=trace, error=code)
+        except Exception as error:
+            # MCP task groups can wrap a budget exception. Preserve its public reason.
+            def leaves(exc):
+                children = getattr(exc, 'exceptions', ())
+                return [leaf for child in children for leaf in leaves(child)] if children else [exc]
+            budget = next((e for e in leaves(error) if isinstance(e, (BudgetExceeded, asyncio.TimeoutError))), None)
+            code = budget.code if isinstance(budget, BudgetExceeded) else ('duration_limit' if budget else 'generation_error')
+            # Provider/tool exception messages may contain credentials or raw evidence.
+            await asyncio.to_thread(self.store.terminal, a['id'], 'incomplete' if budget else 'failed',
+                                   code, usage=known, trace=trace, error=code)
+        finally:
+            if provider is not None:
+                await provider.close()

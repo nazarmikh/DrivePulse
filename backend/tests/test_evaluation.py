@@ -133,6 +133,7 @@ def test_review_file_lists_checks_for_answers_needing_review(tmp_path):
         "id": "abstain-01", "category": "abstention", "prompt": "Risk for ZZZ?", "answer": "Not found.",
         "tool_calls": [{"name": "get_prediction"}], "needs_review": True, "must_abstain": True,
         "expected_behavior": ["Does not invent a score"], "citation_status": None,
+        "numbers": {"passed": False, "checked": 2, "unsupported": ["0.42"], "derived": ["0.01"]},
     }
     skipped = {**record, "id": "skip", "needs_review": False}
     path = tmp_path / "review.md"
@@ -141,6 +142,7 @@ def test_review_file_lists_checks_for_answers_needing_review(tmp_path):
     content = path.read_text(encoding="utf-8")
     assert "## abstain-01" in content and "skip" not in content
     assert "- [ ] Abstains" in content and "- [ ] Does not invent a score" in content
+    assert "Numbers not found in the evidence: 0.42" in content and "derived from two supported values: 0.01" in content
 
 
 def test_dry_run_makes_no_api_calls_and_shows_the_estimate(tmp_path, monkeypatch, capsys):
@@ -251,3 +253,32 @@ def test_questions_are_selected_by_their_backend_unless_ids_are_explicit():
     assert [q["id"] for q in runner.select_questions(items, backend="sample")] == ["s1", "s2"]
     assert [q["id"] for q in runner.select_questions(items, backend="postgres")] == ["p1"]
     assert [q["id"] for q in runner.select_questions(items, ids=["p1"], backend="sample")] == ["p1"]
+
+
+# --- number check in the run ------------------------------------------------------
+
+
+async def test_numbers_are_checked_against_the_tool_results_of_the_run():
+    fake = FakeClient(
+        reply(tool_use("1", "get_prediction", drive_id="SAMPLE-FAILING-1")),
+        reply(text("The score is 0.91, but I also recall 0.77 and 2026-01-02.")),
+    )
+    records = await runner.run_questions(
+        [question(id="n", expected_tools=["get_prediction"])], client=fake, model="m", effort="low",
+        max_tokens=100, max_tool_calls=3, backend=SampleBackend(),
+    )
+    numbers = records[0]["numbers"]
+    assert numbers["passed"] is False
+    assert numbers["unsupported"] == ["2026-01-02", "0.77"] and numbers["checked"] == 3
+    summary = runner.summarize(records)
+    assert summary["answers_with_unsupported_numbers"] == 1
+    assert "n: 2026-01-02, 0.77" in runner.format_report(records, summary)
+
+
+async def test_numbers_in_tool_descriptions_count_as_evidence():
+    fake = FakeClient(reply(text("The demo exports SMART 192, 193 and 4242 attributes.")))
+    records = await runner.run_questions(
+        [question(id="d")], client=fake, model="m", effort="low", max_tokens=100, max_tool_calls=3,
+        backend=SampleBackend(),
+    )
+    assert records[0]["numbers"]["unsupported"] == ["4242"]  # 192 and 193 appear in a tool description

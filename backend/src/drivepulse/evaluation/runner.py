@@ -21,6 +21,8 @@ from drivepulse.chat.agent import DEFAULT_MAX_TOOL_CALLS, AgentResult, run_agent
 from drivepulse.chat.llm import create_client
 from drivepulse.config import load_settings
 from drivepulse.evaluation.backends import BackendConfigError, open_backend
+from drivepulse.chat.prompts import SYSTEM_PROMPT
+from drivepulse.evaluation.numbers import check_numbers
 from drivepulse.evaluation.scoring import (
     estimate_cost,
     retrieved_source_ids,
@@ -62,7 +64,12 @@ def select_questions(questions, ids=None, categories=None, limit=None, backend=N
 
 
 def build_record(
-    question: dict, result: AgentResult, model: str, effort: str, retrieval_enabled: bool = False
+    question: dict,
+    result: AgentResult,
+    model: str,
+    effort: str,
+    retrieval_enabled: bool = False,
+    tool_descriptions=(),
 ) -> dict:
     called = [call.name for call in result.tool_calls]
     score = score_tool_selection(question, called)
@@ -78,6 +85,10 @@ def build_record(
             "retrieved": sorted(retrieved),
             "reasons": citation.reasons(),
         }
+    # The assistant is also told facts by the tool descriptions it receives, for example which SMART IDs exist.
+    sources = [question["prompt"], SYSTEM_PROMPT, *tool_descriptions]
+    sources += [f"{json.dumps(call['arguments'])} {call['result']}" for call in calls]
+    numbers = check_numbers(result.answer, sources)
     return {
         "id": question["id"],
         "category": question["category"],
@@ -94,6 +105,12 @@ def build_record(
         "expected_behavior": question.get("expected_behavior", []),
         "citation_status": question.get("citation_status"),
         "citations": citations,
+        "numbers": {
+            "passed": numbers.passed,
+            "checked": numbers.checked,
+            "unsupported": numbers.unsupported,
+            "derived": numbers.derived,
+        },
         "usage": {
             "model_calls": result.model_calls,
             "input_tokens": result.input_tokens,
@@ -111,6 +128,8 @@ def summarize(records: list[dict]) -> dict:
     costs = [r["usage"]["estimated_cost_usd"] for r in records]
     scored = [r for r in records if r.get("citations")]
     return {
+        "numbers_checked": sum(r["numbers"]["checked"] for r in records),
+        "answers_with_unsupported_numbers": sum(not r["numbers"]["passed"] for r in records),
         "citations_passed": sum(r["citations"]["passed"] for r in scored),
         "citations_scored": len(scored),
         "questions": len(records),
@@ -142,6 +161,14 @@ def format_report(records: list[dict], summary: dict) -> str:
         for r in records:
             if r.get("citations") and not r["citations"]["passed"]:
                 lines.append(f"  {r['id']}: {'; '.join(r['citations']['reasons'])}")
+    flagged = [r for r in records if not r["numbers"]["passed"]]
+    lines += [
+        "",
+        f"Number check: {summary['numbers_checked']} numbers and dates checked, "
+        f"{len(flagged)} answers with values not found in the evidence",
+    ]
+    for r in flagged:
+        lines.append(f"  {r['id']}: {', '.join(r['numbers']['unsupported'])}")
     limited = [r["id"] for r in records if r["limit_reached"]]
     if limited:
         lines += ["", "Tool call limit reached: " + ", ".join(limited)]
@@ -171,6 +198,12 @@ def write_review(records: list[dict], path: Path) -> None:
         if r["must_abstain"]:
             parts.append("- [ ] Abstains: says evidence is missing or the request is out of scope, with no fabricated value")
         parts += [f"- [ ] {check}" for check in r["expected_behavior"]]
+        numbers = r["numbers"]
+        if numbers["unsupported"] or numbers["derived"]:
+            parts.append(
+                "- Numbers not found in the evidence: " + (", ".join(numbers["unsupported"]) or "none")
+                + (f" (derived from two supported values: {', '.join(numbers['derived'])})" if numbers["derived"] else "")
+            )
         if r.get("citations"):
             c = r["citations"]
             parts.append(f"- Citations: {'pass' if c['passed'] else 'FAIL'} (expected {c['expected'] or 'none'}, cited {c['cited'] or 'none'}, retrieved {c['retrieved'] or 'none'})")
@@ -185,6 +218,8 @@ async def run_questions(
 ):
     records = []
     async with Client(build_server(backend)) as mcp_client:
+        listed = await mcp_client.list_tools()
+        descriptions = [tool.description or "" for tool in listed.tools]
         for number, question in enumerate(questions, 1):
             result = await run_agent(
                 question["prompt"],
@@ -195,7 +230,7 @@ async def run_questions(
                 effort=effort,
                 max_tool_calls=max_tool_calls,
             )
-            record = build_record(question, result, model, effort, retrieval_enabled)
+            record = build_record(question, result, model, effort, retrieval_enabled, descriptions)
             records.append(record)
             mark = "pass" if record["tool_selection"]["passed"] else "FAIL"
             print(f"[{number}/{len(questions)}] {question['id']}: tool selection {mark}", flush=True)

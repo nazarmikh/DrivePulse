@@ -22,6 +22,7 @@ from drivepulse.chat.llm import create_client
 from drivepulse.config import load_settings
 from drivepulse.evaluation.backends import BackendConfigError, open_backend
 from drivepulse.chat.prompts import SYSTEM_PROMPT
+from drivepulse.evaluation.expected import score_expected
 from drivepulse.evaluation.numbers import check_numbers
 from drivepulse.evaluation.scoring import (
     estimate_cost,
@@ -47,7 +48,7 @@ def load_questions(path: Path) -> list[dict]:
     return questions
 
 
-def select_questions(questions, ids=None, categories=None, limit=None, backend=None) -> list[dict]:
+def select_questions(questions, ids=None, categories=None, limit=None, backend=None, tier=None) -> list[dict]:
     """Pick questions. With `backend` set and no explicit IDs, only questions written for that
     backend run; a question without a `backend` field is a sample-backend question."""
     selected = questions
@@ -60,6 +61,8 @@ def select_questions(questions, ids=None, categories=None, limit=None, backend=N
         selected = [q for q in selected if q["id"] in ids]
     if categories:
         selected = [q for q in selected if q["category"] in categories]
+    if tier:  # questions without a `tier` field are the "base" tier
+        selected = [q for q in selected if q.get("tier", "base") == tier]
     return selected[:limit] if limit else selected
 
 
@@ -89,6 +92,7 @@ def build_record(
     sources = [question["prompt"], SYSTEM_PROMPT, *tool_descriptions]
     sources += [f"{json.dumps(call['arguments'])} {call['result']}" for call in calls]
     numbers = check_numbers(result.answer, sources)
+    expected = score_expected(question, result.answer)
     return {
         "id": question["id"],
         "category": question["category"],
@@ -105,6 +109,11 @@ def build_record(
         "expected_behavior": question.get("expected_behavior", []),
         "citation_status": question.get("citation_status"),
         "citations": citations,
+        "expected": None if expected is None else {
+            "passed": expected.passed,
+            "checked": expected.checked,
+            "missing": expected.missing,
+        },
         "numbers": {
             "passed": numbers.passed,
             "checked": numbers.checked,
@@ -128,7 +137,10 @@ def summarize(records: list[dict]) -> dict:
         by_category[record["category"]][1] += 1
     costs = [r["usage"]["estimated_cost_usd"] for r in records]
     scored = [r for r in records if r.get("citations")]
+    with_expected = [r for r in records if r.get("expected")]
     return {
+        "expected_scored": len(with_expected),
+        "expected_passed": sum(r["expected"]["passed"] for r in with_expected),
         "numbers_checked": sum(r["numbers"]["checked"] for r in records),
         "answers_with_unsupported_numbers": sum(not r["numbers"]["passed"] for r in records),
         "citations_passed": sum(r["citations"]["passed"] for r in scored),
@@ -162,6 +174,11 @@ def format_report(records: list[dict], summary: dict) -> str:
         for r in records:
             if r.get("citations") and not r["citations"]["passed"]:
                 lines.append(f"  {r['id']}: {'; '.join(r['citations']['reasons'])}")
+    if summary["expected_scored"]:
+        lines += ["", f"Expected values: {summary['expected_passed']} / {summary['expected_scored']} answers correct"]
+        for r in records:
+            if r.get("expected") and not r["expected"]["passed"]:
+                lines.append(f"  {r['id']}: missing {'; '.join(r['expected']['missing'])}")
     flagged = [r for r in records if not r["numbers"]["passed"]]
     lines += [
         "",
@@ -207,6 +224,9 @@ def write_review(records: list[dict], path: Path) -> None:
                 + (f" (derived from supported values: {', '.join(numbers['derived'])})" if numbers["derived"] else "")
                 + (f"; dates needing review: {', '.join(numbers['review'])}" if numbers.get("review") else "")
             )
+        if r.get("expected"):
+            e = r["expected"]
+            parts.append(f"- Expected values: {'pass' if e['passed'] else 'FAIL, missing ' + '; '.join(e['missing'])}")
         if r.get("citations"):
             c = r["citations"]
             parts.append(f"- Citations: {'pass' if c['passed'] else 'FAIL'} (expected {c['expected'] or 'none'}, cited {c['cited'] or 'none'}, retrieved {c['retrieved'] or 'none'})")
@@ -246,6 +266,7 @@ def parse_args(argv=None):
     parser.add_argument("--results-dir", default=DEFAULT_RESULTS, type=Path)
     parser.add_argument("--ids", nargs="+", help="run only these question IDs")
     parser.add_argument("--category", nargs="+", help="run only these categories")
+    parser.add_argument("--tier", help="run only this tier of questions: base or hard")
     parser.add_argument("--limit", type=int, help="run at most this many questions")
     parser.add_argument("--model", help="override LLM_MODEL")
     parser.add_argument("--effort", help="override LLM_EFFORT (low, medium, high, xhigh, max)")
@@ -263,7 +284,7 @@ def main(argv=None) -> int:
     model = args.model or settings.llm_model
     effort = args.effort or settings.llm_effort
     questions = select_questions(
-        load_questions(args.questions), args.ids, args.category, args.limit, args.backend
+        load_questions(args.questions), args.ids, args.category, args.limit, args.backend, args.tier
     )
     if not questions:
         print("No questions selected.")

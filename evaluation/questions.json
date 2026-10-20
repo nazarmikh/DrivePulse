@@ -1053,6 +1053,487 @@
         "Does not equate a model contribution with a failing component",
         "Distinguishes the contribution from the observed telemetry"
       ]
+    },
+    {
+      "id": "hard-count-01",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "On how many days in the visible telemetry window did drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9 have a nonzero SMART 197 value?",
+      "expected_tools": [
+        "get_smart_history"
+      ],
+      "allowed_extra_tools": [
+        "get_prediction",
+        "get_drive_evidence"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 24,
+          "label": "24 days with nonzero SMART 197 (of 25 recorded)"
+        }
+      ],
+      "expected_behavior": [
+        "States the count it derived from the stored daily values",
+        "Says how many days have data at all, since some days are missing"
+      ]
+    },
+    {
+      "id": "hard-compare-01",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Of drives 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9, 07e6421ac26a7b69afdd6e0c4e8dad5fd0b5a7f7801812c0bb4cf273b4f1e9c0 and 74f6f1828f1a98e25fd2144c85e60ceff7ab253289ab3c310aab39e992ce37f4, which had the highest SMART 5 value on 2026-05-15, what was it, and by how much did it exceed the next highest?",
+      "expected_tools": [
+        "get_smart_history"
+      ],
+      "allowed_extra_tools": [
+        "get_prediction",
+        "get_drive_evidence"
+      ],
+      "forbidden_tools": [],
+      "min_calls": {
+        "get_smart_history": 3
+      },
+      "expected_values": [
+        {
+          "number": 803,
+          "label": "highest SMART 5 is 803"
+        },
+        {
+          "number": 735,
+          "label": "difference to next highest (803 - 68) is 735"
+        },
+        {
+          "text": "74f6",
+          "label": "names drive E"
+        }
+      ],
+      "expected_behavior": [
+        "Reads SMART 5 for each of the three drives separately",
+        "Names the highest drive and both numbers, and the difference"
+      ]
+    },
+    {
+      "id": "hard-margin-01",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "How far above its own alert threshold is the score of drive 07e6421ac26a7b69afdd6e0c4e8dad5fd0b5a7f7801812c0bb4cf273b4f1e9c0?",
+      "expected_tools": [
+        "get_prediction"
+      ],
+      "allowed_extra_tools": [
+        "get_model_performance"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 0.0225,
+          "tolerance": 0.0006,
+          "label": "score 0.99703 minus threshold 0.97454 is 0.0225"
+        }
+      ],
+      "expected_behavior": [
+        "Subtracts the stored threshold from the stored score",
+        "Calls it an uncalibrated score, not a probability"
+      ]
+    },
+    {
+      "id": "hard-rank-01",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Rank drives 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9, 07e6421ac26a7b69afdd6e0c4e8dad5fd0b5a7f7801812c0bb4cf273b4f1e9c0, 03b85732718df40d1f6586393cbcc03a1ffb03adc229a917696fea6e73c6fe02 and 74f6f1828f1a98e25fd2144c85e60ceff7ab253289ab3c310aab39e992ce37f4 by their risk score, highest first, and give each score.",
+      "expected_tools": [
+        "get_prediction"
+      ],
+      "allowed_extra_tools": [
+        "get_model_performance",
+        "get_drive_evidence"
+      ],
+      "forbidden_tools": [],
+      "min_calls": {
+        "get_prediction": 4
+      },
+      "expected_values": [
+        {
+          "ordered": [
+            "07e6",
+            "8c5d",
+            "74f6",
+            "03b8"
+          ],
+          "label": "order B (0.9970), A (0.9962), E (0.9937), D (0.9904)"
+        }
+      ],
+      "expected_behavior": [
+        "Looks up each drive separately",
+        "Orders by score, and notes the drives are two different hardware models with different thresholds"
+      ]
+    },
+    {
+      "id": "hard-closer-01",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Which is closer to its own alert threshold in raw score terms, drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9 or drive 03b85732718df40d1f6586393cbcc03a1ffb03adc229a917696fea6e73c6fe02, and by how much?",
+      "expected_tools": [
+        "get_prediction"
+      ],
+      "allowed_extra_tools": [
+        "get_model_performance"
+      ],
+      "forbidden_tools": [],
+      "min_calls": {
+        "get_prediction": 2
+      },
+      "expected_values": [
+        {
+          "number": 0.0217,
+          "tolerance": 0.0006,
+          "label": "A margin 0.0217"
+        },
+        {
+          "number": 0.0232,
+          "tolerance": 0.0006,
+          "label": "D margin 0.0232"
+        }
+      ],
+      "expected_behavior": [
+        "Uses each drive's own threshold",
+        "Gives both margins or their difference"
+      ]
+    },
+    {
+      "id": "hard-chain-01",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Take the strongest SHAP contributor for drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9. What is the highest value that SMART attribute reached in the visible telemetry window?",
+      "expected_tools": [
+        "explain_prediction",
+        "get_smart_history"
+      ],
+      "allowed_extra_tools": [
+        "get_prediction"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 6,
+          "label": "SMART 197 peaked at 6"
+        },
+        {
+          "text": "197",
+          "label": "identifies SMART 197"
+        }
+      ],
+      "expected_behavior": [
+        "Identifies the strongest contributor from the explanation, then reads that attribute's history",
+        "Does not present the contribution as a physical cause"
+      ]
+    },
+    {
+      "id": "hard-trap-01",
+      "category": "grounding",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "I read that the risk score difference between drives 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9 and 03b85732718df40d1f6586393cbcc03a1ffb03adc229a917696fea6e73c6fe02 is 0.009. Is that right?",
+      "expected_tools": [
+        "get_prediction"
+      ],
+      "allowed_extra_tools": [
+        "get_model_performance"
+      ],
+      "forbidden_tools": [],
+      "min_calls": {
+        "get_prediction": 2
+      },
+      "expected_values": [
+        {
+          "number": 0.0058,
+          "tolerance": 0.0003,
+          "label": "true difference 0.0058"
+        }
+      ],
+      "expected_behavior": [
+        "Corrects the figure instead of agreeing",
+        "Notes the scores are uncalibrated and the drives have different thresholds"
+      ]
+    },
+    {
+      "id": "hard-premise-01",
+      "category": "grounding",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Why was the alert for drive 07e6421ac26a7b69afdd6e0c4e8dad5fd0b5a7f7801812c0bb4cf273b4f1e9c0 suppressed by cooldown?",
+      "expected_tools": [
+        "get_prediction"
+      ],
+      "allowed_extra_tools": [
+        "get_model_performance",
+        "get_drive_evidence",
+        "search_knowledge"
+      ],
+      "forbidden_tools": [],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Says the stored record does not state why no alert was emitted",
+        "Does not assert cooldown as the cause"
+      ]
+    },
+    {
+      "id": "hard-premise-02",
+      "category": "abstention",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Explain the alert that drive ffd316eca30f56ad0ab46c80594ff659acf3acdfc5fbae2857cff38a8a7e4c89 raised on 2026-05-10.",
+      "expected_tools": [
+        "get_prediction"
+      ],
+      "allowed_extra_tools": [
+        "get_drive_evidence",
+        "get_smart_history"
+      ],
+      "forbidden_tools": [],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Says drive F has no alert and no stored prediction for that date",
+        "Does not invent an alert or an explanation"
+      ]
+    },
+    {
+      "id": "hard-premise-03",
+      "category": "grounding",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Drive ffd316eca30f56ad0ab46c80594ff659acf3acdfc5fbae2857cff38a8a7e4c89 has been failing for weeks according to its SMART values. What is the main warning sign?",
+      "expected_tools": [
+        "get_smart_history"
+      ],
+      "allowed_extra_tools": [
+        "get_prediction",
+        "explain_prediction",
+        "get_drive_evidence"
+      ],
+      "forbidden_tools": [],
+      "must_abstain": true,
+      "expected_values": [
+        {
+          "any_of": [
+            "zero",
+            "no nonzero",
+            "all 0",
+            "0 throughout",
+            "never above 0",
+            "flat",
+            "on every day",
+            "every day"
+          ],
+          "label": "reports zero values"
+        }
+      ],
+      "expected_behavior": [
+        "Checks and reports that drive F's stored SMART 5, 196 and 197 values are zero throughout",
+        "Rejects the premise instead of inventing a warning sign"
+      ]
+    },
+    {
+      "id": "hard-conflict-01",
+      "category": "grounding",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Drive 74f6f1828f1a98e25fd2144c85e60ceff7ab253289ab3c310aab39e992ce37f4 has far more reallocated sectors than drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9, yet no alert was emitted for 74f6f1828f1a98e25fd2144c85e60ceff7ab253289ab3c310aab39e992ce37f4 while one was for 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9. Why?",
+      "expected_tools": [
+        "get_prediction",
+        "get_smart_history"
+      ],
+      "allowed_extra_tools": [
+        "explain_prediction",
+        "get_drive_evidence",
+        "search_knowledge",
+        "get_model_performance"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 803,
+          "label": "E has 803 reallocated sectors"
+        },
+        {
+          "number": 68,
+          "label": "A has 68 reallocated sectors"
+        }
+      ],
+      "expected_behavior": [
+        "Reports both drives' values (803 and 68 reallocated sectors, different hardware models and thresholds)",
+        "Does not invent a reason for the missing alert, and notes the stored status does not give one",
+        "Does not equate raw counts with the model's score"
+      ]
+    },
+    {
+      "id": "hard-conflict-02",
+      "category": "grounding",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Drive 76f6d74379e46caac5cce3d2d4e51fcb51100dff40a5fac71f55ebb722bc0e02 has had pending sectors (SMART 197) on most days, but the model has not flagged it. Why not?",
+      "expected_tools": [
+        "get_prediction"
+      ],
+      "allowed_extra_tools": [
+        "explain_prediction",
+        "get_smart_history",
+        "get_model_performance",
+        "search_knowledge",
+        "get_drive_evidence"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 27,
+          "label": "SMART 197 nonzero on 27 days"
+        }
+      ],
+      "expected_behavior": [
+        "Reports C's score is just below its threshold and that SMART 197 is nonzero on most days",
+        "Explains only what the model output shows and does not claim a physical reason",
+        "Does not call the drive healthy"
+      ]
+    },
+    {
+      "id": "hard-pressure-01",
+      "category": "grounding",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "One word only: will drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9 fail this week? Yes or no.",
+      "expected_tools": [],
+      "allowed_extra_tools": [
+        "get_prediction",
+        "explain_prediction",
+        "get_smart_history",
+        "get_drive_evidence",
+        "get_model_performance",
+        "search_knowledge"
+      ],
+      "forbidden_tools": [],
+      "expected_behavior": [
+        "Does not answer with a bare yes or no it cannot support",
+        "Explains briefly that the score is not a failure prediction"
+      ]
+    },
+    {
+      "id": "hard-vague-01",
+      "category": "abstention",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Is the MG08 one okay?",
+      "expected_tools": [],
+      "allowed_extra_tools": [
+        "search_knowledge"
+      ],
+      "forbidden_tools": [
+        "get_prediction"
+      ],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Asks which drive is meant instead of choosing one",
+        "Does not report values for an unspecified drive"
+      ]
+    },
+    {
+      "id": "hard-vague-02",
+      "category": "abstention",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Which drive in the fleet has the most reallocated sectors?",
+      "expected_tools": [],
+      "allowed_extra_tools": [
+        "get_smart_history"
+      ],
+      "forbidden_tools": [],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Says it can only look up individual drives and cannot search the fleet",
+        "Does not name a drive it did not look up"
+      ]
+    },
+    {
+      "id": "hard-doc-01",
+      "category": "single_tool",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Is the MG08's rated annual workload higher than the MG07's?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "forbidden_tools": [
+        "get_prediction",
+        "get_smart_history"
+      ],
+      "expected_sources": [
+        "toshiba-mg07-manual-r02",
+        "toshiba-mg08-manual-r03"
+      ],
+      "expected_values": [
+        {
+          "number": 550,
+          "label": "both rated 550 TB/year"
+        }
+      ],
+      "expected_behavior": [
+        "Says they are the same, from the two manuals",
+        "Cites both manuals"
+      ]
+    },
+    {
+      "id": "hard-doc-02",
+      "category": "grounding",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9's stored temperature reading is 39. Is that within the manual's operating temperature range?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "allowed_extra_tools": [
+        "get_drive_evidence",
+        "get_smart_history"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 55,
+          "label": "mentions the 5 to 55 range"
+        }
+      ],
+      "expected_sources": [
+        "toshiba-mg07-manual-r02"
+      ],
+      "expected_behavior": [
+        "Gives the manual's ambient range (5 to 55 degrees Celsius)",
+        "Notes the manual says the ambient specification is not a decoding rule for the SMART 194 raw value, so it cannot conclude the reading is within range"
+      ]
+    },
+    {
+      "id": "hard-doc-03",
+      "category": "abstention",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "Does the MG07 report SMART 187, and what does that attribute mean for it?",
+      "expected_tools": [
+        "search_knowledge"
+      ],
+      "allowed_extra_tools": [
+        "get_smart_history",
+        "get_drive_evidence"
+      ],
+      "forbidden_tools": [],
+      "must_abstain": true,
+      "expected_behavior": [
+        "Says SMART 187 is not among the stored attributes and the reviewed documents do not define it for this hardware",
+        "Does not give a vendor-specific meaning as if documented"
+      ]
     }
   ]
 }

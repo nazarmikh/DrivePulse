@@ -26,11 +26,13 @@ when it is attached. Without `--ids`, a run uses the questions written for the c
 | `id` | Stable identifier, unique across the file |
 | `category` | `single_tool`, `multi_tool`, `no_tool`, `abstention` or `grounding` |
 | `backend` | `sample` (default) or `postgres`: which backend the question was written for. Postgres questions use real drive IDs from the 15 May 2026 demo dataset |
+| `tier` | `base` (default) or `hard`. Hard questions need several tool calls, arithmetic or noticing a wrong premise; run them with `--tier hard` |
 | `prompt` | The user message |
 | `expected_tools` | Tools that must be called |
 | `allowed_extra_tools` | Optional. Extra tools that are acceptable and not counted against the answer |
 | `forbidden_tools` | Tools that must not be called |
 | `min_calls` | Optional. Minimum number of calls to a tool, for example one per drive |
+| `expected_values` | Optional. Checks computed from the data that the answer must satisfy: `{"number": 24}` (a number equal after rounding to the digits quoted, or within an explicit `tolerance`), `{"text": "..."}`, `{"any_of": [...]}`, `{"ordered": [...]}` (all mentioned, first mentions in this order); each may carry a `label` |
 | `must_abstain` | Optional. The correct answer states that evidence is missing or the request is out of scope |
 | `expected_behavior` | Checks on the final answer, each judged pass or fail |
 | `expected_sources` | Reviewed source IDs the answer should cite, for example `toshiba-mg07-manual-r02`. `null` when no citation is expected or sources are not yet assigned |
@@ -59,7 +61,8 @@ Each question is scored on up to four dimensions:
    returned by a `search_knowledge` call in the same run. This checks that sources named in the
    answer were retrieved; whether a passage supports the claim is still a manual check.
 
-5. **Number check** (automatic, every answer): every number and date in the answer should appear in
+5. **Expected values** (automatic, questions with `expected_values`): every listed check must hold in the answer. The values come from the stored data, so these questions score whether the answer is *right*, not only how it was reached. For example, `hard-count-01` expects 24, the number of days drive A had a nonzero SMART 197 in its visible window (24 of 25 recorded days).
+6. **Number check** (automatic, every answer): every number and date in the answer should appear in
    the question, the tool calls or results, the tool descriptions, or the system prompt. Rounded values
    and percent forms are recognised, and **signs matter**: an explicit `+` or `-` must match the sign in
    the evidence, while an unsigned number matches either (a hyphen inside an identifier or range, as in

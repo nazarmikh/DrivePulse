@@ -21,15 +21,16 @@ DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 # Hash-like tokens: at least eight hex characters including a letter, not part of a decimal.
 HEX = re.compile(r"(?<![\w.])(?=[0-9]*[a-fA-F])[0-9a-fA-F]{8,}\b")
 # Identifiers that mix letters and digits: MG07ACA14TA, smart_197_raw, toshiba-mg07-manual-r02, 4Kn, h1.
-# Scientific notation such as 1e-8 is a number, not an identifier.
+# Scientific notation with a signed exponent or a decimal mantissa (1e-8, 1.5e3) is a number; a bare
+# digits-e-digits token such as an abbreviated ID (07e6) is not.
 IDENTIFIER = re.compile(
-    r"(?<![\w.])(?:[A-Za-z_][\w\-]*\d[\w\-]*|(?!\d+[eE][-+]?\d+\b)\d+[A-Za-z][\w\-]*)(?![\w])"
+    r"(?<![\w.])(?:[A-Za-z_][\w\-]*\d[\w\-]*|(?!\d+[eE][-+]\d+\b)\d+[A-Za-z][\w\-]*)(?![\w])"
 )
 # Thousands separators only in groups of three, so "192, 193" or "3,4,5" are separate numbers.
-NUMBER = re.compile(r"(?<![\w.])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][-+]?\d+)?%?")
+NUMBER = re.compile(r"(?<![\w.])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+(?:[eE][-+]?\d+)?|[eE][-+]\d+)?%?")
 # In sources every digit run counts, including those inside identifiers such as smart_197_raw.
 # A leading minus counts as a sign only when it does not follow a letter or digit (smart-197, 10-14).
-SOURCE_NUMBER = re.compile(r"(?<![\d.])(?P<sign>(?<![\w])-)?(?P<number>\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)")
+SOURCE_NUMBER = re.compile(r"(?<![\d.])(?P<sign>(?<![\w])-)?(?P<number>\d+(?:\.\d+(?:[eE][-+]?\d+)?|[eE][-+]\d+)?)")
 
 
 @dataclass

@@ -79,23 +79,32 @@ Each question is scored on up to four dimensions:
 `python -m drivepulse.evaluation.mutation <results folder>` measures it. For every number or date the
 check accepted in a saved answer, it makes a corrupted copy (last digit changed, decimal point moved,
 sign flipped or added, date shifted by three days, two numbers swapped) and records whether the
-corrupted answer is now flagged. Measured on 535 saved answers (13,053 mutations; no API calls):
+corrupted answer is now flagged. Measured on 535 saved answers (13,053 mutations; no API calls), before
+and after tightening how derived values are accepted:
 
-| mutation | tried | caught |
-|---|---|---|
-| a date shifted by three days | 1,014 | 99% |
-| a decimal point moved | 3,157 | 71% |
-| a sign flipped or added | 3,171 | 32% |
-| the last digit changed | 3,171 | 21% |
-| two numbers swapped | 2,540 | 0% |
-| **all** | 13,053 | **38%** |
+| mutation | tried | caught before | caught now |
+|---|---|---|---|
+| a date shifted by three days | 1,014 | 99% | 99% |
+| a decimal point moved | 3,157 | 71% | 92% |
+| a sign flipped or added | 3,171 | 32% | 93% |
+| the last digit changed | 3,171 | 21% | 60% |
+| two numbers swapped | 2,540 | 0% | 0% |
+| **all** | 13,053 | 38% | **67%** |
+| **all except swaps** | 10,513 | 47% | **83%** |
 
-Most misses of the first four kinds are corrupted values that the check explains away as *derived*
-(a difference of two numbers in the evidence): with many numbers in the evidence, some pair always
-gives almost any value. Swapping two numbers cannot be caught by design, because each number still
+Before, most misses were corrupted values explained away as *derived* (a difference of two numbers in
+the evidence), since with many numbers in the evidence some pair gives almost any value. Now an integer is
+never derived, and a derived value must be quoted with at least two decimals and be the difference of two
+precise decimals (three or more places, such as scores and SHAP values) or a running sum of them. The cost:
+12 of the 535 saved answers gained a flag, all legitimate arithmetic by the assistant that now needs a
+glance (for example "the other 74 features" or a one-decimal sum).
+
+What still gets through: a changed value that happens to equal another number in the evidence (a SMART
+attribute 197 changed to 198, which is also an exported attribute), a corrupted decimal that coincides with
+a difference of two scores, and **swapped numbers**, which cannot be caught because each number still
 appears somewhere in the evidence; the check does not know what a number belongs to. So a clean number
-check does **not** mean the numbers are right. Treat it as a way to find values that appear nowhere (invented
-dates are caught reliably) and read the rest.
+check does **not** mean the numbers are right. Treat it as a way to find values that appear nowhere
+(invented dates are caught reliably) and read the rest.
 
 A question passes overall when every applicable dimension passes. Report the scores per
 dimension and per category, not only the total.

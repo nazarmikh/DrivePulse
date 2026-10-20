@@ -107,9 +107,17 @@ def test_hyphens_in_identifiers_and_ranges_are_not_negative_signs():
 
 
 def test_signed_sums_and_differences_keep_their_signs():
-    evidence = ['{"a":2.5,"b":-1.5,"c":0.5}']  # running sum: 2.5, 1.0, 1.5
-    assert check_numbers("They net to +1.0.", evidence).derived
-    assert not check_numbers("They net to -1.0.", evidence).passed
+    evidence = ['{"a":2.512,"b":-1.512,"c":0.512}']  # running sums: 2.512, 1.000, 1.512
+    assert check_numbers("They net to +1.00.", evidence).derived
+    assert not check_numbers("They net to -1.00.", evidence).passed
+
+
+def test_integers_and_short_decimals_are_never_explained_as_derived():
+    evidence = ['{"ids":[197, 9, 12, 3.0, 39.0]}']
+    assert check_numbers("Attribute 188.", evidence).unsupported == ["188"]  # 197 - 9 is a coincidence
+    assert check_numbers("A value of 36.0.", evidence).unsupported == ["36.0"]  # 39.0 - 3.0
+    precise = ['{"a":0.99619,"b":0.0031}']
+    assert check_numbers("A gap of 0.99309.", precise).derived  # precise decimals may be derived
 
 
 def test_scientific_notation_is_compared_not_treated_as_a_small_integer():

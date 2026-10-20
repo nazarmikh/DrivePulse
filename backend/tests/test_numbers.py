@@ -84,3 +84,44 @@ def test_lists_of_numbers_are_not_read_as_thousands():
         Decimal(v) for v in ("3", "4", "5", "9", "192", "193", "8040")
     ]
     assert check_numbers("IDs 192, 193, 194.", ['{"ids":[192,193,194]}']).passed
+
+
+# --- regressions from issue #33 -------------------------------------------------
+
+
+def test_an_explicit_sign_must_match_the_evidence():
+    evidence = ['{"shap_value":-2.7812}']
+    assert not check_numbers("The SHAP contribution is +2.7812.", evidence).passed
+    assert check_numbers("The SHAP contribution is -2.7812.", evidence).passed
+    assert check_numbers("The SHAP contribution is −2.78.", evidence).passed
+    # Unsigned prose ("a contribution of 2.78 downwards") still matches either sign.
+    assert check_numbers("It pulled the score down by 2.78.", evidence).passed
+    assert not check_numbers("The contribution is -2.7812.", ['{"shap_value":2.7812}']).passed
+
+
+def test_hyphens_in_identifiers_and_ranges_are_not_negative_signs():
+    evidence = ["passage smart-197 covers 10-14 days"]
+    assert check_numbers("SMART 197 over 14 days", evidence).passed
+    assert check_numbers("Attribute +197 and 197.", evidence).passed
+    assert not check_numbers("Attribute -197.", evidence).passed  # the hyphen was not a minus sign
+
+
+def test_signed_sums_and_differences_keep_their_signs():
+    evidence = ['{"a":2.5,"b":-1.5,"c":0.5}']  # running sum: 2.5, 1.0, 1.5
+    assert check_numbers("They net to +1.0.", evidence).derived
+    assert not check_numbers("They net to -1.0.", evidence).passed
+
+
+def test_scientific_notation_is_compared_not_treated_as_a_small_integer():
+    assert not check_numbers("The numerical error is 9e-8.", ['{"error":1e-8}']).passed
+    assert check_numbers("The numerical error is 1e-8.", ['{"error":1e-8}']).passed
+    assert check_numbers("The numerical error is 1.0E-8.", ['{"error":1e-8}']).passed
+
+
+def test_a_date_inside_the_evidence_window_is_listed_for_review_not_passed():
+    evidence = ["Observed window: 2026-04-16 to 2026-05-15."]
+    check = check_numbers("The drive failed on 2026-05-10.", evidence)
+    assert not check.passed and not check.unsupported
+    assert check.review == ["2026-05-10 (inside the evidence window, not in the evidence)"]
+    assert check_numbers("Observed from 2026-04-16.", evidence).passed
+    assert check_numbers("It failed on 2026-07-01.", evidence).unsupported == ["2026-07-01"]

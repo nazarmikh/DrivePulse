@@ -1,6 +1,6 @@
 'use client'
 
-import { BookOpen, ChevronsUpDown, LogOut, MessageSquare, Plus, Settings2 } from 'lucide-react'
+import { BookOpen, ChevronsUpDown, LogOut, MessageSquare, MoreHorizontal, Plus, Settings2 } from 'lucide-react'
 import Link from 'next/link'
 import { Logo } from '@/components/brand/logo'
 import {
@@ -19,6 +19,7 @@ interface SidebarProps {
   conversations: Conversation[]
   activeId: string
   onSelectConversation: (id: string) => void
+  onDeleteConversation: (id: string) => void
   onNew: () => void
 }
 
@@ -27,8 +28,9 @@ export function Sidebar({
   activeId,
   onSelectConversation,
   onNew,
+  onDeleteConversation,
 }: SidebarProps) {
-  const recent = conversations.filter((c) => c.messages.length > 0)
+  const recent = conversations.filter((c) => c.persisted || c.messages.length > 0)
 
   return (
     <nav aria-label="Workspace" className="flex h-full flex-col bg-stone/60">
@@ -56,13 +58,13 @@ export function Sidebar({
           ) : (
             <ul className="flex flex-col gap-0.5">
               {recent.map((c) => (
-                <li key={c.id}>
+                <li key={c.id} className="flex min-w-0 items-center">
                   <button
                     type="button"
                     onClick={() => onSelectConversation(c.id)}
                     aria-current={c.id === activeId ? 'page' : undefined}
                     className={cn(
-                      'flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition-colors',
+                      'flex min-w-0 flex-1 items-start gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition-colors',
                       c.id === activeId ? 'bg-card text-foreground shadow-[0_1px_2px_rgba(48,55,68,0.06)]' : 'text-foreground/80 hover:bg-card/70',
                     )}
                   >
@@ -75,6 +77,7 @@ export function Sidebar({
                       </span>
                     </span>
                   </button>
+                  <DropdownMenu><DropdownMenuTrigger aria-label={`Chat actions: ${c.title}`} className="shrink-0 rounded p-2 hover:bg-card"><MoreHorizontal className="size-4" aria-hidden="true" /></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem onClick={() => onDeleteConversation(c.id)}>Delete</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
                 </li>
               ))}
             </ul>

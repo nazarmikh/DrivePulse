@@ -1,171 +1,92 @@
 # DrivePulse frontend
 
-The frontend was imported from a v0 Next.js export.
+Next.js workspace and homepage inherited from the v0 frontend. The default
+workspace connects to the actual local HTTP chat service and PostgreSQL using an
+**explicitly scripted provider**. Responses are labelled test responses, not LLM
+reasoning. No provider key or paid API call is needed.
 
-## Run locally
+See [scripted backend setup and HTTP contract](../docs/frontend-chat-integration.md)
+for database import, exact environment configuration, scenarios and lifecycle
+assumptions. The API must be running before the workspace can load stored drives;
+connection failures never silently enable fixtures or a live provider.
 
-Use Node.js and the pnpm version declared in `package.json` (`12.3.4`). From this directory:
+## Run
 
-```powershell
-pnpm install
-pnpm dev
-```
-
-Open the local URL printed by the development server, normally `http://localhost:3000`.
-The homepage is at `/`; the chat demo is at `/workspace`.
-
-To create and run a production build:
-
-```powershell
-pnpm build
-pnpm start
-```
-
-## Structure
-
-- `app/`: Next.js routes, layout, and global styles.
-- `components/`: homepage, site, workspace, and shared UI components.
-- `lib/demo/`: demo cases, sources, types, and prepared-response logic.
-- `public/`: static assets.
-
-The application currently uses demo data and prepared responses. Backend, model, and RAG integrations remain to be implemented. The empty `src/` folders belong to the earlier scaffold; the imported application uses the root `app/`, `components/`, and `lib/` folders instead.
-
-The export's configuration allows builds to ignore TypeScript errors; a successful build alone does not establish type correctness.
-
-
-## Chat workspace milestone (issue #5)
-
-The workspace uses New chat, optional multi-select demo-drive cards, a regular
-composer, removable drive/date chips and an always-available Choose drives picker.
-Cards collapse after the first message. Each submitted message and answer retains
-its own copied drive/prediction/snapshot context. In-memory chat history restores
-messages and current selection; reload resets the demo. Pending answers stay with
-the chat that submitted them. Loading and error text are explicit.
-
-Answers are plain text. Source buttons open a fixture passage with the original
-prediction/snapshot references; there is no automatic evidence panel, telemetry
-chart or ticket flow. The homepage and existing visual tokens/fonts are unchanged.
-
-### Replaceable frontend interface
-
-`lib/demo/types.ts` defines `FrontendChatService`, injected into `WorkspaceApp`.
-`listDrives()` returns selector summaries only; it must not load substantive evidence.
-`submit()` accepts a message, its selected context copy and earlier messages. The
-current `fixtureChatService` is local prepared-response code; it makes no network,
-model, database, SHAP or document-retrieval calls. No backend endpoint is implemented.
-
-Expected later integration request shape:
-
-```json
-{
-  "text": "Compare these drives",
-  "context": [{
-    "driveId": "stable-drive-id",
-    "serial": "display-serial",
-    "model": "TOSHIBA MG07ACA14TA",
-    "predictionDate": "2026-05-15",
-    "predictionId": "exact-prediction-id",
-    "snapshotId": "exact-snapshot-id"
-  }],
-  "history": []
-}
-```
-
-An empty context supports general questions. History contains prior message records
-with their own context and source references; later selection must never overwrite
-those copies. Response shape is `{ text, sources }`, where each source has
-`id`, `title`, `excerpt` and its exact `context` array. A rejected submission yields
-an explicit error message without fabricated evidence. Future integration must
-resolve and validate stored references on the server; fixture IDs are not real data.
-
-All workspace drives are invented frontend fixtures for **15 May 2026**, covering
-Toshiba MG07ACA14TA and MG08ACA16TA, including model-flagged and unflagged examples.
-No scores, failure diagnoses or maintenance recommendations are invented. Fixture
-flag status is distinct from recorded failure. Real authentication, persistence,
-backend/API integration and RAG remain unimplemented.
-
-### Verified checks
-
-- `pnpm exec tsc --noEmit`: passed independently of Next.js build configuration.
-- `pnpm build`: passed; it still skips type validation, hence the separate check.
-- Browser: general question, single-drive question and two-drive comparison passed.
-- Selection added/removed without submitting or creating a chat; initial cards
-  collapsed on submission and Choose drives remained available.
-- Changing selection preserved earlier message and source prediction/snapshot
-  context. New chats and history reopening restored the correct messages/selection.
-- Source inspection displayed a labelled fixture passage and original references.
-- At 390x844, navigation, picker, removable chips and composer worked. Keyboard
-  Space toggled checkboxes, Tab moved focus, Enter opened/closed controls and
-  submitted messages, Shift+Enter inserted a composer newline, Escape closed a
-  source dialog. Composer remained within the viewport; no horizontal overflow.
-- No browser console warnings/errors were captured during these checks.
-
-Screenshot capture was unavailable. A full automated accessibility audit, real mobile
-software keyboard and forced service-rejection behavior were not verified. These
-checks establish frontend fixture behavior only, not backend or production behavior.
-
-Next dev generated untracked `AGENTS.md` and `CLAUDE.md`; they are framework-generated
-file noise, not part of the workspace implementation.
-
-## Interaction and accessibility regression checks
-
-This independent task is based on local frontend commit `2e3f053` on
-`test/frontend-interactions-accessibility`. It contains no retrieval/backend changes.
-
-Run from `frontend/`:
+Use Node.js and pnpm 12.3.4 (declared in `package.json`). From `frontend/`:
 
 ```powershell
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
-pnpm typecheck
-pnpm test:e2e
-pnpm test:components
-pnpm build
+$env:NEXT_PUBLIC_DRIVEPULSE_API_URL='http://127.0.0.1:8000'
+pnpm dev --hostname 127.0.0.1 --port 3000
 ```
 
-Playwright and its React component runner are pinned development dependencies:
-they exercise actual Chromium interactions and mount the existing service interface
-with a deterministic rejected promise, without a test route or production test flag.
-The component runner uses Vite only for the isolated test harness. Axe adds automated
-WCAG A/AA checks; it does not establish complete accessibility conformance.
-No backend, model, retrieval, paid service or production persistence is involved.
+Open `http://127.0.0.1:3000/workspace`; the homepage remains at `/`.
+Only the local API URL belongs in browser configuration. Never expose database
+URLs or provider keys. Backend origins must include the exact browser origin.
 
-E2E owns loopback port 3187 and `.next-test/`; component tests own port 3188.
-Both runners stop their own servers. They deliberately refuse to reuse another
-server. `DRIVEPULSE_TEST_DIST_DIR` selects separate Next output when needed;
-normal development continues to use `.next/`. For an isolated production build:
+## Structure and behavior
+
+* `app/`, `components/`: existing homepage, workspace and shared UI.
+* `lib/chat/`: replaceable HTTP repository and explicit fixture-test adapter.
+* `lib/demo/`: the original prepared fixtures and shared view types.
+* `public/`: inherited static assets.
+
+General questions need no selection. Drive selection reads bounded metadata only;
+it does not create a chat or fetch substantive evidence. Each submitted question
+keeps its exact original dataset/drive/date/prediction/snapshot context. The picker
+remains available after the initial cards collapse, including flagged and unflagged
+stored examples. Flags do not establish recorded failure or physical diagnoses.
+
+Chats and attempt lineage persist through the backend. Switching chats detaches
+the stream; only Stop cancels generation. Reload/reconnect replays server events
+without resubmitting. Failed, stopped and incomplete responses remain labelled;
+Retry keeps the original question and earlier attempt. Drafting remains available
+in a busy chat. Unsent drafts and picker edits are in memory; reload restores the
+last submitted selection. Source buttons inspect actual stored supporting records.
+There is no automatic evidence panel, graph or ticket workflow.
+
+Real authentication, live LLM operation in the browser, and deployment remain
+outside this milestone. Palette, typography and homepage are preserved. The
+inherited Documentation link targets `/docs`, which this frontend does not yet
+implement; that unrelated destination is unchanged.
+
+## Verification
 
 ```powershell
-$env:DRIVEPULSE_TEST_DIST_DIR = '.next-test-build'
+pnpm typecheck
+pnpm test:components
+pnpm test:e2e
+# Disposable PostgreSQL configuration is required; see integration guide.
+pnpm exec playwright test -c playwright-http.config.ts
 pnpm build
-Remove-Item Env:DRIVEPULSE_TEST_DIST_DIR
 ```
 
-Checks cover general questions; flagged/unflagged multi-selection; no submission or
-new chat on selection; immutable earlier message/source context; cards collapsing;
-removing chips; choosing drives during a conversation; chat reopening; fixture
-source passages and prediction/snapshot IDs; keyboard focus trapping/return;
-Space, Tab, Enter and Shift+Enter; loading, duplicate-send prevention, rejected
-responses and recovery. Tests check runtime/console errors and horizontal overflow.
-Desktop is 1280x900, mobile 360x800, with additional dialog checks at 320x800.
-Screenshots and failure traces are local ignored test output, not brittle snapshots.
+Production builds now enforce type checking; standalone checking is also required.
+Inherited fixture E2E tests explicitly set `NEXT_PUBLIC_DRIVEPULSE_FIXTURES=1` in
+their own server configuration. They are not evidence of HTTP integration. The
+component harness injects the original service interface to verify a pending and
+rejected promise. HTTP tests use the real service, stored demo evidence and
+disposable PostgreSQL, while preventing real-provider construction.
 
-Fixes preserve the existing palette/fonts: selected chips are an ARIA group;
-removing a chip focuses its next/previous removal control or Choose drives when
-empty; navigation has a description; picker/source content clears the close button.
+Playwright/Chromium and Axe are existing pinned development dependencies. Automated
+accessibility checks do not establish full conformance; physical mobile keyboards,
+screen readers and Firefox/WebKit remain unverified. Tests preserve keyboard focus,
+source inspection, immutable context, chat history and narrow-screen controls.
 
-The established one-pending-submission policy across all chats is preserved. You
-can draft and navigate while a response is pending; sending waits for completion.
-Per-chat concurrent sending would require a separate product decision. Reload
-still resets all demo conversations. Source buttons display supporting fixture
-content, not externally retrieved documents. The existing Documentation navigation
-points to `/docs`, which this frontend base does not implement; this unrelated
-navigation destination is unchanged.
+Owned test ports: fixture E2E 3187, component harness 3188, HTTP frontend 3190 and
+scripted backend 8188. Runners refuse existing frontend servers and stop their
+children. Traces/screenshots and separate Next output directories are ignored.
+Next may generate personal `AGENTS.md`/`CLAUDE.md` files; keep those separate from
+implementation review. No changes are staged or committed by the test commands.
 
-Verification on 14 October 2026: eight real-browser E2E tests and one service-state
-component test passed; standalone TypeScript and an isolated production build
-passed. The build still skips its own type validation, so the independent typecheck
-is required. Automated WCAG A/AA checks passed on empty chat, drive picker and
-source dialog after waiting for their actual opening transitions. No accessibility
-rules were disabled. Physical mobile keyboards, screen-reader announcements and
-Firefox/WebKit remain unverified.
+
+### Drive selection and chat controls
+
+In HTTP mode, initial cards are a separate flagged-only summary collection. The
+picker applies flag changes immediately, keeps text edits separate until Search/
+Enter, and pages by saved flag group, serial and drive ID. Selection survives
+filter changes. Saved-chat three-dot menus contain Delete; deleting an inactive
+chat keeps the current chat. The composer switches Send → pending submission →
+Stop → Send, retaining drafts. See the integration guide for ordering/cursor
+details, safe restarts and follow-up verification. Run frontend test servers
+sequentially; HTTP test ports are configurable to avoid existing local services.

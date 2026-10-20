@@ -76,6 +76,24 @@ def create_app(service, *, origins=('http://localhost:3000', 'http://127.0.0.1:3
         finally:
             await service.close()
 
+    async def configuration(request):
+        return Json({'provider_mode': service.provider_mode})
+
+    async def drives(request):
+        from .catalog import drive_summaries
+        q = request.query_params
+        return Json(await asyncio.to_thread(drive_summaries, service.evidence.backend,
+            limit=int(q.get('limit','20')), cursor=q.get('cursor'), flagged=q.get('flagged'),
+            query=q.get('q',''), drive_id=q.get('drive_id')))
+
+    async def source(request):
+        from .catalog import inspect_source
+        a = await asyncio.to_thread(service.store.attempt, UUID(request.path_params['id']))
+        index = int(request.path_params['index'])
+        if not 0 <= index < len(a['sources']):
+            raise ChatError('source_unavailable',404)
+        return Json(await asyncio.to_thread(inspect_source, service.evidence, a['sources'][index]))
+
     async def chats(request):
         if request.method == 'GET':
             return Json(await asyncio.to_thread(service.store.list))
@@ -147,16 +165,18 @@ def create_app(service, *, origins=('http://localhost:3000', 'http://127.0.0.1:3
             return Json({'error': {'code': exc.code, 'message': exc.message}}, status_code=exc.status)
         return Json({'error': {'code': 'invalid_request', 'message': 'Invalid request fields or identifier'}}, status_code=422)
 
-    app = Starlette(routes=[Route('/conversations', chats, methods=['GET','POST']),
+    app = Starlette(routes=[Route('/configuration', configuration), Route('/drives', drives),
+        Route('/attempts/{id}/sources/{index}', source), Route('/conversations', chats, methods=['GET','POST']),
         Route('/conversations/{id}', chat, methods=['GET','DELETE']),
         Route('/conversations/{id}/messages', submit, methods=['POST']),
         Route('/attempts/{id}', attempt), Route('/attempts/{id}/events', events),
         Route('/attempts/{id}/stop', stop, methods=['POST']), Route('/attempts/{id}/retry', retry, methods=['POST'])],
         lifespan=lifespan, exception_handlers={ChatError: error, BudgetExceeded: error,
                                              ValidationError: error, ValueError: error})
+    app.add_middleware(ProviderGuard, mode=service.provider_mode)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost','127.0.0.1','[::1]'])
     app.add_middleware(CORSMiddleware, allow_origins=list(origins), allow_methods=['GET','POST','DELETE'],
-                       allow_headers=['Content-Type','Last-Event-ID'])
+                       allow_headers=['Content-Type','Last-Event-ID','X-DrivePulse-Mode'])
 
     # CORS alone does not reject disallowed simple requests, so reject them here.
     app.add_middleware(OriginGuard, origins=origins)
@@ -174,3 +194,18 @@ class OriginGuard:
             await Json({'error': {'code': 'origin_not_allowed', 'message': 'Browser origin not allowed'}}, status_code=403)(scope, receive, send)
         else:
             await self.app(scope, receive, send)
+
+
+class ProviderGuard:
+    """A scripted-only browser must never submit to a restarted live-provider server."""
+    def __init__(self, app, mode):
+        self.app, self.mode = app, mode
+
+    async def __call__(self, scope, receive, send):
+        from starlette.datastructures import Headers
+        requested = Headers(scope=scope).get('x-drivepulse-mode') if scope['type']=='http' else None
+        if requested and requested != self.mode:
+            await Json({'error':{'code':'provider_mode_mismatch',
+                'message':'This workspace requires an explicitly scripted backend.'}},status_code=409)(scope,receive,send)
+        else:
+            await self.app(scope,receive,send)

@@ -12,7 +12,7 @@ test('pending response stays with originating chat; rejection recovers', async (
   await page.getByRole('button', { name: 'New chat', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'What would you like to investigate?' })).toBeVisible()
   await page.getByRole('button', { name: 'Reject pending test response' }).click()
-  await page.getByRole('button', { name: /First question/ }).click()
+  await page.getByRole('button', { name: /^First question/ }).click()
   await expect(page.getByRole('alert')).toContainText('could not be prepared')
   await expect(page.getByRole('list', { name: 'Conversation' }).locator('li').filter({ hasText: 'You:' })).toHaveCount(1)
   await composer.fill('Try again')

@@ -1,24 +1,31 @@
 'use client'
 
-import { ArrowUp } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowUp, Square } from 'lucide-react'
+
+import { useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 interface ComposerProps {
+  value: string
+  onChange: (value: string) => void
+  fixture?: boolean
   onSend: (text: string) => void
+  onStop?: () => Promise<void>
   busy: boolean
 }
 
-export function Composer({ onSend, busy }: ComposerProps) {
-  const [value, setValue] = useState('')
+export function Composer({ onSend, busy, value, onChange, onStop, fixture = true }: ComposerProps) {
+  const [stopping, setStopping] = useState(false)
+  const stopIntent = useRef(false)
   const disabled = busy
   const canSend = value.trim().length > 0 && !disabled
 
   function submit() {
     if (!canSend) return
     onSend(value.trim())
-    setValue('')
   }
+
+  async function stop() { if (!onStop || stopping) return; setStopping(true); try { await onStop() } finally { setStopping(false) } }
 
   return (
     <form
@@ -35,7 +42,7 @@ export function Composer({ onSend, busy }: ComposerProps) {
         id="composer"
         rows={1}
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && !e.shiftKey) {
             if (e.nativeEvent.isComposing || e.keyCode === 229) return
@@ -48,18 +55,23 @@ export function Composer({ onSend, busy }: ComposerProps) {
       />
       <div className="flex items-center justify-between gap-3 px-3 pb-2.5">
         <span className="pl-1 text-xs text-muted-foreground">
-          Frontend fixtures · prepared responses
+          {fixture ? 'Frontend fixtures · prepared responses' : 'Scripted responses · no real LLM'}
         </span>
         <button
-          type="submit"
-          disabled={!canSend}
-          aria-label="Send message"
+          key={onStop ? 'stop' : 'send'}
+          type="button"
+          onPointerDown={() => { stopIntent.current = Boolean(onStop) }}
+          onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stopIntent.current = Boolean(onStop) } }}
+          onKeyUp={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (onStop) void stop(); else if (!stopIntent.current) submit(); stopIntent.current = false } }}
+          onClick={e => { if (e.detail > 1) return; if (onStop) void stop(); else if (!stopIntent.current) submit(); stopIntent.current = false }}
+          disabled={onStop ? stopping : !canSend}
+          aria-label={onStop ? 'Stop response' : busy && !fixture ? 'Submitting message' : 'Send message'}
           className={cn(
             'flex size-8 items-center justify-center rounded-lg transition-colors',
-            canSend ? 'bg-primary text-primary-foreground hover:bg-[#4b5390]' : 'bg-stone text-muted-foreground',
+            (canSend || onStop) ? 'bg-primary text-primary-foreground hover:bg-[#4b5390]' : 'bg-stone text-muted-foreground',
           )}
         >
-          <ArrowUp className="size-4" aria-hidden="true" />
+          {onStop ? <Square className="size-3.5" aria-hidden="true" /> : <ArrowUp className="size-4" aria-hidden="true" />}
         </button>
       </div>
     </form>

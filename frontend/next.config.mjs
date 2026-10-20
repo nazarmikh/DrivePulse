@@ -2,7 +2,7 @@
 const nextConfig = {
   distDir: process.env.DRIVEPULSE_TEST_DIST_DIR || '.next',
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   images: {
     unoptimized: true,

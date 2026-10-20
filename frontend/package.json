@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "test:components": "playwright test -c playwright-ct.config.ts"
+    "test:components": "playwright test -c playwright-ct.config.ts",
+    "test:http": "playwright test -c playwright-http.config.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

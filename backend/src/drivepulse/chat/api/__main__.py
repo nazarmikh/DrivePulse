@@ -29,7 +29,12 @@ def load_knowledge(index_path, model_dir=None):
 def main():
     import uvicorn
     from drivepulse.mcp.postgres import PostgresBackend
-    required = ['DRIVEPULSE_DATABASE_URL','DRIVEPULSE_SOURCE_ID','DRIVEPULSE_DEMO_DATE','DRIVEPULSE_ALERT_STREAM_ID','ANTHROPIC_API_KEY']
+    required = ['DRIVEPULSE_DATABASE_URL','DRIVEPULSE_SOURCE_ID','DRIVEPULSE_DEMO_DATE','DRIVEPULSE_ALERT_STREAM_ID']
+    mode = os.environ.get('DRIVEPULSE_CHAT_PROVIDER', 'anthropic')
+    if mode not in ('scripted', 'anthropic'):
+        raise SystemExit('DRIVEPULSE_CHAT_PROVIDER must be scripted or anthropic')
+    if mode == 'anthropic':
+        required.append('ANTHROPIC_API_KEY')
     if any(not os.environ.get(k) for k in required):
         raise SystemExit('Set explicit local database, source/date/stream and provider configuration')
     backend = PostgresBackend(os.environ[required[0]], source_id=os.environ[required[1]],
@@ -43,9 +48,19 @@ def main():
         tools = backend
     limits = Limits(**{field: (float if field == 'seconds' else int)(os.environ.get('DRIVEPULSE_CHAT_'+field.upper(), default))
                        for field, default in vars(Limits()).items()})
+    if mode == 'scripted':
+        from .scripted import ScriptedProvider
+        scenario = os.environ.get('DRIVEPULSE_SCRIPT_SCENARIO', 'normal')
+        from .scripted import SCENARIOS
+        if scenario not in SCENARIOS:
+            raise SystemExit('Unknown DRIVEPULSE_SCRIPT_SCENARIO')
+        factory = lambda: ScriptedProvider(scenario)
+    else:
+        factory = lambda: AnthropicProvider(os.environ['ANTHROPIC_API_KEY'])
     service = ChatService(os.environ[required[0]], tools,
-        lambda: AnthropicProvider(os.environ['ANTHROPIC_API_KEY']), EvidenceContext(backend, knowledge),
-        limits=limits, model=os.environ.get('LLM_MODEL','claude-haiku-5-5'), effort=os.environ.get('LLM_EFFORT'))
+        factory, EvidenceContext(backend, knowledge),
+        limits=limits, model='scripted-local' if mode == 'scripted' else os.environ.get('LLM_MODEL','claude-haiku-5-5'),
+        effort=os.environ.get('LLM_EFFORT'), provider_mode=mode)
     app = create_app(service, origins=tuple(os.environ.get('DRIVEPULSE_CHAT_ORIGINS','http://localhost:3000,http://127.0.0.1:3000').split(',')))
     uvicorn.run(app, host='127.0.0.1', port=int(os.environ.get('DRIVEPULSE_CHAT_PORT','8000')))
 

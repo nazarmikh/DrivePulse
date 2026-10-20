@@ -23,7 +23,7 @@ Real-data questions (28):
 |---|---|---|---|
 | Tool selection passed | 25 | 25 (25-26) | 26 |
 | Citations passed | 25 | 25 (25-26) | 26 |
-| Answers with unsupported numbers | 1 (0-2) | 1 (0-1) | 0 (0-1) |
+| Answers flagged by the number check | 2 | 2 (1-4) | 2 (2-3) |
 | Tool calls | 55 | 63 | 69 (62-72) |
 | Output tokens | 26,800 | 33,500 | 44,500 |
 | Estimated cost per run | $0.046 | $0.054 | $0.064 |
@@ -54,13 +54,18 @@ Spend for the whole comparison was about $0.8.
 - **Higher effort costs more and varies more.** `high` costs 39% more than `low` on the real set and
   makes more tool calls (69 against 55). It also changes which tools it uses between repeats on 12 of
   28 questions, against 2 of 28 at `low`, so its behavior is less predictable.
-- **Number check findings (after correcting two false positives in the check):** no invented
-  numbers in the real-data runs except one answer at `low` that stated normalized SMART values run
-  "1 to 253", which is in none of the retrieved passages (1 of 3 `low` runs on `real-docs-03`).
-  The other flags were benign: an invented illustration (`+0.5` as `0.5%`), the seven-day window
-  dates after the prediction date, and at `high` the assistant's own labelled log-odds conversion of
-  the thresholds (3.65 and 3.38, checked and correct). The earlier arithmetic slip (a score
-  difference stated as 0.009 instead of 0.0058) did not recur in these nine real-data runs.
+- **Number check findings (checker as corrected in #33/#34, which keeps signs and sends dates that are
+  only inside the evidence window to review):** nearly all flags are benign and identical across effort
+  levels: days with no telemetry that the assistant names as missing (for example 2026-05-02 to
+  2026-05-06), an invented illustration (`+0.5` read as `0.5%`), and the seven-day horizon dates after the
+  prediction date. Three flags are worth a look: a `low` answer stating normalized SMART values run
+  "1 to 253", which is in none of the retrieved passages (1 of 3 `low` runs on `real-docs-03`); a
+  `medium` answer with a summed contribution (5.56) that the checker could not tie to the evidence;
+  and, at `high`, the assistant's own labelled log-odds conversion of the thresholds (3.65 and 3.38,
+  or "about 1.3 above its threshold"), which I checked by hand and found correct. The earlier arithmetic
+  slip (a score difference stated as 0.009 instead of 0.0058) did not recur in these nine real-data runs.
+  The checker is a heuristic review aid, so these counts show no clear difference between effort levels
+  and are not a measure of correctness.
 - Extra work at `high` is mostly additional analysis nobody asked for (converting thresholds,
   checking more evidence), which adds tokens and chances to be wrong without improving the checks we measure.
 

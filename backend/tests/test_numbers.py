@@ -77,3 +77,10 @@ def test_large_source_sets_are_checked_quickly():
     rows = ",".join(f'{{"raw":{i},"x":{i * 0.37:.2f}}}' for i in range(3000))
     check = check_numbers("The value 12345.678 appears nowhere.", [rows])
     assert check.unsupported == ["12345.678"]
+
+
+def test_lists_of_numbers_are_not_read_as_thousands():
+    assert values("SMART IDs 3, 4, 5, 9, 192, 193 and 8,040 rows") == [
+        Decimal(v) for v in ("3", "4", "5", "9", "192", "193", "8040")
+    ]
+    assert check_numbers("IDs 192, 193, 194.", ['{"ids":[192,193,194]}']).passed

@@ -64,7 +64,12 @@ def select_questions(questions, ids=None, categories=None, limit=None, backend=N
 
 
 def build_record(
-    question: dict, result: AgentResult, model: str, effort: str, retrieval_enabled: bool = False
+    question: dict,
+    result: AgentResult,
+    model: str,
+    effort: str,
+    retrieval_enabled: bool = False,
+    tool_descriptions=(),
 ) -> dict:
     called = [call.name for call in result.tool_calls]
     score = score_tool_selection(question, called)
@@ -80,7 +85,8 @@ def build_record(
             "retrieved": sorted(retrieved),
             "reasons": citation.reasons(),
         }
-    sources = [question["prompt"], SYSTEM_PROMPT]
+    # The assistant is also told facts by the tool descriptions it receives, for example which SMART IDs exist.
+    sources = [question["prompt"], SYSTEM_PROMPT, *tool_descriptions]
     sources += [f"{json.dumps(call['arguments'])} {call['result']}" for call in calls]
     numbers = check_numbers(result.answer, sources)
     return {
@@ -212,6 +218,8 @@ async def run_questions(
 ):
     records = []
     async with Client(build_server(backend)) as mcp_client:
+        listed = await mcp_client.list_tools()
+        descriptions = [tool.description or "" for tool in listed.tools]
         for number, question in enumerate(questions, 1):
             result = await run_agent(
                 question["prompt"],
@@ -222,7 +230,7 @@ async def run_questions(
                 effort=effort,
                 max_tool_calls=max_tool_calls,
             )
-            record = build_record(question, result, model, effort, retrieval_enabled)
+            record = build_record(question, result, model, effort, retrieval_enabled, descriptions)
             records.append(record)
             mark = "pass" if record["tool_selection"]["passed"] else "FAIL"
             print(f"[{number}/{len(questions)}] {question['id']}: tool selection {mark}", flush=True)

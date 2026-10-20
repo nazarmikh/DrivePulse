@@ -16,7 +16,8 @@ HEX = re.compile(r"(?<![\w.])(?=[0-9]*[a-fA-F])[0-9a-fA-F]{8,}\b")
 IDENTIFIER = re.compile(
     r"(?<![\w.])(?:[A-Za-z_][\w\-]*\d[\w\-]*|(?!\d+[eE][-+]?\d+\b)\d+[A-Za-z][\w\-]*)(?![\w])"
 )
-NUMBER = re.compile(r"(?<![\w.])[-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?%?")
+# Thousands separators only in groups of three, so "192, 193" or "3,4,5" are separate numbers.
+NUMBER = re.compile(r"(?<![\w.])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][-+]?\d+)?%?")
 # In sources every digit run counts, including those inside identifiers such as smart_197_raw.
 SOURCE_NUMBER = re.compile(r"(?<![\d.])\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 

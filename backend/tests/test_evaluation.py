@@ -273,3 +273,12 @@ async def test_numbers_are_checked_against_the_tool_results_of_the_run():
     summary = runner.summarize(records)
     assert summary["answers_with_unsupported_numbers"] == 1
     assert "n: 2026-01-02, 0.77" in runner.format_report(records, summary)
+
+
+async def test_numbers_in_tool_descriptions_count_as_evidence():
+    fake = FakeClient(reply(text("The demo exports SMART 192, 193 and 4242 attributes.")))
+    records = await runner.run_questions(
+        [question(id="d")], client=fake, model="m", effort="low", max_tokens=100, max_tool_calls=3,
+        backend=SampleBackend(),
+    )
+    assert records[0]["numbers"]["unsupported"] == ["4242"]  # 192 and 193 appear in a tool description

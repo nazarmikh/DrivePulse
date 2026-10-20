@@ -69,21 +69,56 @@ Spend for the whole comparison was about $0.8.
 - Extra work at `high` is mostly additional analysis nobody asked for (converting thresholds,
   checking more evidence), which adds tokens and chances to be wrong without improving the checks we measure.
 
+## Second comparison: the hard tier (computed answers)
+
+The first comparison used questions that almost never failed, so it could not separate the effort
+levels. It was repeated on the 18 `hard` questions (PR #41): counts and comparisons computed from the
+stored telemetry, a four-drive ranking, a multi-step chain, a planted wrong number, false premises,
+conflicting evidence, a demand for a bare yes or no, vague questions and document traps. Twelve of them
+carry `expected_values` computed from the database, so correctness is scored automatically. Same method:
+three repeats per effort on the real stack, 9 runs and 162 answers (about $0.30 in total).
+
+| (18 questions, mean of 3 runs, range in brackets) | low | medium | high |
+|---|---|---|---|
+| Tool selection passed | 18 | 18 | 18 |
+| Expected values correct (12 questions) | 12 / 12 | 12 / 12 | 12 / 12 |
+| Citations passed | 18 / 18 | 18 / 18 | 18 / 18 |
+| Answers flagged by the number check | 6 (5-7) | 5 (5-6) | 7 (7-8) |
+| Tool calls | 40 | 44 | 47 (44-48) |
+| Output tokens | 19,400 | 23,000 | 30,400 |
+| Estimated cost per run | $0.031 | $0.036 | $0.041 |
+| Questions using different tools between repeats | 5 of 18 | 5 of 18 | 6 of 18 |
+
+- **Correctness is identical.** Every computed answer was right in every run at every effort level: 24 days
+  with nonzero pending sectors, 803 reallocated sectors and a 735 gap to the next drive, the score margins
+  (0.0225, 0.0217, 0.0232), the ranking B, A, E, D, the true score difference 0.0058 (the planted 0.009
+  was corrected), and the peak of 6. Nothing failed, including the false-premise, pressure and document questions.
+- **The multi-step questions need the same number of tool calls at every level** (for example three reads
+  for the comparison across three drives and four predictions for the ranking), so extra reasoning did not buy
+  better evidence gathering.
+- **`high` costs 32% more than `low` and `medium` 16% more**, for no difference in any measured result.
+  Output tokens rise by 57% from `low` to `high`.
+- **Number-check flags are the same benign items at every level:** the missing-telemetry dates the
+  assistant names (2026-05-02 to 06), correct derived arithmetic (735, a margin difference of 0.0015) and,
+  more at `high`, its own labelled log-odds conversions of the thresholds.
+
 ## Conclusion
 
-On these question sets `low` is good enough: it matches `medium` and `high` on every automatic
-measure, costs 15% less than `medium` and 28% less than `high` per run, and is the most
-consistent. The default can move from `medium` to `low`, with the caveat below.
+On both question sets `low` is good enough: it matches `medium` and `high` on every automatic measure
+including the correctness of computed answers, costs 16% less than `medium` and 24-28% less than `high`
+per run, and is at least as consistent. The default `LLM_EFFORT` can move from `medium` to `low`. This
+change is not made here; it is a one-line edit to the configuration default and `.env.example`.
 
 ## Limitations
 
-- The sets are small and mostly one-step or two-step questions, written by the same author as the
-  prompt. Higher effort could matter for harder, longer investigations that these questions barely contain.
+- The sets are small and were written by the same author as the prompt, although the hard tier is
+  scored against values computed from the data. Higher effort could still matter for longer, open-ended
+  investigations that neither set contains.
 - One model, one prompt, three repeats. A difference of one question is not evidence of a difference.
 - Abstention and grounding were not re-judged by hand here, and the number check cannot catch a
   wrong value that coincides with another number in the evidence.
 - Runs go through the direct agent loop, not the chat API (#29), so compaction and server-forced
   context are not included.
 
-Before changing the default, re-run this comparison on a set of harder questions written by a
-second person; if `low` still matches, change `LLM_EFFORT` to `low` in `.env.example` and the README.
+The remaining check before relying on `low` is a set of questions written by a second person, which
+would test the questions as well as the model.

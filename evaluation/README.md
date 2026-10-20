@@ -60,14 +60,19 @@ Each question is scored on up to four dimensions:
    answer were retrieved; whether a passage supports the claim is still a manual check.
 
 5. **Number check** (automatic, every answer): every number and date in the answer should appear in
-   the question, the tool calls or results, or the system prompt. Rounded values, percent forms and
-   signed contributions are recognised. A value that equals the difference of two supported numbers,
-   a running sum of the decimals in one result, or a date between two source dates is listed as
-   *derived* with the pair it matches, so a reader can confirm it; derived values do not fail the
-   check. A value found nowhere is *unsupported* and is listed per answer in the report and in
-   `review.md`. Small integers (31 or less) and identifiers such as drive IDs and model numbers are
-   ignored. The check finds invented or misquoted values; it does not judge whether a supported
-   number is used correctly.
+   the question, the tool calls or results, the tool descriptions, or the system prompt. Rounded values
+   and percent forms are recognised, and **signs matter**: an explicit `+` or `-` must match the sign in
+   the evidence, while an unsigned number matches either (a hyphen inside an identifier or range, as in
+   `smart-197` or `10-14`, is not a minus). Scientific notation is compared at its written precision and
+   is never treated as a small integer. A value that equals the difference of two supported numbers or a
+   running signed sum of the decimals in one result is *derived* and listed with the pair it matches, so a
+   reader can confirm it; derived values do not fail the check. A value found nowhere is *unsupported*. A
+   date is supported only if it appears in the evidence; a date that merely falls **inside** the dates in
+   the evidence is listed *for review* and fails the check, because a window does not prove that something
+   happened on a given day (days with missing telemetry will show up here when the assistant names them).
+   Plain integers of 31 or less and identifiers such as drive IDs and model numbers are ignored. This is a
+   heuristic review aid, not a fact checker: it finds values that appear nowhere, not misused ones, and
+   a wrong value that coincides with another number in the evidence can still pass.
 
 A question passes overall when every applicable dimension passes. Report the scores per
 dimension and per category, not only the total.

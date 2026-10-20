@@ -133,7 +133,8 @@ def test_review_file_lists_checks_for_answers_needing_review(tmp_path):
         "id": "abstain-01", "category": "abstention", "prompt": "Risk for ZZZ?", "answer": "Not found.",
         "tool_calls": [{"name": "get_prediction"}], "needs_review": True, "must_abstain": True,
         "expected_behavior": ["Does not invent a score"], "citation_status": None,
-        "numbers": {"passed": False, "checked": 2, "unsupported": ["0.42"], "derived": ["0.01"]},
+        "numbers": {"passed": False, "checked": 3, "unsupported": ["0.42"], "derived": ["0.01"],
+                    "review": ["2026-05-10 (inside the evidence window, not in the evidence)"]},
     }
     skipped = {**record, "id": "skip", "needs_review": False}
     path = tmp_path / "review.md"
@@ -142,7 +143,7 @@ def test_review_file_lists_checks_for_answers_needing_review(tmp_path):
     content = path.read_text(encoding="utf-8")
     assert "## abstain-01" in content and "skip" not in content
     assert "- [ ] Abstains" in content and "- [ ] Does not invent a score" in content
-    assert "Numbers not found in the evidence: 0.42" in content and "derived from two supported values: 0.01" in content
+    assert "Numbers not found in the evidence: 0.42" in content and "derived from supported values: 0.01" in content and "dates needing review: 2026-05-10" in content
 
 
 def test_dry_run_makes_no_api_calls_and_shows_the_estimate(tmp_path, monkeypatch, capsys):

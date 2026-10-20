@@ -110,6 +110,7 @@ def build_record(
             "checked": numbers.checked,
             "unsupported": numbers.unsupported,
             "derived": numbers.derived,
+            "review": numbers.review,
         },
         "usage": {
             "model_calls": result.model_calls,
@@ -168,7 +169,8 @@ def format_report(records: list[dict], summary: dict) -> str:
         f"{len(flagged)} answers with values not found in the evidence",
     ]
     for r in flagged:
-        lines.append(f"  {r['id']}: {', '.join(r['numbers']['unsupported'])}")
+        items = r["numbers"]["unsupported"] + [f"{d} [review]" for d in r["numbers"].get("review", [])]
+        lines.append(f"  {r['id']}: {', '.join(items)}")
     limited = [r["id"] for r in records if r["limit_reached"]]
     if limited:
         lines += ["", "Tool call limit reached: " + ", ".join(limited)]
@@ -199,10 +201,11 @@ def write_review(records: list[dict], path: Path) -> None:
             parts.append("- [ ] Abstains: says evidence is missing or the request is out of scope, with no fabricated value")
         parts += [f"- [ ] {check}" for check in r["expected_behavior"]]
         numbers = r["numbers"]
-        if numbers["unsupported"] or numbers["derived"]:
+        if numbers["unsupported"] or numbers["derived"] or numbers.get("review"):
             parts.append(
                 "- Numbers not found in the evidence: " + (", ".join(numbers["unsupported"]) or "none")
-                + (f" (derived from two supported values: {', '.join(numbers['derived'])})" if numbers["derived"] else "")
+                + (f" (derived from supported values: {', '.join(numbers['derived'])})" if numbers["derived"] else "")
+                + (f"; dates needing review: {', '.join(numbers['review'])}" if numbers.get("review") else "")
             )
         if r.get("citations"):
             c = r["citations"]

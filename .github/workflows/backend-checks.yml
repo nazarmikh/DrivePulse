@@ -1,0 +1,67 @@
+name: Backend checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Python 3.11 / PostgreSQL / offline suite
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:17.11
+        env:
+          POSTGRES_USER: drivepulse_ci
+          POSTGRES_PASSWORD: disposable_ci_only
+          POSTGRES_DB: drivepulse_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U drivepulse_ci -d drivepulse_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DRIVEPULSE_TEST_DATABASE_URL: postgresql://drivepulse_ci:disposable_ci_only@127.0.0.1:5432/drivepulse_ci
+      DRIVEPULSE_TEST_EMBEDDING_DIR: ${{ github.workspace }}/knowledge/processed/model
+      ANTHROPIC_API_KEY: ''
+      OPENAI_API_KEY: ''
+      UV_PYTHON_DOWNLOADS: never
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.11.16'
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: '0.12.19'
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install locked backend and all optional test dependencies
+        run: uv sync --locked --all-extras --python 3.11.16
+      - name: Verify all frozen artifacts before dependent tests
+        run: uv run --no-sync python -c "from drivepulse.prediction.model import verify_artifacts; print('Verified frozen entries:', len(verify_artifacts()['files']))"
+      - name: Restore pinned embedding artifacts
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: knowledge/processed/model
+          key: minilm-${{ runner.os }}-${{ hashFiles('knowledge/embedding-model.json', 'backend/src/drivepulse/knowledge/embedding.py') }}
+      - name: Explicit checksum-verified model setup (also verifies cache hits)
+        timeout-minutes: 8
+        run: uv run --no-sync python -m drivepulse.knowledge setup-model --corpus ../knowledge --model-dir "$DRIVEPULSE_TEST_EMBEDDING_DIR"
+      - name: Entire backend suite, required PostgreSQL, no outbound model calls
+        timeout-minutes: 22
+        run: uv run --no-sync python scripts/check_backend.py

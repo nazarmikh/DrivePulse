@@ -1,5 +1,6 @@
 """Automatic scoring of tool selection, and cost estimation."""
 
+import json
 from collections import Counter
 from dataclasses import dataclass, field
 
@@ -57,3 +58,43 @@ def estimate_cost(model: str, input_tokens: int, output_tokens: int) -> float | 
     if price is None:
         return None
     return (input_tokens * price[0] + output_tokens * price[1]) / 1_000_000
+
+
+@dataclass
+class CitationScore:
+    passed: bool
+    cited: list[str] = field(default_factory=list)
+    missing: list[str] = field(default_factory=list)
+    not_retrieved: list[str] = field(default_factory=list)
+
+    def reasons(self) -> list[str]:
+        reasons = []
+        if self.missing:
+            reasons.append("expected sources not cited: " + ", ".join(self.missing))
+        if self.not_retrieved:
+            reasons.append("cited but never retrieved: " + ", ".join(self.not_retrieved))
+        return reasons
+
+
+def retrieved_source_ids(tool_calls) -> set[str]:
+    """Source IDs that `search_knowledge` calls actually returned."""
+    found: set[str] = set()
+    for call in tool_calls:
+        if call["name"] != "search_knowledge" or call.get("is_error"):
+            continue
+        try:
+            results = json.loads(call["result"]).get("results", [])
+        except (ValueError, AttributeError):
+            continue
+        found.update(r["source_id"] for r in results if isinstance(r, dict) and "source_id" in r)
+    return found
+
+
+def score_citations(question: dict, answer: str, retrieved: set[str], known_sources) -> CitationScore:
+    """Pass when every expected source is cited by its source ID and every reviewed source
+    ID mentioned in the answer was actually retrieved during the run."""
+    text = answer.casefold()
+    cited = sorted(source for source in known_sources if source.casefold() in text)
+    missing = [s for s in question.get("expected_sources") or [] if s not in cited]
+    not_retrieved = [s for s in cited if s not in retrieved]
+    return CitationScore(not (missing or not_retrieved), cited, missing, not_retrieved)

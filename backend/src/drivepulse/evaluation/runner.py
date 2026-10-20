@@ -20,8 +20,14 @@ from mcp import Client
 from drivepulse.chat.agent import DEFAULT_MAX_TOOL_CALLS, AgentResult, run_agent
 from drivepulse.chat.llm import create_client
 from drivepulse.config import load_settings
-from drivepulse.evaluation.scoring import estimate_cost, score_tool_selection
-from drivepulse.mcp.backends import SampleBackend
+from drivepulse.evaluation.backends import BackendConfigError, open_backend
+from drivepulse.evaluation.scoring import (
+    estimate_cost,
+    retrieved_source_ids,
+    score_citations,
+    score_tool_selection,
+)
+from drivepulse.knowledge.corpus import SOURCE_IDS
 from drivepulse.mcp.server import build_server
 
 DEFAULT_QUESTIONS = "evaluation/questions.json"
@@ -39,8 +45,12 @@ def load_questions(path: Path) -> list[dict]:
     return questions
 
 
-def select_questions(questions, ids=None, categories=None, limit=None) -> list[dict]:
+def select_questions(questions, ids=None, categories=None, limit=None, backend=None) -> list[dict]:
+    """Pick questions. With `backend` set and no explicit IDs, only questions written for that
+    backend run; a question without a `backend` field is a sample-backend question."""
     selected = questions
+    if backend and not ids:
+        selected = [q for q in selected if q.get("backend", "sample") == backend]
     if ids:
         unknown = set(ids) - {q["id"] for q in questions}
         if unknown:
@@ -51,9 +61,23 @@ def select_questions(questions, ids=None, categories=None, limit=None) -> list[d
     return selected[:limit] if limit else selected
 
 
-def build_record(question: dict, result: AgentResult, model: str, effort: str) -> dict:
+def build_record(
+    question: dict, result: AgentResult, model: str, effort: str, retrieval_enabled: bool = False
+) -> dict:
     called = [call.name for call in result.tool_calls]
     score = score_tool_selection(question, called)
+    calls = [asdict(call) for call in result.tool_calls]
+    citations = None
+    if retrieval_enabled:
+        retrieved = retrieved_source_ids(calls)
+        citation = score_citations(question, result.answer, retrieved, SOURCE_IDS)
+        citations = {
+            "passed": citation.passed,
+            "expected": question.get("expected_sources") or [],
+            "cited": citation.cited,
+            "retrieved": sorted(retrieved),
+            "reasons": citation.reasons(),
+        }
     return {
         "id": question["id"],
         "category": question["category"],
@@ -63,12 +87,13 @@ def build_record(question: dict, result: AgentResult, model: str, effort: str) -
         "answer": result.answer,
         "stop_reason": result.stop_reason,
         "limit_reached": result.limit_reached,
-        "tool_calls": [asdict(call) for call in result.tool_calls],
+        "tool_calls": calls,
         "tool_selection": {"passed": score.passed, "reasons": score.reasons(), "extras": score.extras},
         "needs_review": bool(question.get("expected_behavior") or question.get("must_abstain")),
         "must_abstain": bool(question.get("must_abstain")),
         "expected_behavior": question.get("expected_behavior", []),
         "citation_status": question.get("citation_status"),
+        "citations": citations,
         "usage": {
             "model_calls": result.model_calls,
             "input_tokens": result.input_tokens,
@@ -84,7 +109,10 @@ def summarize(records: list[dict]) -> dict:
         by_category[record["category"]][0] += record["tool_selection"]["passed"]
         by_category[record["category"]][1] += 1
     costs = [r["usage"]["estimated_cost_usd"] for r in records]
+    scored = [r for r in records if r.get("citations")]
     return {
+        "citations_passed": sum(r["citations"]["passed"] for r in scored),
+        "citations_scored": len(scored),
         "questions": len(records),
         "tool_selection_passed": sum(r["tool_selection"]["passed"] for r in records),
         "by_category": {name: {"passed": p, "total": t} for name, (p, t) in by_category.items()},
@@ -109,6 +137,11 @@ def format_report(records: list[dict], summary: dict) -> str:
     if extras:
         lines += ["", "Extra tools called (not counted as failures):"]
         lines += [f"  {r['id']}: {', '.join(r['tool_selection']['extras'])}" for r in extras]
+    if summary["citations_scored"]:
+        lines += ["", f"Citations: {summary['citations_passed']} / {summary['citations_scored']} passed"]
+        for r in records:
+            if r.get("citations") and not r["citations"]["passed"]:
+                lines.append(f"  {r['id']}: {'; '.join(r['citations']['reasons'])}")
     limited = [r["id"] for r in records if r["limit_reached"]]
     if limited:
         lines += ["", "Tool call limit reached: " + ", ".join(limited)]
@@ -138,15 +171,20 @@ def write_review(records: list[dict], path: Path) -> None:
         if r["must_abstain"]:
             parts.append("- [ ] Abstains: says evidence is missing or the request is out of scope, with no fabricated value")
         parts += [f"- [ ] {check}" for check in r["expected_behavior"]]
-        if r["citation_status"] == "pending_sources":
+        if r.get("citations"):
+            c = r["citations"]
+            parts.append(f"- Citations: {'pass' if c['passed'] else 'FAIL'} (expected {c['expected'] or 'none'}, cited {c['cited'] or 'none'}, retrieved {c['retrieved'] or 'none'})")
+        elif r["citation_status"] == "pending_sources":
             parts.append("- (citations pending: no expected sources yet)")
         parts.append("")
     path.write_text("\n".join(parts), encoding="utf-8")
 
 
-async def run_questions(questions, *, client, model, effort, max_tokens, max_tool_calls, backend=None):
+async def run_questions(
+    questions, *, client, model, effort, max_tokens, max_tool_calls, backend, retrieval_enabled=False
+):
     records = []
-    async with Client(build_server(backend or SampleBackend())) as mcp_client:
+    async with Client(build_server(backend)) as mcp_client:
         for number, question in enumerate(questions, 1):
             result = await run_agent(
                 question["prompt"],
@@ -157,7 +195,7 @@ async def run_questions(questions, *, client, model, effort, max_tokens, max_too
                 effort=effort,
                 max_tool_calls=max_tool_calls,
             )
-            record = build_record(question, result, model, effort)
+            record = build_record(question, result, model, effort, retrieval_enabled)
             records.append(record)
             mark = "pass" if record["tool_selection"]["passed"] else "FAIL"
             print(f"[{number}/{len(questions)}] {question['id']}: tool selection {mark}", flush=True)
@@ -173,6 +211,7 @@ def parse_args(argv=None):
     parser.add_argument("--limit", type=int, help="run at most this many questions")
     parser.add_argument("--model", help="override LLM_MODEL")
     parser.add_argument("--effort", help="override LLM_EFFORT (low, medium, high, xhigh, max)")
+    parser.add_argument("--backend", choices=["sample", "postgres"], default="sample", help="evidence backend (postgres reads DRIVEPULSE_* variables; set DRIVEPULSE_KNOWLEDGE_INDEX to attach the document index)")
     parser.add_argument("--max-tool-calls", type=int, default=DEFAULT_MAX_TOOL_CALLS)
     parser.add_argument("--dry-run", action="store_true", help="list the questions and estimated cost; no API calls")
     return parser.parse_args(argv)
@@ -185,29 +224,39 @@ def main(argv=None) -> int:
     settings = load_settings()
     model = args.model or settings.llm_model
     effort = args.effort or settings.llm_effort
-    questions = select_questions(load_questions(args.questions), args.ids, args.category, args.limit)
+    questions = select_questions(
+        load_questions(args.questions), args.ids, args.category, args.limit, args.backend
+    )
     if not questions:
         print("No questions selected.")
         return 1
 
     if args.dry_run:
         estimate = estimate_cost(model, *(n * len(questions) for n in ESTIMATED_TOKENS_PER_QUESTION))
-        print(f"{len(questions)} questions with {model} at effort '{effort}':")
+        print(f"{len(questions)} questions with {model} at effort '{effort}' on the {args.backend} backend:")
         print("\n".join(f"  {q['id']} ({q['category']})" for q in questions))
         print("Rough cost estimate: " + (f"${estimate:.2f}" if estimate is not None else "unknown model price"))
         print("No API calls were made.")
         return 0
 
-    records = asyncio.run(
-        run_questions(
-            questions,
-            client=create_client(settings),
-            model=model,
-            effort=effort,
-            max_tokens=settings.llm_max_tokens,
-            max_tool_calls=args.max_tool_calls,
-        )
-    )
+    try:
+        with open_backend(args.backend) as opened:
+            print(f"Backend: {opened.mode}; document retrieval {'on' if opened.retrieval else 'off'}")
+            records = asyncio.run(
+                run_questions(
+                    questions,
+                    client=create_client(settings),
+                    model=model,
+                    effort=effort,
+                    max_tokens=settings.llm_max_tokens,
+                    max_tool_calls=args.max_tool_calls,
+                    backend=opened.backend,
+                    retrieval_enabled=opened.retrieval,
+                )
+            )
+    except BackendConfigError as error:
+        print(f"Cannot start the {args.backend} backend: {error}")
+        return 2
     run_dir = args.results_dir / datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir.mkdir(parents=True, exist_ok=True)
     for record in records:

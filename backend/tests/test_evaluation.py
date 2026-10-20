@@ -3,7 +3,14 @@ import json
 import pytest
 
 from drivepulse.evaluation import runner
-from drivepulse.evaluation.scoring import estimate_cost, score_tool_selection
+from drivepulse.evaluation.backends import BackendConfigError, open_backend
+from drivepulse.evaluation.scoring import (
+    estimate_cost,
+    retrieved_source_ids,
+    score_citations,
+    score_tool_selection,
+)
+from drivepulse.mcp.backends import SampleBackend
 from fakes import FakeClient, reply, text, tool_use
 
 
@@ -101,7 +108,8 @@ async def test_run_questions_scores_tools_and_reports_usage():
         reply(text("I do not know."), tokens=(50, 5)),
     )
     records = await runner.run_questions(
-        items, client=fake, model="claude-haiku-5-5", effort="low", max_tokens=1000, max_tool_calls=4
+        items, client=fake, model="claude-haiku-5-5", effort="low", max_tokens=1000, max_tool_calls=4,
+        backend=SampleBackend(),
     )
 
     assert [r["tool_selection"]["passed"] for r in records] == [True, False]
@@ -149,3 +157,97 @@ def test_dry_run_makes_no_api_calls_and_shows_the_estimate(tmp_path, monkeypatch
     out = capsys.readouterr().out
     assert "2 questions with claude-haiku-5-5" in out
     assert "Rough cost estimate: $" in out and "No API calls were made." in out
+
+
+# --- citations -----------------------------------------------------------------
+
+KNOWN = ("toshiba-mg07-manual-r02", "smartmontools-smartctl-7-5")
+
+
+def search_call(*source_ids, is_error=False):
+    results = [{"source_id": sid, "passage": "..."} for sid in source_ids]
+    return {"name": "search_knowledge", "result": json.dumps({"results": results}), "is_error": is_error}
+
+
+def test_retrieved_sources_come_from_successful_search_calls_only():
+    calls = [
+        search_call("toshiba-mg07-manual-r02"),
+        search_call("smartmontools-smartctl-7-5", is_error=True),
+        {"name": "get_prediction", "result": "{}", "is_error": False},
+        {"name": "search_knowledge", "result": "not json", "is_error": False},
+    ]
+    assert retrieved_source_ids(calls) == {"toshiba-mg07-manual-r02"}
+
+
+def test_citation_passes_when_expected_sources_are_cited_and_were_retrieved():
+    q = question(expected_sources=["toshiba-mg07-manual-r02"])
+    answer = "MG07ACA14TA uses 4Kn [toshiba-mg07-manual-r02, p.3]."
+    assert score_citations(q, answer, {"toshiba-mg07-manual-r02"}, KNOWN).passed
+
+
+def test_citation_fails_when_an_expected_source_is_not_cited():
+    q = question(expected_sources=["toshiba-mg07-manual-r02"])
+    score = score_citations(q, "It uses 4Kn.", {"toshiba-mg07-manual-r02"}, KNOWN)
+    assert not score.passed and score.missing == ["toshiba-mg07-manual-r02"]
+
+
+def test_citation_fails_when_a_reviewed_source_is_cited_without_being_retrieved():
+    q = question(expected_sources=[])
+    score = score_citations(q, "See smartmontools-smartctl-7-5.", set(), KNOWN)
+    assert not score.passed and score.not_retrieved == ["smartmontools-smartctl-7-5"]
+    assert "never retrieved" in score.reasons()[0]
+
+
+def test_no_expected_sources_and_no_citations_passes():
+    assert score_citations(question(), "I could not find that.", set(), KNOWN).passed
+
+
+async def test_citations_are_scored_only_when_retrieval_is_enabled():
+    q = question(id="doc", expected_tools=["search_knowledge"], expected_sources=["toshiba-mg07-manual-r02"])
+    reply_with = lambda: FakeClient(
+        reply(tool_use("1", "search_knowledge", query="sector format")), reply(text("4Kn."))
+    )
+    off = await runner.run_questions(
+        [q], client=reply_with(), model="m", effort="low", max_tokens=100, max_tool_calls=3,
+        backend=SampleBackend(), retrieval_enabled=False,
+    )
+    on = await runner.run_questions(
+        [q], client=reply_with(), model="m", effort="low", max_tokens=100, max_tool_calls=3,
+        backend=SampleBackend(), retrieval_enabled=True,
+    )
+    assert off[0]["citations"] is None
+    assert on[0]["citations"]["passed"] is False
+    assert on[0]["citations"]["expected"] == ["toshiba-mg07-manual-r02"]
+    summary = runner.summarize(on)
+    assert (summary["citations_passed"], summary["citations_scored"]) == (0, 1)
+    assert "Citations: 0 / 1 passed" in runner.format_report(on, summary)
+
+
+# --- backend selection ---------------------------------------------------------
+
+
+def test_sample_backend_needs_no_configuration():
+    with open_backend("sample", environ={}) as opened:
+        assert opened.mode == "sample" and not opened.retrieval and isinstance(opened.backend, SampleBackend)
+
+
+def test_postgres_backend_names_every_missing_variable():
+    with pytest.raises(BackendConfigError) as error:
+        with open_backend("postgres", environ={"DRIVEPULSE_DATABASE_URL": "postgresql://x"}):
+            pass
+    message = str(error.value)
+    assert "DRIVEPULSE_SOURCE_ID" in message and "DRIVEPULSE_ALERT_STREAM_ID" in message
+    assert "DRIVEPULSE_DATABASE_URL" not in message
+
+
+def test_unknown_backend_is_rejected():
+    with pytest.raises(BackendConfigError, match="Unknown backend"):
+        with open_backend("mongo", environ={}):
+            pass
+
+
+def test_questions_are_selected_by_their_backend_unless_ids_are_explicit():
+    items = [question(id="s1"), question(id="s2", backend="sample"), question(id="p1", backend="postgres")]
+    assert [q["id"] for q in runner.select_questions(items, backend="sample")] == ["s1", "s2"]
+    assert [q["id"] for q in runner.select_questions(items, backend="postgres")] == ["p1"]
+    assert [q["id"] for q in runner.select_questions(items, ids=["p1"], backend="sample")] == ["p1"]

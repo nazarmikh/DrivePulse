@@ -410,3 +410,7 @@ remote token counting was used. Whole-worktree `git diff --check` still flags th
 pre-existing authoritative CRLF metrics CSV; its exact frozen bytes are unchanged.
 This task's scoped tracked-file whitespace check passes. Dependency overlays were reconciled with merged main before publication;
 the original test results above were obtained before that Git-only reconciliation.
+
+## Scripted browser integration
+
+See [issue #26 local setup](frontend-chat-integration.md) for the explicitly scripted provider, bounded drive-summary and stored-source endpoints. Browser requests require scripted mode and never construct a live provider. Existing lifecycle, context and budget contracts remain in force.

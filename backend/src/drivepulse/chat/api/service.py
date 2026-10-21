@@ -14,9 +14,12 @@ from .tool_results import compact_json, oversize_error
 
 
 class ChatService:
-    def __init__(self, url, backend, provider_factory, evidence, *, limits=None, model='claude-haiku-5-5', effort=None):
+    def __init__(self, url, backend, provider_factory, evidence, *, limits=None, model='claude-haiku-5-5', effort=None, provider_mode='anthropic'):
         field = Settings.model_fields['llm_effort']
         self.effort = TypeAdapter(field.annotation).validate_python(field.default if effort is None else effort)
+        if provider_mode not in ('anthropic', 'scripted'):
+            raise ValueError('Unknown provider mode')
+        self.provider_mode = provider_mode
         self.store = ChatStore(url)
         self.backend, self.provider_factory, self.evidence = backend, provider_factory, evidence
         self.limits, self.model = limits or Limits(), model
@@ -107,6 +110,8 @@ class ChatService:
     async def run(self, a):
         provider = None
         known = {'input_tokens': 0, 'output_tokens': 0, 'model_calls': 0, 'partial': True}
+        if self.provider_mode == 'scripted':
+            known.update(input_tokens=None, output_tokens=None, usage_kind='scripted_unavailable')
         trace = []
         written = 0
         tool_bytes = 0
@@ -125,6 +130,8 @@ class ChatService:
         async def usage(result):
             known.update(input_tokens=result.input_tokens, output_tokens=result.output_tokens,
                          model_calls=result.model_calls, partial=True)
+            if self.provider_mode == 'scripted':
+                known.update(input_tokens=None, output_tokens=None, usage_kind='scripted_unavailable')
             await asyncio.to_thread(self.store.event, a['id'], 'usage', known.copy(), usage=known.copy())
 
         async def tool(call):
@@ -170,6 +177,8 @@ class ChatService:
             # This also covers retries without duplicating or changing stored selections.
             allowed = [c for m in conversation['messages'] if m['ordinal'] <= message['ordinal'] for c in m['context']]
             provider = self.provider_factory()
+            if self.provider_mode == 'scripted':
+                provider.attempt_number = a['attempt_number']
             async with Client(build_server(self.backend)) as client:
                 result = await asyncio.wait_for(run_agent('', client=None, provider=provider, mcp_client=client,
                     model=self.model, effort=self.effort, max_tokens=self.limits.output,

@@ -11,11 +11,11 @@ export function Hero() {
           Academic GenAI project · Historical demo
         </p>
         <h1 className="text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.4rem]">
-          From drive alerts to actionable maintenance.
+          Understand drive warnings through evidence.
         </h1>
         <p className="max-w-md text-lg leading-relaxed text-pretty text-muted-foreground">
-          Bring telemetry, maintenance documentation, and asset information into one conversation. Understand the warning
-          and prepare the next step.
+          Explore stored predictions, SMART history and model explanations for one drive or compare several.
+          The current browser demo uses scripted responses.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Link

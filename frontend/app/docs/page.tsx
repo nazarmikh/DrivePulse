@@ -16,7 +16,7 @@ export default function DocsPage() {
   return <><SiteHeader /><main id="documentation" className="mx-auto max-w-3xl space-y-10 px-5 py-12 leading-relaxed sm:px-8 sm:py-16">
     <div className="space-y-4"><p className="text-sm font-medium text-primary">Local demo guide</p>
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Using DrivePulse</h1>
-      <p className="text-muted-foreground">Investigate stored drive evidence in a historical demo dated <time dateTime="2026-05-15">15 May 2026</time>. The supported drives are Toshiba MG07ACA14TA and MG08ACA16TA.</p>
+      <p className="text-muted-foreground">Investigate stored drive evidence in a historical demo dated <time dateTime="2026-05-15">15 May 2026</time>. The curated sample contains 266 Toshiba MG07ACA14TA and MG08ACA16TA drives. Visible telemetry spans 16 April–15 May 2026; missing observations remain missing and 15 April warm-up data is separate.</p>
       <Link href="/workspace" className="inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Open workspace</Link>
     </div>
     <nav aria-label="Documentation sections" className="flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="#chat" className={link}>Chat and sources</a><a href="#evidence" className={link}>Reading evidence</a><a href="#privacy" className={link}>Local access</a><a href="#evaluation" className={link}>Evaluation</a></nav>
@@ -30,11 +30,11 @@ export default function DocsPage() {
     </section>
     <section id="evidence" aria-labelledby="evidence-heading" className={section}>
       <h2 id="evidence-heading" className="text-xl font-semibold tracking-tight">Reading evidence carefully</h2>
-      <p>Current answers are labelled scripted test responses, not real LLM reasoning. Their source references can resolve to real stored demo predictions. Selecting drives or opening a chat does not create new predictions or SHAP calculations.</p>
+      <p>Current answers are labelled scripted test responses, not real LLM reasoning. Their source references can resolve to real stored demo predictions. The scripted browser flow does not perform document retrieval; reviewed-reference retrieval and real-LLM evaluation are separate. Selecting drives or opening a chat does not create new predictions or SHAP calculations.</p>
       <p>This is a curated historical sample, not a representative fleet. A model flag means a saved threshold crossing. It is distinct from an emitted research alert or a recorded failure. Scores are uncalibrated model outputs, not calibrated failure probabilities or maintenance recommendations.</p>
       <p>Stored SHAP contributions explain a particular model and feature snapshot in raw log-odds. They are not probability percentage points, SMART units, physical failure causes or instructions to replace a drive. A top-contributor view may show only part of the explanation.</p>
       <p>SMART raw and normalized values have different meanings. Raw encodings and units may depend on the manufacturer and attribute; an undecoded raw value is not automatically a count or temperature. Missing measurements and missing dates remain missing, rather than zero.</p>
-      <p>The homepage illustration is a non-interactive concept, not a saved drive record. The current workspace has no ticket workflow.</p>
+      <p>The homepage shows a non-interactive comparison illustration with no individual drive measurements. Reviewed references cover manufacturer specifications, general SMART guidance, feature definitions and interpretation limits; they do not guarantee a hardware replacement procedure. The workspace has no ticket workflow, inventory, warranty or installed-system lookup, or automated maintenance actions.</p>
       <p className="text-sm">More detail: <a className={link} href={`${repository}/docs/demo-dataset.md`}>demo evidence</a>, <a className={link} href={`${repository}/docs/stored-explanations.md`}>stored explanations</a> and <a className={link} href={`${repository}/knowledge/README.md`}>reference coverage and encoding caveats</a>.</p>
     </section>
     <section id="privacy" aria-labelledby="privacy-heading" className={section}>

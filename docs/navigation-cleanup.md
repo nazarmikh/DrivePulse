@@ -6,7 +6,7 @@ Branch: `fix/5-navigation-placeholders`. Base: `4f9e404e9f3f3dd8e9e3db31dd62ecd5
 
 The header and footer GitHub destinations now use the actual DrivePulse repository through `frontend/lib/site.ts`. `/docs` and `/docs#evaluation` now resolve to a concise user guide, with links to maintained repository evidence and evaluation documentation. The linked repository files and verification anchor were checked against refreshed main.
 
-Sign in, Sign out, the invented account identity/email and disabled Preferences were removed. The header offers Open workspace; the sidebar has a non-interactive Local demo indicator. Saved-chat deletion remains available. The homepage illustration is explicitly a concept, with its mock ticket actions relabelled as a preview rather than unavailable controls.
+Sign in, Sign out, the invented account identity/email and disabled Preferences were removed. The header offers Open workspace; the sidebar has a non-interactive Local demo indicator. Saved-chat deletion remains available. The obsolete ticket illustration has since been replaced with a non-interactive evidence comparison; see [the homepage update](homepage-evidence-update.md).
 
 Mobile pointer testing exposed a homepage grid/glow overflow (447px content width in a 360px viewport). Explicit single-column sizing, minimum-width constraints and a smaller mobile glow fix that overflow without changing the desktop composition, palette, fonts or component styling. This does not complete issue #5's separately pending visual refinement.
 

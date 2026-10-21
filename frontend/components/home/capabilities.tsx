@@ -1,18 +1,18 @@
 const ITEMS = [
   {
     n: '01',
-    title: 'Understand the alert',
-    body: 'See the model score, the SMART measurements behind it, and which features the model relied on — explained in plain language.',
+    title: 'Select drives (optional)',
+    body: 'Ask a general question, or attach one or more demo drives. Change selection without rewriting the context saved with earlier messages.',
   },
   {
     n: '02',
-    title: 'Find the relevant procedure',
-    body: 'Retrieve the maintenance steps for the storage system the drive is actually installed in. If that detail is missing, the assistant asks.',
+    title: 'Ask or compare',
+    body: 'The local preview streams scripted responses. Saved chats, Stop, retry and reconnect keep your investigation accessible.',
   },
   {
     n: '03',
-    title: 'Prepare the ticket',
-    body: 'Collect evidence, prerequisites, spare inventory, and warranty status into an editable draft. Gaps are listed, never filled in.',
+    title: 'Inspect evidence',
+    body: 'Open source references to inspect the exact stored prediction and snapshot. Keep missing evidence and interpretation limits in view.',
   },
 ]
 
@@ -22,14 +22,8 @@ export function Capabilities() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
         <div className="flex max-w-2xl flex-col gap-4">
           <p className="text-sm font-medium text-primary">How it works</p>
-          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            The model raises the warning. The assistant prepares the work.
-          </h2>
-          <p className="leading-relaxed text-pretty text-muted-foreground">
-            A prediction model scores historical drive telemetry. DrivePulse doesn&apos;t make that prediction — it
-            retrieves the records around it, explains them, asks when something is missing, and drafts the ticket for
-            you to review.
-          </p>
+          <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Investigate the warning. Keep the evidence in view.</h2>
+          <p className="leading-relaxed text-pretty text-muted-foreground">Evidence belongs to a prediction date, feature snapshot and model version. Opening the workspace or selecting drives does not run scoring or SHAP calculations.</p>
         </div>
         <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
           {ITEMS.map((it) => (

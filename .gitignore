@@ -237,3 +237,6 @@ node_modules/
 /knowledge/processed/
 /evaluation/results/*
 !/evaluation/results/.gitkeep
+
+# Private local demo lifecycle state and logs
+/.local-demo/

@@ -1,5 +1,7 @@
 # Local scripted chat integration (#26)
 
+For one-command Windows startup, status and safe stop, see [local demo startup](local-demo.md). The manual commands below remain available.
+
 The workspace uses the real HTTP API and PostgreSQL. Answers are deterministic
 **scripted test responses**, not LLM reasoning. No Anthropic key is needed in
 scripted mode. Input/output token counts are `null` with

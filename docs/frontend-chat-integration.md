@@ -201,11 +201,16 @@ unflagged record is substituted. Neither cards nor filtering fetch substantive
 evidence or create a chat. General questions remain available if cards cannot load.
 
 The saved-flag dropdown fetches its first page immediately, preserving selected
-references outside those results. Search/Enter explicitly applies the text draft.
-Changing the flag preserves the last applied text query; Load more uses that same
-applied pair, never unsubmitted edits. First-page changes reset pagination and
+references outside those results. Text changes search automatically after 300 ms,
+including deletion and clearing. Enter only prevents form submission. Changing the
+flag cancels a pending debounce and fetches the latest text/filter pair immediately.
+Load more retains that active pair. First-page changes reset pagination and
 clear previous results while loading. A monotonically increasing request version
 ignores obsolete successes/errors/finalizers, including overlapping Load more.
+Criteria edits invalidate responses immediately and abort obsolete HTTP requests.
+Unmounting cancels the pending timer and request. Workspace controls use shared
+150 ms color/border/shadow feedback, visible focus and reduced-motion overrides;
+Send/Stop behavior and positioning are unchanged.
 The picker shows loading, empty and error states without altering chat context.
 
 The composer uses one action: Send when idle, disabled Submitting while awaiting

@@ -38,7 +38,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={onNew}
-          className="flex w-full items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium shadow-[0_1px_1px_rgba(48,55,68,0.04)] transition-colors hover:bg-white"
+          className="workspace-action flex w-full items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium shadow-[0_1px_1px_rgba(48,55,68,0.04)] transition-colors hover:bg-white"
         >
           <Plus className="size-4" aria-hidden="true" />
           New chat
@@ -61,7 +61,7 @@ export function Sidebar({
                     onClick={() => onSelectConversation(c.id)}
                     aria-current={c.id === activeId ? 'page' : undefined}
                     className={cn(
-                      'flex min-w-0 flex-1 items-start gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition-colors',
+                      'workspace-action flex min-w-0 flex-1 items-start gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition-colors',
                       c.id === activeId ? 'bg-card text-foreground shadow-[0_1px_2px_rgba(48,55,68,0.06)]' : 'text-foreground/80 hover:bg-card/70',
                     )}
                   >
@@ -74,7 +74,7 @@ export function Sidebar({
                       </span>
                     </span>
                   </button>
-                  <DropdownMenu><DropdownMenuTrigger aria-label={`Chat actions: ${c.title}`} className="shrink-0 rounded p-2 hover:bg-card"><MoreHorizontal className="size-4" aria-hidden="true" /></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem onClick={() => onDeleteConversation(c.id)}>Delete</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+                  <DropdownMenu><DropdownMenuTrigger aria-label={`Chat actions: ${c.title}`} className="workspace-action shrink-0 rounded p-2 hover:bg-card"><MoreHorizontal className="size-4" aria-hidden="true" /></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem className="workspace-action" onClick={() => onDeleteConversation(c.id)}>Delete</DropdownMenuItem></DropdownMenuContent></DropdownMenu>
                 </li>
               ))}
             </ul>

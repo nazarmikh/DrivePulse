@@ -16,8 +16,8 @@ export function MessageList({ messages, onCite, onRetry }: { messages: Message[]
       {m.status === 'loading' && <span role="status" className="sr-only">Preparing demo response</span>}
       {m.role === 'assistant' && m.status && !['done', 'loading'].includes(m.status) && <p role="status" className="mt-2 text-sm">{m.status === 'error' ? 'Response failed' : `Response ${m.status}`} · incomplete{m.reason ? ` (${m.reason})` : ''}</p>}
       {m.attemptNumber && <p className="text-xs text-muted-foreground">Attempt {m.attemptNumber}</p>}
-      {onRetry && m === messages.at(-1) && m.status && !['done', 'loading'].includes(m.status) && <button type="button" className="mt-2 rounded border px-3 py-1" onClick={() => onRetry(m.id)}>Retry response</button>}
-      {m.sources.length > 0 && <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">Sources: {m.sources.map(s => <button type="button" key={s.id} onClick={() => onCite(s)} className="text-left underline underline-offset-2 hover:text-foreground">{s.title}</button>)}</div>}
+      {onRetry && m === messages.at(-1) && m.status && !['done', 'loading'].includes(m.status) && <button type="button" className="workspace-action mt-2 rounded border px-3 py-1" onClick={() => onRetry(m.id)}>Retry response</button>}
+      {m.sources.length > 0 && <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">Sources: {m.sources.map(s => <button type="button" key={s.id} onClick={() => onCite(s)} className="workspace-action text-left underline underline-offset-2 hover:text-foreground">{s.title}</button>)}</div>}
     </div>
   </li>)}<li ref={end} aria-hidden="true" /></ol>
 }

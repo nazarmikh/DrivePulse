@@ -24,6 +24,8 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
   const [cards, setCards] = useState<DemoDrive[]>([]), [cardsError, setCardsError] = useState('')
   const [driveLoading, setDriveLoading] = useState(false), [driveError, setDriveError] = useState('')
   const driveVersion = useRef(0), applied = useRef({ filter: '', query: '' })
+  const driveAbort = useRef<AbortController | null>(null)
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [filter, setFilter] = useState(''), [query, setQuery] = useState('')
   const [ready, setReady] = useState(false), [error, setError] = useState(''), [connection, setConnection] = useState('')
   const [pickerOpen, setPickerOpen] = useState(false), [sidebarOpen, setSidebarOpen] = useState(false)
@@ -51,7 +53,7 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
       const initial = id ? await repository.read(id) : newChat()
       if (!live) return; setConversations([initial, ...chats.filter(c => c.id !== initial.id)]); setActiveId(initial.id); setReady(true)
     } catch (e) { if (live) setError((e as Error).message || 'The local backend is unavailable. Start it in scripted mode and reload.') } })()
-    return () => { live = false }
+    return () => { live = false; cancelDriveSearch() }
   }, [repository, fixture])
   useEffect(() => {
     if (!active || !attempt) return
@@ -60,16 +62,35 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
     return () => abort.abort() // Disconnect is intentionally not Stop.
   }, [activeId, attempt?.id, repository]) // A replay cursor belongs to the attempt, not each render.
   async function pageDrives(more = false, nextFilter = applied.current.filter, nextQuery = applied.current.query) {
+    driveAbort.current?.abort()
+    const abort = new AbortController(); driveAbort.current = abort
     const version = ++driveVersion.current
     if (!more) { applied.current = { filter: nextFilter, query: nextQuery }; setDrives([]); setCursor(null) }
     const criteria = { ...applied.current }
     setDriveLoading(true); setDriveError('')
     try {
-      const page = await repository.drives(more ? cursor ?? undefined : undefined, criteria.filter, criteria.query)
+      const page = await repository.drives(more ? cursor ?? undefined : undefined, criteria.filter, criteria.query, undefined, abort.signal)
       if (version !== driveVersion.current) return
       setDrives(prev => more ? [...prev, ...page.items] : page.items); setCursor(page.nextCursor)
     } catch (e) { if (version === driveVersion.current) setDriveError((e as Error).message) }
     finally { if (version === driveVersion.current) setDriveLoading(false) }
+  }
+  function cancelDriveSearch() {
+    if (searchTimer.current !== null) clearTimeout(searchTimer.current)
+    searchTimer.current = null
+    // Invalidate immediately: old responses must not land during the debounce.
+    driveVersion.current++
+    driveAbort.current?.abort()
+  }
+  function searchDrives(nextFilter: string, nextQuery: string, debounce = false) {
+    cancelDriveSearch()
+    applied.current = { filter: nextFilter, query: nextQuery }
+    setDrives([]); setCursor(null); setDriveError(''); setDriveLoading(true)
+    if (debounce) searchTimer.current = setTimeout(() => {
+      searchTimer.current = null
+      void pageDrives()
+    }, 300)
+    else void pageDrives()
   }
   function toggle(d: DemoDrive) {
     if (!active) return
@@ -116,14 +137,14 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
       <div className="mx-auto w-full max-w-3xl px-4 pb-4 sm:px-6 sm:pb-5">
 
 
-        <div className="mb-3 flex max-h-28 flex-wrap gap-2 overflow-y-auto" ref={selectedDrives} role="group" aria-label="Selected drives">{active?.selectedContext.map(c => <span key={c.driveId} className="inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-lavender/50 px-2.5 py-1.5 text-xs"><span className="min-w-0 break-words">{c.serial} · {c.predictionDate}</span><button type="button" aria-label={`Remove ${c.serial}`} onClick={() => removeContext(c.driveId)} className="rounded p-1 hover:bg-card"><X className="size-3.5" aria-hidden="true" /></button></span>)}</div>
+        <div className="mb-3 flex max-h-28 flex-wrap gap-2 overflow-y-auto" ref={selectedDrives} role="group" aria-label="Selected drives">{active?.selectedContext.map(c => <span key={c.driveId} className="inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-lavender/50 px-2.5 py-1.5 text-xs"><span className="min-w-0 break-words">{c.serial} · {c.predictionDate}</span><button type="button" aria-label={`Remove ${c.serial}`} onClick={() => removeContext(c.driveId)} className="workspace-action rounded p-1 hover:bg-card"><X className="size-3.5" aria-hidden="true" /></button></span>)}</div>
         {active && <Composer key={active.id} onSend={send} onStop={attempt && !fixture ? stop : undefined} busy={!ready || Boolean(attempt) || submitting === active.id} value={drafts[active.id] ?? ''} onChange={value => setDrafts(prev => ({ ...prev, [active.id]: value }))} fixture={fixture} />}
       </div>
     </main>
-    <Sheet open={pickerOpen} onOpenChange={setPickerOpen}><SheetContent ref={pickerContent} initialFocus={() => pickerContent.current?.querySelector<HTMLElement>(fixture ? 'input[type="checkbox"]' : 'input') ?? true} finalFocus={chooseButton} className="w-full overflow-y-auto bg-background px-4 pb-4 pt-12 sm:max-w-lg"><SheetTitle>Choose drives</SheetTitle><SheetDescription>Selecting drives only changes context for future messages. Up to 10 drives.</SheetDescription>
-      {!fixture && <form onSubmit={e => { e.preventDefault(); void pageDrives(false, filter, query) }} className="flex flex-wrap gap-2"><label>Serial or model<input value={query} onChange={e => setQuery(e.target.value)} className="block w-full rounded border p-1" /></label><label>Saved flag<select aria-label="Saved flag" value={filter} onChange={e => { const value = e.target.value; setFilter(value); void pageDrives(false, value, applied.current.query) }} className="block rounded border p-1"><option value="">All</option><option value="true">Model-flagged</option><option value="false">Not model-flagged</option></select></label><button type="submit" className="rounded border px-2">Search drives</button></form>}
+    <Sheet open={pickerOpen} onOpenChange={setPickerOpen}><SheetContent ref={pickerContent} initialFocus={() => pickerContent.current?.querySelector<HTMLElement>(fixture ? 'input[type="checkbox"]' : 'input') ?? true} finalFocus={chooseButton} className="[scrollbar-gutter:stable] w-full overflow-y-auto bg-background px-4 pb-4 pt-12 sm:max-w-lg"><SheetTitle>Choose drives</SheetTitle><SheetDescription>Selecting drives only changes context for future messages. Up to 10 drives.</SheetDescription>
+      {!fixture && <form onSubmit={e => e.preventDefault()} className="grid shrink-0 grid-cols-1 items-start gap-2 sm:grid-cols-2"><label className="flex min-w-0 flex-col gap-1">Serial or model<input value={query} onChange={e => { const value = e.target.value; setQuery(value); searchDrives(applied.current.filter, value, true) }} className="h-9 min-w-0 w-full rounded border px-2 py-1" /></label><label className="flex min-w-0 flex-col gap-1">Saved flag<select aria-label="Saved flag" value={filter} onChange={e => { const value = e.target.value; setFilter(value); searchDrives(value, applied.current.query) }} className="h-9 min-w-0 w-full rounded border px-2 py-1"><option value="">All</option><option value="true">Model-flagged</option><option value="false">Not model-flagged</option></select></label></form>}
       {driveLoading && <p role="status">Loading drives…</p>}{driveError && <p role="alert">Could not load drives: {driveError}</p>}{!driveLoading && !driveError && !drives.length && <p>No matching drives.</p>}
-      <DrivePicker drives={drives} selected={active?.selectedContext ?? []} onToggle={toggle} fixture={fixture} />{cursor && <button type="button" disabled={driveLoading} onClick={() => pageDrives(true)} className="rounded border p-2">Load more drives</button>}<SheetClose className="rounded-lg border border-border bg-card px-3 py-2 hover:bg-white">Done</SheetClose></SheetContent></Sheet>
+      <DrivePicker drives={drives} selected={active?.selectedContext ?? []} onToggle={toggle} fixture={fixture} />{cursor && <button type="button" disabled={driveLoading} onClick={() => pageDrives(true)} className="workspace-action rounded border p-2">Load more drives</button>}<SheetClose className="workspace-action rounded-lg border border-border bg-card px-3 py-2 hover:bg-white">Done</SheetClose></SheetContent></Sheet>
     <Sheet open={source !== null} onOpenChange={open => { if (!open) { sourceVersion.current++; setSource(null) } }}><SheetContent className="w-full overflow-y-auto bg-background px-4 pb-4 pt-12 sm:max-w-lg"><SheetTitle>{source?.title}</SheetTitle><SheetDescription>{fixture ? 'Frontend fixture source · not backend evidence' : 'Stored evidence · exact historical reference'}</SheetDescription><p className="whitespace-pre-wrap break-words leading-relaxed">{source?.excerpt}</p>{source?.context.map(c => <p key={c.driveId} className="break-all text-xs text-muted-foreground">{c.serial} · {c.predictionDate}<br />Prediction: {c.predictionId}<br />Snapshot: {c.snapshotId}</p>)}</SheetContent></Sheet>
   </div>
 }

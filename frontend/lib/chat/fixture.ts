@@ -5,7 +5,7 @@ export class FixtureRepository implements ChatRepository {
   private chats = new Map<string, Conversation>()
   constructor(private service: FrontendChatService) {}
   async connect() {}
-  async drives(_cursor?: string, flagged = '', query = '', limit = 20) { return { items: [...this.service.listDrives()].filter(d => (!flagged || String(d.flagged) === flagged) && `${d.serial} ${d.model}`.toLowerCase().includes(query.toLowerCase())).slice(0, limit), nextCursor: null } }
+  async drives(_cursor?: string, flagged = '', query = '', limit = 20, _signal?: AbortSignal) { return { items: [...this.service.listDrives()].filter(d => (!flagged || String(d.flagged) === flagged) && `${d.serial} ${d.model}`.toLowerCase().includes(query.toLowerCase())).slice(0, limit), nextCursor: null } }
   async list() { return [...this.chats.values()] }
   async create(title: string) { const c: Conversation = { id: crypto.randomUUID(), title, updatedLabel: 'Just now', messages: [], selectedContext: [], persisted: true }; this.chats.set(c.id, c); return c }
   async read(id: string) { return structuredClone(this.chats.get(id)!) }

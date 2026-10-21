@@ -1,0 +1,52 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { SiteHeader } from '@/components/site/site-header'
+import { SiteFooter } from '@/components/site/site-footer'
+import { GITHUB_URL } from '@/lib/site'
+
+export const metadata: Metadata = {
+  title: 'Documentation',
+  description: 'Using the local DrivePulse demo and understanding its evidence and limits.',
+}
+const repository = `${GITHUB_URL}/blob/main`
+const section = 'scroll-mt-24 space-y-3 border-t border-border pt-8'
+const link = 'text-primary underline underline-offset-4 hover:text-foreground'
+
+export default function DocsPage() {
+  return <><SiteHeader /><main id="documentation" className="mx-auto max-w-3xl space-y-10 px-5 py-12 leading-relaxed sm:px-8 sm:py-16">
+    <div className="space-y-4"><p className="text-sm font-medium text-primary">Local demo guide</p>
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Using DrivePulse</h1>
+      <p className="text-muted-foreground">Investigate stored drive evidence in a historical demo dated <time dateTime="2026-05-15">15 May 2026</time>. The supported drives are Toshiba MG07ACA14TA and MG08ACA16TA.</p>
+      <Link href="/workspace" className="inline-flex rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Open workspace</Link>
+    </div>
+    <nav aria-label="Documentation sections" className="flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href="#chat" className={link}>Chat and sources</a><a href="#evidence" className={link}>Reading evidence</a><a href="#privacy" className={link}>Local access</a><a href="#evaluation" className={link}>Evaluation</a></nav>
+    <section id="chat" aria-labelledby="chat-heading" className={section}>
+      <h2 id="chat-heading" className="text-xl font-semibold tracking-tight">Chat and sources</h2>
+      <p>Choose New chat to begin. Ask a general question without selecting a drive, or attach model-flagged cards. Choose drives also offers unflagged comparisons; change the saved-flag filter immediately, or use Search drives to apply a serial or model query.</p>
+      <p>Selecting a drive only attaches context. It does not send a message. Remove a drive using its chip, or reopen Choose drives. Each submitted question keeps its original drive and prediction-date references, even if later selections change.</p>
+      <p>Open a source reference beneath an answer to inspect the supporting stored record and its exact prediction and snapshot. A source being present does not mean every claim in the answer is supported.</p>
+      <p>The composer becomes Stop while a response is running. Stop preserves the question and any partial answer; stopped, failed and incomplete answers are labelled. Retry creates another attempt for the same question. You can keep editing a draft during generation.</p>
+      <p>Saved chats appear in the sidebar. Reopen them to restore messages and submitted context. Switching chats or disconnecting the stream does not stop generation; reconnecting or reloading retrieves saved output without submitting again. Unsent drafts and unsubmitted selection changes are not saved across reloads. Delete in a chat’s three-dot menu removes that chat.</p>
+    </section>
+    <section id="evidence" aria-labelledby="evidence-heading" className={section}>
+      <h2 id="evidence-heading" className="text-xl font-semibold tracking-tight">Reading evidence carefully</h2>
+      <p>Current answers are labelled scripted test responses, not real LLM reasoning. Their source references can resolve to real stored demo predictions. Selecting drives or opening a chat does not create new predictions or SHAP calculations.</p>
+      <p>This is a curated historical sample, not a representative fleet. A model flag means a saved threshold crossing. It is distinct from an emitted research alert or a recorded failure. Scores are uncalibrated model outputs, not calibrated failure probabilities or maintenance recommendations.</p>
+      <p>Stored SHAP contributions explain a particular model and feature snapshot in raw log-odds. They are not probability percentage points, SMART units, physical failure causes or instructions to replace a drive. A top-contributor view may show only part of the explanation.</p>
+      <p>SMART raw and normalized values have different meanings. Raw encodings and units may depend on the manufacturer and attribute; an undecoded raw value is not automatically a count or temperature. Missing measurements and missing dates remain missing, rather than zero.</p>
+      <p>The homepage illustration is a non-interactive concept, not a saved drive record. The current workspace has no ticket workflow.</p>
+      <p className="text-sm">More detail: <a className={link} href={`${repository}/docs/demo-dataset.md`}>demo evidence</a>, <a className={link} href={`${repository}/docs/stored-explanations.md`}>stored explanations</a> and <a className={link} href={`${repository}/knowledge/README.md`}>reference coverage and encoding caveats</a>.</p>
+    </section>
+    <section id="privacy" aria-labelledby="privacy-heading" className={section}>
+      <h2 id="privacy-heading" className="text-xl font-semibold tracking-tight">Local access and saved chats</h2>
+      <p>This is a local-only demo without authentication, individual accounts or per-user privacy boundaries. People with access to the local service can access saved chats and delete them. Keep sensitive information out of conversations; this is not a public or shared-user service.</p>
+    </section>
+    <section id="evaluation" aria-labelledby="evaluation-heading" className={section}>
+      <h2 id="evaluation-heading" className="text-xl font-semibold tracking-tight">What evaluation establishes</h2>
+      <p>Retrieval checks test whether reviewed passages can be found and attributed within the covered documents. They do not establish complete document coverage or prove an answer’s interpretation.</p>
+      <p>Scripted integration tests exercise chat persistence, selection, streaming, source inspection and lifecycle controls with deterministic responses. They do not measure real-LLM answer quality.</p>
+      <p>Real-LLM evaluation separately examines tool use, grounding, citations and abstention on defined questions. Results apply to the evaluated configuration and cases; none of these checks establishes universal answer correctness.</p>
+      <p>See the maintained <a className={link} href={`${repository}/evaluation/README.md`}>assistant evaluation methodology</a> and <a className={link} href={`${repository}/knowledge/README.md#verification`}>retrieval verification documentation</a> for scope and limitations.</p>
+    </section>
+  </main><SiteFooter /></>
+}

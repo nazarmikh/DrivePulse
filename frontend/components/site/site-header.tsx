@@ -4,9 +4,9 @@ import { Menu } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { Logo } from '@/components/brand/logo'
-import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetTitle, SheetDescription } from '@/components/ui/sheet'
 
-export const GITHUB_URL = 'https://github.com'
+import { GITHUB_URL } from '@/lib/site'
 
 const NAV = [
   { href: '/#how-it-works', label: 'How it works' },
@@ -39,17 +39,14 @@ export function SiteHeader() {
               </Link>
             ),
           )}
-          <Link
-            href="/sign-in"
-            className="rounded-lg border border-border bg-card px-3.5 py-1.5 text-sm font-medium transition-colors hover:border-foreground/20"
-          >
-            Sign in
-          </Link>
+          <Link href="/workspace" className="rounded-lg border border-border bg-card px-3.5 py-1.5 text-sm font-medium transition-colors hover:border-foreground/20">Open workspace</Link>
         </nav>
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open menu"
+          aria-haspopup="dialog"
+          aria-expanded={open}
           className="rounded-md p-2 text-muted-foreground hover:bg-stone hover:text-foreground md:hidden"
         >
           <Menu className="size-5" aria-hidden="true" />
@@ -57,7 +54,7 @@ export function SiteHeader() {
       </div>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="right" className="w-72 bg-background p-6 pt-14">
-          <SheetTitle className="sr-only">Menu</SheetTitle>
+          <SheetTitle className="sr-only">Menu</SheetTitle><SheetDescription className="sr-only">Navigate the local demo and its documentation.</SheetDescription>
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {NAV.map((n) => (
               <a
@@ -70,12 +67,7 @@ export function SiteHeader() {
                 {n.label}
               </a>
             ))}
-            <Link
-              href="/sign-in"
-              className="mt-4 rounded-lg bg-primary px-3 py-2.5 text-center text-[15px] font-medium text-primary-foreground"
-            >
-              Sign in
-            </Link>
+            <Link href="/workspace" onClick={() => setOpen(false)} className="mt-4 rounded-lg bg-primary px-3 py-2.5 text-center text-[15px] font-medium text-primary-foreground">Open workspace</Link>
           </nav>
         </SheetContent>
       </Sheet>

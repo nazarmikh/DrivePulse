@@ -21,12 +21,12 @@ function TicketRow({ label, children }: { label: string; children: React.ReactNo
 export function HeroPreview() {
   return (
     <figure
-      aria-label="Preview of the DrivePulse workspace showing a conversation and a draft maintenance ticket"
-      className="relative w-full"
+      aria-label="Non-interactive concept illustration of a conversation and draft"
+      className="relative min-w-0 w-full"
     >
       <div
         aria-hidden="true"
-        className="absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(60%_60%_at_70%_30%,var(--lavender),transparent_70%),radial-gradient(50%_50%_at_20%_80%,var(--mist),transparent_70%)]"
+        className="absolute -inset-4 sm:-inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(60%_60%_at_70%_30%,var(--lavender),transparent_70%),radial-gradient(50%_50%_at_20%_80%,var(--mist),transparent_70%)]"
       />
       <div
         aria-hidden="true"
@@ -108,15 +108,15 @@ export function HeroPreview() {
             </TicketRow>
             <div className="mt-auto flex gap-1.5 pt-1">
               <span className="flex-1 rounded-md bg-primary py-1 text-center text-[10.5px] font-medium text-primary-foreground">
-                Copy ticket
+                Draft preview
               </span>
-              <span className="flex-1 rounded-md border border-border py-1 text-center text-[10.5px]">Export draft</span>
+              <span className="flex-1 rounded-md border border-border py-1 text-center text-[10.5px]">Concept only</span>
             </div>
           </div>
         </div>
       </div>
       <figcaption className="mt-4 text-center text-xs text-muted-foreground">
-        Sample conversation from the historical demo environment.
+        Non-interactive concept illustration. Open workspace for the current local demo.
       </figcaption>
     </figure>
   )

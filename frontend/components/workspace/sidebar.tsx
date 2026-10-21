@@ -1,15 +1,12 @@
 'use client'
 
-import { BookOpen, ChevronsUpDown, LogOut, MessageSquare, MoreHorizontal, Plus, Settings2 } from 'lucide-react'
+import { BookOpen, MessageSquare, MoreHorizontal, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { Logo } from '@/components/brand/logo'
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
@@ -95,34 +92,7 @@ export function Sidebar({
           <BookOpen className="size-4 text-muted-foreground" aria-hidden="true" />
           Documentation
         </Link>
-        <DropdownMenu>
-          <DropdownMenuTrigger className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition-colors hover:bg-card/70">
-            <span className="flex size-7 items-center justify-center rounded-full bg-mist text-xs font-semibold" aria-hidden="true">
-              AT
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate font-medium">Alex Tran</span>
-              <span className="block truncate text-xs text-muted-foreground">Demo account</span>
-            </span>
-            <ChevronsUpDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent side="top" align="start" className="w-56">
-            <DropdownMenuGroup>
-              <DropdownMenuLabel>alex.tran@example.com</DropdownMenuLabel>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem disabled>
-                <Settings2 className="size-4" aria-hidden="true" />
-                Preferences (not in prototype)
-              </DropdownMenuItem>
-              <DropdownMenuItem render={<Link href="/sign-in" />}>
-                <LogOut className="size-4" aria-hidden="true" />
-                Sign out
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <p className="px-2 py-1.5 text-sm text-muted-foreground">Local demo</p>
       </div>
     </nav>
   )

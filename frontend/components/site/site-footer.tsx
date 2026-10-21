@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { LogoMark } from '@/components/brand/logo'
-import { GITHUB_URL } from './site-header'
+import { GITHUB_URL } from '@/lib/site'
 
 export function SiteFooter() {
   return (

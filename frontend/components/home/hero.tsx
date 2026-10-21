@@ -4,8 +4,8 @@ import { HeroPreview } from './hero-preview'
 
 export function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-20 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:pt-20 lg:pb-28">
-      <div className="flex flex-col items-start gap-7">
+    <section className="mx-auto grid grid-cols-1 max-w-6xl items-center gap-14 px-5 pt-14 pb-20 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:pt-20 lg:pb-28">
+      <div className="flex min-w-0 flex-col items-start gap-7">
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
           <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
           Academic GenAI project · Historical demo

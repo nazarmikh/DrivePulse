@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { workspaceLocation, type WorkspacePalette } from '@/lib/workspace-palette'
 import { X } from 'lucide-react'
 import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetClose } from '@/components/ui/sheet'
 import { fixtureChatService } from '@/lib/demo/fixtures'
@@ -15,7 +14,7 @@ import { EmptyState } from './empty-state'
 import { MessageList } from './message-list'
 import { Sidebar } from './sidebar'
 const newChat = (): Conversation => ({ id: crypto.randomUUID(), title: 'New chat', updatedLabel: 'Just now', messages: [], selectedContext: [] })
-export function WorkspaceApp({ service, palette = 'current' }: { service?: FrontendChatService; palette?: WorkspacePalette }) {
+export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
   const [repository] = useState(() => service || process.env.NEXT_PUBLIC_DRIVEPULSE_FIXTURES === '1' ? new FixtureRepository(service ?? fixtureChatService) : new HttpChatRepository())
   const fixture = repository.kind === 'fixture'
   const [conversations, setConversations] = useState<Conversation[]>([])
@@ -40,8 +39,8 @@ export function WorkspaceApp({ service, palette = 'current' }: { service?: Front
   const attempt = active && activeAttempt(active)
   function put(c: Conversation, preserveSelection = false) { setConversations(prev => { const old = prev.find(p => p.id === c.id); const value = preserveSelection && old ? { ...c, selectedContext: old.selectedContext } : c; return old ? prev.map(p => p.id === c.id ? value : p) : [value, ...prev] }) }
   function update(id: string, fn: (c: Conversation) => Conversation) { setConversations(prev => prev.map(c => c.id === id ? fn(c) : c)) }
-  function locate(id: string) { setActiveId(id); setSidebarOpen(false); if (!fixture) window.history.replaceState(null, '', workspaceLocation(window.location.href, id)) }
-  function startChat() { const fresh = newChat(); put(fresh); setActiveId(fresh.id); setSidebarOpen(false); setError(''); if (!fixture) window.history.replaceState(null, '', workspaceLocation(window.location.href)) }
+  function locate(id: string) { setActiveId(id); setSidebarOpen(false); if (!fixture) window.history.replaceState(null, '', `?chat=${id}`) }
+  function startChat() { const fresh = newChat(); put(fresh); setActiveId(fresh.id); setSidebarOpen(false); setError(''); if (!fixture) window.history.replaceState(null, '', window.location.pathname) }
   useEffect(() => {
     let live = true
     void (async () => { try {
@@ -97,7 +96,7 @@ export function WorkspaceApp({ service, palette = 'current' }: { service?: Front
       if (!request || request.signature !== signature) { request = { signature, id: crypto.randomUUID() }; requestKeys.current.set(chat.id, request) }
       const result = await repository.submit(chat.id, text, context, request.id); requestKeys.current.delete(chat.id); put(result, true)
       setDrafts(prev => ({ ...prev, [original.id]: prev[original.id] === draft ? '' : prev[original.id], [chat.id]: prev[chat.id] === draft ? '' : prev[chat.id] }))
-      if (!fixture && [original.id, chat.id].includes(activeRef.current)) window.history.replaceState(null, '', workspaceLocation(window.location.href, chat.id))
+      if (!fixture && [original.id, chat.id].includes(activeRef.current)) window.history.replaceState(null, '', `?chat=${chat.id}`)
     } catch (e) { setError((e as Error).message) }
     finally { sending.current.delete(original.id); sending.current.delete(persistedId); setSubmitting(null) }
   }
@@ -107,7 +106,7 @@ export function WorkspaceApp({ service, palette = 'current' }: { service?: Front
   async function inspect(s: SourceReference) { const version = ++sourceVersion.current; setSource({ ...s, excerpt: 'Loading stored source…' }); try { const loaded = await repository.inspect(s); if (sourceVersion.current === version) setSource(loaded) } catch (e) { if (sourceVersion.current === version) setSource({ ...s, excerpt: (e as Error).message }) } }
   async function removeChat(id: string) { setError(''); try { await repository.delete(id); setConversations(prev => prev.filter(c => c.id !== id)); if (activeRef.current === id) startChat() } catch (e) { setError(`Could not delete chat: ${(e as Error).message}`) } }
   const sidebar = <Sidebar conversations={conversations} activeId={activeId} onSelectConversation={reopen} onNew={startChat} onDeleteConversation={removeChat} />
-  return <div data-workspace-palette={palette} className="flex h-dvh overflow-hidden bg-background">
+  return <div className="flex h-dvh overflow-hidden bg-background">
     <aside className="hidden w-64 shrink-0 border-r border-border lg:block">{sidebar}</aside>
     <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}><SheetContent side="left" className="w-72 gap-0 bg-background p-0"><SheetTitle className="sr-only">Chat navigation</SheetTitle><SheetDescription className="sr-only">Start a new chat or reopen a recent conversation.</SheetDescription>{error && <p role="alert" className="px-4 py-2 text-sm">{error}</p>}{sidebar}</SheetContent></Sheet>
     <main className="flex min-w-0 flex-1 flex-col"><ChatHeader ready={ready} chooseButtonRef={chooseButton} title={active?.title ?? 'New chat'} onOpenSidebar={() => setSidebarOpen(true)} onChooseDrives={() => setPickerOpen(true)} />

@@ -191,6 +191,8 @@ def test_success_forces_scripted_backend_and_secret_free_browser_environment(loc
     monkeypatch.setattr(demo,'database',lambda c,s:None)
     refs={'source_id':'exact-source','stream_id':'exact-stream','date':'2026-05-15'}
     monkeypatch.setattr(demo,'prepare',lambda c:('private-database-url',refs,{}))
+    # Startup is mocked: command construction must not require host frontend tools.
+    monkeypatch.setattr(demo,'pnpm_command',lambda args:['test-pnpm',*args])
     captured={}
     def launch(kind,command,cwd,env,secrets,state):
         captured[kind]=env;state[kind]={'token':'owned-'+kind}

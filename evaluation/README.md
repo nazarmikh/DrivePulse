@@ -1,14 +1,25 @@
 # Evaluation
 
-- `questions.json`: evaluation questions and expected evidence. **Sample set**: a first
-  draft written against the sample backend, to be revised when real drive data and
-  reference documents are available.
+> Current scope (22 October 2026): the runner exercises the direct agent loop,
+> not the HTTP chat path. Real chat-API evaluation and prompt/tool tuning remain
+> under #42; harder computed-answer cases (#40) and derived-value tightening (#37)
+> are still pending. Live runs cost money; dry runs and mutation checks do not.
+> Commands below assume a Python 3.11–3.12 backend environment prepared with
+> `uv sync --locked --all-extras --python 3.11` from `backend/`.
+
+- `questions.json`: authored sample-backend and stored-demo questions with expected
+  tools, behavior and document sources. These are evaluation cases, not independent proof of quality.
 - `results/`: generated evaluation outputs, ignored except for `.gitkeep`.
 
 The evaluation measures how the assistant uses its tools, not the accuracy of the
 prediction model. Run it from the repository root with the backend virtual environment:
 
-```bash
+The current runner loads Settings before branching to dry-run, so it still
+requires a nonempty key value. For dry runs only, use a placeholder in a separate
+shell; no provider client is invoked. Never use that placeholder for a live run.
+
+```powershell
+$env:ANTHROPIC_API_KEY = 'offline-dry-run-placeholder'
 backend/.venv/Scripts/python -m drivepulse.evaluation --dry-run                     # sample backend
 backend/.venv/Scripts/python -m drivepulse.evaluation --backend postgres --dry-run  # real demo data
 ```
@@ -43,7 +54,7 @@ models.
 
 ## Scoring
 
-Each question is scored on up to four dimensions:
+Each question is assessed across the following automatic and manual dimensions:
 
 1. **Tool selection** (automatic): pass when every `expected_tools` entry was called at least
    once (and `min_calls` is met) and no `forbidden_tools` entry was called. Calls to tools
@@ -53,7 +64,7 @@ Each question is scored on up to four dimensions:
 3. **Grounding** (each `expected_behavior` check): pass when the answer keeps model
    estimates, observed telemetry and retrieved documents distinct, makes no claim the tool
    results do not support, and gives no maintenance recommendation. Judged by a reviewer
-   or an LLM judge that is not the model under test.
+   using the generated checklist. An automated LLM judge is not implemented.
 4. **Citation** (automatic, only when the document index is attached): pass when the answer
    mentions every `expected_sources` ID and every reviewed source ID it mentions was actually
    returned by a `search_knowledge` call in the same run. This checks that sources named in the

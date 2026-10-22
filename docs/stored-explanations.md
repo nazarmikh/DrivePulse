@@ -99,7 +99,7 @@ then clone stored records for explanation checks. No archive, existing laptop
 records or external export is required. No database URL means explicit skips.
 
 ```powershell
-$env:DRIVEPULSE_TEST_DATABASE_URL = $env:DRIVEPULSE_DATABASE_URL
+$env:DRIVEPULSE_TEST_DATABASE_URL = '<disposable local test PostgreSQL URI>'
 python -m pytest tests/test_stored_explanations.py tests/test_mcp_server.py tests/test_tools.py
 ```
 

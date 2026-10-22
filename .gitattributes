@@ -11,3 +11,6 @@ knowledge/evaluation-questions.json -text
 
 # Frozen retrieval coverage evaluation uses an explicit pre-tuning hash.
 knowledge/coverage-evaluation.json -text
+
+# Frozen internal RAG originals retain their exact reviewed CRLF bytes.
+knowledge/references/drivepulse-*-v1.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

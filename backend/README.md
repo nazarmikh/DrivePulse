@@ -1,94 +1,89 @@
-# Backend
+# DrivePulse backend
 
-Python source lives in `src/drivepulse/`:
+The Python backend provides a persistent local chat HTTP API, MCP investigation
+tools, packaged historical evidence, local document retrieval and evaluation.
+`main.py` is a legacy placeholder; the active HTTP entry point is
+`python -m drivepulse.chat.api`.
 
-- `main.py`: application entry point.
-- `config.py`: environment configuration.
-- `api/`: HTTP endpoints.
-- `chat/`: LLM interaction and orchestration.
-- `rag/`: document ingestion and retrieval.
-- `mcp/`: MCP server and tool definitions.
-- `storage/`: PostgreSQL prediction evidence, migrations and stored retrieval.
-- `prediction/`: offline snapshot scoring and frozen handoff artifacts.
+## Install and choose a mode
 
-Place backend tests in `tests/`. The original `main.py` remains a placeholder; the local persistent chat HTTP service
-runs via `python -m drivepulse.chat.api`. MCP and offline prediction commands run independently.
-`pyproject.toml` defines the package metadata and source layout.
+Use Python **3.11–3.12**; CI uses 3.11.16. From `backend/`, with uv installed:
 
-## Configuration
-
-Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. The assistant uses
-Claude Haiku 5.5 (`claude-haiku-5-5`) by default; change `LLM_MODEL` to use another
-model. `config.py` loads and validates the settings and fails at startup with a clear
-message if the key is missing. `chat/llm.py` builds the Anthropic client from them.
-Keep local secrets out of version control.
-
-## MCP tools
-
-`src/drivepulse/mcp/` holds the investigation tools. Tool logic is in `tools.py`,
-MCP wiring in `server.py`, and data access behind the `ToolBackend` protocol in
-`backends.py`. `SampleBackend` serves clearly marked sample data. The optional
-`PostgresBackend` reads
-stored historical predictions and telemetry. See [snapshot scoring and storage
-setup](../docs/prediction-storage.md) for dependencies, local PostgreSQL, migrations,
-verification, import/retrieval commands and explicit historical MCP context.
-Offline prediction commands do not require an Anthropic key or Databricks credentials.
-
-The fixed-date **15 May 2026** demo is imported through that same storage layer.
-See [demo dataset setup and evidence boundaries](../docs/demo-dataset.md) for the
-`demo` dependency extra, additive migration 002, verified versioned-directory import, saved statuses,
-warm-up separation and exact drive/date/snapshot MCP context.
-
-For explicit native LightGBM SHAP preparation and stored MCP explanation retrieval,
-see [stored explanations](../docs/stored-explanations.md). Migration 003 persists all
-79 signed contributions plus the baseline against exact prediction/snapshot references;
-chat reads do not calculate explanations.
-
-## Evaluation runner
-
-`chat/agent.py` is the agent loop that lets the model call the MCP tools, and
-`evaluation/` runs the question set (`evaluation/questions.json`) through it and scores
-tool selection. Run it from the repository root with the backend virtual environment:
-
-```bash
-backend/.venv/Scripts/python -m drivepulse.evaluation --dry-run               # list questions, estimate cost, no API calls
-backend/.venv/Scripts/python -m drivepulse.evaluation --ids single-01 multi-01
-backend/.venv/Scripts/python -m drivepulse.evaluation --effort low
+```powershell
+uv sync --locked --all-extras --python 3.11
 ```
 
-Real runs call the Anthropic API with the key from `.env` and cost money. Transcripts, a
-summary and a `review.md` checklist for the abstention and grounding checks are written to
-`evaluation/results/<timestamp>/` (git-ignored).
+This installs the `api`, `prediction`, `demo`, `retrieval` and `dev` extras from
+`uv.lock`. Activate `.venv` when using bare `python` below, or use
+`.venv/Scripts/python.exe` explicitly on Windows (`.venv/bin/python` elsewhere).
 
-```bash
-python -m venv .venv
-.venv/Scripts/python -m pip install -e ".[dev]"   # Windows; use .venv/bin/python elsewhere
-.venv/Scripts/python -m pytest                     # run the tests
-.venv/Scripts/python -m drivepulse.mcp             # run the MCP server over stdio
+| Operation | Credentials and configuration |
+| --- | --- |
+| Local scripted website | No LLM key. Follow [local demo startup](../docs/local-demo.md); the launcher forces scripted mode. |
+| Manual chat HTTP API | Reads shell variables, including database/source/date/stream and `DRIVEPULSE_CHAT_PROVIDER`. Defaults to `anthropic` if mode is omitted; set `scripted` explicitly for the browser demo. |
+| Offline imports, SHAP preparation, PostgreSQL MCP | Read shell variables directly; no LLM key or automatic `.env` loading. |
+| Direct agent evaluation | Uses `Settings`, which loads `.env` from the working directory; live runs require a key and cost money. |
+
+The browser currently requires the scripted API mode and rejects a live-provider
+server. This is an explicit boundary, not an automatic fallback.
+
+For manual HTTP setup, see [chat API](../docs/chat-api.md) and
+[frontend integration](../docs/frontend-chat-integration.md). Keep private
+credentials out of Git and browser configuration. `backend/.env.example` describes
+variables but is not automatically loaded by every entry point.
+
+## Stored evidence and retrieval
+
+- [Snapshot storage](../docs/prediction-storage.md): frozen LightGBM artifacts, contracts, PostgreSQL migrations and generic snapshot imports.
+- [Demo dataset](../docs/demo-dataset.md): packaged 266-drive evidence for 15 May 2026, exact references and visible/warm-up separation.
+- [Stored explanations](../docs/stored-explanations.md): explicit native SHAP preparation for all 266 predictions and subsequent stored reads.
+- [Knowledge retrieval](../knowledge/README.md): seven reviewed sources, 41 passages, pinned CPU embeddings and SQLite index preparation.
+
+Imports and preparation are explicit repeat-safe operations. Reads do not load a
+scorer, infer new predictions or calculate SHAP. The fixed-date demo uses
+precomputed 79-feature snapshots; production raw-feature generation and daily
+ingestion are outside the agreed version-one scope. Model issue #7 is closed.
+Scores are uncalibrated, contributions are raw log-odds, and research flags do not
+establish failure or justify maintenance. Future outcomes are excluded from application evidence.
+
+`python -m drivepulse.mcp` serves sample data by default. Set
+`DRIVEPULSE_BACKEND=postgres` and the exact stored context for actual historical
+evidence; see the dataset guide. The server uses stdio independently of the chat API.
+
+## Evaluation and checks
+
+From the repository root, in a separate shell used only for offline dry runs:
+
+```powershell
+# Settings currently requires a nonempty key even for --dry-run; no client is called.
+$env:ANTHROPIC_API_KEY = 'offline-dry-run-placeholder'
+backend/.venv/Scripts/python.exe -m drivepulse.evaluation --dry-run
+backend/.venv/Scripts/python.exe -m drivepulse.evaluation --backend postgres --dry-run
 ```
 
-This branch is Related to #7, not a closure of the full issue. It supports exported
-snapshot scoring, fixed-date demo storage and stored SHAP (subsequently explicitly
-approved). Production raw-telemetry feature generation remains deferred.
+Dry runs list cases and estimates without model calls. Intentional live runs need
+configured evidence/index and an Anthropic key. Current defaults are
+`claude-haiku-5-5` and `medium` effort; a recommendation to try `low` has not changed
+the runtime default. See [evaluation](../evaluation/README.md),
+[effort comparison](../docs/effort-comparison.md) and issue #42. The direct runner
+does not yet establish quality through the actual chat HTTP path.
 
+For complete offline checks use [backend CI reproduction](../docs/backend-ci.md),
+with disposable PostgreSQL and verified embedding files. The strict runner rejects
+skips, errors and missing required coverage. A plain `python -m pytest` can skip
+database cases without their prerequisites, so it is not equivalent to that check.
+No provider key or paid API is used in offline verification.
 
-Reviewed reference retrieval is available as an optional CPU-only integration.
-See [knowledge setup and contracts](../knowledge/README.md) and
-[verification and upstream regression limitation](../knowledge/verification.md).
+## Source map
 
+| Module | Responsibility |
+| --- | --- |
+| `chat/`, `chat/api/` | Agent loop, providers and persistent HTTP service |
+| `config.py` | Settings for direct live-provider use |
+| `mcp/` | Tool contracts, server and sample/stored backends |
+| `knowledge/` | Corpus validation, embeddings, SQLite retrieval |
+| `prediction/` | Snapshot validation/scoring, packaged demo and explicit explanation preparation |
+| `storage/` | PostgreSQL repositories and additive migrations |
+| `evaluation/` | Direct runner, citations/numbers and mutation tests |
 
-For persistent local conversations, detached HTTP streaming, exact selected context,
-Stop/retry/recovery and bounded full history, see [the chat HTTP contract](../docs/chat-api.md).
-
-The chat defaults support a bounded two-drive investigation using stored predictions,
-top-N SHAP, both 10+6 SMART batches over the visible 30 days, and applicable reviewed
-documents. Defaults: 12,288 UTF-8 bytes/result, 65,536 evidence bytes, 12 tool calls,
-128,000 conservative context-estimate units; 8,000 cumulative reported output tokens,
-32,768 visible output bytes and 180 seconds remain unchanged. Full history is retained
-and rejected explicitly if oversized. These are measured workflow bounds, not a new
-two-drive selection cap or an exact tokenizer count. See the contract for reserves,
-provider-capacity verification, offline reproduction and unverified live behavior.
-
-
-Backend CI uses locked Python dependencies and mandatory isolated PostgreSQL tests.
-See [local reproduction, caches and workflow limits](../docs/backend-ci.md).
+See the [documentation index](../docs/README.md) for current contracts and historical verification.

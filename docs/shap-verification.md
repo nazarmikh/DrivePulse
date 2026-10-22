@@ -1,5 +1,9 @@
 # Stored SHAP verification — 2026-10-13
 
+> Historical SHAP verification. The older Python version and migration count
+> below describe that run. Current setup supports Python 3.11–3.12 and applies all
+> packaged migrations; see [stored explanations](stored-explanations.md).
+
 This records the historical initial milestone. Current directory setup, full-suite
 checks and reproducibility supersede it in [review-fix verification](review-fix-verification.md).
 

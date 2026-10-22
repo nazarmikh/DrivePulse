@@ -148,12 +148,13 @@ manual commands, and [storage setup](prediction-storage.md) for existing migrati
 and import behavior. This launcher does not alter frontend appearance or provide
 live-provider evaluation, deployment, authentication or retrieval preparation.
 
-## Verification and dependency
+## Historical verification and dependency
 
-This branch starts at `4f9e404` on
+The implementation branch started at `4f9e404` on
 `origin/feat/26-frontend-chat-integration`: PR #39 was **open** when #43 began.
-Its commits remain ancestors; no dependency overlay was copied. Reconcile with
-main after #39 merges. Navigation cleanup and visual refinement remain separate.
+Its commits remain ancestors; no dependency overlay was copied. PR #39 and this
+launcher PR #44 are now merged, as is navigation cleanup #45. No dependency merge
+is required to use the launcher from current main. PR #46 is a separate frontend refinement.
 
 Offline regressions are in `backend/tests/test_local_demo_launcher.py` and the
 existing `test_scripted_startup.py`. From `backend/`, run

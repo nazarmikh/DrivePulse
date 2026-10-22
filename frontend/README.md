@@ -5,14 +5,15 @@ workspace connects to the actual local HTTP chat service and PostgreSQL using an
 **explicitly scripted provider**. Responses are labelled test responses, not LLM
 reasoning. No provider key or paid API call is needed.
 
-See [scripted backend setup and HTTP contract](../docs/frontend-chat-integration.md)
+For the full Windows stack, start with [local demo startup](../docs/local-demo.md).
+For manual operation, see [scripted backend setup and HTTP contract](../docs/frontend-chat-integration.md)
 for database import, exact environment configuration, scenarios and lifecycle
 assumptions. The API must be running before the workspace can load stored drives;
 connection failures never silently enable fixtures or a live provider.
 
 ## Run
 
-Use Node.js and pnpm 12.3.4 (declared in `package.json`). From `frontend/`:
+Use Node.js 22 or 24 and pnpm 12.3.4 (declared in `package.json`). From `frontend/`:
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -46,9 +47,11 @@ last submitted selection. Source buttons inspect actual stored supporting record
 There is no automatic evidence panel, graph or ticket workflow.
 
 Real authentication, live LLM operation in the browser, and deployment remain
-outside this milestone. Palette, typography and homepage are preserved. The
-inherited Documentation link targets `/docs`, which this frontend does not yet
-implement; that unrelated destination is unchanged.
+outside the current local demo. Documentation is implemented at `/docs`, with
+evaluation notes at `/docs#evaluation`. Account and Preferences placeholders have
+been removed. The current palette is retained; homepage and search refinements are
+in PR #46 (open at the 22 October 2026 documentation review). After that PR merges,
+text search is automatic with a 300 ms debounce; until then this base uses Search/Enter.
 
 ## Verification
 

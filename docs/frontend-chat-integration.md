@@ -1,5 +1,10 @@
 # Local scripted chat integration (#26)
 
+> Current status (22 October 2026): integration #39, navigation #45 and launcher
+> #44 are merged. Use [local demo startup](local-demo.md) for routine operation.
+> PR #46 contains the approved automatic-search/homepage refinements but is still
+> open at this review. Historical verification and branch notes below retain their original scope.
+
 For one-command Windows startup, status and safe stop, see [local demo startup](local-demo.md). The manual commands below remain available.
 
 The workspace uses the real HTTP API and PostgreSQL. Answers are deterministic
@@ -12,13 +17,12 @@ mode remains available as described in `chat-api.md`.
 
 ## Run from a clean checkout
 
-Use Python 3.11 and the existing backend setup and local PostgreSQL instructions
+Use Python 3.11–3.12 (3.11 recommended) and the existing local PostgreSQL instructions
 in `prediction-storage.md`. Import the versioned repository dataset, not a ZIP:
 
 ```powershell
 cd backend
-python -m venv .venv
-.venv\Scripts\python -m pip install -e ".[api,prediction,demo,retrieval,dev]"
+uv sync --locked --all-extras --python 3.11
 # Set DRIVEPULSE_DATABASE_URL to your explicitly chosen local database privately.
 .venv\Scripts\python -m drivepulse.prediction migrate
 $demo = .venv\Scripts\python -m drivepulse.prediction import-demo | ConvertFrom-Json
@@ -127,7 +131,7 @@ trees, including Windows venv launchers. Inherited fixture tests use ports
 are deterministic and require no paid API. Browser traces/screenshots are
 generated under ignored `frontend/test-results/`.
 
-## Git provenance
+## Historical Git provenance — issue #26
 
 Publication integrates origin/main 5aedb79 with the existing frontend branch
 `test/frontend-interactions-accessibility`. Original commits `80092b3` (v0
@@ -230,7 +234,8 @@ its usual hot reload. **Restart your existing backend yourself** to load the new
 summary ordering/cursor code, keeping its database/source/date/stream settings:
 
 ```powershell
-cd C:\Users\Hecos\Documents\Projects\DrivePulse-frontend-chat\backend
+# From this checkout's repository root:
+cd backend
 $env:DRIVEPULSE_CHAT_PROVIDER='scripted'
 .venv\Scripts\python -m drivepulse.chat.api
 ```
@@ -239,7 +244,8 @@ Then refresh `/workspace` to discard old pagination cursors. To start the fronte
 when it is not already running:
 
 ```powershell
-cd C:\Users\Hecos\Documents\Projects\DrivePulse-frontend-chat\frontend
+# In a separate terminal, from this checkout's repository root:
+cd frontend
 $env:NEXT_PUBLIC_DRIVEPULSE_API_URL='http://127.0.0.1:8000'
 pnpm dev --hostname 127.0.0.1 --port 3000
 ```

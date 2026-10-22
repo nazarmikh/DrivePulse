@@ -128,12 +128,16 @@ only issue #19 implementation, tests and documentation.
 
 ## Setup and verification
 
-From `backend/`, use Python 3.10+ and install the local extras:
+For the keyless scripted website, use [local demo startup](local-demo.md).
+The following manual setup is for intentional backend operation. From `backend/`,
+use Python 3.11–3.12 and install from the lock:
 
 ```powershell
-python -m pip install -e ".[prediction,demo,retrieval,api,dev]"
+uv sync --locked --all-extras --python 3.11
+# Activate .venv before using bare python below.
+# First set DRIVEPULSE_DATABASE_URL privately in this shell.
 python -m drivepulse.prediction migrate
-python -m drivepulse.prediction import-demo
+$demo = python -m drivepulse.prediction import-demo | ConvertFrom-Json
 ```
 
 See [dataset setup](demo-dataset.md), [stored explanations](stored-explanations.md)
@@ -145,14 +149,16 @@ Set these shell variables (credentials are local, never committed):
 $env:DRIVEPULSE_DATABASE_URL = '<local PostgreSQL URI>'
 $env:DRIVEPULSE_SOURCE_ID = 'DrivePulse_demo_2026-05-15_v2'
 $env:DRIVEPULSE_DEMO_DATE = '2026-05-15'
-$env:DRIVEPULSE_ALERT_STREAM_ID = '<stream_id from import-demo>'
+$env:DRIVEPULSE_ALERT_STREAM_ID = $demo.stream_id
+$env:DRIVEPULSE_CHAT_PROVIDER = 'anthropic' # intentional paid backend use; browser requires scripted
 $env:ANTHROPIC_API_KEY = '<your key; only needed for an intentional real run>'
 # Optional reviewed index; without it document retrieval reports unavailable.
-# First follow knowledge/README.md from backend/ to prepare index-v2.sqlite3:
-# python -m drivepulse.knowledge ingest --corpus ../knowledge --index ../knowledge/processed/index-v2.sqlite3
+# First follow knowledge/README.md from backend/ to prepare index-v3.sqlite3:
+# python -m drivepulse.knowledge ingest --corpus ../knowledge --index ../knowledge/processed/index-v3.sqlite3
 # Preserve any old index.sqlite3; never rename it over the current version.
-$env:DRIVEPULSE_KNOWLEDGE_INDEX = (Resolve-Path ../knowledge/processed/index-v2.sqlite3).Path
-$env:DRIVEPULSE_EMBEDDING_DIR = (Resolve-Path ../knowledge/processed/model).Path
+# Uncomment only after preparing the optional index and embedding files:
+# $env:DRIVEPULSE_KNOWLEDGE_INDEX = (Resolve-Path ../knowledge/processed/index-v3.sqlite3).Path
+# $env:DRIVEPULSE_EMBEDDING_DIR = (Resolve-Path ../knowledge/processed/model).Path
 python -m drivepulse.chat.api
 ```
 
@@ -353,7 +359,7 @@ the correct batches, grounds its prose or completes within 180 seconds. Live pro
 stream/cancellation behavior, usage incurred in interrupted requests and account
 access remain unverified; cancellation cannot undo already incurred usage.
 
-Preparation and chat setup continue to use `knowledge/processed/index-v2.sqlite3`
+Preparation and chat setup continue to use `knowledge/processed/index-v3.sqlite3`
 and checksum-verified embeddings. No existing user index is replaced, renamed or
 migrated implicitly. Example commands above resolve from `backend/`.
 

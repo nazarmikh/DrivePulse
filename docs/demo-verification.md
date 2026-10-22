@@ -1,5 +1,9 @@
 # Demo integration verification — 2026-10-13
 
+> Historical report; original counts and limitations describe its recorded run.
+> Current setup uses the packaged versioned directory without an external ZIP.
+> Issue #7 is closed under the agreed snapshot scope; see [dataset setup](demo-dataset.md).
+
 This records the historical initial milestone. Current directory setup, full-suite
 checks and reproducibility supersede it in [review-fix verification](review-fix-verification.md).
 

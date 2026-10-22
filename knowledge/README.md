@@ -45,23 +45,30 @@ terms before redistributing complete documents. MiniLM weights are Apache-2.0.
 
 ## Reproducible local setup
 
-From `backend/`, use an isolated Python 3.10+ environment. No LLM/API key, Databricks,
+From `backend/`, use an isolated Python 3.11–3.12 environment. No LLM/API key, Databricks,
 cloud resource, GPU, PostgreSQL extension or paid embedding service is required:
 
 ```powershell
-uv pip install --python .venv\Scripts\python.exe -e ".[retrieval,dev]"
+uv sync --locked --all-extras --python 3.11
 .\.venv\Scripts\python.exe -m drivepulse.knowledge setup-model --corpus ..\knowledge
 .\.venv\Scripts\python.exe -m drivepulse.knowledge verify-sources --corpus ..\knowledge
-.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3
-.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3
-.\.venv\Scripts\python.exe -m drivepulse.knowledge evaluate --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3
-.\.venv\Scripts\python.exe -m drivepulse.knowledge search --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3 --query "What sector format does MG07ACA14TA use?" --drive-model "TOSHIBA MG07ACA14TA" --top-k 3
-.\.venv\Scripts\python.exe -m drivepulse.knowledge resolve --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3 --chunk-id "toshiba-mg07-manual-r02:model-table"
+.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge evaluate --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge search --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3 --query "What sector format does MG07ACA14TA use?" --drive-model "TOSHIBA MG07ACA14TA" --top-k 3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge resolve --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3 --chunk-id "toshiba-mg07-manual-r02:model-table"
 ```
 
 `setup-model` is the only embedding download operation. It fetches two pinned files
 (about 91 MB total) from Hugging Face, verifies SHA256 before atomic installation,
 and refuses conflicting cached content. Serving/query operations are local-only.
+The internal demo/SHAP originals are frozen, byte-verified snapshots in
+[references/](references/README.md), recovered without changing their recorded
+hashes. Current mutable setup guides are not the originals used for ingestion.
+This prevents routine documentation edits or checkout newline conversion from
+invalidating provenance. Full source verification still checks all seven originals;
+there is no checksum bypass.
+
 `verify-sources` explicitly downloads original public references into
 `knowledge/processed/originals/`, verifies their pinned hashes, and re-extracts/checks
 manufacturer model-table rows and ambient table anchors with pypdf. It also validates
@@ -119,7 +126,7 @@ results from one model must not be relabelled as applicable to another.
 ## MCP integration and teammate handoff
 
 ```powershell
-$env:DRIVEPULSE_KNOWLEDGE_INDEX = (Resolve-Path ..\knowledge\processed\index-v2.sqlite3).Path
+$env:DRIVEPULSE_KNOWLEDGE_INDEX = (Resolve-Path ..\knowledge\processed\index-v3.sqlite3).Path
 $env:DRIVEPULSE_EMBEDDING_DIR = (Resolve-Path ..\knowledge\processed\model).Path
 python -m drivepulse.mcp
 ```
@@ -146,7 +153,7 @@ See the [original verification report](verification.md) and the
 setup (no automatic download/skip when model files are missing):
 
 ```powershell
-uv pip install --python .venv\Scripts\python.exe -e ".[prediction,demo,retrieval,dev]"
+uv sync --locked --all-extras --python 3.11
 python -m pytest tests/test_knowledge_retrieval.py tests/test_knowledge_coverage.py tests/test_mcp_server.py tests/test_tools.py -q
 ```
 
@@ -163,17 +170,20 @@ passage decisions, calculation review, known misses and deferred product decisio
 The new 42-case authored set and its development/held-out results are in
 `coverage-evaluation.json` and `coverage-results.json`; neither is indexed.
 
-The original immutable v1 index is deliberately incompatible. Build a new
-`--index ..\knowledge\processed\index-v2.sqlite3` as above, then set
+The previous v1 and v2 corpus fingerprints are deliberately not overwritten.
+The provenance repair changes two local-reference paths, leaving all 41 passage
+texts and embedding inputs unchanged. The index engine version is still
+`sqlite-f32-cosine-hybrid-v2`; the v3 filename marks the new corpus revision. Build a new
+`--index ..\knowledge\processed\index-v3.sqlite3` as above, then set
 `DRIVEPULSE_KNOWLEDGE_INDEX` to that path for MCP. No SQL migration or automatic
-replacement of an existing index occurs. Identical v2 re-ingestion inserts zero;
+replacement of an existing index occurs. Identical v3-corpus re-ingestion inserts zero;
 conflicting records/configuration still reject transactionally.
 
 From `backend/`, evaluate evidence coverage (not generated answers):
 
 ```powershell
-python -m drivepulse.knowledge evaluate-coverage --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3 --split development
-python -m drivepulse.knowledge evaluate-coverage --corpus ..\knowledge --index ..\knowledge\processed\index-v2.sqlite3 --split held_out
+python -m drivepulse.knowledge evaluate-coverage --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3 --split development
+python -m drivepulse.knowledge evaluate-coverage --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3 --split held_out
 ```
 
 Held-out cases must remain unused during future tuning; because this set is now

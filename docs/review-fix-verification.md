@@ -1,4 +1,8 @@
-# Review-fix verification — 2026-10-13
+# Review-fix verification â€” 2026-10-13
+
+> Historical packaging verification. Issue #7 is now closed under the agreed
+> precomputed-snapshot scope; raw-feature adaptation is outside version one.
+> See [current dataset guide](demo-dataset.md). Original results below are unchanged.
 
 Branch `feat/7-hdd-model-integration`, HEAD `88d003d`. No staging, commits, pushes,
 branch changes, frontend edits, Databricks changes or paid API calls.

@@ -19,7 +19,8 @@ model-driven intervention**.
 
 `backend/src/drivepulse/prediction/handoff/` preserves the supplied ZIP contents byte
 for byte. `manifest.json` records all 45 SHA256 hashes. The repository adds only a
-package `__init__.py` beside them and preserves the original ZIP. The application
+package `__init__.py` beside them. The extracted artifacts are versioned; no
+original ZIP is required in the repository or at runtime. The application
 verifies every manifest entry before loading the scorer.
 
 Native LightGBM 4.6.0: 246 trees, 79 ordered inputs. Model version:
@@ -39,11 +40,10 @@ suppressed fields. Policy decisions never alter an immutable score.
 
 ## Install and verify
 
-From `backend/`, use an isolated Python 3.10 environment:
+From `backend/`, use Python 3.11–3.12 (3.11 is the CI baseline):
 
 ```powershell
-uv venv --python 3.10 .venv
-uv pip install --python .venv\Scripts\python.exe -e ".[prediction,dev]"
+uv sync --locked --all-extras --python 3.11
 .\.venv\Scripts\python.exe -m drivepulse.prediction verify
 .\.venv\Scripts\python.exe -m pytest
 ```
@@ -92,7 +92,7 @@ schema and leaves existing application records alone; the role needs schema-crea
 permission:
 
 ```powershell
-$env:DRIVEPULSE_TEST_DATABASE_URL = $env:DRIVEPULSE_DATABASE_URL
+$env:DRIVEPULSE_TEST_DATABASE_URL = '<disposable local test PostgreSQL URI>'
 python -m pytest
 ```
 
@@ -172,9 +172,10 @@ raw SMART columns from `handoff/contracts/raw_telemetry.json`. Optional fields:
 source/drive/date. Provenance is a nonempty JSON object, immutable for that source ID.
 Missing telemetry is stored as absent, never reconstructed from feature-stream gaps.
 `docs/telemetry-example.json` contains one labelled recovered fixture observation
-matching the stored prediction example; it is not the pending authoritative export.
+matching the stored prediction example; it is separate from the authoritative
+fixed-date dataset documented in [demo dataset setup](demo-dataset.md).
 
-Additional exports must contain the chosen date and bounded drive list, authoritative
+If a future dataset is added, its export must contain the chosen date and bounded drive list, authoritative
 telemetry with provenance/completeness limits, corrected causal 79-feature snapshots
 with checksums and pipeline identity, and justified alert-state context. Supply all
 legitimate prior observations required by the feature contract; delta30 needs 30

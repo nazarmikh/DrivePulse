@@ -1,5 +1,11 @@
 # Reasoning effort comparison (claude-haiku-5-5)
 
+> Status note (22 October 2026): PR #32 is merged. Runtime effort remains
+> `medium`; #42 owns the proposed default change and real chat-path validation.
+> The tables show small original-set differences, so the conclusion is provisional:
+> no clear overall advantage from higher effort was demonstrated on these cases.
+> This note does not change recorded runs or establish independent answer quality.
+
 Question: which `LLM_EFFORT` (`low`, `medium` or `high`) is the cheapest setting that keeps the
 assistant's quality on the evaluation sets? Measured on 20 October 2026 for issue #28.
 

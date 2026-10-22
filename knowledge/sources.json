@@ -143,7 +143,7 @@
     "document_sha256": "c15b67d5914e0d24be861b2a4a703e1312d4055ee8e365abbe96cf3258319498",
     "original_sha256": "c424314766eb9d7350e47d5ec9b55af730a4a63eae288cc2f00ed7cfab6dcb5b",
     "original_url": null,
-    "local_reference": "docs/stored-explanations.md",
+    "local_reference": "knowledge/references/drivepulse-shap-contract-v1.md",
     "extraction": "reviewed selected interpretation and reference-contract paraphrases"
   },
   {
@@ -169,7 +169,7 @@
     "document_sha256": "c5565c199bdf7a1ae3321caa2d546102a14103324cb44612f522b6397352a9a7",
     "original_sha256": "ae069b5721f807d91fe98e32d85a25e03f5a064fe76dccf4cf7ac692544beb32",
     "original_url": null,
-    "local_reference": "docs/demo-dataset.md",
+    "local_reference": "knowledge/references/drivepulse-demo-evidence-v1.md",
     "extraction": "Reviewed application semantics only: calendar boundaries, missing values, immutable references, telemetry/model distinction and saved statuses. No drive records or retrospective outcomes are indexed."
   }
 ]

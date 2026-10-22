@@ -1,91 +1,91 @@
 # DrivePulse
 
-DrivePulse is a planned HDD investigation assistant: a chat application that helps users explore drive health using model predictions, explanations, telemetry history, and technical documentation.
+DrivePulse is an academic HDD investigation assistant. It brings stored model
+outputs, SMART telemetry, feature contributions and reviewed documentation into
+a chat workspace for investigating one drive or comparing selected drives.
 
-The project builds on the Backblaze predictive-maintenance work. Its intended role is to bring evidence from that work into a conversational investigation flow, with a Python backend, document retrieval, and tools exposed through the Model Context Protocol (MCP).
+**Current state:** a working local frontend, PostgreSQL-backed chat API, stored
+historical evidence, MCP tools, local reference retrieval and offline/real-provider
+evaluation tooling. The browser uses explicitly labelled **scripted test responses**;
+it is not yet a live LLM experience. Backend live-provider evaluation is separate.
 
-**Status: initial repository scaffold.** The application and its integrations are not implemented yet. The capabilities below describe the intended direction; the current contents are listed separately.
+## Try the local demo
 
-## Intended investigation flow
+Start with [local demo setup](docs/local-demo.md). It documents Windows prerequisites,
+locked dependency installation and the private configuration file. After that first-run
+setup, run from the repository root:
 
-A user asks about a drive or a model result. The assistant retrieves the relevant evidence and explains what it supports, where it came from, and what remains uncertain.
-
-Planned evidence includes:
-
-- **Predictions:** drive failure-risk estimates and the context needed to interpret them.
-- **Explanations:** SHAP feature contributions associated with a prediction.
-- **Telemetry:** SMART measurements and their history for the selected drive.
-- **Model information:** evaluation results and limitations relevant to an investigation.
-- **Technical documents:** retrieved reference material with source attribution.
-
-For example, a future investigation could start with: "Why was this drive flagged, how have its SMART measurements changed, and what documentation helps explain those changes?"
-
-Answers should distinguish model estimates, observed measurements, and information retrieved from documents. A feature contribution should not be presented as proof of a physical failure cause, and missing evidence should be stated explicitly.
-
-## Current state
-
-The repository currently provides:
-
-- A frontend directory structure for pages, components, chat, authentication, and shared utilities. These directories contain placeholders.
-- Python backend package metadata and placeholder entry-point and configuration files.
-- Backend directories reserved for HTTP endpoints, chat orchestration, document retrieval, MCP tools, and conversation storage.
-- A knowledge directory with an empty source list and space for reference documents.
-- An evaluation directory with an empty question list and space for generated results.
-- Environment-file examples and ignore rules for local secrets, dependencies, and generated artifacts.
-
-There is no runnable chat interface, HTTP API, MCP server, document index, prediction integration, persistence layer, authentication implementation, or evaluation runner in this repository yet. No backend tests have been added. The `docs/` directory is currently empty.
-
-The related predictive-maintenance work is separate from this scaffold. Its models, datasets, and results have not been verified or integrated here.
-
-## Planned architecture
-
-The browser interface will send questions to the Python backend. The backend will coordinate the LLM, retrieve supporting documents, and use MCP tools to obtain structured investigation evidence. It will return an answer with the evidence and sources needed to assess it.
-
-| Area | Intended responsibility |
-| --- | --- |
-| Frontend | Present the conversation, supporting evidence, and source references. |
-| Backend API | Receive requests and coordinate the investigation flow. |
-| Chat orchestration | Manage LLM interaction and tool use. |
-| Document retrieval | Ingest reference material and retrieve relevant passages. |
-| MCP tools | Provide access to predictions, explanations, telemetry, and model information. |
-| Storage | Persist conversations and investigation records. |
-| Evaluation | Check whether answers use the right evidence, cite sources, and handle uncertainty. |
-
-The frontend and backend frameworks, LLM provider, retrieval technology, storage solution, MCP transport, and deployment approach remain undecided.
-
-## Repository layout
-
-```text
-DrivePulse/
-|-- frontend/                  Interface scaffold and package metadata
-|   |-- src/app/               Pages and layouts
-|   |-- src/components/        Reusable interface components
-|   |-- src/features/chat/     Chat interface
-|   |-- src/features/auth/     Authentication interface
-|   `-- src/lib/               API client and shared utilities
-|-- backend/
-|   |-- src/drivepulse/
-|   |   |-- api/               HTTP endpoints
-|   |   |-- chat/              LLM orchestration
-|   |   |-- rag/               Document ingestion and retrieval
-|   |   |-- mcp/               MCP server and tool definitions
-|   |   `-- storage/           Conversation persistence
-|   `-- tests/                 Reserved for backend tests
-|-- knowledge/
-|   |-- sources.json           Reference-source list; currently empty
-|   |-- documents/             Reference documents
-|   `-- processed/             Generated text and indexes; ignored by Git
-|-- evaluation/
-|   |-- questions.json         Evaluation cases; currently empty
-|   `-- results/               Generated evaluation outputs; ignored by Git
-`-- docs/                      Reserved for architecture and decisions
+```powershell
+.\scripts\local-demo.ps1 start
+.\scripts\local-demo.ps1 status
+.\scripts\local-demo.ps1 stop
 ```
 
-Component notes: [frontend](frontend/README.md), [backend](backend/README.md), [knowledge](knowledge/README.md), and [evaluation](evaluation/README.md).
+Open the workspace URL printed by the launcher. It starts the scripted stack and
+uses the packaged dataset; no Databricks access, temporary ZIP or LLM key is needed.
+Persistent database volumes and saved chats are preserved. Stop affects only
+launcher-owned resources. Manual commands are in the [frontend integration guide](docs/frontend-chat-integration.md).
 
-## Development status
+## What is implemented
 
-There are no application installation or launch instructions yet. `frontend/package.json` contains metadata only, and `backend/pyproject.toml` declares no application dependencies. The Python entry point and configuration module contain only placeholder docstrings.
+- Next.js homepage, documentation and responsive chat workspace with optional multi-drive selection.
+- PostgreSQL conversations, messages, generation attempts and replayable HTTP/SSE events.
+- Streaming, explicit Stop, retry, chat reopening/deletion and bounded full history.
+- Packaged fixed-date telemetry, exact feature snapshots, stored predictions and separately prepared native SHAP explanations.
+- Bounded MCP access to stored evidence and reviewed reference passages, with exact context and source references.
+- CPU MiniLM embeddings and a local SQLite document index; PostgreSQL holds structured evidence and chats.
+- Offline integration tests and GitHub backend checks with disposable PostgreSQL; a separate real-provider evaluation runner.
 
-Environment examples are available at `backend/.env.example` and `frontend/.env.example`. They do not define required variables yet. Add configuration requirements when services are selected, keep private credentials in local environment files, and keep private API keys out of browser-exposed configuration.
+The scripted browser flow exercises persistence, streaming, selection and stored
+prediction sources. It does **not** demonstrate live reasoning, comprehensive
+investigation or document-grounded answers. Intentional live backend runs use an
+Anthropic key and cost money; see [evaluation](evaluation/README.md).
 
+## Historical evidence and limits
+
+Historical today is **15 May 2026**. The curated sample contains **266 Toshiba
+MG07ACA14TA/MG08ACA16TA drives**, 7,779 visible observations from 16 April through
+15 May, and 261 separate warm-up observations. Gaps and NULLs are preserved. The
+sample is not a representative fleet or a basis for estimating production accuracy.
+
+- The seven-day LightGBM model uses 79 precomputed features. The application has no production raw-telemetry feature pipeline or daily monitoring loop.
+- Scores are **uncalibrated model outputs**, not failure probabilities. Threshold flags, saved alert emissions and recorded failures are distinct.
+- SHAP describes model contributions in raw log-odds, not physical failure causes or maintenance decisions. Chat reads do not recompute predictions or SHAP.
+- Reference coverage is bounded; vendor-specific SMART encodings may be unknown. Missing evidence must stay explicit.
+- Evaluation-only future outcomes and curation details are kept outside assistant tools, prompts and retrieval.
+
+This is a loopback local demo without authentication or per-user access boundaries.
+People with access to the service can access saved chats. Public deployment,
+authentication and public usage controls are not implemented. There is no ticket,
+inventory, warranty or automated maintenance workflow.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `frontend/app`, `frontend/components` | Pages and shared interface |
+| `frontend/lib/chat` | HTTP chat adapter and explicit test fixtures |
+| `backend/src/drivepulse/chat/api` | Persistent chat service and streaming lifecycle |
+| `backend/src/drivepulse/mcp` | Investigation tools and bounded evidence access |
+| `backend/src/drivepulse/prediction`, `storage` | Frozen artifacts, packaged evidence, imports, explanations and migrations |
+| `backend/src/drivepulse/knowledge`, `knowledge/` | Retrieval implementation, reviewed corpus and coverage evaluation |
+| `backend/src/drivepulse/evaluation`, `evaluation/` | Assistant evaluation and numeric-check mutation harness |
+| `scripts/` | Windows local-demo lifecycle helpers |
+| `docs/` | Current setup/contracts and dated verification records |
+
+See the [documentation index](docs/README.md) for setup, evidence contracts, tests
+and historical reports. Python **3.11–3.12** is supported; CI uses 3.11.16. The
+Windows launcher supports Node 22/24 and the exact pnpm version in
+`frontend/package.json`. Backend dependencies are locked in `backend/uv.lock`.
+
+## Work still in progress
+
+Real chat-API evaluation, tool-result consistency and prompt tuning are tracked in
+[issue #42](https://github.com/nazarmikh/DrivePulse/issues/42). Numerical-check
+tightening and harder questions are tracked separately in #37 and #40. A passing
+numeric/citation check does not establish answer correctness.
+
+The approved homepage refresh, automatic drive search and interaction refinements
+are in [PR #46](https://github.com/nazarmikh/DrivePulse/pull/46), open at this
+documentation review on 22 October 2026. The original palette is retained. Check
+the PR's current status before assuming those refinements are in your checkout.

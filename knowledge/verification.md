@@ -1,5 +1,10 @@
 # Reference retrieval verification — 14 October 2026
 
+> Historical report. On 22 October 2026, the frozen CSV blocker recorded below
+> is resolved by merged PR #16; the current corpus is seven sources / 41 passages.
+> See [current setup](README.md), [coverage audit](coverage-audit.md) and
+> [backend CI](../docs/backend-ci.md). Original results below are preserved unchanged.
+
 Verified on `feat/13-reference-retrieval`, created from fetched `origin/main` at
 `f8891c2`. The existing frontend branch/commit `2e3f053` was preserved. No staging,
 pushes, PR/issue edits, Databricks modifications or cloud provisioning during verification.

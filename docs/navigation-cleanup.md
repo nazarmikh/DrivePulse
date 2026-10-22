@@ -1,5 +1,9 @@
 # Navigation and placeholder cleanup (#5)
 
+> Historical implementation report. PR #39 and cleanup PR #45 are now merged.
+> The user retained the original palette; the homepage scope update is in PR #46,
+> open at the 22 October 2026 review. Original branch and verification details below are retained.
+
 ## Review scope
 
 Branch: `fix/5-navigation-placeholders`. Base: `4f9e404e9f3f3dd8e9e3db31dd62ecd551a8c1fe` from `feat/26-frontend-chat-integration`. PR #39 was open when the worktree was created, so this change depends on that frontend integration; it was not based on main. No dependency was merged here.

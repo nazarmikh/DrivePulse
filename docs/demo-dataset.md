@@ -18,7 +18,7 @@ Use the existing backend and local PostgreSQL setup in `prediction-storage.md`.
 From `backend/`, install the pinned Parquet extra alongside inference dependencies:
 
 ```powershell
-uv pip install --python .venv\Scripts\python.exe -e ".[prediction,demo,dev]"
+uv sync --locked --all-extras --python 3.11
 .\.venv\Scripts\python.exe -m drivepulse.prediction verify-demo
 .\.venv\Scripts\python.exe -m drivepulse.prediction migrate
 .\.venv\Scripts\python.exe -m drivepulse.prediction import-demo
@@ -116,8 +116,9 @@ append a reconstructed replay to the registered dataset source.
 Only these seven files are decoded as application records: drives, feature snapshots,
 telemetry, feature warm-up, predictions, observable notes and operational emissions
 under `application/`. Supporting `models/`, `contracts/`, `policy/` must match the
-frozen handoff. `evaluation_only/` bytes are used only for technical hash verification;
-they are not parsed, imported or exposed. No outcomes table is added.
+frozen handoff. The shipped application dataset contains no `evaluation_only/`
+files. Future outcomes are not read, imported or exposed by demo setup; original
+archive hashes are historical provenance only. No outcomes table is added.
 
 The technical manifest is never stored wholesale in source provenance or returned to
 the assistant. Curation rules, shortlists and future labels are excluded. Returned
@@ -154,34 +155,23 @@ responses are unavailable with exact prediction/snapshot/checksum references. Af
 preparation, the existing explanation tool retrieves stored native contributions;
 see `stored-explanations.md` for commands and raw log-odds interpretation.
 
-## Verification and remaining issue #7 scope
+## Verification and version-one scope
 
-`verify-demo` checks all 22 hashes, Arrow logical types, all 266 drive/reference and
-source-feature alignments, NULLs/history flags, dates/windows, native score parity and
-frozen threshold crossing parity. Score tolerance is absolute 1e-12. The existing
-independent oracle uses rtol=1e-7 and atol=1e-6 with matching NULLs. It is development
-verification code, not a production feature generator. Saved operational records are
-checked and preserved; historical emissions are not recomputed from incomplete state.
+`verify-demo` checks the seven packaged application files and five frozen-artifact
+references, Arrow logical types, all 266 drive/reference/source-feature alignments,
+NULLs/history flags, dates/windows, native score parity and frozen thresholds.
+Score tolerance is absolute 1e-12. The independent oracle uses rtol=1e-7 and
+atol=1e-6 with matching NULLs; it is not a production feature generator. Saved
+operational records are checked and preserved, not reconstructed from incomplete state.
 
-Run real PostgreSQL tests with `DRIVEPULSE_TEST_DATABASE_URL` set to a local test
-database. Tests create/remove isolated schemas and use the shipped dataset.
-Install `[prediction,demo,dev]`; no ZIP or prepopulated database is required.
-Without the Parquet dependency or database URL, tests explicitly skip.
-See `demo-verification.md` for the actual run results and temporary-server lifecycle.
+Run database tests only against a disposable local database via
+`DRIVEPULSE_TEST_DATABASE_URL`. Missing prerequisites can cause skips in plain
+pytest; use [the strict backend check](backend-ci.md) for a complete no-skip run.
+See [historical demo verification](demo-verification.md) for its dated results.
 
-Production raw-to-feature adaptation remains a requirement of issue #7 and is outside
-this dataset-import milestone. SHAP is now a separate explicit preparation operation;
-daily replay/ingestion, retraining, tuning, hosting, RAG, chat and frontend work remain
-outside its scope. The authoritative bounded demo export
-is now available and integrated; it does not establish full-fleet completeness or
-provide a resumable operational-state handoff for future monitoring.
-
-## Completed and deferred issue scope
-
-This branch is **Related to #7**; it does not close the full issue. It implements
-exported-snapshot scoring, fixed-date demo storage and stored native SHAP
-explanations. SHAP was explicitly approved after the original issue excluded it.
-Production raw-telemetry-to-feature generation remains unimplemented. The fixture
-oracle verifies exported snapshots and is not a production feature pipeline.
-Daily ingestion/replay, frontend/chat orchestration, RAG and deployment remain
-outside this branch's verified milestone.
+Issue #7 is closed under the agreed precomputed-snapshot scope. Snapshot scoring,
+packaged demo storage and stored native SHAP are implemented. Production
+raw-telemetry feature generation, daily replay/ingestion, retraining and new
+exports are outside version one, not unfinished requirements of that issue.
+The bounded export does not establish full-fleet completeness or supply resumable
+cooldown state for future operational monitoring.

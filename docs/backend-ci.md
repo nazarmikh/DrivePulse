@@ -1,5 +1,11 @@
 # Backend pull-request checks (issue #20)
 
+> Current status (22 October 2026): CI PR #25 is merged and hosted Ubuntu checks
+> have passed, including [PR #46's backend run](https://github.com/nazarmikh/DrivePulse/actions/runs/39646521488).
+> The local counts and pre-publication limitations below are historical records,
+> not current blockers. New evaluation tests are discovered through the standard
+> suite. This workflow still does not run frontend checks or paid-model evaluation.
+
 `.github/workflows/backend-checks.yml` runs on pull requests and pushes to `main`.
 It checks the entire backend, including offline agent/evaluation, real isolated
 PostgreSQL migrations/imports/SHAP/MCP, and reviewed reference retrieval. It has no

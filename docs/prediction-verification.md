@@ -1,5 +1,10 @@
 # Snapshot/storage milestone verification — 2026-10-13
 
+> Historical report. Issue #7 is now closed under the precomputed-snapshot
+> scope. The authoritative packaged demo and stored SHAP are integrated; raw-feature
+> adaptation is outside version one. See [current dataset setup](demo-dataset.md)
+> and [stored explanations](stored-explanations.md). Old pending-export notes below describe that run.
+
 Issue #7 was read through the authenticated local GitHub client. It remains open;
 raw-feature adaptation is still required. No frontend or Git branch/staging changes
 are part of this milestone.

@@ -10,6 +10,12 @@ from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 # Plain integers up to this value are used freely in prose ("7-day", "top 5", "3 attempts").
 SMALL_INTEGER = 31
+# Only precise decimals (scores, thresholds, SHAP values) can be operands of a derived value, and only
+# values quoted with at least this many decimals can be explained as derived. With many numbers in the
+# evidence, some pair of integers or short decimals gives almost any value, so looser rules let corrupted
+# answers pass as "computed".
+DERIVED_OPERAND_DECIMALS = 3
+DERIVED_QUOTED_DECIMALS = 2
 
 DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 # Hash-like tokens: at least eight hex characters including a letter, not part of a decimal.
@@ -146,7 +152,7 @@ def _difference_of(quoted: Quoted, ordered: list[Decimal]) -> str | None:
 
 def _prefix_sums(text: str) -> list[Decimal]:
     """Running signed sums of the decimal numbers in one source, in order (for example top-N contributions)."""
-    values = [v for v in source_numbers(text) if v != v.to_integral_value()]
+    values = [v for v in source_numbers(text) if _decimals_of(v) >= DERIVED_OPERAND_DECIMALS]
     sums, total = [], Decimal(0)
     for value in values[:60]:
         total += value
@@ -159,18 +165,16 @@ def check_numbers(answer: str, sources: list[str]) -> NumberCheck:
 
     A quoted number is supported when it equals (after rounding or percent conversion) a number in a
     source with the same sign; an unsigned quotation matches either sign. It is derived when it equals
-    the difference of two source numbers or a running sum of the decimals in one source, give or take
-    one last digit; derived values are listed with the pair they match, because with many source
-    numbers a coincidence is possible and a reader should confirm them. Plain integers up to 31 are
+    the difference of two precise source decimals or a running sum of the precise decimals in one source,
+    give or take one last digit, and only when the quoted value has at least two decimals (or is a
+    percent); integers are never derived. Derived values are listed with the pair they match, because
+    a coincidence is still possible and a reader should confirm them. Plain integers up to 31 are
     ignored. A date is supported only when it appears in a source; a date that merely falls inside the
     source dates is listed for review, since a window is not proof that something happened on a day."""
     source_text = "\n".join(sources)
     source_dates = set(dates_in(source_text))
     signed = sorted(set(source_numbers(source_text)))
-    # Decimals are derived from decimals and integers from integers; mixing them (1 - 0.9904)
-    # makes coincidental matches far too easy.
-    whole = [v for v in signed if v == v.to_integral_value()]
-    fractional = [v for v in signed if v != v.to_integral_value()]
+    precise = [v for v in signed if _decimals_of(v) >= DERIVED_OPERAND_DECIMALS]
     sums = sorted({total for source in sources for total in _prefix_sums(source)})
     result = NumberCheck()
     in_range = (min(source_dates), max(source_dates)) if source_dates else None
@@ -191,10 +195,11 @@ def check_numbers(answer: str, sources: list[str]) -> NumberCheck:
         result.checked += 1
         if any(_matches(quoted, source) for source in signed):
             continue
-        pair = _difference_of(quoted, fractional if quoted.decimals or quoted.percent else whole)
+        explainable = quoted.percent or quoted.decimals >= DERIVED_QUOTED_DECIMALS
+        pair = _difference_of(quoted, precise) if explainable else None
         if pair:
             result.derived.append(f"{quoted.text} (= {pair})")
-        elif any(_close(quoted, total) for total in sums):
+        elif explainable and any(_close(quoted, total) for total in sums):
             result.derived.append(f"{quoted.text} (= a running sum)")
         else:
             result.unsupported.append(quoted.text)

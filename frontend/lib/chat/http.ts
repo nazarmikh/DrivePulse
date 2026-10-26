@@ -29,11 +29,11 @@ export class HttpChatRepository implements ChatRepository {
     const config = await this.request<{ provider_mode: string }>('/configuration')
     if (config.provider_mode !== 'scripted') throw new ApiError('provider_mode_mismatch', 'An explicitly scripted backend is required.')
   }
-  async drives(cursor = '', flagged = '', query = '', limit = 20): Promise<DrivePage> {
+  async drives(cursor = '', flagged = '', query = '', limit = 20, signal?: AbortSignal): Promise<DrivePage> {
     const q = new URLSearchParams({ limit: String(limit), q: query })
     if (cursor) q.set('cursor', cursor)
     if (flagged) q.set('flagged', flagged)
-    const page = await this.request<{ items: Summary[]; next_cursor: string | null }>('/drives?' + q)
+    const page = await this.request<{ items: Summary[]; next_cursor: string | null }>('/drives?' + q, { signal })
     for (const r of page.items) this.catalog.set(key(r), drive(r))
     return { items: page.items.map(drive), nextCursor: page.next_cursor }
   }

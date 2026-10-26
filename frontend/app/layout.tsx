@@ -17,11 +17,11 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'DrivePulse — From drive alerts to actionable maintenance',
+    default: 'DrivePulse — Understand drive warnings through evidence',
     template: '%s · DrivePulse',
   },
   description:
-    'A conversational assistant that helps IT technicians turn hard-drive failure alerts into complete, reviewed maintenance tickets. Academic GenAI project.',
+    'Investigate stored HDD predictions, SMART history, model explanations and evidence limits. Historical demo dated 15 May 2026 with explicitly scripted browser responses.',
   generator: 'v0.app',
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],

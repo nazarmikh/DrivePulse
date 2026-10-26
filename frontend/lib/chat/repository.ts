@@ -4,7 +4,7 @@ export interface DrivePage { items: DemoDrive[]; nextCursor: string | null }
 export interface ChatRepository {
   kind: 'scripted' | 'fixture'
   connect(): Promise<void>
-  drives(cursor?: string, flagged?: string, query?: string, limit?: number): Promise<DrivePage>
+  drives(cursor?: string, flagged?: string, query?: string, limit?: number, signal?: AbortSignal): Promise<DrivePage>
   list(): Promise<Conversation[]>
   create(title: string): Promise<Conversation>
   read(id: string): Promise<Conversation>

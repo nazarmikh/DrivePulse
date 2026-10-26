@@ -86,8 +86,9 @@ implementation review. No changes are staged or committed by the test commands.
 ### Drive selection and chat controls
 
 In HTTP mode, initial cards are a separate flagged-only summary collection. The
-picker applies flag changes immediately, keeps text edits separate until Search/
-Enter, and pages by saved flag group, serial and drive ID. Selection survives
+picker applies flag changes immediately and searches text automatically after a
+300 ms pause, including deletion and clearing. Enter does not submit the picker.
+Pagination retains the active search and flag criteria. Selection survives
 filter changes. Saved-chat three-dot menus contain Delete; deleting an inactive
 chat keeps the current chat. The composer switches Send → pending submission →
 Stop → Send, retaining drafts. See the integration guide for ordering/cursor

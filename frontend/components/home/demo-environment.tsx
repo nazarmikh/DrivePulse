@@ -3,22 +3,22 @@ import Link from 'next/link'
 
 const KINDS = [
   {
-    tag: 'Historical demo',
+    tag: 'Historical evidence',
     cls: 'border-mist bg-mist/60',
-    title: 'Historical telemetry',
-    body: 'Real SMART readings from the public Backblaze drive dataset, prepared as 30-day windows for about ten curated cases.',
+    title: '266 curated drives',
+    body: 'Toshiba MG07ACA14TA and MG08ACA16TA drives from the public Backblaze dataset. Visible telemetry spans 16 April–15 May 2026, with missing observations preserved. Warm-up data from 15 April is separate. This sample is not a representative fleet.',
   },
   {
-    tag: 'Simulated record',
+    tag: 'Stored outputs',
     cls: 'border-lavender bg-lavender/70',
-    title: 'Simulated operational records',
-    body: 'Asset locations, spare inventory, and warranty records are invented for the demo and labelled wherever they appear.',
+    title: 'Model interpretation',
+    body: 'Scores are uncalibrated model outputs, not failure probabilities. Model flags are threshold crossings, distinct from emitted research alerts and actual failures. SHAP explains model contributions in raw log-odds, not physical causes or maintenance recommendations.',
   },
   {
-    tag: 'Reference',
+    tag: 'Scripted browser',
     cls: 'border-border bg-card',
-    title: 'Reference documentation',
-    body: 'Maintenance procedures and triage guides the assistant retrieves and cites, so every step can be traced back.',
+    title: 'Prepared responses',
+    body: 'The browser streams explicitly labelled scripted text and can inspect real stored predictions. It does not perform live LLM reasoning or document retrieval. Reviewed-reference retrieval and real-LLM evaluation are separate parts of the project.',
   },
 ]
 
@@ -31,9 +31,9 @@ export function DemoEnvironment() {
             A historical demo, clearly labelled.
           </h2>
           <p className="leading-relaxed text-pretty text-muted-foreground">
-            Nothing here is connected to a live fleet. The workspace uses a fixed set of prepared cases, so you can
-            explore the full workflow without touching real infrastructure. Responses in this prototype are prepared in
-            advance, not generated live.
+            Historical “today” is 15 May 2026. The evidence comes from that fixed investigation demo;
+            scripted responses describe how the current browser operates. These are separate limits,
+            and neither establishes what is happening to a drive today.
           </p>
         </div>
         <dl className="flex flex-col divide-y divide-border border-y border-border">
@@ -59,8 +59,7 @@ export function DocsCta() {
         <div className="flex max-w-xl flex-col gap-2">
           <h2 className="text-xl font-semibold tracking-tight">Read how it was built and how it&apos;s evaluated.</h2>
           <p className="leading-relaxed text-pretty text-muted-foreground">
-            The model, SHAP explanations, MCP tools, retrieval, and the evaluation plan — including what we don&apos;t
-            yet know.
+            Stored model evidence, reference retrieval and separate evaluation checks — with their scope and interpretation limits.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">

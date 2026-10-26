@@ -159,46 +159,125 @@ test('uncertain submission response reuses request identity without duplicate ge
   const chat=await stored(page); expect(chat.messages).toHaveLength(1); expect(chat.messages[0].attempts).toHaveLength(1)
 })
 
-test('immediate race-safe filtering, applied-query pagination and independent flagged cards', async ({ page }) => {
+test('automatic search debounces edits, cancels stale requests and retains criteria and selection', async ({ page }) => {
+  const requests: URL[]=[]
+  page.on('request', request => { if(request.url().includes('/drives?')) requests.push(new URL(request.url())) })
   await page.goto('/workspace'); await expect(page.getByRole('checkbox')).toHaveCount(3)
-  await expect(page.locator('main fieldset').getByText('Model-flagged', { exact: true })).toHaveCount(3)
+  await expect.poll(() => requests.length).toBe(2) // One picker page and independent flagged cards.
   await page.getByRole('checkbox').first().check()
   const selectedName=await page.getByRole('group', { name: 'Selected drives' }).innerText()
-  let release!: () => void, delayed=false, delivered=false
-  const gate=new Promise<void>(resolve => { release=resolve })
+  await page.getByRole('button', { name: 'Choose drives', exact: true }).click()
+  const dialog=page.getByRole('dialog'), field=dialog.locator('fieldset'), filter=page.getByLabel('Saved flag', { exact: true }), input=page.getByLabel('Serial or model')
+  await expect(dialog.getByRole('button', { name:'Search drives' })).toHaveCount(0)
+  expect(requests).toHaveLength(2) // Opening the picker and selecting did not fetch again.
+  await input.fill('TO'); await input.fill('TOSH'); await input.fill('TOSHIBA'); await input.press('Enter')
+  await page.waitForTimeout(120); expect(requests).toHaveLength(2)
+  await expect.poll(() => requests.length).toBe(3)
+  await expect(field.getByRole('checkbox')).toHaveCount(20)
+  expect(requests.at(-1)?.searchParams.get('q')).toBe('TOSHIBA')
+  await input.press('Enter'); await page.waitForTimeout(400)
+  expect(requests).toHaveLength(3); await expect(dialog).toBeVisible()
+  await expect(page.getByLabel('Conversation')).toHaveCount(0)
+  await dialog.getByRole('button', { name:'Load more drives' }).click()
+  await expect(field.getByRole('checkbox')).toHaveCount(40)
+  expect(requests.at(-1)?.searchParams.get('q')).toBe('TOSHIBA'); expect(requests.at(-1)?.searchParams.has('cursor')).toBe(true)
+  // Filter changes consume the latest typed text immediately and cancel its timer.
+  await input.fill('MG07'); const before=requests.length
+  await filter.selectOption('false')
+  await expect.poll(() => requests.length).toBe(before+1)
+  await expect(field.getByRole('checkbox')).not.toHaveCount(0)
+  const latest=requests.at(-1)!
+  expect(latest.searchParams.get('q')).toBe('MG07'); expect(latest.searchParams.get('flagged')).toBe('false'); expect(latest.searchParams.has('cursor')).toBe(false)
+  await page.waitForTimeout(400); expect(requests).toHaveLength(before+1)
+  // Clearing and deleting both search automatically, preserving the filter.
+  await input.fill(''); await expect(field.getByRole('checkbox')).toHaveCount(20)
+  expect(requests.at(-1)?.searchParams.get('q')).toBe(''); expect(requests.at(-1)?.searchParams.get('flagged')).toBe('false')
+  await input.fill('no-such-drive'); await expect(dialog.getByText('No matching drives.')).toBeVisible()
+  await input.press('ControlOrMeta+A'); await input.press('Backspace'); await expect(field.getByRole('checkbox')).toHaveCount(20)
+  // Hold an older response while a newer request succeeds; late responses cannot replace it.
+  let release!:()=>void, delayed=false, delivered=false
+  const gate=new Promise<void>(resolve=>{release=resolve})
   await page.route('**/drives?**', async route => {
-    const url=new URL(route.request().url())
-    if (url.searchParams.get('flagged')==='true' && url.searchParams.get('limit')==='20' && !delayed) {
-      const response=await route.fetch(); delayed=true; await gate; await route.fulfill({ response }); delivered=true
+    if(new URL(route.request().url()).searchParams.get('flagged')==='true' && !delayed) {
+      const response=await route.fetch(); delayed=true; await gate
+      try { await route.fulfill({response}) } catch { /* Aborted obsolete requests need no response. */ }
+      delivered=true
     } else await route.continue()
   })
-  await page.getByRole('button', { name: 'Choose drives', exact: true }).click()
-  const dialog=page.getByRole('dialog'), field=dialog.locator('fieldset'), filter=page.getByLabel('Saved flag', { exact: true })
-  await filter.selectOption('true'); await expect.poll(() => delayed).toBeTruthy()
-  await filter.selectOption('false'); await expect(field.getByText('Not model-flagged', { exact: true })).toHaveCount(20)
-  release(); await expect.poll(() => delivered).toBeTruthy()
-  await expect(field.getByText('Not model-flagged', { exact: true })).toHaveCount(20)
-  await expect(field.getByText('Model-flagged', { exact: true })).toHaveCount(0)
-  await expect(page.getByRole('group', { name: 'Selected drives', includeHidden: true })).toContainText(selectedName)
-  await dialog.getByRole('button', { name: 'Done', exact: true }).click()
-  await expect(page.locator('main fieldset').getByText('Model-flagged', { exact: true })).toHaveCount(3)
+  await filter.selectOption('true'); await expect.poll(()=>delayed).toBe(true)
+  await filter.selectOption('false'); await expect(field.getByText('Not model-flagged',{exact:true})).toHaveCount(20)
+  release(); await expect.poll(()=>delivered).toBe(true)
+  await expect(field.getByText('Not model-flagged',{exact:true})).toHaveCount(20)
+  await expect(page.getByRole('group',{name:'Selected drives',includeHidden:true})).toContainText(selectedName)
+  await page.route('**/drives?**', route=>route.abort('failed'))
+  await input.fill('MG08'); await expect(dialog.getByRole('alert')).toContainText('Could not load drives')
+  await page.unroute('**/drives?**'); await input.fill(''); await expect(field.getByRole('checkbox')).toHaveCount(20)
+  await dialog.getByRole('button',{name:'Done',exact:true}).click()
+  await expect(page.locator('main fieldset').getByText('Model-flagged',{exact:true})).toHaveCount(3)
   expect((await (await page.request.get(`${api}/conversations`)).json())).toHaveLength(0)
-  await page.getByRole('button', { name: 'Choose drives', exact: true }).click()
-  await filter.selectOption(''); await expect(field.getByRole('checkbox')).toHaveCount(20)
-  await page.getByLabel('Serial or model').fill('TOSHIBA'); await dialog.getByRole('button', { name: 'Search drives' }).click()
-  await expect(dialog.getByRole('status')).toHaveCount(0)
-  await page.getByLabel('Serial or model').fill('not-applied')
-  const request=page.waitForRequest(r => r.url().includes('/drives?') && new URL(r.url()).searchParams.has('cursor'))
-  await dialog.getByRole('button', { name: 'Load more drives' }).click()
-  expect(new URL((await request).url()).searchParams.get('q')).toBe('TOSHIBA')
-  await expect(field.getByRole('checkbox')).toHaveCount(40)
-  await expect(field.getByText('Model-flagged', { exact: true })).toHaveCount(40)
-  await dialog.getByRole('button', { name: 'Search drives' }).click(); await expect(dialog.getByText('No matching drives.')).toBeVisible()
-  await page.route('**/drives?**', route => route.abort('failed'))
-  await filter.selectOption('true'); await expect(dialog.getByRole('alert')).toContainText('Could not load drives')
-  await page.unroute('**/drives?**'); await filter.selectOption('false')
-  // The applied empty-result query is preserved until the user explicitly applies different text.
-  await expect(dialog.getByText('No matching drives.')).toBeVisible()
+})
+
+test('picker controls stay aligned across populated, loading, empty and cleared states', async ({ page }) => {
+  await page.goto('/workspace'); await expect(page.getByRole('checkbox')).toHaveCount(3)
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({width,height:900})
+    await page.getByRole('button',{name:'Choose drives',exact:true}).click()
+    const dialog=page.getByRole('dialog'), input=page.getByLabel('Serial or model'), filter=page.getByLabel('Saved flag',{exact:true})
+    await expect(dialog.getByRole('checkbox')).toHaveCount(20)
+    // Measure after the existing opening transition, not while the panel is sliding in.
+    await dialog.evaluate(async el=>{await Promise.all(el.getAnimations().map(animation=>animation.finished))})
+    const boxes=async()=>Promise.all([input.boundingBox(),filter.boundingBox(),input.locator('..').boundingBox(),filter.locator('..').boundingBox()])
+    const initial=await boxes()
+    expect(initial[0]!.height).toBe(initial[1]!.height)
+    if(width>640) {
+      expect(initial[0]!.y).toBe(initial[1]!.y); expect(initial[2]!.y).toBe(initial[3]!.y)
+      expect(initial[0]!.x+initial[0]!.width).toBeLessThan(initial[1]!.x)
+    } else expect(initial[0]!.y+initial[0]!.height).toBeLessThan(initial[1]!.y)
+    let release!:()=>void, pending=false
+    const gate=new Promise<void>(resolve=>{release=resolve})
+    await page.route('**/drives?**',async route=>{
+      if(new URL(route.request().url()).searchParams.get('q')==='no-such-drive') {
+        const response=await route.fetch(); pending=true; await gate; await route.fulfill({response})
+      } else await route.continue()
+    })
+    try {
+      await input.fill('no-such-drive'); await expect.poll(()=>pending).toBe(true)
+      await expect(dialog.getByRole('status')).toBeVisible()
+      expect(await boxes()).toEqual(initial)
+      release(); await expect(dialog.getByText('No matching drives.')).toBeVisible()
+      expect(await boxes()).toEqual(initial)
+      await input.fill(''); await expect(dialog.getByRole('checkbox')).toHaveCount(20)
+      expect(await boxes()).toEqual(initial)
+      expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    } finally {release(); await page.unrouteAll({behavior:'wait'})}
+    await dialog.getByRole('button',{name:'Done',exact:true}).click()
+  }
+})
+
+test('workspace feedback has visible focus, stable geometry and reduced motion on mobile', async ({ page, browser }) => {
+  await page.goto('/workspace'); const choose=page.getByRole('button',{name:'Choose drives',exact:true})
+  await expect(choose).toBeEnabled(); await choose.focus()
+  expect(await choose.evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid')
+  expect(await choose.evaluate(el=>getComputedStyle(el).transitionDuration)).toBe('0.15s')
+  const rect=await choose.boundingBox(), border=await choose.evaluate(el=>getComputedStyle(el).borderColor)
+  await choose.hover(); await expect.poll(()=>choose.evaluate(el=>getComputedStyle(el).borderColor)).not.toBe(border)
+  await page.mouse.down()
+  expect(await choose.boundingBox()).toEqual(rect)
+  await expect.poll(()=>choose.evaluate(el=>getComputedStyle(el).boxShadow)).not.toBe('none')
+  await page.mouse.up(); await expect(page.getByRole('dialog')).toBeVisible()
+  await page.getByRole('button',{name:'Done',exact:true}).click(); await expect(choose).toBeFocused()
+  await page.emulateMedia({reducedMotion:'reduce'})
+  expect(await choose.evaluate(el=>getComputedStyle(el).transitionDuration)).toBe('0s')
+  const touch=await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true,reducedMotion:'reduce'})
+  try {
+    const mobile=await touch.newPage(); await mobile.goto(page.url())
+    const mobileChoose=mobile.getByRole('button',{name:'Choose drives',exact:true})
+    await expect(mobileChoose).toBeEnabled(); await mobileChoose.tap()
+    await mobile.getByLabel('Serial or model').fill('MG07'); await expect(mobile.getByRole('dialog').getByRole('checkbox')).not.toHaveCount(0)
+    expect(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    await mobile.getByRole('button',{name:'Done',exact:true}).tap(); await expect(mobileChoose).toBeFocused()
+  } finally { await touch.close() }
 })
 
 test('sidebar menu deletes inactive and active chats with keyboard on mobile; failures preserve state', async ({ page }) => {

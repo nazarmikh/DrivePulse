@@ -133,3 +133,9 @@ def test_a_date_inside_the_evidence_window_is_listed_for_review_not_passed():
     assert check.review == ["2026-05-10 (inside the evidence window, not in the evidence)"]
     assert check_numbers("Observed from 2026-04-16.", evidence).passed
     assert check_numbers("It failed on 2026-07-01.", evidence).unsupported == ["2026-07-01"]
+
+
+def test_abbreviated_ids_that_look_like_exponents_are_not_numbers():
+    assert values("Drive 07e6 and 8c5d, then 74f6.") == []
+    assert check_numbers("Drive 07e6 scored higher than 8c5d.", ["{}"]).passed
+    assert values("The error is 1e-8 and 1.5e3.") == [Decimal("1E-8"), Decimal("1.5E+3")]

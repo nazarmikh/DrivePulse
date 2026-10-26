@@ -283,3 +283,10 @@ async def test_numbers_in_tool_descriptions_count_as_evidence():
         backend=SampleBackend(),
     )
     assert records[0]["numbers"]["unsupported"] == ["4242"]  # 192 and 193 appear in a tool description
+
+
+def test_questions_can_be_selected_by_tier():
+    items = [question(id="b1"), question(id="h1", tier="hard"), question(id="b2", tier="base")]
+    assert [q["id"] for q in runner.select_questions(items, tier="hard")] == ["h1"]
+    assert [q["id"] for q in runner.select_questions(items, tier="base")] == ["b1", "b2"]
+    assert len(runner.select_questions(items)) == 3

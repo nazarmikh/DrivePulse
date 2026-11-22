@@ -85,7 +85,7 @@ class PostgresBackend:
                 features=features, interpretation=explanation["interpretation"])
         return PredictionExplanation(found=False, drive_id=drive_id,
             reason="No matching stored explanation for this exact prediction/snapshot/model; run explicit explanation preparation",
-            date=date or self.demo_date, prediction_id=None if stored is None else stored["prediction"]["prediction_id"],
+            prediction_id=None if stored is None else stored["prediction"]["prediction_id"],
             snapshot_id=None if stored is None else stored["prediction"]["snapshot_id"],
             snapshot_sha256=None if stored is None else stored["snapshot"]["snapshot_sha256"])
 
@@ -115,7 +115,7 @@ class PostgresBackend:
         selected = self._date(date)
         evidence = self.repository.drive_evidence(drive_id, selected, source_id=self.source_id, stream_id=self.stream_id, snapshot_id=snapshot_id)
         if evidence is None:
-            return DriveEvidence(found=False, drive_id=drive_id, date=selected, reason="No matching stored drive/date/source/snapshot context")
+            return DriveEvidence(found=False, drive_id=drive_id, reason="No matching stored drive/date/source/snapshot context")
         return DriveEvidence(found=True, drive_id=drive_id, date=selected, source_id=self.source_id, **evidence)
 
     def model_performance(self, drive_model):

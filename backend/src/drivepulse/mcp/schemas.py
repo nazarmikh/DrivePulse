@@ -4,10 +4,24 @@ Every result carries provenance so answers can separate model estimates,
 observed measurements and retrieved documents.
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_serializer
+
+# Fields whose null is information, not absence: a missing SMART measurement, and decision flags
+# that are unknown rather than false. Every other empty field is left out of the result.
+NULL_MEANS_UNKNOWN = {"raw", "threshold_crossing", "emitted_research_alert", "suppressed_by_cooldown"}
 
 
-class Passage(BaseModel):
+class Result(BaseModel):
+    """Base for tool results: fields without a value are omitted so the model reads only what exists."""
+
+    @model_serializer(mode="wrap")
+    def _omit_empty(self, handler):
+        data = handler(self)
+        keep = NULL_MEANS_UNKNOWN if data.get("found", True) else ()  # a not-found result has nothing to be unknown about
+        return {key: value for key, value in data.items() if value is not None or key in keep}
+
+
+class Passage(Result):
     source_id: str
     title: str
     section: str | None = None
@@ -24,7 +38,7 @@ class Passage(BaseModel):
     score_semantics: str = "hybrid retrieval ranking signal, not factual confidence"
 
 
-class KnowledgeSearchResult(BaseModel):
+class KnowledgeSearchResult(Result):
     query: str
     results: list[Passage] = Field(default_factory=list)
     no_relevant_results: bool
@@ -33,17 +47,14 @@ class KnowledgeSearchResult(BaseModel):
     searched_hardware: list[str] = Field(default_factory=list)
 
 
-class FailurePrediction(BaseModel):
+class FailurePrediction(Result):
     found: bool
     drive_id: str
     reason: str | None = None
     date: str | None = None
-    risk_score: float | None = None
     threshold: float | None = None
-    flagged: bool | None = None
     window_days: int | None = None
     model_version: str | None = None
-    # Legacy risk_score/flagged remain for SampleBackend compatibility only.
     prediction_id: str | None = None
     snapshot_id: str | None = None
     snapshot_sha256: str | None = None
@@ -59,7 +70,6 @@ class FailurePrediction(BaseModel):
     threshold_crossing: bool | None = None
     emitted_research_alert: bool | None = None
     suppressed_by_cooldown: bool | None = None
-    maintenance_recommendation: str | None = None
     source_id: str | None = None
     source_kind: str | None = None
     provenance: dict | None = None
@@ -68,7 +78,7 @@ class FailurePrediction(BaseModel):
     operational_provenance: dict | None = None
 
 
-class FeatureContribution(BaseModel):
+class FeatureContribution(Result):
     feature: str
     smart_attribute_id: int | None = None
     shap_value: float
@@ -77,7 +87,7 @@ class FeatureContribution(BaseModel):
     feature_index: int | None = None
 
 
-class PredictionExplanation(BaseModel):
+class PredictionExplanation(Result):
     found: bool
     drive_id: str
     reason: str | None = None
@@ -102,19 +112,19 @@ class PredictionExplanation(BaseModel):
     interpretation: str | None = None
 
 
-class SmartPoint(BaseModel):
+class SmartPoint(Result):
     date: str
     raw: int | float | None = None
     normalized: float | None = None
 
 
-class SmartSeries(BaseModel):
+class SmartSeries(Result):
     attribute_id: int
     name: str
     points: list[SmartPoint]
 
 
-class SmartHistory(BaseModel):
+class SmartHistory(Result):
     found: bool
     drive_id: str
     reason: str | None = None
@@ -131,7 +141,7 @@ class SmartHistory(BaseModel):
     visible_end: str | None = None
 
 
-class DriveEvidence(BaseModel):
+class DriveEvidence(Result):
     found: bool
     drive_id: str
     date: str | None = None
@@ -146,13 +156,13 @@ class DriveEvidence(BaseModel):
     provenance: dict | None = None
 
 
-class ModelMetrics(BaseModel):
+class ModelMetrics(Result):
     precision: float
     recall: float
     pr_auc: float
 
 
-class ModelPerformance(BaseModel):
+class ModelPerformance(Result):
     found: bool
     reason: str | None = None
     model_version: str | None = None

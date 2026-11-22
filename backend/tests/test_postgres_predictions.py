@@ -151,7 +151,7 @@ def test_mcp_reads_exact_stored_context_without_inference(database, scorer, monk
     asset = drive_id(records[0]["serial_number"])
     prediction = backend.failure_prediction(asset, None)
     assert prediction.found and prediction.source_kind == "fixture"
-    assert prediction.uncalibrated_score is not None and prediction.risk_score is None
+    assert prediction.uncalibrated_score is not None
     assert prediction.prediction_id and prediction.snapshot_sha256
     explanation = backend.explain_prediction(asset, None, 5)
     assert not explanation.found and explanation.prediction_id == prediction.prediction_id

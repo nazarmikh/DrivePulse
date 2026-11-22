@@ -50,11 +50,11 @@ def build_server(backend: ToolBackend) -> MCPServer:
     def get_prediction(drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> FailurePrediction:
         """Read a stored seven-day prediction; never trigger inference. The score is
         uncalibrated, not a failure probability or physical diagnosis. A threshold
-        crossing differs from an emitted research alert after cooldown; null emitted
-        flags mean state is unknown. Research flags are not maintenance recommendations.
+        crossing differs from an emitted research alert after cooldown; a null decision
+        flag means its state is unknown. Fields without a value are omitted. Research
+        flags are not maintenance recommendations.
         drive_id is the stable stored asset ID; date is ISO (YYYY-MM-DD). In PostgreSQL
-        mode omit date for the configured historical context date. Sample mode serves
-        labelled samples using legacy risk_score/flagged fields. Pass snapshot_id to
+        mode omit date for the configured historical context date. Pass snapshot_id to
         pin exact evidence. Compare selected drives through separate bounded calls;
         retain each drive/date/snapshot context. Curated demos do not establish fleet
         precision; all flags means flags in the saved eligible scoring population."""

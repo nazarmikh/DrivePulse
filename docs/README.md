@@ -31,7 +31,7 @@ notes point out completed follow-ups; do not alter old results to look current.
 
 - [Snapshot verification](prediction-verification.md), [demo verification](demo-verification.md), [SHAP verification](shap-verification.md) and [packaging repair](review-fix-verification.md).
 - [Original retrieval verification](../knowledge/verification.md) and [coverage audit](../knowledge/coverage-audit.md).
-- [Effort comparison](effort-comparison.md): limited direct-run evidence; `medium` remains the code default pending #42.
+- [Effort comparison](effort-comparison.md): direct-run and chat-path evidence; `low` is the code default since #42.
 - [Chat-path evaluation](chat-path-evaluation.md): the same question sets through the chat service, multi-turn checks and the selected-context prompt (#42).
 - [Tool results](tool-results.md): which fields the tools return, how large the results are, and what changed in #42.
 - [Prompt tuning](prompt-tuning.md): shorter tool descriptions and the documentation rule, with before-and-after results (#42).

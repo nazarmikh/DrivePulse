@@ -516,7 +516,7 @@ async def test_effort_reaches_provider(database, effort):
     async with server(database, [fake], effort=effort) as (client, _):
         a = (await submit(client, await create(client))).json()['id']
         assert (await terminal(client,a))['status'] == 'completed'
-        assert fake.requests[0]['output_config']['effort'] == (effort or 'medium')
+        assert fake.requests[0]['output_config']['effort'] == (effort or 'low')
 
 
 @pytest.mark.parametrize('effort', [None, 'low', 'invalid'])
@@ -539,7 +539,7 @@ def test_cli_propagates_and_validates_configured_effort(monkeypatch, effort):
         assert not captured
     else:
         cli.main()
-        assert captured[0].effort == (effort or 'medium')
+        assert captured[0].effort == (effort or 'low')
 
 
 async def test_historical_drive_access_selection_immutability_and_retry(database):

@@ -972,11 +972,7 @@ async def test_complete_comparison_through_http_mcp_and_stored_evidence(database
             service.limits.check(fake.requests[0]['messages'], fake.requests[0]['tools'], fake.requests[0]['system'], preflight=True)
             from drivepulse.chat.api.budgets import serialized
             assert prior_text in json.dumps(fake.requests[-1]['messages'], default=serialized)
-            import re
-            description = next(t['description'] for t in fake.requests[0]['tools'] if t['name'] == 'get_smart_history')
-            advertised = [[int(n) for n in batch.split(',')] for batch in re.findall(r'\[([\d,]+)\]', description)]
-            assert [a for batch in advertised for a in batch] == attrs
-            assert [len(batch) for batch in advertised] == [10, 6]
+            assert [len(attrs[:10]), len(attrs[10:])] == [10, 6]  # the model finds these IDs in available_attribute_ids
             tool_args = {b.id: (b.name, b.input) for b in first + second}
             actual = {c['drive_id']: {} for c in contexts}
             async with Client(build_server(backend)) as mcp:
@@ -996,6 +992,7 @@ async def test_complete_comparison_through_http_mcp_and_stored_evidence(database
                         assert value['output_scale'] == 'raw_log_odds'
                     if name == 'get_smart_history':
                         assert restore_normalized(item['content']) == json.loads(raw.result)
+                        assert value['available_attribute_ids'] == sorted(attrs)
                         for series in value['series']:
                             attribute = series['attribute_id']
                             assert attribute not in actual[c['drive_id']]

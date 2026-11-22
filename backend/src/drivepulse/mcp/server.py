@@ -66,7 +66,8 @@ def build_server(backend: ToolBackend) -> MCPServer:
         drive_id: str, attributes: list[int], days: int = 30, date: str | None = None, snapshot_id: str | None = None
     ) -> SmartHistory:
         """Read observed raw SMART values for one drive over the last days (1 to 90, within
-        the visible window). attributes are SMART IDs, at most 10 per call. A null value is a
+        the visible window). attributes are SMART IDs, at most 10 per call; the result lists
+        available_attribute_ids, the IDs stored for the drive. A null value is a
         missing measurement, absent dates have no telemetry, and zero is a real
         observation. date and snapshot_id pin the stored context."""
         return _reported(tools.get_smart_history, backend, drive_id, attributes, days, date, snapshot_id)

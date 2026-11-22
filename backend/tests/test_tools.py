@@ -138,3 +138,10 @@ def test_sample_and_stored_vocabulary_match():
     explanation = tools.explain_prediction(backend, "SAMPLE-FAILING-1")
     assert {f.direction for f in explanation.features} <= {"increases_model_output", "decreases_model_output", "no_effect"}
     assert tools.get_drive_evidence(backend, "SAMPLE-FAILING-1", "2026-01-01").date is None  # not found: no date echoed
+
+
+def test_smart_history_lists_the_attributes_stored_for_the_drive():
+    found = tools.get_smart_history(backend, "SAMPLE-FAILING-1", [5])
+    assert found.available_attribute_ids == [5, 187]
+    unavailable = tools.get_smart_history(backend, "SAMPLE-FAILING-1", [999])
+    assert not unavailable.found and unavailable.available_attribute_ids == [5, 187]  # tells the model what it can ask for

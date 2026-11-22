@@ -136,6 +136,7 @@ class SmartHistory(Result):
     as_of_date: str | None = None
     snapshot_id: str | None = None
     prediction_id: str | None = None
+    available_attribute_ids: list[int] = Field(default_factory=list)  # SMART IDs this drive has stored raw values for
     warmup_excluded: bool = True
     visible_start: str | None = None
     visible_end: str | None = None

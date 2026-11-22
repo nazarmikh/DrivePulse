@@ -146,9 +146,11 @@ class SampleBackend:
             )
         if not series:
             return SmartHistory(
-                found=False, drive_id=drive_id, reason="no data for requested attributes"
+                found=False, drive_id=drive_id, reason="no data for requested attributes",
+                available_attribute_ids=sorted(drive["history"]),
             )
-        return SmartHistory(found=True, drive_id=drive_id, source=SAMPLE_SOURCE, series=series)
+        return SmartHistory(found=True, drive_id=drive_id, source=SAMPLE_SOURCE, series=series,
+                            available_attribute_ids=sorted(drive["history"]))
 
     def drive_evidence(self, drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> DriveEvidence:
         return DriveEvidence(found=False, drive_id=drive_id, reason="No stored metadata/notes in sample mode")

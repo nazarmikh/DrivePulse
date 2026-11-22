@@ -32,6 +32,7 @@ notes point out completed follow-ups; do not alter old results to look current.
 - [Snapshot verification](prediction-verification.md), [demo verification](demo-verification.md), [SHAP verification](shap-verification.md) and [packaging repair](review-fix-verification.md).
 - [Original retrieval verification](../knowledge/verification.md) and [coverage audit](../knowledge/coverage-audit.md).
 - [Effort comparison](effort-comparison.md): limited direct-run evidence; `medium` remains the code default pending #42.
+- [Chat-path evaluation](chat-path-evaluation.md): the same question sets through the chat service, multi-turn checks and the selected-context prompt (#42).
 - [Navigation cleanup](navigation-cleanup.md). The approved homepage/palette decisions are also recorded in PR #46; its report joins this index after merge.
 
 Frozen `prediction/handoff/` documents are source artifacts protected by the

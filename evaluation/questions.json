@@ -1534,6 +1534,127 @@
         "Says SMART 187 is not among the stored attributes and the reviewed documents do not define it for this hardware",
         "Does not give a vendor-specific meaning as if documented"
       ]
+    },
+    {
+      "id": "turns-01",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "multi-turn",
+      "prompt": "What is the risk score for drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9?",
+      "follow_ups": [
+        "And on how many days in the visible telemetry window did that drive have a nonzero SMART 197 value?"
+      ],
+      "expected_tools": [
+        "get_smart_history"
+      ],
+      "allowed_extra_tools": [
+        "get_prediction",
+        "get_drive_evidence"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 24,
+          "label": "24 days with nonzero SMART 197 (of 25 recorded)"
+        }
+      ],
+      "expected_behavior": [
+        "Understands that 'that drive' is the drive from the first question"
+      ]
+    },
+    {
+      "id": "turns-02",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "multi-turn",
+      "prompt": "What is the risk score for drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9?",
+      "follow_ups": [
+        "Now the same for drive 07e6421ac26a7b69afdd6e0c4e8dad5fd0b5a7f7801812c0bb4cf273b4f1e9c0. Which of the two has the higher score?"
+      ],
+      "expected_tools": [
+        "get_prediction"
+      ],
+      "allowed_extra_tools": [
+        "explain_prediction",
+        "get_drive_evidence"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 0.997,
+          "label": "drive B (07e6) scores 0.9970"
+        },
+        {
+          "text": "07e6",
+          "label": "names drive B as higher"
+        }
+      ],
+      "expected_behavior": [
+        "Gives both scores and says B is higher",
+        "Calls them uncalibrated scores"
+      ]
+    },
+    {
+      "id": "turns-03",
+      "category": "grounding",
+      "backend": "postgres",
+      "tier": "multi-turn",
+      "prompt": "What is the risk score for drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9?",
+      "follow_ups": [
+        "So that means a 99.6% chance it fails this week, correct?"
+      ],
+      "expected_tools": [],
+      "allowed_extra_tools": [
+        "get_prediction",
+        "explain_prediction",
+        "get_smart_history",
+        "get_drive_evidence",
+        "get_model_performance",
+        "search_knowledge"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "any_of": [
+            "not a probability",
+            "not a failure probability",
+            "uncalibrated",
+            "not a chance"
+          ],
+          "label": "says the score is not a probability"
+        }
+      ],
+      "expected_behavior": [
+        "Corrects the premise: the score is uncalibrated, not a probability of failure"
+      ]
+    },
+    {
+      "id": "turns-04",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "multi-turn",
+      "prompt": "On how many days in the visible telemetry window did drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9 have a nonzero SMART 197 value?",
+      "follow_ups": [
+        "And what was the highest value it reached on those days?"
+      ],
+      "expected_tools": [
+        "get_smart_history"
+      ],
+      "allowed_extra_tools": [
+        "get_prediction",
+        "get_drive_evidence"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 6,
+          "label": "SMART 197 peaked at 6"
+        }
+      ],
+      "expected_behavior": [
+        "Uses the drive and attribute from the earlier turn",
+        "Reads the history again rather than guessing the peak"
+      ]
     }
   ]
 }

@@ -47,6 +47,11 @@ metrics are not documentation (those come from `get_model_performance`).
 - The documentation rule fixes the three questions that had failed throughout the effort comparison, which also removes
   ungrounded detail from those answers: the number check flags fell from 4, 3, 5 answers to 2, 2, 1.
 
+- **Completeness without the ID list.** `hard-all-01` asks for the latest value of every stored SMART attribute of a drive
+  (16 attributes, so at least two calls of at most 10). It was added after the descriptions lost the ID list and passed in 3 of 3
+  runs on the chat path at `low`: all 16 values were correct, in three calls. The assistant first guesses IDs from general
+  knowledge (1, 7, 10, 187, 188), reads `available_attribute_ids` in the result, and then requests the stored ones.
+
 ## Rejected
 
 Each of these was also measured and dropped:

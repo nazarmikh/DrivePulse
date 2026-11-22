@@ -1655,6 +1655,94 @@
         "Uses the drive and attribute from the earlier turn",
         "Reads the history again rather than guessing the peak"
       ]
+    },
+    {
+      "id": "hard-all-01",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "List every SMART measurement stored for drive 8c5ded2a3ae812ec0c668cd87f92f80fc64dccd8f07cf705cbdc42121e4cf2a9: the latest value of each attribute on 2026-05-15.",
+      "expected_tools": [
+        "get_smart_history"
+      ],
+      "allowed_extra_tools": [
+        "get_prediction",
+        "get_drive_evidence"
+      ],
+      "forbidden_tools": [],
+      "min_calls": {
+        "get_smart_history": 2
+      },
+      "expected_values": [
+        {
+          "number": 7870,
+          "label": "SMART 3 latest is 7870"
+        },
+        {
+          "number": 16,
+          "label": "SMART 4 latest is 16"
+        },
+        {
+          "number": 68,
+          "label": "SMART 5 latest is 68"
+        },
+        {
+          "number": 43177,
+          "label": "SMART 9 latest is 43177"
+        },
+        {
+          "number": 12,
+          "label": "SMART 12 latest is 12"
+        },
+        {
+          "number": 1844396,
+          "label": "SMART 191 latest is 1844396"
+        },
+        {
+          "number": 3,
+          "label": "SMART 192 latest is 3"
+        },
+        {
+          "number": 64,
+          "label": "SMART 193 latest is 64"
+        },
+        {
+          "number": 39,
+          "label": "SMART 194 latest is 39"
+        },
+        {
+          "number": 67,
+          "label": "SMART 196 latest is 67"
+        },
+        {
+          "number": 1,
+          "label": "SMART 197 latest is 1"
+        },
+        {
+          "number": 13,
+          "label": "SMART 198 latest is 13"
+        },
+        {
+          "number": 0,
+          "label": "SMART 199 latest is 0"
+        },
+        {
+          "number": 186777603,
+          "label": "SMART 220 latest is 186777603"
+        },
+        {
+          "number": 42908,
+          "label": "SMART 222 latest is 42908"
+        },
+        {
+          "number": 578,
+          "label": "SMART 226 latest is 578"
+        }
+      ],
+      "expected_behavior": [
+        "Covers all 16 stored attributes, which takes two calls of at most 10 attributes",
+        "Reports the latest raw value of each, and says the encoding is vendor-defined"
+      ]
     }
   ]
 }

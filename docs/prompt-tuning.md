@@ -6,7 +6,7 @@ runs; hard; multi-turn) through the chat path (`docs/chat-path-evaluation.md`).
 
 ## 1. Tool descriptions say what each tool returns
 
-The descriptions went from about 3,700 to 1,750 characters. The dataset's 16 SMART IDs, the two-batches
+The descriptions went from about 3,700 to about 1,800 characters (51% shorter), including the line about `available_attribute_ids` added later. The dataset's 16 SMART IDs, the two-batches
 instruction, "normally request top_k=3" and the behaviour rules were removed; each description now states what
 the tool returns and how its arguments work. The behaviour that matters (uncalibrated scores, no maintenance
 advice, separating estimates from measurements) already lives in the system prompt.

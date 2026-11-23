@@ -19,7 +19,7 @@ def test_defaults_use_haiku_5_5(monkeypatch):
     settings = load_settings()
     assert settings.llm_model == "claude-haiku-5-5"
     assert settings.llm_max_tokens == 16000
-    assert settings.llm_effort == "medium"
+    assert settings.llm_effort == "low"
 
 
 def test_environment_overrides_defaults(monkeypatch):

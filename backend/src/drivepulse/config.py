@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     anthropic_api_key: SecretStr
     llm_model: str = "claude-haiku-5-5"
     llm_max_tokens: int = Field(default=16000, gt=0, le=128000)
-    llm_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
+    llm_effort: Literal["low", "medium", "high", "xhigh", "max"] = "low"
 
 
 def load_settings() -> Settings:

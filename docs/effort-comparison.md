@@ -112,8 +112,26 @@ three repeats per effort on the real stack, 9 runs and 162 answers (about $0.30 
 
 On both question sets `low` is good enough: it matches `medium` and `high` on every automatic measure
 including the correctness of computed answers, costs 16% less than `medium` and 24-28% less than `high`
-per run, and is at least as consistent. The default `LLM_EFFORT` can move from `medium` to `low`. This
-change is not made here; it is a one-line edit to the configuration default and `.env.example`.
+per run, and is at least as consistent. The default `LLM_EFFORT` moved from `medium` to `low` in #42, after the
+confirmation on the chat path below.
+
+## Confirmation on the chat path (22 November 2026)
+
+The remaining condition was to check `low` through the chat service rather than the direct runner, with the
+current prompt and tool descriptions (`docs/chat-path-evaluation.md`, `docs/prompt-tuning.md`). One run per
+level on the real-data sets:
+
+| | low | medium | high |
+|---|---|---|---|
+| Base (28): tool selection, citations | 27-28 (3 runs), 28 | 28, 28 | 28, 28 |
+| Hard (18): tool selection, expected values | 18, 12 / 12 | 18, 12 / 12 | 18, 12 / 12 |
+| Base: answers flagged by the number check | 2, 2, 1 | 4 | 3 |
+| Base: estimated cost per run | $0.045 | $0.050 | $0.065 |
+| Hard: estimated cost per run | $0.033 | $0.039 | $0.044 |
+
+Quality is the same at every level again; `medium` costs 9 to 18% more and `high` 32 to 41% more than `low`.
+The sets are the same small ones, so the earlier limitations, including the need for questions written by a second
+person, still apply.
 
 ## Limitations
 

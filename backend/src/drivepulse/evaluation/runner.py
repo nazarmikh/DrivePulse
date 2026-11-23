@@ -10,6 +10,7 @@ import argparse
 import asyncio
 import json
 import logging
+import os
 from collections import defaultdict
 from dataclasses import asdict
 from datetime import datetime
@@ -271,6 +272,7 @@ def parse_args(argv=None):
     parser.add_argument("--model", help="override LLM_MODEL")
     parser.add_argument("--effort", help="override LLM_EFFORT (low, medium, high, xhigh, max)")
     parser.add_argument("--backend", choices=["sample", "postgres"], default="sample", help="evidence backend (postgres reads DRIVEPULSE_* variables; set DRIVEPULSE_KNOWLEDGE_INDEX to attach the document index)")
+    parser.add_argument("--path", choices=["direct", "chat"], default="direct", help="direct agent loop, or the chat service a user's question goes through (needs --backend postgres and a database no other chat service is using)")
     parser.add_argument("--max-tool-calls", type=int, default=DEFAULT_MAX_TOOL_CALLS)
     parser.add_argument("--dry-run", action="store_true", help="list the questions and estimated cost; no API calls")
     return parser.parse_args(argv)
@@ -298,23 +300,46 @@ def main(argv=None) -> int:
         print("No API calls were made.")
         return 0
 
+    if args.path == "chat" and args.backend != "postgres":
+        print("The chat path needs the stored evidence: use --backend postgres.")
+        return 2
+    if args.path == "direct" and any(q.get("follow_ups") for q in questions):
+        print("Multi-turn questions (with follow_ups) need --path chat.")
+        return 2
     try:
         with open_backend(args.backend) as opened:
-            print(f"Backend: {opened.mode}; document retrieval {'on' if opened.retrieval else 'off'}")
-            records = asyncio.run(
-                run_questions(
-                    questions,
-                    client=create_client(settings),
-                    model=model,
-                    effort=effort,
-                    max_tokens=settings.llm_max_tokens,
-                    max_tool_calls=args.max_tool_calls,
-                    backend=opened.backend,
-                    retrieval_enabled=opened.retrieval,
+            print(f"Backend: {opened.mode}; document retrieval {'on' if opened.retrieval else 'off'}; path: {args.path}")
+            if args.path == "chat":
+                from drivepulse.evaluation.chat_path import run_questions_through_chat
+
+                records = asyncio.run(
+                    run_questions_through_chat(
+                        questions,
+                        opened=opened,
+                        database_url=os.environ["DRIVEPULSE_DATABASE_URL"],
+                        api_key=settings.anthropic_api_key.get_secret_value(),
+                        model=model,
+                        effort=effort,
+                    )
                 )
-            )
+            else:
+                records = asyncio.run(
+                    run_questions(
+                        questions,
+                        client=create_client(settings),
+                        model=model,
+                        effort=effort,
+                        max_tokens=settings.llm_max_tokens,
+                        max_tool_calls=args.max_tool_calls,
+                        backend=opened.backend,
+                        retrieval_enabled=opened.retrieval,
+                    )
+                )
     except BackendConfigError as error:
         print(f"Cannot start the {args.backend} backend: {error}")
+        return 2
+    except RuntimeError as error:  # the chat service allows one coordinator per database
+        print(f"Cannot start the chat service: {error}. Stop other chat servers on this database or use a separate one.")
         return 2
     run_dir = args.results_dir / datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir.mkdir(parents=True, exist_ok=True)

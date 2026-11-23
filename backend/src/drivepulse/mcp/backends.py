@@ -47,17 +47,17 @@ _SMART_NAMES = {5: "Reallocated Sectors Count", 187: "Reported Uncorrectable Err
 _SAMPLE_DRIVES: dict[str, dict] = {
     "SAMPLE-HEALTHY-1": {
         "date": "2025-01-31",
-        "risk_score": 0.02,
-        "features": [("smart_5_raw_delta_7d", 5, -0.01, "decreases_risk")],
+        "score": 0.02,
+        "features": [("smart_5_raw_delta_7d", 5, -0.01, "decreases_model_output")],
         "history": {5: [0.0, 0.0, 0.0], 187: [0.0, 0.0, 0.0]},
     },
     "SAMPLE-FAILING-1": {
         "date": "2025-01-31",
-        "risk_score": 0.91,
+        "score": 0.91,
         "features": [
-            ("smart_5_raw_delta_7d", 5, 0.42, "increases_risk"),
-            ("smart_187_raw", 187, 0.31, "increases_risk"),
-            ("smart_9_raw", 9, 0.02, "increases_risk"),
+            ("smart_5_raw_delta_7d", 5, 0.42, "increases_model_output"),
+            ("smart_187_raw", 187, 0.31, "increases_model_output"),
+            ("smart_9_raw", 9, 0.02, "increases_model_output"),
         ],
         "history": {5: [0.0, 8.0, 96.0], 187: [0.0, 1.0, 12.0]},
     },
@@ -84,9 +84,9 @@ class SampleBackend:
             found=True,
             drive_id=drive_id,
             date=drive["date"],
-            risk_score=drive["risk_score"],
+            uncalibrated_score=drive["score"],
             threshold=SAMPLE_THRESHOLD,
-            flagged=drive["risk_score"] >= SAMPLE_THRESHOLD,
+            threshold_crossing=drive["score"] >= SAMPLE_THRESHOLD,
             window_days=SAMPLE_HORIZON_DAYS,
             model_version=SAMPLE_MODEL_VERSION,
         )
@@ -146,12 +146,14 @@ class SampleBackend:
             )
         if not series:
             return SmartHistory(
-                found=False, drive_id=drive_id, reason="no data for requested attributes"
+                found=False, drive_id=drive_id, reason="no data for requested attributes",
+                available_attribute_ids=sorted(drive["history"]),
             )
-        return SmartHistory(found=True, drive_id=drive_id, source=SAMPLE_SOURCE, series=series)
+        return SmartHistory(found=True, drive_id=drive_id, source=SAMPLE_SOURCE, series=series,
+                            available_attribute_ids=sorted(drive["history"]))
 
     def drive_evidence(self, drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> DriveEvidence:
-        return DriveEvidence(found=False, drive_id=drive_id, date=date, reason="No stored metadata/notes in sample mode")
+        return DriveEvidence(found=False, drive_id=drive_id, reason="No stored metadata/notes in sample mode")
 
     def model_performance(self, drive_model: str | None) -> ModelPerformance:
         if drive_model is not None:

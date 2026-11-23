@@ -30,6 +30,26 @@ backend/.venv/Scripts/python -m drivepulse.evaluation --backend postgres --dry-r
 `DRIVEPULSE_EMBEDDING_DIR`) to attach the reviewed document index; citations are scored only
 when it is attached. Without `--ids`, a run uses the questions written for the chosen backend.
 
+### Through the chat service
+
+`--path chat` (with `--backend postgres`) sends each question through the chat service a user's
+message goes through, instead of calling the agent loop directly. The service stores the
+conversation, checks the selected drives, forces the tool date and snapshot from that selection,
+compacts tool results, and keeps the streamed text as the answer, so the answer scored is the one
+a user would read. The drives a question names are selected the way the workspace would. Tool
+results are recorded as the model received them.
+
+```powershell
+backend/.venv/Scripts/python -m drivepulse.evaluation --backend postgres --path chat --tier hard
+```
+
+The chat service allows one coordinator per database and writes conversations, so point
+`DRIVEPULSE_DATABASE_URL` at a database that no running chat server uses, with the demo imported and
+explanations prepared (`prepare-explanations`; questions about feature contributions need them).
+The `multi-turn` tier (chat path only) asks `prompt` and then each of `follow_ups` in one
+conversation and scores the last answer; earlier answers and tool results count as evidence for the
+number check.
+
 ## Question record
 
 | Field | Meaning |
@@ -37,8 +57,9 @@ when it is attached. Without `--ids`, a run uses the questions written for the c
 | `id` | Stable identifier, unique across the file |
 | `category` | `single_tool`, `multi_tool`, `no_tool`, `abstention` or `grounding` |
 | `backend` | `sample` (default) or `postgres`: which backend the question was written for. Postgres questions use real drive IDs from the 15 May 2026 demo dataset |
-| `tier` | `base` (default) or `hard`. Hard questions need several tool calls, arithmetic or noticing a wrong premise; run them with `--tier hard` |
+| `tier` | `base` (default), `hard` or `multi-turn`. Hard questions need several tool calls, arithmetic or noticing a wrong premise; run them with `--tier hard`. Multi-turn questions need `--path chat` |
 | `prompt` | The user message |
+| `follow_ups` | Optional. Later user messages in the same conversation (`--path chat` only); the last turn is scored |
 | `expected_tools` | Tools that must be called |
 | `allowed_extra_tools` | Optional. Extra tools that are acceptable and not counted against the answer |
 | `forbidden_tools` | Tools that must not be called |

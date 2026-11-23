@@ -165,7 +165,7 @@ python -m drivepulse.chat.api
 The CLI reads shell environment, not a .env file. `LLM_MODEL` follows the existing
 backend default. `LLM_EFFORT` is passed through to every provider request and uses
 the same validation as backend settings: `low`, `medium`, `high`, `xhigh`, `max`.
-An omitted override defaults to `medium`; invalid values fail configuration. Real requests cost money; verification uses only scripted providers.
+An omitted override defaults to `low`; invalid values fail configuration. Real requests cost money; verification uses only scripted providers.
 `DRIVEPULSE_CHAT_PORT` defaults to 8000; `DRIVEPULSE_CHAT_ORIGINS` is a comma-separated
 explicit origin list. Override bounds with `DRIVEPULSE_CHAT_CONTEXT`, `_EVIDENCE`,
 `_OUTPUT`, `_TOOL_CALLS`, `_TOOL_BYTES`, `_OUTPUT_BYTES`, `_SECONDS` (each with the

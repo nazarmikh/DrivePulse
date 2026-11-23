@@ -277,12 +277,12 @@ async def test_numbers_are_checked_against_the_tool_results_of_the_run():
 
 
 async def test_numbers_in_tool_descriptions_count_as_evidence():
-    fake = FakeClient(reply(text("The demo exports SMART 192, 193 and 4242 attributes.")))
+    fake = FakeClient(reply(text("Explanations hold 79 contributions and 4242 rows.")))
     records = await runner.run_questions(
         [question(id="d")], client=fake, model="m", effort="low", max_tokens=100, max_tool_calls=3,
         backend=SampleBackend(),
     )
-    assert records[0]["numbers"]["unsupported"] == ["4242"]  # 192 and 193 appear in a tool description
+    assert records[0]["numbers"]["unsupported"] == ["4242"]  # 79 appears in a tool description
 
 
 def test_questions_can_be_selected_by_tier():

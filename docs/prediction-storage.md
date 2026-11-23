@@ -206,8 +206,8 @@ python -m drivepulse.mcp
 
 No demo date is chosen by the implementation. PostgreSQL MCP requires one, prevents
 reads beyond it, and never runs inference or SHAP. Prediction responses expose explicit
-uncalibrated scores/crossings/emissions, IDs and provenance. Default sample mode retains
-legacy `risk_score`/`flagged` fields; PostgreSQL leaves those legacy fields null. SMART
+uncalibrated scores/crossings/emissions, IDs and provenance, in sample mode as well as PostgreSQL
+(the legacy `risk_score`/`flagged` fields are gone). SMART
 responses retain vendor-encoding uncertainty. Knowledge retrieval, real RAG and chat
 orchestration remain separate work.
 

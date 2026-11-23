@@ -1,4 +1,6 @@
 """Source-scoped stored investigation evidence; no inference or SHAP on reads."""
+import re
+
 from drivepulse.mcp.schemas import (
     FailurePrediction, KnowledgeSearchResult, ModelPerformance,
     PredictionExplanation, SmartHistory, SmartPoint, SmartSeries, DriveEvidence, FeatureContribution,
@@ -85,7 +87,7 @@ class PostgresBackend:
                 features=features, interpretation=explanation["interpretation"])
         return PredictionExplanation(found=False, drive_id=drive_id,
             reason="No matching stored explanation for this exact prediction/snapshot/model; run explicit explanation preparation",
-            date=date or self.demo_date, prediction_id=None if stored is None else stored["prediction"]["prediction_id"],
+            prediction_id=None if stored is None else stored["prediction"]["prediction_id"],
             snapshot_id=None if stored is None else stored["prediction"]["snapshot_id"],
             snapshot_sha256=None if stored is None else stored["snapshot"]["snapshot_sha256"])
 
@@ -95,6 +97,7 @@ class PostgresBackend:
         if snapshot_id is not None and stored is None:
             return SmartHistory(found=False, drive_id=drive_id, reason="No matching drive/date/source/snapshot context")
         rows = self.repository.telemetry(drive_id, source_id=self.source_id, through_date=selected, days=days)
+        available = sorted({int(m.group(1)) for r in rows for k in r["record"] if (m := re.fullmatch(r"smart_(\d+)_raw", k))})
         series = []
         for attribute in attributes:
             key = f"smart_{attribute}_raw"
@@ -102,10 +105,11 @@ class PostgresBackend:
             if points:
                 series.append(SmartSeries(attribute_id=attribute, name=f"SMART {attribute} raw (vendor encoding)", points=points))
         if not series:
-            return SmartHistory(found=False, drive_id=drive_id, reason="No stored telemetry for requested source, window and attributes")
+            return SmartHistory(found=False, drive_id=drive_id, available_attribute_ids=available,
+                                reason="No stored telemetry for requested source, window and attributes")
         origins = sorted({r["record"].get("history_origin", "source telemetry; completeness not established") for r in rows})
         return SmartHistory(found=True, drive_id=drive_id, source=f"{self.source_id} ({rows[0]['source_kind']}); {'; '.join(origins)}",
-                            series=series, source_id=self.source_id, source_kind=rows[0]["source_kind"], provenance=rows[0]["provenance"],
+                            series=series, available_attribute_ids=available, source_id=self.source_id, source_kind=rows[0]["source_kind"], provenance=rows[0]["provenance"],
                             as_of_date=selected, snapshot_id=None if stored is None else stored["snapshot"]["snapshot_id"],
                             prediction_id=None if stored is None else stored["prediction"]["prediction_id"],
                             visible_start=None if self.dataset is None else self.dataset["visible_start"].isoformat(),
@@ -115,7 +119,7 @@ class PostgresBackend:
         selected = self._date(date)
         evidence = self.repository.drive_evidence(drive_id, selected, source_id=self.source_id, stream_id=self.stream_id, snapshot_id=snapshot_id)
         if evidence is None:
-            return DriveEvidence(found=False, drive_id=drive_id, date=selected, reason="No matching stored drive/date/source/snapshot context")
+            return DriveEvidence(found=False, drive_id=drive_id, reason="No matching stored drive/date/source/snapshot context")
         return DriveEvidence(found=True, drive_id=drive_id, date=selected, source_id=self.source_id, **evidence)
 
     def model_performance(self, drive_model):

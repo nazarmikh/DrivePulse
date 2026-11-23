@@ -38,7 +38,8 @@ async def test_prediction_tool_call_returns_structured_result(server):
     assert not result.is_error
     payload = result.structured_content or json.loads(result.content[0].text)
     assert payload["found"] is True
-    assert payload["risk_score"] == 0.91
+    assert payload["uncalibrated_score"] == 0.91
+    assert "risk_score" not in payload and "flagged" not in payload
 
 
 async def test_out_of_range_argument_error_names_the_problem(server):

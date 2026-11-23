@@ -18,7 +18,7 @@ const KINDS = [
     tag: 'Scripted browser',
     cls: 'border-border bg-card',
     title: 'Prepared responses',
-    body: 'The browser streams explicitly labelled scripted text and can inspect real stored predictions. It does not perform live LLM reasoning or document retrieval. Reviewed-reference retrieval and real-LLM evaluation are separate parts of the project.',
+    body: 'The default preview streams labelled scripted text. Opt-in live mode uses a paid agent with stored predictions and reviewed-reference retrieval. The workspace identifies its mode; live acceptance results are recorded separately.',
   },
 ]
 
@@ -32,7 +32,7 @@ export function DemoEnvironment() {
           </h2>
           <p className="leading-relaxed text-pretty text-muted-foreground">
             Historical “today” is 15 May 2026. The evidence comes from that fixed investigation demo;
-            scripted responses describe how the current browser operates. These are separate limits,
+            scripted responses describe the keyless preview. These are separate limits,
             and neither establishes what is happening to a drive today.
           </p>
         </div>

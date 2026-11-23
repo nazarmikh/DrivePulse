@@ -434,7 +434,7 @@ async def test_real_document_citations_resolve_and_survive_history(database, tmp
         worker.close()
 
 
-async def test_provider_adapter_filters_reasoning_and_closes_on_cancel(monkeypatch):
+async def test_provider_adapter_filters_reasoning_and_closes_on_cancel(monkeypatch,tmp_path):
     from drivepulse.chat.api.provider import AnthropicProvider
     import anthropic
     class Stream:
@@ -452,14 +452,16 @@ async def test_provider_adapter_filters_reasoning_and_closes_on_cancel(monkeypat
         def __init__(self, **kwargs): self.messages = SimpleNamespace(stream=lambda **kw: stream)
         async def close(self): self.closed = True
     monkeypatch.setattr(anthropic, 'AsyncAnthropic', SDK)
-    provider = AnthropicProvider('fake')
+    from drivepulse.chat.api.spending import SpendingLedger
+    provider = AnthropicProvider('fake',ledger=SpendingLedger(tmp_path/'provider-budget.sqlite3'))
     seen = []
     async def emit(text): seen.append(text)
-    await provider.generate({}, emit)
+    request = dict(model='claude-haiku-5-5',max_tokens=100,system='test',tools=[],messages=[])
+    await provider.generate(request, emit)
     assert seen == ['public'] and stream.exited
     stream.exited = False
     async def cancel(text): raise asyncio.CancelledError
-    with pytest.raises(asyncio.CancelledError): await provider.generate({}, cancel)
+    with pytest.raises(asyncio.CancelledError): await provider.generate(request, cancel)
     await provider.close()
     assert stream.exited and provider.client.closed
 

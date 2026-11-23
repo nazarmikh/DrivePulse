@@ -2,7 +2,7 @@
 
 Local-only, no authentication. Bind 127.0.0.1:8000. Only explicitly configured
 browser origins are accepted; absent Origin is permitted for local CLI clients.
-No frontend is implemented. IDs and idempotency keys are UUIDs.
+The frontend uses this contract; opt-in live setup is in [live workspace](live-workspace.md). IDs and idempotency keys are UUIDs.
 
 ## Resources
 - POST /conversations {"title":"Investigation"} -> 201 conversation.
@@ -150,7 +150,7 @@ $env:DRIVEPULSE_DATABASE_URL = '<local PostgreSQL URI>'
 $env:DRIVEPULSE_SOURCE_ID = 'DrivePulse_demo_2026-05-15_v2'
 $env:DRIVEPULSE_DEMO_DATE = '2026-05-15'
 $env:DRIVEPULSE_ALERT_STREAM_ID = $demo.stream_id
-$env:DRIVEPULSE_CHAT_PROVIDER = 'anthropic' # intentional paid backend use; browser requires scripted
+$env:DRIVEPULSE_CHAT_PROVIDER = 'anthropic' # intentional paid use; browser must explicitly match anthropic mode
 $env:ANTHROPIC_API_KEY = '<your key; only needed for an intentional real run>'
 # Optional reviewed index; without it document retrieval reports unavailable.
 # First follow knowledge/README.md from backend/ to prepare index-v3.sqlite3:
@@ -419,4 +419,4 @@ the original test results above were obtained before that Git-only reconciliatio
 
 ## Scripted browser integration
 
-See [issue #26 local setup](frontend-chat-integration.md) for the explicitly scripted provider, bounded drive-summary and stored-source endpoints. Browser requests require scripted mode and never construct a live provider. Existing lifecycle, context and budget contracts remain in force.
+See [issue #26 local setup](frontend-chat-integration.md) for the explicitly scripted provider, bounded drive-summary and stored-source endpoints. The default browser requires scripted mode. Opt-in [live mode](live-workspace.md) explicitly matches the Anthropic backend; the key stays server-side. Existing lifecycle, context and budget contracts remain in force.

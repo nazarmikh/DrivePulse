@@ -12,6 +12,8 @@ import socket
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+for name in ('DRIVEPULSE_SPEND_LEDGER','DRIVEPULSE_SPEND_LIMIT_USD'):
+    os.environ.pop(name,None)
 url = os.environ.get('DRIVEPULSE_TEST_DATABASE_URL')
 if not url:
     raise SystemExit('Set DRIVEPULSE_TEST_DATABASE_URL to a disposable test PostgreSQL database')
@@ -50,5 +52,18 @@ os.environ.update(
 )
 if len(sys.argv) > 2:
     os.environ.update(DRIVEPULSE_CHAT_CONTEXT='16000', DRIVEPULSE_CHAT_OUTPUT='2000', DRIVEPULSE_CHAT_EVIDENCE='2000')
-from drivepulse.chat.api.__main__ import main
-main()
+from drivepulse.chat.api import __main__ as cli
+if os.environ.get('DRIVEPULSE_HTTP_TEST_MODE') == 'anthropic':
+    # Offline transport-contract test only. The real SDK remains forbidden above.
+    from drivepulse.chat.api.scripted import ScriptedProvider
+    scenario = os.environ['DRIVEPULSE_SCRIPT_SCENARIO']
+    calls = 0
+    def offline_provider(key):
+        global calls
+        calls += 1
+        provider = ScriptedProvider(scenario)
+        provider.attempt_number = calls
+        return provider
+    cli.AnthropicProvider = offline_provider
+    os.environ.update(DRIVEPULSE_CHAT_PROVIDER='anthropic',ANTHROPIC_API_KEY='offline-contract-placeholder')
+cli.main()

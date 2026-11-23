@@ -20,12 +20,12 @@ This installs the `api`, `prediction`, `demo`, `retrieval` and `dev` extras from
 | Operation | Credentials and configuration |
 | --- | --- |
 | Local scripted website | No LLM key. Follow [local demo startup](../docs/local-demo.md); the launcher forces scripted mode. |
+| Live local website | Explicit opt-in through [live workspace setup](../docs/live-workspace.md); loads private `backend/.env`, verifies evidence and enforces the test allowance. |
 | Manual chat HTTP API | Reads shell variables, including database/source/date/stream and `DRIVEPULSE_CHAT_PROVIDER`. Defaults to `anthropic` if mode is omitted; set `scripted` explicitly for the browser demo. |
 | Offline imports, SHAP preparation, PostgreSQL MCP | Read shell variables directly; no LLM key or automatic `.env` loading. |
 | Direct agent evaluation | Uses `Settings`, which loads `.env` from the working directory; live runs require a key and cost money. |
 
-The browser currently requires the scripted API mode and rejects a live-provider
-server. This is an explicit boundary, not an automatic fallback.
+The default browser requires scripted mode. Opt-in [live workspace setup](../docs/live-workspace.md) explicitly matches Anthropic mode with private configuration and a persistent test allowance. This is an explicit boundary, not an automatic fallback.
 
 For manual HTTP setup, see [chat API](../docs/chat-api.md) and
 [frontend integration](../docs/frontend-chat-integration.md). Keep private

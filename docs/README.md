@@ -8,6 +8,8 @@ not claims about today's complete suite.
 
 | Guide | Use it for |
 | --- | --- |
+| [Live workspace](live-workspace.md) | Explicit Anthropic setup, readiness and US$2 acceptance allowance |
+| [Live acceptance](live-acceptance.md) | Browser and answer-review cases; live results pending |
 | [Local demo](local-demo.md) | First-run Windows setup and one-command scripted start/status/stop |
 | [Frontend](../frontend/README.md) | UI behavior, manual launch and browser checks |
 | [Backend](../backend/README.md) | Runtime modes, entry points and dependencies |
@@ -20,7 +22,7 @@ not claims about today's complete suite.
 | [Evaluation](../evaluation/README.md) | Direct agent runner, manual review and numeric-check limits |
 | [Backend checks](backend-ci.md) | Locked offline CI reproduction with disposable PostgreSQL |
 
-The website is scripted, while intentional live backend evaluation costs money.
+The default website demo is scripted; opt-in live workspace use and live backend evaluation cost money.
 Neither a scripted UI pass nor a clean numeric check proves LLM answer quality.
 
 ## Historical verification and decisions
@@ -29,6 +31,7 @@ These records preserve what ran at the stated revision/date. Earlier failures,
 unmerged dependencies and local paths describe that historical run. Resolution
 notes point out completed follow-ups; do not alter old results to look current.
 
+- [Live workspace preparation verification](live-workspace-verification.md): offline checks and preparation for #51; live results remain pending.
 - [Snapshot verification](prediction-verification.md), [demo verification](demo-verification.md), [SHAP verification](shap-verification.md) and [packaging repair](review-fix-verification.md).
 - [Original retrieval verification](../knowledge/verification.md) and [coverage audit](../knowledge/coverage-audit.md).
 - [Effort comparison](effort-comparison.md): direct-run and chat-path evidence; `low` is the code default since #42.

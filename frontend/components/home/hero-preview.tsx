@@ -46,7 +46,7 @@ export function HeroPreview() {
                   </div>
                 ))}
               </div>
-              <p className="rounded-lg border border-lavender bg-lavender/50 px-3 py-2 text-[11.5px]">The current workspace streams prepared text and can inspect real stored predictions. Live reasoning and reference retrieval are separate.</p>
+              <p className="rounded-lg border border-lavender bg-lavender/50 px-3 py-2 text-[11.5px]">This illustration uses scripted text. The workspace also supports an explicitly configured live agent with stored evidence and reviewed references.</p>
               <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><FileText className="size-3.5 shrink-0" />Source inspection ties an answer to the exact saved record.</p>
             </div>
           </div>

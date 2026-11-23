@@ -5,7 +5,7 @@ test('pending response stays with originating chat; rejection recovers', async (
   const composer = page.getByRole('textbox')
   await composer.fill('First question')
   await composer.press('Enter')
-  await expect(page.getByRole('status')).toHaveText('Preparing demo response')
+  await expect(page.getByRole('status')).toHaveText('Preparing response')
   await composer.fill('Do not send twice')
   await expect(page.getByRole('button', { name: 'Send message' })).toBeDisabled()
   await composer.press('Enter')

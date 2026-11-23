@@ -2,7 +2,7 @@ import type { Conversation, DemoDrive, DriveContext, Message, SourceReference } 
 
 export interface DrivePage { items: DemoDrive[]; nextCursor: string | null }
 export interface ChatRepository {
-  kind: 'scripted' | 'fixture'
+  kind: 'scripted' | 'anthropic' | 'fixture'
   connect(): Promise<void>
   drives(cursor?: string, flagged?: string, query?: string, limit?: number, signal?: AbortSignal): Promise<DrivePage>
   list(): Promise<Conversation[]>

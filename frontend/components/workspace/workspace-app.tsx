@@ -52,7 +52,7 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
       const id = !fixture ? new URLSearchParams(window.location.search).get('chat') : null
       const initial = id ? await repository.read(id) : newChat()
       if (!live) return; setConversations([initial, ...chats.filter(c => c.id !== initial.id)]); setActiveId(initial.id); setReady(true)
-    } catch (e) { if (live) setError((e as Error).message || 'The local backend is unavailable. Start it in scripted mode and reload.') } })()
+    } catch (e) { if (live) setError((e as Error).message || 'The local backend is unavailable. Start it with the configured provider and reload.') } })()
     return () => { live = false; cancelDriveSearch() }
   }, [repository, fixture])
   useEffect(() => {
@@ -131,7 +131,7 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
     <aside className="hidden w-64 shrink-0 border-r border-border lg:block">{sidebar}</aside>
     <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}><SheetContent side="left" className="w-72 gap-0 bg-background p-0"><SheetTitle className="sr-only">Chat navigation</SheetTitle><SheetDescription className="sr-only">Start a new chat or reopen a recent conversation.</SheetDescription>{error && <p role="alert" className="px-4 py-2 text-sm">{error}</p>}{sidebar}</SheetContent></Sheet>
     <main className="flex min-w-0 flex-1 flex-col"><ChatHeader ready={ready} chooseButtonRef={chooseButton} title={active?.title ?? 'New chat'} onOpenSidebar={() => setSidebarOpen(true)} onChooseDrives={() => setPickerOpen(true)} />
-      <div className="px-4 text-xs text-muted-foreground" >{fixture ? 'Frontend fixtures · prepared responses' : 'Local scripted provider · no real LLM · token consumption unavailable'}{connection && <p>{connection}</p>}</div>
+      <div className="px-4 text-xs text-muted-foreground" >{fixture ? 'Frontend fixtures · prepared responses' : repository.kind === 'anthropic' ? 'Live Anthropic provider · paid API usage · historical drive evidence' : 'Local scripted provider · no real LLM · token consumption unavailable'}{connection && <p>{connection}</p>}</div>
       {error && <p role="alert" className="px-4 py-2 text-sm">{error}</p>}
       <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">{cardsLoading && active?.messages.length === 0 && <p role="status" className="px-4 text-sm">Loading model-flagged drives…</p>}{cardsError && active?.messages.length === 0 && <p role="alert">Flagged cards unavailable: {cardsError}. General questions remain available.</p>}<div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">{active && (active.messages.length === 0 ? <EmptyState drives={cards} selected={active.selectedContext} onToggle={toggle} fixture={fixture} /> : <MessageList messages={active.messages} onCite={inspect} onRetry={retry} />)}</div></div>
       <div className="mx-auto w-full max-w-3xl px-4 pb-4 sm:px-6 sm:pb-5">

@@ -7,7 +7,7 @@ const ITEMS = [
   {
     n: '02',
     title: 'Ask or compare',
-    body: 'The local preview streams scripted responses. Saved chats, Stop, retry and reconnect keep your investigation accessible.',
+    body: 'Use the keyless scripted preview or explicitly configure the live agent. Saved chats, Stop, retry and reconnect keep your investigation accessible.',
   },
   {
     n: '03',

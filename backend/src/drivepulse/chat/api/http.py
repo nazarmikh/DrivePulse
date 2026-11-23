@@ -197,7 +197,7 @@ class OriginGuard:
 
 
 class ProviderGuard:
-    """A scripted-only browser must never submit to a restarted live-provider server."""
+    """A browser must never silently switch to a different provider after a restart."""
     def __init__(self, app, mode):
         self.app, self.mode = app, mode
 
@@ -206,6 +206,6 @@ class ProviderGuard:
         requested = Headers(scope=scope).get('x-drivepulse-mode') if scope['type']=='http' else None
         if requested and requested != self.mode:
             await Json({'error':{'code':'provider_mode_mismatch',
-                'message':'This workspace requires an explicitly scripted backend.'}},status_code=409)(scope,receive,send)
+                'message':'The requested provider does not match this backend. Restart with matching explicit provider settings.'}},status_code=409)(scope,receive,send)
         else:
             await self.app(scope,receive,send)

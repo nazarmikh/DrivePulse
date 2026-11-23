@@ -6,7 +6,10 @@ workspace connects to the actual local HTTP chat service and PostgreSQL using an
 reasoning. No provider key or paid API call is needed.
 
 For the full Windows stack, start with [local demo startup](../docs/local-demo.md).
-For manual operation, see [scripted backend setup and HTTP contract](../docs/frontend-chat-integration.md)
+Opt-in live mode is documented in [live workspace setup](../docs/live-workspace.md).
+The browser explicitly matches the backend provider; no key belongs in browser configuration.
+
+For manual scripted operation, see [scripted backend setup and HTTP contract](../docs/frontend-chat-integration.md)
 for database import, exact environment configuration, scenarios and lifecycle
 assumptions. The API must be running before the workspace can load stored drives;
 connection failures never silently enable fixtures or a live provider.
@@ -22,7 +25,7 @@ pnpm dev --hostname 127.0.0.1 --port 3000
 ```
 
 Open `http://127.0.0.1:3000/workspace`; the homepage remains at `/`.
-Only the local API URL belongs in browser configuration. Never expose database
+Only the local API URL and explicit expected-provider mode belong in browser configuration. Never expose database
 URLs or provider keys. Backend origins must include the exact browser origin.
 
 ## Structure and behavior
@@ -46,12 +49,11 @@ in a busy chat. Unsent drafts and picker edits are in memory; reload restores th
 last submitted selection. Source buttons inspect actual stored supporting records.
 There is no automatic evidence panel, graph or ticket workflow.
 
-Real authentication, live LLM operation in the browser, and deployment remain
+Real authentication and public deployment remain
 outside the current local demo. Documentation is implemented at `/docs`, with
 evaluation notes at `/docs#evaluation`. Account and Preferences placeholders have
-been removed. The current palette is retained; homepage and search refinements are
-in PR #46 (open at the 22 October 2026 documentation review). After that PR merges,
-text search is automatic with a 300 ms debounce; until then this base uses Search/Enter.
+been removed. The current palette is retained. PR #46 merged the homepage and interaction refinements;
+text search is automatic with a 300 ms debounce.
 
 ## Verification
 

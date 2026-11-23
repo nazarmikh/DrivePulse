@@ -20,6 +20,7 @@ from mcp import Client
 
 from drivepulse.chat.agent import DEFAULT_MAX_TOOL_CALLS, AgentResult, run_agent
 from drivepulse.chat.llm import create_client
+from drivepulse.chat.api.budgets import BudgetExceeded
 from drivepulse.config import load_settings
 from drivepulse.evaluation.backends import BackendConfigError, open_backend
 from drivepulse.chat.prompts import SYSTEM_PROMPT
@@ -337,6 +338,9 @@ def main(argv=None) -> int:
                 )
     except BackendConfigError as error:
         print(f"Cannot start the {args.backend} backend: {error}")
+        return 2
+    except BudgetExceeded as error:
+        print(f'Project allowance blocked this request: {error.code}. No further model call was made.')
         return 2
     except RuntimeError as error:  # the chat service allows one coordinator per database
         print(f"Cannot start the chat service: {error}. Stop other chat servers on this database or use a separate one.")

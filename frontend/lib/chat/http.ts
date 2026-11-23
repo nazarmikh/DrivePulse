@@ -12,13 +12,17 @@ const drive = (r: Summary): DemoDrive => ({ datasetId: r.dataset_id, driveId: r.
 const key = (r: Ref) => JSON.stringify([r.dataset_id, r.drive_id, r.date, r.prediction_id, r.snapshot_id])
 
 export class HttpChatRepository implements ChatRepository {
-  kind = 'scripted' as const
+  readonly kind: 'scripted' | 'anthropic'
+  private mode = process.env.NEXT_PUBLIC_DRIVEPULSE_PROVIDER || 'scripted'
   private catalog = new Map<string, DriveContext>()
   private replay = new Map<string, { cursor: number; text: string; citations: Citation[] }>()
-  constructor(private base = process.env.NEXT_PUBLIC_DRIVEPULSE_API_URL || 'http://127.0.0.1:8000') {}
+  constructor(private base = process.env.NEXT_PUBLIC_DRIVEPULSE_API_URL || 'http://127.0.0.1:8000') {
+    if (this.mode !== 'scripted' && this.mode !== 'anthropic') throw new ApiError('invalid_provider', 'Choose scripted or anthropic explicitly.')
+    this.kind = this.mode
+  }
   private async request<T>(path: string, init: RequestInit = {}): Promise<T> {
     const response = await fetch(this.base + path, { ...init, cache: 'no-store', headers: {
-      'Content-Type': 'application/json', 'X-DrivePulse-Mode': 'scripted', ...init.headers } })
+      'Content-Type': 'application/json', 'X-DrivePulse-Mode': this.kind, ...init.headers } })
     if (!response.ok) {
       const data = await response.json().catch(() => ({}))
       throw new ApiError(data.error?.code || 'http_error', data.error?.message || `Backend request failed (${response.status}).`)
@@ -27,7 +31,7 @@ export class HttpChatRepository implements ChatRepository {
   }
   async connect() {
     const config = await this.request<{ provider_mode: string }>('/configuration')
-    if (config.provider_mode !== 'scripted') throw new ApiError('provider_mode_mismatch', 'An explicitly scripted backend is required.')
+    if (config.provider_mode !== this.kind) throw new ApiError('provider_mode_mismatch', 'The backend provider differs from this workspace. Restart with matching explicit provider settings.')
   }
   async drives(cursor = '', flagged = '', query = '', limit = 20, signal?: AbortSignal): Promise<DrivePage> {
     const q = new URLSearchParams({ limit: String(limit), q: query })
@@ -93,7 +97,7 @@ export class HttpChatRepository implements ChatRepository {
     while (!signal.aborted) {
       try {
         const response = await fetch(`${this.base}/attempts/${attempt.id}/events?after=${state.cursor}`, {
-          signal, headers: { 'X-DrivePulse-Mode': 'scripted' }, cache: 'no-store' })
+          signal, headers: { 'X-DrivePulse-Mode': this.kind }, cache: 'no-store' })
         if (!response.ok || !response.body) throw new Error('Event stream unavailable')
         connection('')
         const reader = response.body.getReader(), decoder = new TextDecoder()

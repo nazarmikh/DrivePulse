@@ -143,3 +143,10 @@ check does **not** mean the numbers are right. Treat it as a way to find values 
 
 A question passes overall when every applicable dimension passes. Report the scores per
 dimension and per category, not only the total.
+
+## Shared project allowance
+
+Both direct and chat-service live evaluation use the same cumulative US$2 allowance
+as website chat and retries. Changing effort, running another set or restarting
+does not reset it. Unpriced models are refused before a model request. Scripted
+tests and dry runs cost zero. See [the allowance and billing boundary](../docs/live-workspace.md).

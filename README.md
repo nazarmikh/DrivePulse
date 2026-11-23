@@ -6,8 +6,9 @@ a chat workspace for investigating one drive or comparing selected drives.
 
 **Current state:** a working local frontend, PostgreSQL-backed chat API, stored
 historical evidence, MCP tools, local reference retrieval and offline/real-provider
-evaluation tooling. The browser uses explicitly labelled **scripted test responses**;
-it is not yet a live LLM experience. Backend live-provider evaluation is separate.
+evaluation tooling. The default local demo uses explicitly labelled **scripted test responses**.
+An opt-in [live workspace](docs/live-workspace.md) connects the browser to Anthropic;
+live browser acceptance remains pending under #51 until actually executed.
 
 ## Try the local demo
 
@@ -80,12 +81,10 @@ Windows launcher supports Node 22/24 and the exact pnpm version in
 
 ## Work still in progress
 
-Real chat-API evaluation, tool-result consistency and prompt tuning are tracked in
-[issue #42](https://github.com/nazarmikh/DrivePulse/issues/42). Numerical-check
-tightening and harder questions are tracked separately in #37 and #40. A passing
+Chat-service evaluation, tool-result consistency, prompt tuning, numerical-check
+tightening and harder questions landed through #37, #40 and #42. Opt-in live
+workspace integration and end-to-end acceptance are tracked in #50 and #51. A passing
 numeric/citation check does not establish answer correctness.
 
 The approved homepage refresh, automatic drive search and interaction refinements
-are in [PR #46](https://github.com/nazarmikh/DrivePulse/pull/46), open at this
-documentation review on 22 October 2026. The original palette is retained. Check
-the PR's current status before assuming those refinements are in your checkout.
+landed in PR #46. The original palette is retained.

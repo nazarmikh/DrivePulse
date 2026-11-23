@@ -31,7 +31,7 @@ export function Workflow() {
             <p className="text-xs leading-relaxed text-muted-foreground">Retrieve evidence on request, compare it, cite sources and state what remains unknown. A model explanation is not a physical diagnosis.</p>
           </div>
         </div>
-        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">Current browser: explicitly scripted responses, chat persistence and stored-prediction source inspection. It does not perform live LLM reasoning or document retrieval. Real-LLM evaluation is separate.</p>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">The keyless preview uses scripted responses. Explicit live mode connects the agent to stored evidence and reviewed-document retrieval. Both preserve chats and inspectable sources; live acceptance is evaluated separately.</p>
       </div>
     </section>
   )

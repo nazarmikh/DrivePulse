@@ -15,7 +15,7 @@ export function Hero() {
         </h1>
         <p className="max-w-md text-lg leading-relaxed text-pretty text-muted-foreground">
           Explore stored predictions, SMART history and model explanations for one drive or compare several.
-          The current browser demo uses scripted responses.
+          The default demo uses scripted responses; live agent mode requires explicit configuration.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <Link

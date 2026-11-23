@@ -24,11 +24,12 @@ const test = base.extend<{ scenario: string; smallContext: boolean; backend: voi
 })
 const api = `http://127.0.0.1:${apiPort}`
 async function question(page: Page, text: string) { const before = await page.locator('li[data-role=assistant]').count(); await page.getByRole('textbox', { name: 'Ask a general question or about selected drives' }).fill(text); await page.getByRole('button', { name: 'Send message', exact: true }).click(); await expect(page.locator('li[data-role=assistant]')).toHaveCount(before + 1) }
-async function finished(page: Page) { await expect(page.getByLabel('Conversation').locator('li[data-role=assistant]').last()).toHaveAttribute('data-status', 'done'); await expect(page.getByRole('button', { name: 'Stop response', exact: true })).toHaveCount(0); await expect(page.getByLabel('Conversation')).toContainText('Scripted test response') }
+async function finished(page: Page) { await expect(page.getByLabel('Conversation').locator('li[data-role=assistant]').last()).toHaveAttribute('data-status', 'done', { timeout: 30000 }); await expect(page.getByRole('button', { name: 'Stop response', exact: true })).toHaveCount(0); await expect(page.getByLabel('Conversation')).toContainText('Scripted test response') }
 async function stored(page: Page) { const id = new URL(page.url()).searchParams.get('chat'); return (await page.request.get(`${api}/conversations/${id}`)).json() }
 
 test('real catalog, bounded selection, multi-drive context, sources, history and deletion', async ({ page }) => {
   await page.goto('/workspace'); await expect(page.getByRole('checkbox')).toHaveCount(3)
+  await expect(page.getByText(process.env.DRIVEPULSE_HTTP_TEST_MODE === 'anthropic' ? /Live Anthropic provider/ : /Local scripted provider/)).toBeVisible()
   await page.getByRole('button', { name: 'Choose drives', exact: true }).click()
   const dialog = page.getByRole('dialog'); await expect(dialog.getByRole('checkbox')).toHaveCount(20)
   for (let i=0;i<10;i++) await dialog.getByRole('checkbox').nth(i).check()
@@ -57,6 +58,7 @@ test('real catalog, bounded selection, multi-drive context, sources, history and
 
 test('general question needs no selection; saved metadata is filtered without generation', async ({ page }) => {
   await page.goto('/workspace'); await expect(page.getByRole('checkbox')).toHaveCount(3)
+  await expect(page.getByText(process.env.DRIVEPULSE_HTTP_TEST_MODE === 'anthropic' ? /Live Anthropic provider/ : /Local scripted provider/)).toBeVisible()
   await page.getByRole('button', { name: 'Choose drives', exact: true }).click()
   await page.getByLabel('Saved flag', { exact: true }).selectOption('false')
   await expect(page.getByRole('dialog').getByRole('checkbox')).toHaveCount(20)
@@ -64,7 +66,7 @@ test('general question needs no selection; saved metadata is filtered without ge
   await page.getByRole('button', { name: 'Done', exact: true }).click()
   await question(page, 'What is this local demo?'); await finished(page)
   const chat=await stored(page); expect(chat.messages[0].context).toEqual([]); expect(chat.messages[0].attempts[0].sources).toEqual([])
-  expect(chat.messages[0].attempts[0].usage.output_tokens).toBeNull()
+  if (process.env.DRIVEPULSE_HTTP_TEST_MODE !== 'anthropic') expect(chat.messages[0].attempts[0].usage.output_tokens).toBeNull()
 })
 
 test.describe('slow scripted generation', () => {
@@ -340,4 +342,18 @@ test.describe('stop gesture at completion', () => {
     await expect(page.getByRole('textbox')).toHaveValue('Do not accidentally send this')
     expect((await stored(page)).messages).toHaveLength(1)
   })
+})
+
+
+test('provider mismatch blocks the workspace before submitting a question', async ({ page }) => {
+  let submissions = 0
+  page.on('request', request => { if (request.method() === 'POST') submissions++ })
+  await page.route('**/configuration', route => route.fulfill({ json: {
+    provider_mode: process.env.DRIVEPULSE_HTTP_TEST_MODE === 'anthropic' ? 'scripted' : 'anthropic'
+  } }))
+  await page.goto('/workspace')
+  await expect(page.getByRole('main').getByRole('alert')).toContainText('provider differs')
+  await expect(page.getByRole('button', { name: 'Choose drives', exact: true })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Send message', exact: true })).toHaveCount(0)
+  expect(submissions).toBe(0)
 })

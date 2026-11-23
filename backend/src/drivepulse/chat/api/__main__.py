@@ -15,7 +15,7 @@ def load_knowledge(index_path, model_dir=None):
     path = Path(index_path).expanduser().resolve()
     model = Path(model_dir).expanduser().resolve() if model_dir else path.parent / 'model'
     if not path.is_file():
-        raise SystemExit(f'Knowledge index missing: {path}; prepare index-v2.sqlite3 using knowledge/README.md')
+        raise SystemExit(f'Knowledge index missing: {path}; prepare index-v3.sqlite3 using knowledge/README.md')
     embedder = None
     try:
         embedder = Embedder(model)
@@ -56,6 +56,8 @@ def main():
             raise SystemExit('Unknown DRIVEPULSE_SCRIPT_SCENARIO')
         factory = lambda: ScriptedProvider(scenario)
     else:
+        # AnthropicProvider always enforces the shared project allowance itself,
+        # including callers outside this CLI (for example the chat evaluation path).
         factory = lambda: AnthropicProvider(os.environ['ANTHROPIC_API_KEY'])
     service = ChatService(os.environ[required[0]], tools,
         factory, EvidenceContext(backend, knowledge),

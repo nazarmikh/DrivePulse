@@ -228,6 +228,7 @@ node_modules/
 # Local environment overrides; keep example configuration in version control
 .env.*
 !.env.example
+!backend/.env.live.example
 
 # Keep the frontend source directory despite the Python template's lib/ rule
 !/frontend/src/lib/
@@ -240,3 +241,6 @@ node_modules/
 
 # Private local demo lifecycle state and logs
 /.local-demo/
+
+# Separate scripted HTTP verification output
+/frontend/.next-http-scripted/

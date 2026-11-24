@@ -31,6 +31,16 @@ TOPICS = {
 SMART = re.compile(r"smart(?:\s+attribute)?[_\s]+(\d+)", re.I)
 RECIPE = re.compile(r"(?:delta_(?:1|7|30)d|slope_(?:7|30)d|(?:mean|max|std|positive_changes)_(?:7|30)d|days_since_last_increase_30d)", re.I)
 MODEL = re.compile(r"\bMG\d{2}[A-Z]{3}\d{2}[A-Z]{2,3}\b", re.I)
+FAMILY = re.compile(r"\bMG\d{2}\b", re.I)
+HARDWARE_TOPICS = {"capacity", "sector_format", "temperature", "workload"}
+OVERVIEW = re.compile(r"\b(?:specifications?|specs?|details?|overview|information|info|describe|description|summary)\b|tell\s+me\s+about", re.I)
+OVERVIEW_WORDS = set("specifications specification specs spec details detail overview information info describe description tell give provide please more some general key brief summary drive drives disk disks hard hdd hardware technical product this its model on show list me about capacity interface sector format ambient operating temperature range annual workload rating ratings sata 4kn tb".split())
+
+
+def without_hardware_identity(query):
+    # Hardware identifies the eligible source, not evidence for an unrelated fact.
+    return re.sub(r"\bTOSHIBA\b", "", FAMILY.sub("", MODEL.sub("", query)), flags=re.I).strip()
+
 
 
 @contextmanager
@@ -122,6 +132,11 @@ class KnowledgeIndex:
         if drive_model is not None and drive_model not in HARDWARE:
             return empty("unsupported_hardware_in_reviewed_corpus")
         named = {"TOSHIBA " + m.upper() for m in MODEL.findall(query)}
+        aliases = {model.split()[1][:4]: model for model in HARDWARE}
+        families = {m.upper() for m in FAMILY.findall(query)}
+        if families - set(aliases):
+            return empty("unsupported_hardware_in_reviewed_corpus")
+        named.update(aliases[family] for family in families)
         if named - set(HARDWARE):
             return empty("unsupported_hardware_in_reviewed_corpus")
         if re.search(r"\b(?:SAMSUNG|SEAGATE|WDC|WESTERN\s+DIGITAL|NVME|SSD|ST\d{5}\w*)\b", query, re.I):
@@ -132,21 +147,29 @@ class KnowledgeIndex:
             return empty("multiple_models_use_separate_bounded_calls")
         selected = {drive_model} if drive_model else named
         topics = {t for t, pattern in TOPICS.items() if re.search(pattern, query, re.I)}
-        if not topics:
-            return empty("outside_reviewed_topics; this does not prove no source exists")
+        subject = without_hardware_identity(query)
+        overview = bool(selected) and (not words(subject) or OVERVIEW.search(subject)) and words(subject) <= OVERVIEW_WORDS
+        if overview:
+            topics = HARDWARE_TOPICS
+            relevance_query = " ".join(sorted(selected)) + " capacity sector format ambient operating temperature annual workload"
+        else:
+            # Unfamiliar wording still reaches semantic search. In that fallback,
+            # an exact model identifier cannot by itself make an unrelated fact relevant.
+            relevance_query = subject if not topics and subject else query
+        fallback = not topics
         attributes = set(SMART.findall(query))
         rows = self._rows()
         available = set(a for c, _ in rows for a in SMART.findall(" ".join(c["identifiers"])))
         unknown_attributes = attributes - available
         if attributes and not attributes & available:
             return empty("requested_SMART_attribute_not_reviewed; vendor encoding unavailable")
-        query_vector = self.embedder.encode([query])[0]
+        query_vector = self.embedder.encode([relevance_query])[0]
         ranked = []
         for chunk, vector in rows:
             source = chunk["source"]
             if selected and not selected <= set(source["hardware"]):
                 continue
-            if not topics & set(chunk["topics"]):
+            if topics and not topics & set(chunk["topics"]):
                 continue
             chunk_attrs = set(SMART.findall(" ".join(chunk["identifiers"])))
             # Attribute-free interpretation/history contracts can support another part
@@ -155,7 +178,7 @@ class KnowledgeIndex:
                 continue
             cosine = float(np.dot(query_vector, vector))
             text = chunk["text"] + " " + chunk["section"]
-            lexical = len(words(query) & words(text)) / max(len(words(query)), 1)
+            lexical = len(words(relevance_query) & words(text)) / max(len(words(relevance_query)), 1)
             if cosine < MIN_COSINE:
                 continue
             # A retrieval signal, never factual confidence. IDs strengthen exact matching.
@@ -173,5 +196,8 @@ class KnowledgeIndex:
         if not passages:
             return empty("no_relevant_passage_above_reviewed_retrieval_cutoff; not proof no source exists")
         return KnowledgeSearchResult(query=query, results=passages, no_relevant_results=False,
-            reason="some_requested_SMART_attributes_not_reviewed; returned evidence is partial" if unknown_attributes else None,
+            reason="; ".join(filter(None, [
+                "semantic_fallback_candidates_only; verify the passages support the requested fact" if fallback else None,
+                "some_requested_SMART_attributes_not_reviewed; returned evidence is partial" if unknown_attributes else None,
+            ])) or None,
             corpus_version=self.configuration["corpus_sha256"], searched_hardware=sorted(selected) if selected else list(HARDWARE))

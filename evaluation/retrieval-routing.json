@@ -1,0 +1,179 @@
+[
+  {
+    "id": "mg07-overview-exact",
+    "query": "TOSHIBA MG07ACA14TA drive specifications overview",
+    "top_k": 5,
+    "expected": [
+      "toshiba-mg07-manual-r02:model-table",
+      "toshiba-mg07-manual-r02:workload",
+      "toshiba-mg07-manual-r02:ambient-temperature"
+    ]
+  },
+  {
+    "id": "mg07-overview-short",
+    "query": "Provide details for mg07",
+    "top_k": 5,
+    "expected": [
+      "toshiba-mg07-manual-r02:model-table",
+      "toshiba-mg07-manual-r02:workload",
+      "toshiba-mg07-manual-r02:ambient-temperature"
+    ]
+  },
+  {
+    "id": "mg07-overview-filter",
+    "query": "Technical details",
+    "top_k": 5,
+    "expected": [
+      "toshiba-mg07-manual-r02:model-table",
+      "toshiba-mg07-manual-r02:workload",
+      "toshiba-mg07-manual-r02:ambient-temperature"
+    ],
+    "drive_model": "TOSHIBA MG07ACA14TA"
+  },
+  {
+    "id": "mg07-overview-model-word",
+    "query": "Tell me about the mg07 model",
+    "top_k": 5,
+    "expected": [
+      "toshiba-mg07-manual-r02:model-table",
+      "toshiba-mg07-manual-r02:workload",
+      "toshiba-mg07-manual-r02:ambient-temperature"
+    ]
+  },
+  {
+    "id": "mg08-overview-exact",
+    "query": "TOSHIBA MG08ACA16TA drive specifications overview",
+    "top_k": 5,
+    "expected": [
+      "toshiba-mg08-manual-r03:model-table",
+      "toshiba-mg08-manual-r03:workload",
+      "toshiba-mg08-manual-r03:ambient-temperature"
+    ]
+  },
+  {
+    "id": "mg08-overview-short",
+    "query": "Provide details for mg08",
+    "top_k": 5,
+    "expected": [
+      "toshiba-mg08-manual-r03:model-table",
+      "toshiba-mg08-manual-r03:workload",
+      "toshiba-mg08-manual-r03:ambient-temperature"
+    ]
+  },
+  {
+    "id": "mg08-overview-filter",
+    "query": "Technical details",
+    "top_k": 5,
+    "expected": [
+      "toshiba-mg08-manual-r03:model-table",
+      "toshiba-mg08-manual-r03:workload",
+      "toshiba-mg08-manual-r03:ambient-temperature"
+    ],
+    "drive_model": "TOSHIBA MG08ACA16TA"
+  },
+  {
+    "id": "mg08-overview-model-word",
+    "query": "Tell me about the mg08 model",
+    "top_k": 5,
+    "expected": [
+      "toshiba-mg08-manual-r03:model-table",
+      "toshiba-mg08-manual-r03:workload",
+      "toshiba-mg08-manual-r03:ambient-temperature"
+    ]
+  },
+  {
+    "id": "unfamiliar-units",
+    "query": "Are the manufacturer health indicator and its unprocessed reading interchangeable?",
+    "top_k": 5,
+    "expected": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ]
+  },
+  {
+    "id": "unfamiliar-explanation-read",
+    "query": "Do we rebuild the explanation when somebody opens it?",
+    "top_k": 5,
+    "expected": [
+      "drivepulse-shap-contract-v1:exact-references"
+    ]
+  },
+  {
+    "id": "screw",
+    "query": "What spindle screw torque in Nm does MG07ACA14TA require?",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "screw-no-model",
+    "query": "What screw torque in Nm is required?",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "weight",
+    "query": "How much does MG07ACA14TA weigh?",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "price",
+    "query": "What is the price of MG08ACA16TA?",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "rpm",
+    "query": "What is the spindle RPM of MG07ACA14TA?",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "weather",
+    "query": "Will it rain in Brussels tomorrow?",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "cake",
+    "query": "Can you bake a chocolate cake?",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "unknown-full",
+    "query": "Give details for MG09ACA18TA",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "unknown-family",
+    "query": "Give details for MG09",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "hardware-conflict",
+    "query": "Give details for MG08",
+    "top_k": 5,
+    "expected": [],
+    "drive_model": "TOSHIBA MG07ACA14TA"
+  },
+  {
+    "id": "multiple-models",
+    "query": "Give details for MG07 and MG08",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "other-vendor",
+    "query": "Give Samsung NVMe specifications",
+    "top_k": 5,
+    "expected": []
+  },
+  {
+    "id": "unknown-attribute",
+    "query": "Explain SMART 250 raw units",
+    "top_k": 5,
+    "expected": []
+  }
+]

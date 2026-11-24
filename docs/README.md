@@ -64,3 +64,5 @@ overwritten. See the knowledge guide for preparation and verification.
 - **At final academic handoff:** record the release revision, reproduction steps, independently reviewed acceptance cases and supported/untested environments. Link dated test/evaluation reports instead of inventing a permanent total-test count.
 
 Documentation provenance: the earlier #47 refresh used main `e58278d` on 22 October 2026. Current consistency notes were reconciled in #55 on 24 November 2026.
+
+- [Retrieval wording and overview routing](retrieval-routing.md): bounded fallback, preserved boundaries and one-off live acceptance.

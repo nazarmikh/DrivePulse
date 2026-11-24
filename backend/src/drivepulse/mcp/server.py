@@ -39,8 +39,11 @@ def build_server(backend: ToolBackend) -> MCPServer:
         """Search the reviewed documentation (vendor manuals, SMART references, model and
         SHAP documentation) and return ranked passages with source ID, page, section and
         applicable hardware. drive_model (TOSHIBA MG07ACA14TA or TOSHIBA MG08ACA16TA)
-        limits results to that hardware. top_k is 1 to 10. no_relevant_results means this
-        corpus did not cover the query."""
+        limits results to that hardware. top_k is 1 to 10. no_relevant_results means
+        this bounded search found no supporting passage, not that no documentation exists.
+        For a general hardware overview, search specifications. If a supported search is
+        empty, try one more specific query within the remaining call budget. Returned
+        passages must directly support the requested fact; related text is not enough."""
         return _reported(tools.search_knowledge, backend, query, top_k, drive_model)
 
     @server.tool()

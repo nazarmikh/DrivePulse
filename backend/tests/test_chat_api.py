@@ -1054,18 +1054,25 @@ def test_budget_reserves_boundaries_and_configured_overrides():
 
 
 async def test_default_history_overflow_rejected_before_provider_and_preserves_history(database):
-    fakes = [FakeStream([(['h' * 20000], reply(text('h' * 20000)))]) for _ in range(3)]
+    fakes = [FakeStream([(['h' * 20000], reply(text('h' * 20000)))]) for _ in range(4)]
     async with server(database, fakes) as (client, _):
-        chat = await create(client)
+        chat, accepted, rejected = await create(client), 0, None
+        # Prompt/tool definitions consume context too. Fill the real default budget
+        # instead of assuming that exactly three large answers must fit.
         for _ in fakes:
             a = await submit(client, chat)
+            if a.status_code == 413:
+                rejected = a
+                break
             assert a.status_code == 202, a.text
             assert (await terminal(client, a.json()['id']))['status'] == 'completed'
-        rejected = await submit(client, chat, 'Follow up')
-        assert rejected.status_code == 413 and rejected.json()['error']['code'] == 'context_limit'
-        assert sum(len(f.requests) for f in fakes) == 3
+            accepted += 1
+        assert rejected is not None and rejected.json()['error']['code'] == 'context_limit'
+        assert 1 <= accepted < len(fakes)
+        assert sum(len(f.requests) for f in fakes) == accepted
+        assert not fakes[accepted].requests  # Rejection happened before a provider call.
         messages = (await client.get('/conversations/' + chat)).json()['messages']
-        assert len(messages) == 3 and all(m['attempts'][0]['text'] == 'h' * 20000 for m in messages)
+        assert len(messages) == accepted and all(m['attempts'][0]['text'] == 'h' * 20000 for m in messages)
 
 
 @pytest.mark.parametrize('repeat', [False, True])

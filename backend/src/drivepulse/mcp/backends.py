@@ -11,6 +11,7 @@ from drivepulse.mcp.schemas import (
     FailurePrediction,
     FeatureContribution,
     KnowledgeSearchResult,
+    ModelFeatures,
     ModelPerformance,
     PredictionExplanation,
     SmartHistory,
@@ -34,6 +35,9 @@ class ToolBackend(Protocol):
     ) -> SmartHistory: ...
 
     def model_performance(self, drive_model: str | None) -> ModelPerformance: ...
+
+    def model_features(self) -> ModelFeatures: ...
+
     def drive_evidence(self, drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> DriveEvidence: ...
 
 
@@ -154,6 +158,9 @@ class SampleBackend:
 
     def drive_evidence(self, drive_id: str, date: str | None = None, snapshot_id: str | None = None) -> DriveEvidence:
         return DriveEvidence(found=False, drive_id=drive_id, reason="No stored metadata/notes in sample mode")
+
+    def model_features(self) -> ModelFeatures:
+        return ModelFeatures(found=False, reason="No input feature list in sample mode: the predictive model is not integrated.")
 
     def model_performance(self, drive_model: str | None) -> ModelPerformance:
         if drive_model is not None:

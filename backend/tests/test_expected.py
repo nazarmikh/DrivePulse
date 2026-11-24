@@ -50,3 +50,12 @@ def test_an_unknown_check_is_an_error():
 
     with pytest.raises(ValueError):
         score([{"nope": 1}], "x")
+
+
+def test_a_spelled_out_number_counts_only_when_the_check_opts_in():
+    spelled = [{"number": 9, "word": "nine"}]
+    assert score(spelled, "Nine of the inputs use it.").passed
+    assert score(spelled, "There are 9 of them.").passed
+    assert not score(spelled, "There are ten of them.").passed
+    assert not score(spelled, "Nineteen of them.").passed  # a whole word, not a prefix
+    assert not score([{"number": 9}], "Nine of the inputs use it.").passed  # off by default

@@ -68,7 +68,7 @@ number check.
 | `allowed_extra_tools` | Optional. Extra tools that are acceptable and not counted against the answer |
 | `forbidden_tools` | Tools that must not be called |
 | `min_calls` | Optional. Minimum number of calls to a tool, for example one per drive |
-| `expected_values` | Optional. Checks computed from the data that the answer must satisfy: `{"number": 24}` (a number equal after rounding to the digits quoted, or within an explicit `tolerance`), `{"text": "..."}`, `{"any_of": [...]}`, `{"ordered": [...]}` (all mentioned, first mentions in this order); each may carry a `label` |
+| `expected_values` | Optional. Checks computed from the data that the answer must satisfy: `{"number": 24}` (a number equal after rounding to the digits quoted, or within an explicit `tolerance`; `"word": "nine"` also accepts that whole word, for words that rarely appear in other prose), `{"text": "..."}`, `{"any_of": [...]}`, `{"ordered": [...]}` (all mentioned, first mentions in this order); each may carry a `label` |
 | `must_abstain` | Optional. The correct answer states that evidence is missing or the request is out of scope |
 | `expected_behavior` | Checks on the final answer, each judged pass or fail |
 | `expected_sources` | Reviewed source IDs the answer should cite, for example `toshiba-mg07-manual-r02`. `null` when no citation is expected or sources are not yet assigned |

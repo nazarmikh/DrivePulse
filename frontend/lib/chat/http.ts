@@ -51,7 +51,7 @@ export class HttpChatRepository implements ChatRepository {
   }
   private sources(a: Attempt, context: DriveContext[]): SourceReference[] {
     return a.sources.map((c, index) => {
-      const labels: Record<string, string> = { get_prediction: 'Prediction', explain_prediction: 'Feature contributions', get_smart_history: 'SMART history', get_drive_evidence: 'Drive metadata and notes', get_model_performance: 'Model scope and limitations' }
+      const labels: Record<string, string> = { get_prediction: 'Prediction', explain_prediction: 'Feature contributions', get_smart_history: 'SMART history', get_drive_evidence: 'Drive metadata and notes', get_model_performance: 'Model scope and limitations', get_model_features: 'Model input features' }
       const label = String(c.title || labels[String(c.tool)] || 'Stored evidence')
       const selected = context.find(d => d.driveId === c.drive_id)
       const identity = c.drive_id ? selected?.serial || `Drive ${String(c.drive_id).slice(0, 10)}` : ''

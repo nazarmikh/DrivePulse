@@ -174,3 +174,19 @@ class ModelPerformance(Result):
     evaluated_on: str | None = None
     limitations: list[str] = Field(default_factory=list)
     research_policy_id: str | None = None
+
+
+class ModelFeature(Result):
+    position: int
+    name: str
+    meaning: str
+
+
+class ModelFeatures(Result):
+    found: bool
+    reason: str | None = None
+    model_version: str | None = None
+    pipeline_version: str | None = None
+    feature_count: int | None = None
+    features: list[ModelFeature] = Field(default_factory=list)
+    not_model_inputs: list[str] = Field(default_factory=list)

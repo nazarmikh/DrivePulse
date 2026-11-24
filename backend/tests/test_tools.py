@@ -124,6 +124,11 @@ def test_model_performance_has_no_fabricated_metrics():
     assert result.limitations
 
 
+def test_model_features_are_not_invented_in_sample_mode():
+    result = tools.get_model_features(backend)
+    assert not result.found and result.features == [] and "sample mode" in result.reason
+
+
 def test_results_leave_out_fields_without_a_value_but_keep_meaningful_nulls():
     unknown = tools.get_prediction(backend, "NOPE").model_dump()
     assert unknown == {"found": False, "drive_id": "NOPE", "reason": "unknown drive", "score_semantics": unknown["score_semantics"]}

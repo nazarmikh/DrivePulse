@@ -72,6 +72,11 @@ def inspect_source(evidence, citation):
     backend=evidence.backend
     if citation.get('source_id', backend.source_id) != backend.source_id:
         raise ChatError('source_unavailable', 404)
+    if citation['kind'] == 'model_metadata' and citation.get('tool') == 'get_model_features':
+        value = backend.model_features()
+        if not value.found or value.model_version != citation['model_version'] or value.pipeline_version != citation['pipeline_version']:
+            raise ChatError('source_unavailable', 404)
+        return {'title': 'Model input features', 'body': json.dumps(value.model_dump(), ensure_ascii=False, indent=2), 'reference': citation}
     if citation['kind'] == 'model_metadata':
         value = backend.model_performance(citation.get('drive_model'))
         if not value.found or value.model_version != citation['model_version'] or value.research_policy_id != citation.get('research_policy_id'):

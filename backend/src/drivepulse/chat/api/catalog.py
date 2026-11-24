@@ -70,8 +70,13 @@ def inspect_source(evidence, citation):
     if citation['kind'] == 'document':
         return {'title':citation['title'],'body':citation['excerpt'],'reference':citation}
     backend=evidence.backend
-    if citation.get('source_id') != backend.source_id:
+    if citation.get('source_id', backend.source_id) != backend.source_id:
         raise ChatError('source_unavailable', 404)
+    if citation['kind'] == 'model_metadata':
+        value = backend.model_performance(citation.get('drive_model'))
+        if not value.found or value.model_version != citation['model_version'] or value.research_policy_id != citation.get('research_policy_id'):
+            raise ChatError('source_unavailable', 404)
+        return {'title': 'Model scope and limitations', 'body': json.dumps(value.model_dump(), ensure_ascii=False, indent=2), 'reference': citation}
     stored=backend.repository.prediction(citation['drive_id'],citation.get('date',backend.demo_date),
         source_id=backend.source_id,stream_id=backend.stream_id,
         prediction_id=citation['prediction_id'],snapshot_id=citation['snapshot_id'])
@@ -82,6 +87,26 @@ def inspect_source(evidence, citation):
         expected=stored['snapshot'].get(key) if key=='snapshot_sha256' else p.get(key)
         if key in citation and citation[key]!=expected:
             raise ChatError('source_unavailable',404)
-    value=backend.failure_prediction(p['drive_id'],p['prediction_date'],p['snapshot_id'])
-    return {'title':'Stored prediction · uncalibrated score',
+    tool = citation.get('tool', 'get_prediction')
+    parameters = citation.get('parameters', {})
+    args = (p['drive_id'], p['prediction_date'])
+    if tool == 'get_prediction':
+        value = backend.failure_prediction(*args, snapshot_id=p['snapshot_id'])
+        title = 'Prediction · uncalibrated score'
+    elif tool == 'explain_prediction':
+        if 'top_n' not in parameters:
+            raise ChatError('source_parameters_unavailable', 409, 'This older source did not retain its requested contributor count. Its exact original result cannot be reconstructed.')
+        value = backend.explain_prediction(*args, top_n=parameters['top_n'], snapshot_id=p['snapshot_id'])
+        title = 'Feature contributions · raw log-odds'
+    elif tool == 'get_smart_history':
+        if not {'attributes','days'} <= parameters.keys():
+            raise ChatError('source_parameters_unavailable', 409, 'This older source did not retain its requested attributes and window. Its exact original result cannot be reconstructed.')
+        value = backend.smart_history(p['drive_id'], parameters['attributes'], parameters['days'], date=p['prediction_date'], snapshot_id=p['snapshot_id'])
+        title = 'SMART history · stored raw measurements'
+    elif tool == 'get_drive_evidence':
+        value = backend.drive_evidence(*args, snapshot_id=p['snapshot_id'])
+        title = 'Drive metadata and observed notes'
+    else:
+        raise ChatError('source_unavailable', 404)
+    return {'title':title,
             'body':json.dumps(value.model_dump(),ensure_ascii=False,indent=2),'reference':citation}

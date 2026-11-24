@@ -2,8 +2,9 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import { LogoMark } from '@/components/brand/logo'
+import { AssistantMarkdown } from './assistant-markdown'
 import type { Message, SourceReference } from '@/lib/demo/types'
-const reasonLabel = (reason: string) => ({ spending_limit: 'Local test spending allowance exhausted', spend_usage_unresolved: 'Another API call is active, or previous usage needs review', unpriced_model: 'This model is not covered by the local test allowance' }[reason] || reason)
+const reasonLabel = (reason: string) => ({ spending_limit: 'Local test spending allowance exhausted', spend_call_active: 'Another project request is generating. Wait for it to finish, then retry.', spend_usage_unresolved: 'Previous API usage needs review. New paid calls are blocked to protect the spending allowance.', unpriced_model: 'This model is not covered by the local test allowance' }[reason] || reason)
 export function MessageList({ messages, onCite, onRetry }: { messages: Message[]; onCite: (source: SourceReference) => void; onRetry?: (id: string) => void }) {
   const end = useRef<HTMLLIElement>(null)
   const last = messages.at(-1)
@@ -12,7 +13,9 @@ export function MessageList({ messages, onCite, onRetry }: { messages: Message[]
     {m.role === 'assistant' && <LogoMark className="mt-0.5 size-7 shrink-0" />}
     <div className={m.role === 'user' ? 'max-w-[85%] rounded-2xl rounded-br-md bg-secondary px-4 py-2.5 text-secondary-foreground' : 'min-w-0 flex-1 text-[15px]'}>
       <span className="sr-only">{m.role === 'user' ? 'You:' : 'DrivePulse assistant:'}</span>
-      <p className="whitespace-pre-wrap break-words leading-relaxed" role={m.status === 'error' ? 'alert' : undefined}>{m.text}</p>
+      {m.role === 'assistant'
+        ? <div role={m.status === 'error' ? 'alert' : undefined}><AssistantMarkdown text={m.text} /></div>
+        : <p className="whitespace-pre-wrap break-words leading-relaxed">{m.text}</p>}
       <p className="mt-2 text-xs text-muted-foreground" aria-label="Message context">{m.context.length ? m.context.map(c => `${c.serial} · ${c.predictionDate}`).join('; ') : 'General question · no drives attached'}</p>
       {m.status === 'loading' && <span role="status" className="sr-only">Preparing response</span>}
       {m.role === 'assistant' && m.status && !['done', 'loading'].includes(m.status) && <p role="status" className="mt-2 text-sm">{m.status === 'error' ? 'Response failed' : `Response ${m.status}`} · incomplete{m.reason ? ` (${reasonLabel(m.reason)})` : ''}</p>}

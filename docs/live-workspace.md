@@ -70,7 +70,13 @@ run, restart, branch, worktree or calendar month.
 
 The counter lives under the repository's shared Git metadata at
 `<git-common-dir>/drivepulse-budget/ledger.sqlite3`. Git worktrees share that
-location. It is outside tracked project files and survives changing branches.
+location. It is outside tracked project files and survives changing branches. A
+separate clone on another computer has a different Git metadata directory and starts
+its own independent US$2 counter. It does not inherit this checkout's spent balance.
+Using the same API key does not synchronize those local counters: both computers can
+charge the same provider account. A combined cross-computer allowance requires one
+authoritative shared backend/ledger or separately verified provider billing controls.
+Do not describe this local guard as a global cap across the team.
 The previous private zero-call allowance was preserved during migration; no
 spending was discarded. Old per-worktree `DRIVEPULSE_SPEND_LEDGER` and
 `DRIVEPULSE_SPEND_LIMIT_USD` settings cannot fork, disable or increase it.

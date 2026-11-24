@@ -114,10 +114,11 @@ class ChatService:
             known.update(input_tokens=None, output_tokens=None, usage_kind='scripted_unavailable')
         trace = []
         written = 0
+        visible_written = False
         tool_bytes = 0
 
         async def emit(text):
-            nonlocal written
+            nonlocal written, visible_written
             if written + len(text.encode('utf-8')) > self.limits.output_bytes:
                 raise BudgetExceeded('output_limit')
             for start in range(0, len(text), 2048):
@@ -126,6 +127,13 @@ class ChatService:
                 if not accepted:
                     raise asyncio.CancelledError
             written += len(text.encode('utf-8'))
+            visible_written = visible_written or bool(text)
+
+        async def reset_text():
+            nonlocal visible_written
+            if not await asyncio.to_thread(self.store.event, a['id'], 'text_reset', {}):
+                raise asyncio.CancelledError
+            visible_written = False
 
         async def usage(result):
             known.update(input_tokens=result.input_tokens, output_tokens=result.output_tokens,
@@ -183,12 +191,12 @@ class ChatService:
                 result = await asyncio.wait_for(run_agent('', client=None, provider=provider, mcp_client=client,
                     model=self.model, effort=self.effort, max_tokens=self.limits.output,
                     output_budget=self.limits.output, max_tool_calls=self.limits.tool_calls,
-                    initial_messages=history, on_text=emit, on_tool=tool, on_usage=usage,
+                    initial_messages=history, on_text=emit, on_text_reset=reset_text, on_tool=tool, on_usage=usage,
                     before_call=lambda messages, tools, system: self.limits.check(messages, tools, system),
                     tool_arguments=lambda name, args: self.evidence.check_tool(name, args, allowed)), self.limits.seconds)
             if not result.answer.strip() and not result.limit_reached:
                 raise BudgetExceeded('empty_provider_answer')
-            if not written and result.answer:
+            if not visible_written and result.answer:
                 await emit(result.answer)
             known['partial'] = False
             status = 'incomplete' if result.limit_reached or result.stop_reason != 'end_turn' else 'completed'

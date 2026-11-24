@@ -420,3 +420,13 @@ the original test results above were obtained before that Git-only reconciliatio
 ## Scripted browser integration
 
 See [issue #26 local setup](frontend-chat-integration.md) for the explicitly scripted provider, bounded drive-summary and stored-source endpoints. The default browser requires scripted mode. Opt-in [live mode](live-workspace.md) explicitly matches the Anthropic backend; the key stays server-side. Existing lifecycle, context and budget contracts remain in force.
+
+
+### Tool-turn text reset
+
+SSE clients must handle `text_reset` by replacing accumulated answer text with an
+empty string, retaining citations and sequence position. It removes interim text
+from a tool-use turn before the final answer streams. Replaying the event sequence
+and reopening the stored attempt produce the same final text. This event does not
+reset token or cumulative byte accounting. Busy local allowance reservations return
+`spend_call_active`; unresolved/unrecognized usage remains `spend_usage_unresolved`.

@@ -50,7 +50,7 @@ def test_atomic_reservation_blocks_parallel_or_unresolved_calls(tmp_path):
         except BudgetExceeded: return None
     with ThreadPoolExecutor(max_workers=2) as pool: results=list(pool.map(attempt,range(2)))
     assert sum(x is not None for x in results)==1
-    with pytest.raises(BudgetExceeded,match='spend_usage_unresolved'): SpendingLedger(ledger.path).reserve(request())
+    with pytest.raises(BudgetExceeded,match='spend_call_active'): SpendingLedger(ledger.path).reserve(request())
 
 
 async def test_cancelled_call_keeps_full_reservation_without_disabling_retry(tmp_path):
@@ -229,3 +229,22 @@ def test_client_factory_always_installs_the_shared_guard(tmp_path,monkeypatch):
         assert isinstance(client.messages,spending.BudgetedMessages)
         assert client.max_retries==0
     finally: client.close()
+
+
+def test_unrecognized_reservation_stays_blocked_for_review(tmp_path):
+    from drivepulse.chat.api.spending import _ACTIVE_CALLS
+    ledger = SpendingLedger(tmp_path/'budget')
+    ident = ledger.reserve(request())
+    _ACTIVE_CALLS.discard((str(ledger.path), ident))  # simulate restart, never clears persisted reserve
+    with pytest.raises(BudgetExceeded, match='spend_usage_unresolved'):
+        ledger.reserve(request())
+    assert ledger.status()['blocked'] and ledger.status()['remaining_usd'] < 2
+
+
+def test_invalid_usage_is_not_misreported_as_an_active_call(tmp_path):
+    ledger = SpendingLedger(tmp_path/'budget')
+    ident = ledger.reserve(request())
+    with pytest.raises(BudgetExceeded):
+        ledger.settle(ident, SimpleNamespace(input_tokens=None, output_tokens=1))
+    with pytest.raises(BudgetExceeded, match='spend_usage_unresolved'):
+        ledger.reserve(request())

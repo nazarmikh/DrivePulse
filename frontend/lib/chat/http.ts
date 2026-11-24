@@ -50,9 +50,17 @@ export class HttpChatRepository implements ChatRepository {
     this.catalog.set(key(r), value); return { ...value }
   }
   private sources(a: Attempt, context: DriveContext[]): SourceReference[] {
-    return a.sources.map((c, index) => ({ id: `${a.id}:${index}`, title: String(c.title || 'Stored prediction'),
+    return a.sources.map((c, index) => {
+      const labels: Record<string, string> = { get_prediction: 'Prediction', explain_prediction: 'Feature contributions', get_smart_history: 'SMART history', get_drive_evidence: 'Drive metadata and notes', get_model_performance: 'Model scope and limitations' }
+      const label = String(c.title || labels[String(c.tool)] || 'Stored evidence')
+      const selected = context.find(d => d.driveId === c.drive_id)
+      const identity = c.drive_id ? selected?.serial || `Drive ${String(c.drive_id).slice(0, 10)}` : ''
+      const parameters = c.parameters as { attributes?: number[]; days?: number; top_n?: number } | undefined
+      const detail = c.tool === 'get_smart_history' && parameters?.attributes ? `SMART ${parameters.attributes.join(', ')} · ${parameters.days} days` : c.tool === 'explain_prediction' && parameters?.top_n ? `top ${parameters.top_n}` : c.kind === 'document' ? String(c.section || (c.page ? `p. ${c.page}` : '')) : ''
+      return { id: `${a.id}:${index}`, title: [label, identity, detail].filter(Boolean).join(' · '),
       excerpt: String(c.excerpt || ''), context: context.filter(d => !c.drive_id || d.driveId === c.drive_id),
-      attemptId: a.id, index, kind: String(c.kind) }))
+      attemptId: a.id, index, kind: String(c.kind) }
+    })
   }
   private async decode(raw: StoredChat): Promise<Conversation> {
     const messages = []
@@ -93,7 +101,7 @@ export class HttpChatRepository implements ChatRepository {
     const attempt = activeAttempt(chat); if (!attempt) return
     let state = this.replay.get(attempt.id)
     if (!state) { state = { cursor: 0, text: '', citations: [] }; this.replay.set(attempt.id, state) }
-    const baseline = attempt.text.length
+    let baseline = attempt.text.length
     while (!signal.aborted) {
       try {
         const response = await fetch(`${this.base}/attempts/${attempt.id}/events?after=${state.cursor}`, {
@@ -116,10 +124,11 @@ export class HttpChatRepository implements ChatRepository {
               if (event === 'snapshot' || event === 'terminal' || event === 'deleted') { terminal = true; break }
               if (seq <= state.cursor) continue
               const value = JSON.parse(data)
+              if (event === 'text_reset') { state.text = ''; baseline = 0 }
               if (event === 'text_delta') state.text += value.text
               if (event === 'citation' && !state.citations.some(c => JSON.stringify(c) === JSON.stringify(value))) state.citations.push(value)
               state.cursor = seq
-              if (state.text.length >= baseline) update({ ...chat, messages: chat.messages.map(m => m.id !== attempt.id ? m : {
+              if (event === 'text_reset' || state.text.length >= baseline) update({ ...chat, messages: chat.messages.map(m => m.id !== attempt.id ? m : {
                 ...m, text: state!.text, sources: this.sources({ id: m.id, text: state!.text, sources: state!.citations,
                   status: 'running', parent_id: m.parentId || null, attempt_number: m.attemptNumber || 1 }, m.context) }) })
             }

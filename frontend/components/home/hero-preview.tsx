@@ -33,7 +33,7 @@ export function HeroPreview() {
           <div className="flex gap-2.5">
             <LogoMark className="mt-0.5 size-5 shrink-0" />
             <div className="flex min-w-0 flex-col gap-2.5 text-[12.5px] leading-relaxed">
-              <p className="self-start rounded-md border border-border bg-card px-2 py-1 text-[10.5px] text-muted-foreground">Illustrative scripted response</p>
+              <p className="self-start rounded-md border border-border bg-card px-2 py-1 text-[10.5px] text-muted-foreground">Illustrative response</p>
               <p>Model flags mark threshold crossings, not confirmed failures. Compare each saved prediction with its own feature snapshot and date.</p>
               <div className="overflow-hidden rounded-lg border border-border bg-card">
                 {[
@@ -46,7 +46,7 @@ export function HeroPreview() {
                   </div>
                 ))}
               </div>
-              <p className="rounded-lg border border-lavender bg-lavender/50 px-3 py-2 text-[11.5px]">This illustration uses scripted text. The workspace also supports an explicitly configured live agent with stored evidence and reviewed references.</p>
+              <p className="rounded-lg border border-lavender bg-lavender/50 px-3 py-2 text-[11.5px]">Compare stored evidence and inspect its sources. This illustration is not a generated answer or a record of a real investigation.</p>
               <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><FileText className="size-3.5 shrink-0" />Source inspection ties an answer to the exact saved record.</p>
             </div>
           </div>

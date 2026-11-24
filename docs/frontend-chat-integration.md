@@ -1,19 +1,15 @@
 # Local scripted chat integration (#26)
 
-> Current status (22 October 2026): integration #39, navigation #45 and launcher
-> #44 are merged. Use [local demo startup](local-demo.md) for routine operation.
-> PR #46 contains the approved automatic-search/homepage refinements but is still
-> open at this review. Historical verification and branch notes below retain their original scope.
+> Current status (24 November 2026): #26/#39, navigation #45, launcher #44 and
+> homepage/search refinement #46 are merged. The browser supports explicitly
+> matched scripted and live Anthropic providers. Use [live workspace](live-workspace.md)
+> for current live setup or [keyless startup](local-demo.md) for scripted operation.
+> The manual setup, dated screenshots and verification records below describe the
+> original scripted integration, not a restriction on current live browser support.
 
-For one-command Windows startup, status and safe stop, see [local demo startup](local-demo.md). The manual commands below remain available.
-
-The workspace uses the real HTTP API and PostgreSQL. Answers are deterministic
-**scripted test responses**, not LLM reasoning. No Anthropic key is needed in
-scripted mode. Input/output token counts are `null` with
-`usage_kind: scripted_unavailable`; internal zero counters are not consumption.
-The browser requires scripted mode, including on every request, and never falls
-back to frontend fixtures or a live model. Intentional backend-only Anthropic
-mode remains available as described in `chat-api.md`.
+The keyless mode uses real HTTP/PostgreSQL with deterministic test responses and
+no paid API calls. Its token usage is unavailable, not zero consumption. Browser
+and backend provider settings must agree; there is no automatic mode fallback.
 
 ## Run from a clean checkout
 

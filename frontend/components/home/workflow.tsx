@@ -27,11 +27,11 @@ export function Workflow() {
           <Connector />
           <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-5 lg:w-60">
             <div className="flex items-center gap-2"><MessageSquare className="size-4 text-muted-foreground" aria-hidden="true" /><h3 className="text-sm font-medium">Assistant explanation</h3></div>
-            <p className="self-start rounded-md bg-lavender/70 px-1.5 py-px text-xs font-medium">Intended evidence flow</p>
+            <p className="self-start rounded-md bg-lavender/70 px-1.5 py-px text-xs font-medium">Evidence-based investigation</p>
             <p className="text-xs leading-relaxed text-muted-foreground">Retrieve evidence on request, compare it, cite sources and state what remains unknown. A model explanation is not a physical diagnosis.</p>
           </div>
         </div>
-        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">The keyless preview uses scripted responses. Explicit live mode connects the agent to stored evidence and reviewed-document retrieval. Both preserve chats and inspectable sources; live acceptance is evaluated separately.</p>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">The agent chooses relevant evidence tools and reviewed-document retrieval before answering. The workspace keeps saved chats and inspectable sources; interpretation and live lifecycle limits are documented separately.</p>
       </div>
     </section>
   )

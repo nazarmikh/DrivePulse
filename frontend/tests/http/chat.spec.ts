@@ -41,7 +41,7 @@ test('real catalog, bounded selection, multi-drive context, sources, history and
   await question(page, 'Compare the attached predictions'); await finished(page)
   const chat=await stored(page); expect(chat.messages).toHaveLength(1); expect(chat.messages[0].context).toHaveLength(2)
   expect(chat.messages[0].attempts[0].sources).toHaveLength(2)
-  await page.getByLabel('Conversation').getByRole('button', { name: 'Stored prediction', exact: true }).first().click()
+  await page.getByLabel('Conversation').getByRole('button', { name: /^Prediction · / }).first().click()
   await expect(page.getByRole('dialog')).toContainText(chat.messages[0].context[0].prediction_id)
   await expect(page.getByRole('dialog')).toContainText(chat.messages[0].context[0].snapshot_id)
   await page.keyboard.press('Escape')
@@ -356,4 +356,56 @@ test('provider mismatch blocks the workspace before submitting a question', asyn
   await expect(page.getByRole('button', { name: 'Choose drives', exact: true })).toBeDisabled()
   await expect(page.getByRole('button', { name: 'Send message', exact: true })).toHaveCount(0)
   expect(submissions).toBe(0)
+})
+
+
+test.describe('stored Markdown answer', () => {
+  test.use({ scenario: 'markdown' })
+  test('streamed formatting and source inspection survive reload without changing raw saved text or selection', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 })
+    await page.goto('/workspace'); await expect(page.getByRole('checkbox')).toHaveCount(3)
+    await page.getByRole('checkbox').first().check()
+    await question(page, 'Show the Markdown test fixture'); await finished(page)
+    await expect(page.getByRole('heading', { name: 'Evidence summary', exact: true })).toBeVisible()
+    await expect(page.getByRole('table').getByRole('row')).toHaveCount(3)
+    await expect(page.getByRole('group', { name: 'Selected drives' }).getByRole('button')).toHaveCount(1)
+    const before=await stored(page)
+    expect(before.messages[0].attempts[0].text).toContain('**Conclusion:**')
+    expect(before.messages[0].attempts[0].text).not.toContain("Now I'll check")
+    expect(before.messages[0].attempts[0].text).toContain('| Evidence | Meaning |')
+    await page.reload(); await expect(page.getByRole('table')).toBeVisible()
+    const after=await stored(page)
+    expect(after.messages[0].attempts[0].text).toBe(before.messages[0].attempts[0].text)
+    await page.getByRole('button', { name: /^Prediction · / }).click()
+    await expect(page.getByRole('dialog')).toContainText(before.messages[0].context[0].prediction_id)
+    await expect(page.getByRole('dialog')).toContainText(before.messages[0].context[0].snapshot_id)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  })
+})
+
+
+test('provider copy is consistent in empty, streaming and reopened chats on desktop and mobile', async ({ page }) => {
+  const live = process.env.DRIVEPULSE_HTTP_TEST_MODE === 'anthropic'
+  await page.goto('/workspace'); await expect(page.getByRole('checkbox')).toHaveCount(3)
+  const check = async () => {
+    await expect(page.getByTestId('provider-banner')).toContainText(live ? 'Live Anthropic provider' : 'Local scripted provider')
+    await expect(page.getByTestId('composer-provider')).toContainText(live ? 'Live AI' : 'no real LLM')
+    await expect(page.getByText('Frontend demo · 15 May 2026', { exact: true })).toHaveCount(0)
+    // The offline provider deliberately returns scripted text even in the live-labelled
+    // transport harness; inspect application notices, not generated/user message text.
+    if (live) {
+      const notices = await page.locator('[data-testid="provider-banner"], [data-testid="composer-provider"], [data-testid="evidence-notice"]').allTextContents()
+      expect(notices.join(' ')).not.toMatch(/no real LLM|scripted HTTP responses/i)
+    }
+  }
+  await check()
+  await expect(page.getByTestId('evidence-notice')).toContainText(live ? 'live AI provider' : 'scripted test output')
+  await page.getByRole('checkbox').first().check()
+  await question(page, 'Offline provider-label contract test'); await check(); await finished(page)
+  await page.reload(); await finished(page); await check()
+  await page.setViewportSize({ width: 360, height: 800 }); await check()
+  await page.getByRole('button', { name: 'Open navigation' }).click()
+  const nav = page.getByRole('navigation', { name: 'Workspace', exact: true }).filter({visible:true})
+  await expect(nav.getByText('Local demo', {exact:true})).toHaveCount(0)
+  await expect(nav.getByRole('link', {name:'Documentation',exact:true})).toBeVisible()
 })

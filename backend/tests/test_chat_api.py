@@ -237,10 +237,18 @@ async def test_restart_recovery_and_exclusive_coordinator(database):
 
 async def test_history_rejected_before_call_and_remains_readable(database):
     fake = FakeStream([(['z'*8000],reply(text('z'*8000)))])
-    limits = Limits(context=26000,evidence=4000,output=2000,output_bytes=10000)
-    async with server(database,[fake],limits) as (client,_):
+    limits = Limits(evidence=4000,output=2000,output_bytes=10000)
+    async with server(database,[fake],limits) as (client,service):
+        from drivepulse.chat.api.store import user_turn
+        from drivepulse.chat.prompts import SYSTEM_PROMPT
+        question = 'q'*8000
+        # Fit the first request exactly, independently of prompt/tool-description edits.
+        # The persisted answer must then make a follow-up exceed this same budget.
+        initial_size = limits.check([user_turn(question, [])], service.tools, SYSTEM_PROMPT, preflight=True)
+        service.limits = Limits(context=initial_size+limits.evidence+limits.output,
+                               evidence=limits.evidence,output=limits.output,output_bytes=limits.output_bytes)
         chat = await create(client)
-        a = await submit(client,chat,question='q'*8000)
+        a = await submit(client,chat,question=question)
         assert a.status_code == 202,a.text
         first = await terminal(client,a.json()['id'])
         assert first['status'] == 'completed' and len(first['text']) == 8000, first
@@ -486,7 +494,7 @@ async def test_cumulative_output_allowance_and_preserved_evidence(database, fini
             'output_tokens':20,'model_calls':3 if finish=='complete' else 2,'partial':False}
         assert result['status'] == ('completed' if finish=='complete' else 'incomplete')
         assert result['stop_reason'] == ('end_turn' if finish=='complete' else 'output_token_limit')
-        assert result['text'] == ('draftfinal' if finish=='complete' else 'draftpartial')
+        assert result['text'] == ('final' if finish=='complete' else 'partial')
         assert result['sources'][0]['prediction_id'] == context[0]['prediction_id']
         calls = service.store.attempt(UUID(a))['trace']
         assert len(calls) == (2 if finish=='complete' else 1)  # no work after exhaustion
@@ -1107,7 +1115,7 @@ async def test_actual_midloop_context_exhaustion_preserves_partial_evidence(data
         a = (await submit(client, await create(client), context=[c])).json()['id']
         done = await terminal(client, a)
         assert done['status'] == 'incomplete' and done['stop_reason'] == 'context_limit'
-        assert done['text'] == draft and done['sources'][0]['prediction_id'] == c['prediction_id']
+        assert done['text'] == '' and done['sources'][0]['prediction_id'] == c['prediction_id']  # tool-turn narration is not a final answer
         assert len(fake.requests) == 1 and done['usage']['output_tokens'] == 500
 
 
@@ -1119,7 +1127,7 @@ async def test_aggregate_evidence_exhaustion_preserves_already_delivered_evidenc
         a = (await submit(client, await create(client), context=[c])).json()['id']
         done = await terminal(client, a)
         assert done['status'] == 'incomplete' and done['stop_reason'] == 'evidence_limit'
-        assert done['text'] == 'draft' and len(done['sources']) == 1
+        assert done['text'] == '' and len(done['sources']) == 1  # retrieved evidence and usage remain intact
         assert done['sources'][0]['prediction_id'] == c['prediction_id'] and len(fake.requests) == 2
 
 
@@ -1145,3 +1153,27 @@ def test_cli_budget_overrides_are_applied_and_validated(monkeypatch, invalid):
     else:
         cli.main()
         assert vars(captured[0].limits) == expected
+
+
+async def test_tool_narration_is_removed_from_saved_answer_and_replay(database):
+    provider = FakeStream([
+        (["Now I'll check the measurements."], reply(text("Now I'll check the measurements."), tool_use('lookup', 'get_model_performance'))),
+        (['**Conclusion:** evidence reviewed.'], reply(text('**Conclusion:** evidence reviewed.'))),
+    ])
+    async with server(database, [provider]) as (c, _):
+        chat = await create(c)
+        result = await terminal(c, (await submit(c, chat)).json()['id'])
+        assert result['status'] == 'completed'
+        assert result['text'] == '**Conclusion:** evidence reviewed.'
+        events = (await c.get(f"/attempts/{result['id']}/events")).text
+        assert 'event: text_reset' in events
+        saved = (await c.get('/conversations/'+chat)).json()
+        assert saved['messages'][0]['attempts'][0]['text'] == result['text']
+
+
+async def test_empty_stream_delta_does_not_hide_final_nonstreamed_text(database):
+    provider = FakeStream([([''], reply(text('Final answer.')))])
+    async with server(database, [provider]) as (c, _):
+        result = await terminal(c, (await submit(c, await create(c))).json()['id'])
+        assert result['status'] == 'completed'
+        assert result['text'] == 'Final answer.'

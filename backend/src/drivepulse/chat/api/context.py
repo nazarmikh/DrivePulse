@@ -76,8 +76,23 @@ class EvidenceContext:
                     'excerpt': c['text'], 'document_sha256': c['source']['document_sha256'],
                     'corpus_sha256': self.knowledge.configuration['corpus_sha256']})
             return citations
+        if call.name == 'get_model_performance' and value.get('found') and getattr(self.backend, 'source_id', None):
+            return [{'kind': 'model_metadata', 'tool': call.name, 'source_id': self.backend.source_id,
+                'drive_model': call.arguments.get('drive_model'), 'model_version': value['model_version'],
+                'research_policy_id': value.get('research_policy_id')}]
         if value.get('found') and value.get('prediction_id') and value.get('snapshot_id'):
-            # Backend returns trusted exact stored identities, never prose-generated citations.
-            return [{'kind': 'stored_evidence', 'tool': call.name, **{k: value[k] for k in
-                ('drive_id','source_id','prediction_id','snapshot_id','date','model_sha256','pipeline_version','snapshot_sha256') if k in value}}]
+            # Persist bounded replay parameters, never model-generated labels or arbitrary arguments.
+            parameters = {}
+            if call.name == 'explain_prediction':
+                parameters = {'top_n': int(call.arguments.get('top_n', 5))}
+            elif call.name == 'get_smart_history':
+                parameters = {'attributes': [int(a) for a in call.arguments['attributes']], 'days': int(call.arguments.get('days', 30))}
+            citation = {'kind': 'stored_evidence', 'tool': call.name, 'parameters': parameters,
+                **{k: value[k] for k in ('drive_id','source_id','prediction_id','snapshot_id','date',
+                    'model_sha256','pipeline_version','snapshot_sha256') if k in value}}
+            if 'source_id' not in citation and getattr(self.backend, 'source_id', None):
+                citation['source_id'] = self.backend.source_id
+            if 'date' not in citation and value.get('as_of_date'):
+                citation['date'] = value['as_of_date']
+            return [citation]
         return []

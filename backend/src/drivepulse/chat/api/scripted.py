@@ -3,7 +3,7 @@ import asyncio
 import json
 from types import SimpleNamespace as Block
 
-SCENARIOS = ('normal', 'slow', 'fail-once', 'incomplete')
+SCENARIOS = ('normal', 'slow', 'fail-once', 'incomplete', 'markdown')
 
 
 class ScriptedProvider:
@@ -31,6 +31,10 @@ class ScriptedProvider:
             blocks = [Block(type='tool_use', id=f'scripted-{i}', name='get_prediction', input={
                 'drive_id': c['drive_id'], 'date': c['date'], 'snapshot_id': c['snapshot_id']})
                 for i, c in enumerate(contexts)]
+            if self.scenario == 'markdown':
+                narration = "Now I'll check the measurements."
+                await on_text(narration)
+                blocks.insert(0, Block(type='text', text=narration))
             return self._response(blocks, 'tool_use')
         text = ('Scripted test response — no real LLM was called. '
                 f'This question attached {len(contexts)} drive reference(s). '
@@ -38,6 +42,12 @@ class ScriptedProvider:
                 'This deterministic response is not model reasoning or a diagnosis. '
                 'Scores are uncalibrated; a model flag is distinct from recorded failure. '
                 'No maintenance action is recommended.')
+        if self.scenario == 'markdown':
+            text = ('Scripted test response — Markdown fixture, not real model analysis.\n\n'
+                    '## Evidence summary\n\n**Conclusion:** inspect the supporting evidence.\n\n'
+                    '| Evidence | Meaning |\n| --- | --- |\n'
+                    '| Prediction | Uncalibrated score |\n| SHAP | Model contribution |\n\n'
+                    '- Keep measurements separate from estimates.\n- Inspect the saved source.\n')
         if self.scenario == 'incomplete':
             text = 'Scripted test response — deliberately incomplete. Available evidence may be incomplete.'
         if self.scenario == 'fail-once' and self.attempt_number == 1:

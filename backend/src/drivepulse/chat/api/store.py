@@ -127,6 +127,8 @@ class ChatStore:
             if kind == 'terminal' and data.get('usage') is None:
                 data = {**data, 'usage': a['usage']}
                 fields['usage'] = a['usage']
+            if kind == 'text_reset':
+                c.execute("UPDATE chat_attempts SET text='' WHERE id=%s", (attempt_id,))
             if text is not None:
                 c.execute('UPDATE chat_attempts SET text=text || %s WHERE id=%s', (text, attempt_id))
             if citation is not None and citation not in a['sources']:

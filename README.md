@@ -8,7 +8,7 @@ a chat workspace for investigating one drive or comparing selected drives.
 historical evidence, MCP tools, local reference retrieval and offline/real-provider
 evaluation tooling. The default local demo uses explicitly labelled **scripted test responses**.
 An opt-in [live workspace](docs/live-workspace.md) connects the browser to Anthropic;
-live browser acceptance remains pending under #51 until actually executed.
+bounded real-provider HTTP reviews are recorded in [answer presentation review](docs/answer-presentation-review.md). Live lifecycle acceptance remains partial under #51.
 
 ## Try the local demo
 
@@ -74,16 +74,18 @@ inventory, warranty or automated maintenance workflow.
 | `scripts/` | Windows local-demo lifecycle helpers |
 | `docs/` | Current setup/contracts and dated verification records |
 
+Current interface captures are in [shared screenshots](docs/screenshots/README.md).
+
 See the [documentation index](docs/README.md) for setup, evidence contracts, tests
 and historical reports. Python **3.11–3.12** is supported; CI uses 3.11.16. The
 Windows launcher supports Node 22/24 and the exact pnpm version in
 `frontend/package.json`. Backend dependencies are locked in `backend/uv.lock`.
 
-## Work still in progress
+## Evaluation status and remaining work
 
 Chat-service evaluation, tool-result consistency, prompt tuning, numerical-check
 tightening and harder questions landed through #37, #40 and #42. Opt-in live
-workspace integration and end-to-end acceptance are tracked in #50 and #51. A passing
+workspace integration landed in #50; remaining end-to-end lifecycle acceptance is tracked in #51. A passing
 numeric/citation check does not establish answer correctness.
 
 The approved homepage refresh, automatic drive search and interaction refinements

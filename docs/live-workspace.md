@@ -70,7 +70,13 @@ run, restart, branch, worktree or calendar month.
 
 The counter lives under the repository's shared Git metadata at
 `<git-common-dir>/drivepulse-budget/ledger.sqlite3`. Git worktrees share that
-location. It is outside tracked project files and survives changing branches.
+location. It is outside tracked project files and survives changing branches. A
+separate clone on another computer has a different Git metadata directory and starts
+its own independent US$2 counter. It does not inherit this checkout's spent balance.
+Using the same API key does not synchronize those local counters: both computers can
+charge the same provider account. A combined cross-computer allowance requires one
+authoritative shared backend/ledger or separately verified provider billing controls.
+Do not describe this local guard as a global cap across the team.
 The previous private zero-call allowance was preserved during migration; no
 spending was discarded. Old per-worktree `DRIVEPULSE_SPEND_LEDGER` and
 `DRIVEPULSE_SPEND_LIMIT_USD` settings cannot fork, disable or increase it.
@@ -117,5 +123,4 @@ Offline tests use fake providers in both expected browser modes, local HTTP/SSE
 and disposable PostgreSQL. A browser saying live mode under a test harness is a
 **transport-contract test**, not proof of model quality or a paid API run. The
 test server rejects real SDK construction and non-loopback network access.
-Live acceptance remains tracked separately in #51. Do not claim the key works,
-live cancellation timing, model grounding or latency until those checks run.
+Bounded real-provider HTTP answers and source checks have run; see [live review](answer-presentation-review.md). These do not establish universal grounding or complete lifecycle acceptance. Real-provider Stop/retry/reconnect and cancellation timing remain under [#51](live-acceptance.md).

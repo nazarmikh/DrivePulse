@@ -117,3 +117,57 @@ test('accessible controls and dialogs; removing a chip retains keyboard focus', 
   expect(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
   await page.screenshot({ path: testInfo.outputPath('source.png') })
 })
+
+
+test('long conversations scroll inside the message pane without moving the page or composer', async ({ page }) => {
+  const header = page.locator('main > header')
+  const initialHeader = await header.boundingBox()
+  // Catch ancestor-scrolling regressions as well as visible page overflow.
+  await page.evaluate(() => {
+    const original = Element.prototype.scrollIntoView
+    const state = window as typeof window & { conversationAncestorScrolls: number }
+    state.conversationAncestorScrolls = 0
+    Element.prototype.scrollIntoView = function (options) {
+      if (this.closest('[aria-label="Conversation"]')) state.conversationAncestorScrolls++
+      return original.call(this, options)
+    }
+  })
+  const question = Array.from({ length: 45 }, (_, i) => `SMART observation ${i}: compare the stored values and their limits.`).join('\n\n')
+  await composer(page).fill(question)
+  await composer(page).press('Enter')
+  await expect(page.locator('li[data-role="assistant"][data-status="done"]')).toBeVisible()
+  const pane = page.getByTestId('chat-scroll')
+  await expect.poll(() => pane.evaluate(el => el.scrollHeight - el.clientHeight)).toBeGreaterThan(500)
+  await expect.poll(() => pane.evaluate(el => Math.abs(el.scrollHeight - el.clientHeight - el.scrollTop))).toBeLessThanOrEqual(2)
+  const assertContained = async () => {
+    expect(await page.evaluate(() => ({
+      pageScroll: window.scrollY,
+      extraHeight: document.documentElement.scrollHeight - document.documentElement.clientHeight,
+      ancestorScrolls: (window as typeof window & { conversationAncestorScrolls: number }).conversationAncestorScrolls,
+    }))).toEqual({ pageScroll: 0, extraHeight: 0, ancestorScrolls: 0 })
+    const input = await composer(page).boundingBox()
+    expect(input!.y).toBeGreaterThan(0)
+    expect(input!.y + input!.height).toBeLessThanOrEqual(page.viewportSize()!.height)
+    expect((await header.boundingBox())!.y).toBe(initialHeader!.y)
+  }
+  await assertContained()
+  await pane.hover()
+  await page.mouse.wheel(0, 10000)
+  await assertContained()
+  await pane.evaluate(el => { el.scrollTop = 0 })
+  await expect.poll(() => pane.evaluate(el => el.scrollTop)).toBe(0)
+  await page.mouse.wheel(0, -10000)
+  await assertContained()
+  // Reopening a long saved chat and a shorter viewport must not expose page space.
+  await (await navigation(page)).getByRole('button', { name: 'New chat', exact: true }).click()
+  await (await navigation(page)).getByRole('button', { name: /^SMART observation 0:/ }).click()
+  await expect.poll(() => pane.evaluate(el => Math.abs(el.scrollHeight - el.clientHeight - el.scrollTop))).toBeLessThanOrEqual(2)
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 600 })
+  await assertContained()
+  await (await navigation(page)).getByRole('link', { name: 'Documentation', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Using DrivePulse', exact: true })).toBeVisible()
+  // Confinement belongs only to the workspace; document pages still scroll normally.
+  expect(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight)).toBe(true)
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+})

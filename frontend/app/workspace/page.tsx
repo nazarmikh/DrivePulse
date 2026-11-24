@@ -3,7 +3,7 @@ import { WorkspaceApp } from '@/components/workspace/workspace-app'
 
 export const metadata: Metadata = {
   title: 'Workspace',
-  description: 'Inspect stored historical drive evidence in a local scripted chat.',
+  description: 'Investigate stored historical HDD evidence through a chat workspace with live AI or scripted test responses.',
 }
 
 export default function WorkspacePage() {

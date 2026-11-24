@@ -25,7 +25,7 @@ This installs the `api`, `prediction`, `demo`, `retrieval` and `dev` extras from
 | Offline imports, SHAP preparation, PostgreSQL MCP | Read shell variables directly; no LLM key or automatic `.env` loading. |
 | Direct agent evaluation | Uses `Settings`, which loads `.env` from the working directory; live runs require a key and cost money. |
 
-The default browser requires scripted mode. Opt-in [live workspace setup](../docs/live-workspace.md) explicitly matches Anthropic mode with private configuration and a persistent test allowance. This is an explicit boundary, not an automatic fallback.
+The keyless browser setup expects scripted mode. Opt-in [live workspace setup](../docs/live-workspace.md) explicitly matches Anthropic mode with private configuration and a persistent test allowance. This is an explicit boundary, not an automatic fallback.
 
 For manual HTTP setup, see [chat API](../docs/chat-api.md) and
 [frontend integration](../docs/frontend-chat-integration.md). Keep private
@@ -63,10 +63,11 @@ backend/.venv/Scripts/python.exe -m drivepulse.evaluation --backend postgres --d
 
 Dry runs list cases and estimates without model calls. Intentional live runs need
 configured evidence/index and an Anthropic key. Current defaults are
-`claude-haiku-5-5` and `medium` effort; a recommendation to try `low` has not changed
-the runtime default. See [evaluation](../evaluation/README.md),
-[effort comparison](../docs/effort-comparison.md) and issue #42. The direct runner
-does not yet establish quality through the actual chat HTTP path.
+`claude-haiku-5-5` and `low` effort, as implemented in #42. Both direct and
+chat-service evaluation are supported; see [evaluation](../evaluation/README.md),
+[effort comparison](../docs/effort-comparison.md) and [chat-path evaluation](../docs/chat-path-evaluation.md).
+Later bounded real HTTP reviews are in [answer presentation review](../docs/answer-presentation-review.md);
+real-provider lifecycle acceptance remains partial under #51.
 
 For complete offline checks use [backend CI reproduction](../docs/backend-ci.md),
 with disposable PostgreSQL and verified embedding files. The strict runner rejects

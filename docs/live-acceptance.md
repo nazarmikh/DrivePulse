@@ -1,8 +1,14 @@
 # Live acceptance plan (#51)
 
-Status: **structured live acceptance remains pending under #51**. The owner has
-configured the private key and obtained a live website response; that manual smoke
-check does not establish numerical grounding, citations or lifecycle acceptance.
+Status: **partially exercised; #51 remains open**. The owner configured the private
+key and obtained live website responses. Bounded real-provider HTTP reviews subsequently
+covered single-drive explanations, comparisons, earlier-drive follow-ups without a
+current selection, numerical calculations, unsupported physical diagnosis/replacement
+requests and unflagged-versus-healthy reasoning. See the [recorded live review and
+answer-length follow-up](answer-presentation-review.md), including remaining errors.
+These checks do not complete lifecycle acceptance: real-provider Stop, retry,
+disconnect/reconnect, recovery and cancellation-usage timing still need formal review.
+Scripted browser coverage is not a substitute for those provider-specific checks.
 The total authorized allowance is US$2 for all future project calls, including
 these tests, shared via the repository-wide spending ledger; do not reset it between runs. Preparation and
 offline checks do not consume that allowance. Record revision and date at execution.
@@ -27,4 +33,5 @@ Avoid repeated paid tests when an offline check can establish the behavior.
 
 Record question/context, result, sources inspected, provider usage, ledger before
 and after, time to first text/completion and any limitation. Use saved screenshots
-without keys or connection strings. No live results have been recorded yet.
+without keys or connection strings. Existing bounded results are linked above; do not
+rerun paid cases automatically. Preserve the earlier snapshots as historical records.

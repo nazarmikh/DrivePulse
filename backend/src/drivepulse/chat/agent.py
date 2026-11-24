@@ -72,6 +72,7 @@ async def run_agent(
     initial_messages=None,
     on_text=None,
     on_tool=None,
+    on_text_reset=None,
     on_usage=None,
     before_call=None,
     tool_arguments=None,
@@ -129,6 +130,9 @@ async def run_agent(
             result.answer = answer
             result.stop_reason = "max_tool_calls"
             return result
+
+        if answer and on_text_reset is not None:
+            await on_text_reset()
 
         # Echo the full assistant turn (including any thinking blocks) back unchanged.
         messages.append({"role": "assistant", "content": response.content})

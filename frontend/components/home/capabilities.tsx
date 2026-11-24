@@ -7,12 +7,12 @@ const ITEMS = [
   {
     n: '02',
     title: 'Ask or compare',
-    body: 'Use the keyless scripted preview or explicitly configure the live agent. Saved chats, Stop, retry and reconnect keep your investigation accessible.',
+    body: 'Ask about a selected drive or compare several. Responses stream into saved chats, with Stop, retry and reconnect controls.',
   },
   {
     n: '03',
     title: 'Inspect evidence',
-    body: 'Open source references to inspect the exact stored prediction and snapshot. Keep missing evidence and interpretation limits in view.',
+    body: 'Inspect stored records or reviewed passages. Drive-specific evidence keeps exact prediction and snapshot references; missing evidence remains explicit.',
   },
 ]
 

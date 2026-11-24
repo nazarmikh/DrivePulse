@@ -10,6 +10,7 @@ from .budgets import BudgetExceeded, serialized
 
 MICRO = Decimal(1_000_000)
 PROJECT_LIMIT_USD = '2'
+_ACTIVE_CALLS = set()  # (ledger path, reservation ID), runtime only; never clears persisted charges
 
 
 def project_ledger_path():
@@ -81,15 +82,24 @@ class SpendingLedger:
         ident = uuid4().hex
         with closing(sqlite3.connect(self.path, timeout=10)) as c, c:
             c.execute('BEGIN IMMEDIATE')
-            if c.execute('SELECT count(*) FROM calls WHERE finished=0').fetchone()[0]:
-                raise BudgetExceeded('spend_usage_unresolved')
+            unfinished = c.execute('SELECT id FROM calls WHERE finished=0').fetchall()
+            if unfinished:
+                code = 'spend_call_active' if all((str(self.path), row[0]) in _ACTIVE_CALLS for row in unfinished) else 'spend_usage_unresolved'
+                raise BudgetExceeded(code)
             used = c.execute('SELECT COALESCE(SUM(COALESCE(charged_micro,reserved_micro)),0) FROM calls').fetchone()[0]
             if used + reserve > self.limit:
                 raise BudgetExceeded('spending_limit')
             c.execute('INSERT INTO calls(id,reserved_micro) VALUES (?,?)', (ident,reserve))
+            _ACTIVE_CALLS.add((str(self.path), ident))
         return ident
 
     def settle(self, ident, usage):
+        try:
+            self._settle(ident, usage)
+        finally:
+            _ACTIVE_CALLS.discard((str(self.path), ident))
+
+    def _settle(self, ident, usage):
         inp, out = getattr(usage,'input_tokens',None), getattr(usage,'output_tokens',None)
         if any(type(n) is not int or n < 0 for n in (inp,out)):
             raise BudgetExceeded('spend_usage_unresolved')
@@ -106,6 +116,7 @@ class SpendingLedger:
             c.execute('UPDATE calls SET charged_micro=?,input_tokens=?,output_tokens=?,finished=1 WHERE id=?',(charge,inp,out,ident))
 
     def finish_unreported(self, ident):
+        _ACTIVE_CALLS.discard((str(self.path), ident))
         # The stream has closed, but final usage is unknown. Keep its entire upper-bound
         # reservation against the allowance; never pretend that Stop made it free.
         with closing(sqlite3.connect(self.path, timeout=10)) as c, c:

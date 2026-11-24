@@ -111,3 +111,47 @@ def test_missing_status_sorts_after_flags_and_uses_serial_order(database):
     assert rows[0]['threshold_crossing'] is True and rows[1]['threshold_crossing'] is False
     assert all(r['threshold_crossing'] is None for r in rows[2:])
     assert rows[2:]==sorted(rows[2:],key=lambda r:(r['serial'],r['drive_id']))
+
+
+async def test_typed_sources_inspect_telemetry_and_notes_not_prediction(database):
+    from test_chat_api import FakeStream, selected
+    from fakes import reply, text, tool_use
+    from drivepulse.chat.agent import ToolCall
+    from drivepulse.chat.api.context import EvidenceContext
+    from drivepulse.chat.api.catalog import inspect_source
+    from drivepulse.chat.api.store import ChatError
+    context = selected(database)[:1]
+    drive = context[0]['drive_id']
+    provider = FakeStream([
+        ([], reply(tool_use('h', 'get_smart_history', drive_id=drive, attributes=[197], days=14),
+                   tool_use('n', 'get_drive_evidence', drive_id=drive))),
+        (['Stored evidence.'], reply(text('Stored evidence.'))),
+    ])
+    async with server(database, [provider]) as (c, _):
+        chat = await create(c)
+        result = await terminal(c, (await submit(c, chat, context=context)).json()['id'])
+        assert result['status'] == 'completed'
+        assert [s['tool'] for s in result['sources']] == ['get_smart_history', 'get_drive_evidence']
+        history = (await c.get(f"/attempts/{result['id']}/sources/0")).json()
+        assert 'SMART history' in history['title']
+        body = json.loads(history['body'])
+        assert [s['attribute_id'] for s in body['series']] == [197]
+        assert all('2026-05-02' <= p['date'] <= '2026-05-15' for p in body['series'][0]['points'])
+        assert 'uncalibrated_score' not in body
+        notes = (await c.get(f"/attempts/{result['id']}/sources/1")).json()
+        assert 'observed notes' in notes['title']
+        assert 'observable_notes' in json.loads(notes['body'])
+        old = dict(result['sources'][0]); old.pop('parameters')
+        with pytest.raises(ChatError, match='original result cannot be reconstructed'):
+            inspect_source(EvidenceContext(database[1]), old)
+        forged = dict(result['sources'][0], snapshot_id='wrong-snapshot')
+        with pytest.raises(ChatError): inspect_source(EvidenceContext(database[1]), forged)
+
+
+def test_explanation_citation_retains_default_and_explicit_top_n():
+    from drivepulse.chat.agent import ToolCall
+    from drivepulse.chat.api.context import EvidenceContext
+    for args, expected in [({}, 5), ({'top_n': 12}, 12)]:
+        citations = EvidenceContext(None).citations(ToolCall('explain_prediction', args,
+            json.dumps(dict(found=True, drive_id='d', prediction_id='p', snapshot_id='s'))))
+        assert citations[0]['parameters'] == {'top_n': expected}

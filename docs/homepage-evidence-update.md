@@ -1,4 +1,6 @@
 # Original palette and evidence homepage (#5)
+> Historical homepage decision report. #55 later simplified provider wording while preserving the palette, historical scope and non-interactive illustration. Current captures: [screenshots](screenshots/README.md).
+
 
 The original palette is approved and remains the default. This update removes
 the rejected preview alternatives and corrects obsolete homepage content; it

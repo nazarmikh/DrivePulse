@@ -1,11 +1,15 @@
 # Evaluation
 
-> Current scope (22 October 2026): the runner exercises the direct agent loop,
-> not the HTTP chat path. Real chat-API evaluation and prompt/tool tuning remain
-> under #42; harder computed-answer cases (#40) and derived-value tightening (#37)
-> are still pending. Live runs cost money; dry runs and mutation checks do not.
-> Commands below assume a Python 3.11–3.12 backend environment prepared with
-> `uv sync --locked --all-extras --python 3.11` from `backend/`.
+Current implementation (24 November 2026): direct-agent and chat-service evaluation,
+harder computed-answer cases and numeric-check tightening landed through #37, #40
+and #42. The default model is `claude-haiku-5-5` at `low` effort. In-process chat-service
+evaluation does not exercise the HTTP/SSE lifecycle. Bounded live HTTP reviews and
+remaining #51 checks are recorded in [live acceptance](../docs/live-acceptance.md)
+and [answer presentation review](../docs/answer-presentation-review.md).
+
+Live runs cost money and use the local repository allowance; separate clones have
+separate counters. Dry runs and mutation checks make no provider calls. Commands
+assume a Python 3.11-3.12 backend prepared with `uv sync --locked --all-extras --python 3.11`.
 
 - `questions.json`: authored sample-backend and stored-demo questions with expected
   tools, behavior and document sources. These are evaluation cases, not independent proof of quality.

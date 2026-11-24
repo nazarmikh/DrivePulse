@@ -204,19 +204,17 @@ $env:DRIVEPULSE_ALERT_STREAM_ID = '<stream-id-from-import>'
 python -m drivepulse.mcp
 ```
 
-No demo date is chosen by the implementation. PostgreSQL MCP requires one, prevents
+The packaged dataset fixes historical today at 15 May 2026. Generic PostgreSQL MCP still requires an explicit configured date, prevents
 reads beyond it, and never runs inference or SHAP. Prediction responses expose explicit
 uncalibrated scores/crossings/emissions, IDs and provenance, in sample mode as well as PostgreSQL
 (the legacy `risk_score`/`flagged` fields are gone). SMART
-responses retain vendor-encoding uncertainty. Knowledge retrieval, real RAG and chat
-orchestration remain separate work.
+responses retain vendor-encoding uncertainty. Knowledge retrieval, RAG and chat orchestration are implemented in separate modules; see the current [documentation index](README.md).
 
-## Remaining issue #7 requirements
+## Completed #7 scope and deferred work
 
-This milestone does not close issue #7. Production raw-to-feature adaptation remains:
-Spark partition/window ordering, consecutive calendar histories, shifted deltas (8/31
-observations), rolling NULL aggregation, positive-change and last-increase semantics,
-and strict 7/30 finite-observation OLS slopes. Preserve the authoritative frozen Spark
-block and separate slope guard as references. The small pandas oracle verifies
-fixtures; it is not an application feature-generation pipeline. The authoritative
-bounded May-15 demo histories are now available through the versioned dataset importer.
+Issue #7 is closed under the agreed precomputed-snapshot scope. The fixed 15 May 2026
+dataset is packaged; stored predictions and all 266 SHAP explanations are available.
+Production raw-telemetry feature generation was explicitly excluded, not left as an
+unfinished acceptance criterion. Spark/history/slope references remain useful for
+future work, but are not an application pipeline. See [demo dataset](demo-dataset.md)
+and [stored explanations](stored-explanations.md) for current preparation commands.

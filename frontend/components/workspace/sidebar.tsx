@@ -92,7 +92,6 @@ export function Sidebar({
           <BookOpen className="size-4 text-muted-foreground" aria-hidden="true" />
           Documentation
         </Link>
-        <p className="px-2 py-1.5 text-sm text-muted-foreground">Local demo</p>
       </div>
     </nav>
   )

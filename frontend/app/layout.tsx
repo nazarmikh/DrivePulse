@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: '%s · DrivePulse',
   },
   description:
-    'Investigate stored HDD predictions, SMART history, model explanations and evidence limits. Historical demo dated 15 May 2026 with explicitly scripted browser responses.',
+    'Investigate stored HDD predictions, SMART history, model explanations and evidence limits. Historical HDD evidence dated 15 May 2026, with live AI and keyless scripted modes.',
   generator: 'v0.app',
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],

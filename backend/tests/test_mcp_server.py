@@ -59,3 +59,11 @@ async def test_invalid_date_error_names_the_expected_format(server):
         )
     assert result.is_error
     assert "YYYY-MM-DD" in result.content[0].text
+
+
+async def test_search_description_distinguishes_empty_search_from_absent_documents(server):
+    async with Client(server) as client:
+        tools = (await client.list_tools()).tools
+    description = next(t.description for t in tools if t.name == "search_knowledge")
+    assert "not that no documentation exists" in description
+    assert "directly support the requested fact" in description

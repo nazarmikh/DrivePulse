@@ -263,3 +263,96 @@ def test_explicit_setup_repeat_and_corruption_check(embedder, monkeypatch, tmp_p
     os.link(model_dir / "model.onnx", tmp_path / "model.onnx")
     with pytest.raises(ValueError, match="conflict"):
         setup_model(tmp_path)
+
+
+def test_unfamiliar_wording_routing_regressions(prepared):
+    result = evaluate(prepared[1], CORPUS.parent / "evaluation/retrieval-routing.json")
+    assert result["cases"] == 23 and result["passed"] == 23, result
+
+
+@pytest.mark.parametrize(("query", "model", "source"), [
+    ("TOSHIBA MG07ACA14TA drive specifications overview", None, "toshiba-mg07-manual-r02"),
+    ("Provide details for mg07", None, "toshiba-mg07-manual-r02"),
+    ("Tell me about the MG08 model", None, "toshiba-mg08-manual-r03"),
+    ("Technical details", HARDWARE[1], "toshiba-mg08-manual-r03"),
+    ("TOSHIBA MG07ACA14TA specifications overview capacity interface", HARDWARE[0], "toshiba-mg07-manual-r02"),
+    ("MG08 specifications capacity sector format", None, "toshiba-mg08-manual-r03"),
+])
+def test_general_hardware_overview_covers_all_reviewed_specs(prepared, query, model, source):
+    response = prepared[1].search(query, 3, model)
+    assert {p.chunk_id for p in response.results} == {
+        source + ":model-table", source + ":ambient-temperature", source + ":workload"}
+    assert len(response.searched_hardware) == 1
+
+
+def test_unfamiliar_wording_reaches_semantic_search_and_marks_candidates(prepared, monkeypatch):
+    index = prepared[1]
+    encode, calls = index.embedder.encode, []
+    def counted(texts):
+        calls.extend(texts)
+        return encode(texts)
+    monkeypatch.setattr(index.embedder, "encode", counted)
+    query = "Do we rebuild the explanation when somebody opens it?"
+    result = index.search(query, 5)
+    assert calls == [query]
+    assert "semantic_fallback_candidates_only" in result.reason
+    assert any(p.chunk_id == "drivepulse-shap-contract-v1:exact-references" for p in result.results)
+
+
+@pytest.mark.parametrize("query", [
+    "What spindle screw torque in Nm does MG07ACA14TA require?",
+    "How much does MG07ACA14TA weigh?",
+    "What is the price of MG08ACA16TA?",
+    "What is the spindle RPM of MG07ACA14TA?",
+])
+def test_model_identity_alone_is_not_evidence_for_an_unreviewed_fact(prepared, query):
+    result = prepared[1].search(query, 5)
+    assert result.no_relevant_results and not result.results
+    assert "cutoff" in result.reason
+
+
+def test_semantic_candidates_do_not_claim_the_question_is_covered(prepared):
+    response = prepared[1].search("What warranty period does MG07ACA14TA have?", 5)
+    assert response.results
+    assert "verify the passages support the requested fact" in response.reason
+    assert all("warranty" not in p.passage.casefold() for p in response.results)
+
+
+@pytest.mark.parametrize(("query", "model"), [
+    ("Give details for MG09", None),
+    ("Give details for MG09ACA18TA", None),
+    ("Give details for MG08", HARDWARE[0]),
+    ("Give details for MG07 and MG08", None),
+    ("Give Samsung NVMe specifications", None),
+    ("Explain SMART 250 raw units", None),
+    ("Give technical details", "Unsupported model"),
+])
+def test_fallback_never_bypasses_hardware_or_attribute_boundaries(prepared, monkeypatch, query, model):
+    monkeypatch.setattr(prepared[1].embedder, "encode", lambda *_: pytest.fail("Boundary rejection reached embeddings"))
+    response = prepared[1].search(query, 5, model)
+    assert response.no_relevant_results and not response.results
+
+
+def test_semantic_fallback_does_not_lower_similarity_cutoff(prepared, monkeypatch):
+    import numpy as np
+    from drivepulse.knowledge.index import MIN_COSINE
+    calls = []
+    def unrelated(texts):
+        calls.extend(texts)
+        return np.zeros((len(texts), 384), dtype=np.float32)
+    monkeypatch.setattr(prepared[1].embedder, "encode", unrelated)
+    result = prepared[1].search("A genuinely unfamiliar wording", 5)
+    assert calls and MIN_COSINE == 0.30
+    assert result.no_relevant_results and not result.results
+
+
+async def test_overview_mcp_result_has_applicable_inspectable_manual_sources(prepared):
+    async with Client(build_server(RetrievalBackend(SampleBackend(), prepared[1]))) as client:
+        response = await client.call_tool("search_knowledge", {"query": "Provide details for MG07", "top_k": 3})
+    assert not response.is_error
+    result = response.structured_content
+    assert len(result["results"]) == 3
+    for p in result["results"]:
+        assert p["source_id"] == "toshiba-mg07-manual-r02"
+        assert p["hardware"] == [HARDWARE[0]]
+        assert prepared[1].resolve(p["chunk_id"])["text"] == p["passage"]

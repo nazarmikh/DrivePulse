@@ -41,7 +41,8 @@ terms before redistributing complete documents. MiniLM weights are Apache-2.0.
   is supplied by this corpus. Other models/variants are outside reviewed applicability.
 - A no-relevant-evidence result means the configured bounded search did not support
   the question, not that no source exists anywhere. Query wording outside the reviewed
-  topic aliases may conservatively return no results.
+  topic aliases may still return no results below the unchanged similarity cutoff.
+  Missing a keyword alone no longer prevents semantic search.
 
 ## Reproducible local setup
 
@@ -190,3 +191,36 @@ Held-out cases must remain unused during future tuning; because this set is now
 reported, a new untouched subset is needed for a subsequent retrieval experiment.
 The numeric score-as-probability wording in development case d03 remains a
 documented retrieval miss; an empty result is not evidence the caveat is absent.
+
+
+## Query routing and empty results (24 November 2026)
+
+Recognised topics retain their existing candidate filtering. General hardware
+requests such as "Provide details for MG07" search the reviewed capacity, sector
+format, ambient-temperature and workload topics. MG07 and MG08 are shorthand only
+for the two exact supported models; conflicting, multiple or unsupported models
+still produce explicit boundary results.
+
+If wording matches no topic, retrieval runs semantic search over the eligible
+reviewed passages instead of returning before embeddings. An explicit model name
+is used to filter hardware but is removed from the relevance wording on this
+fallback path: sharing a model number alone must not make a price, weight or
+screw-torque query match an unrelated specification. General overviews use a
+specification query because those questions explicitly request the available
+hardware facts.
+
+The 0.30 minimum remains a cosine-similarity cutoff, not a threshold on the final
+hybrid ranking score. Result count/size bounds, source allowlist, exact SMART
+identifier checks, embedding model and stored index format are unchanged. Existing
+indexes need no rebuild because neither indexed text nor embeddings changed.
+
+Fallback results are labelled candidate evidence. They can be related without
+answering the requested fact: for example, the warranty query can return workload
+or model-limitation passages, which do not establish warranty coverage. The agent
+must check direct support, may make at most one more specific search within its
+existing tool budget, and must distinguish an empty search from absent documents.
+It must not substitute prediction-model settings for a hardware overview.
+
+[Routing checks and trade-off review](../docs/retrieval-routing.md) records the
+bounded verification. These checks run explicitly, never on normal application
+startup. No reviewed source or frozen artifact was rewritten.

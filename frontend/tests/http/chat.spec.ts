@@ -382,3 +382,30 @@ test.describe('stored Markdown answer', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   })
 })
+
+
+test('provider copy is consistent in empty, streaming and reopened chats on desktop and mobile', async ({ page }) => {
+  const live = process.env.DRIVEPULSE_HTTP_TEST_MODE === 'anthropic'
+  await page.goto('/workspace'); await expect(page.getByRole('checkbox')).toHaveCount(3)
+  const check = async () => {
+    await expect(page.getByTestId('provider-banner')).toContainText(live ? 'Live Anthropic provider' : 'Local scripted provider')
+    await expect(page.getByTestId('composer-provider')).toContainText(live ? 'Live AI' : 'no real LLM')
+    await expect(page.getByText('Frontend demo · 15 May 2026', { exact: true })).toHaveCount(0)
+    // The offline provider deliberately returns scripted text even in the live-labelled
+    // transport harness; inspect application notices, not generated/user message text.
+    if (live) {
+      const notices = await page.locator('[data-testid="provider-banner"], [data-testid="composer-provider"], [data-testid="evidence-notice"]').allTextContents()
+      expect(notices.join(' ')).not.toMatch(/no real LLM|scripted HTTP responses/i)
+    }
+  }
+  await check()
+  await expect(page.getByTestId('evidence-notice')).toContainText(live ? 'live AI provider' : 'scripted test output')
+  await page.getByRole('checkbox').first().check()
+  await question(page, 'Offline provider-label contract test'); await check(); await finished(page)
+  await page.reload(); await finished(page); await check()
+  await page.setViewportSize({ width: 360, height: 800 }); await check()
+  await page.getByRole('button', { name: 'Open navigation' }).click()
+  const nav = page.getByRole('navigation', { name: 'Workspace', exact: true }).filter({visible:true})
+  await expect(nav.getByText('Local demo', {exact:true})).toHaveCount(0)
+  await expect(nav.getByRole('link', {name:'Documentation',exact:true})).toBeVisible()
+})

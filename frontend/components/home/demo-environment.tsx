@@ -15,10 +15,10 @@ const KINDS = [
     body: 'Scores are uncalibrated model outputs, not failure probabilities. Model flags are threshold crossings, distinct from emitted research alerts and actual failures. SHAP explains model contributions in raw log-odds, not physical causes or maintenance recommendations.',
   },
   {
-    tag: 'Scripted browser',
+    tag: 'Response provider',
     cls: 'border-border bg-card',
-    title: 'Prepared responses',
-    body: 'The default preview streams labelled scripted text. Opt-in live mode uses a paid agent with stored predictions and reviewed-reference retrieval. The workspace identifies its mode; live acceptance results are recorded separately.',
+    title: 'Live AI or keyless preview',
+    body: 'Live mode generates answers using a paid AI provider. A separate keyless mode returns scripted test responses. The workspace identifies the active mode; both use the same historical evidence.',
   },
 ]
 
@@ -31,9 +31,8 @@ export function DemoEnvironment() {
             A historical demo, clearly labelled.
           </h2>
           <p className="leading-relaxed text-pretty text-muted-foreground">
-            Historical “today” is 15 May 2026. The evidence comes from that fixed investigation demo;
-            scripted responses describe the keyless preview. These are separate limits,
-            and neither establishes what is happening to a drive today.
+            Historical “today” is 15 May 2026. Live AI answers still investigate this fixed dataset;
+            they are not live measurements of what is happening to a drive today.
           </p>
         </div>
         <dl className="flex flex-col divide-y divide-border border-y border-border">

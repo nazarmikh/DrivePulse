@@ -4,17 +4,19 @@ import { ArrowUp, Square } from 'lucide-react'
 
 import { useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { providerPresentation, type ProviderMode } from '@/lib/chat/presentation'
 
 interface ComposerProps {
   value: string
   onChange: (value: string) => void
-  fixture?: boolean
+  provider?: ProviderMode
   onSend: (text: string) => void
   onStop?: () => Promise<void>
   busy: boolean
 }
 
-export function Composer({ onSend, busy, value, onChange, onStop, fixture = true }: ComposerProps) {
+export function Composer({ onSend, busy, value, onChange, onStop, provider = 'fixture' }: ComposerProps) {
+  const fixture = provider === 'fixture'
   const [stopping, setStopping] = useState(false)
   const stopIntent = useRef(false)
   const disabled = busy
@@ -54,8 +56,8 @@ export function Composer({ onSend, busy, value, onChange, onStop, fixture = true
         className="field-sizing-content block max-h-40 min-h-12 w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-[15px] leading-relaxed outline-none placeholder:text-muted-foreground"
       />
       <div className="flex items-center justify-between gap-3 px-3 pb-2.5">
-        <span className="pl-1 text-xs text-muted-foreground">
-          {fixture ? 'Frontend fixtures · prepared responses' : 'Scripted responses · no real LLM'}
+        <span data-testid="composer-provider" className="pl-1 text-xs text-muted-foreground">
+          {providerPresentation(provider).composer}
         </span>
         <button
           key={onStop ? 'stop' : 'send'}

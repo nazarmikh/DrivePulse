@@ -3,6 +3,12 @@
 Question: does the assistant answer as well through the chat service, the path a user's message takes in
 the product, as it does in the direct runner that the earlier results come from? Measured on 22 November 2026.
 
+> Historical experiment: measured 22 November 2026, before the #53 answer-presentation
+> changes. The current service removes intermediate tool-turn narration using replayable
+> text-reset events; it no longer concatenates every tool-turn text into the final answer.
+> Keep the measurements below tied to the tested revision, not the current prompt.
+> Later real HTTP reviews and remaining lifecycle checks are in [live acceptance](live-acceptance.md).
+
 ## What differs between the two paths
 
 The direct runner sends the bare question to the agent loop. The chat service also stores the conversation,

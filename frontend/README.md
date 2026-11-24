@@ -96,3 +96,14 @@ chat keeps the current chat. The composer switches Send → pending submission �
 Stop → Send, retaining drafts. See the integration guide for ordering/cursor
 details, safe restarts and follow-up verification. Run frontend test servers
 sequentially; HTTP test ports are configurable to avoid existing local services.
+
+
+## Provider presentation and current screenshots
+
+Fixture, scripted and Anthropic copy is selected from one shared provider contract
+in `lib/chat/presentation.ts`. Historical data (15 May 2026), local hosting and live
+AI are separate concepts. The header shows the historical date; the composer and
+mode banner agree on the provider. The sidebar has Documentation and no dummy
+account/environment row. Current sanitized captures are in
+[shared screenshots](../docs/screenshots/README.md); old ignored Playwright captures
+remain historical test output, not files available in a fresh checkout.

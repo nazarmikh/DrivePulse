@@ -5,6 +5,7 @@ import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetClose } from '@
 import { fixtureChatService } from '@/lib/demo/fixtures'
 import { FixtureRepository } from '@/lib/chat/fixture'
 import { HttpChatRepository } from '@/lib/chat/http'
+import { providerPresentation } from '@/lib/chat/presentation'
 import { activeAttempt } from '@/lib/chat/repository'
 import type { Conversation, DemoDrive, FrontendChatService, SourceReference } from '@/lib/demo/types'
 import { ChatHeader } from './chat-header'
@@ -32,6 +33,7 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
   const [source, setSource] = useState<SourceReference | null>(null)
   const [drafts, setDrafts] = useState<Record<string, string>>({}), [submitting, setSubmitting] = useState<string | null>(null)
   const pickerContent = useRef<HTMLDivElement>(null)
+  const messageViewport = useRef<HTMLDivElement>(null)
   const sourceVersion = useRef(0)
   const requestKeys = useRef(new Map<string, { signature: string; id: string }>())
   const sending = useRef(new Set<string>())
@@ -127,18 +129,18 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
   async function inspect(s: SourceReference) { const version = ++sourceVersion.current; setSource({ ...s, excerpt: 'Loading stored source…' }); try { const loaded = await repository.inspect(s); if (sourceVersion.current === version) setSource(loaded) } catch (e) { if (sourceVersion.current === version) setSource({ ...s, excerpt: (e as Error).message }) } }
   async function removeChat(id: string) { setError(''); try { await repository.delete(id); setConversations(prev => prev.filter(c => c.id !== id)); if (activeRef.current === id) startChat() } catch (e) { setError(`Could not delete chat: ${(e as Error).message}`) } }
   const sidebar = <Sidebar conversations={conversations} activeId={activeId} onSelectConversation={reopen} onNew={startChat} onDeleteConversation={removeChat} />
-  return <div className="flex h-dvh overflow-hidden bg-background">
+  return <div className="fixed inset-0 flex h-dvh overflow-hidden bg-background">
     <aside className="hidden w-64 shrink-0 border-r border-border lg:block">{sidebar}</aside>
     <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}><SheetContent side="left" className="w-72 gap-0 bg-background p-0"><SheetTitle className="sr-only">Chat navigation</SheetTitle><SheetDescription className="sr-only">Start a new chat or reopen a recent conversation.</SheetDescription>{error && <p role="alert" className="px-4 py-2 text-sm">{error}</p>}{sidebar}</SheetContent></Sheet>
-    <main className="flex min-w-0 flex-1 flex-col"><ChatHeader ready={ready} chooseButtonRef={chooseButton} title={active?.title ?? 'New chat'} onOpenSidebar={() => setSidebarOpen(true)} onChooseDrives={() => setPickerOpen(true)} />
-      <div className="px-4 text-xs text-muted-foreground" >{fixture ? 'Frontend fixtures · prepared responses' : repository.kind === 'anthropic' ? 'Live Anthropic provider · paid API usage · historical drive evidence' : 'Local scripted provider · no real LLM · token consumption unavailable'}{connection && <p>{connection}</p>}</div>
+    <main className="flex min-h-0 min-w-0 flex-1 flex-col"><ChatHeader ready={ready} chooseButtonRef={chooseButton} title={active?.title ?? 'New chat'} onOpenSidebar={() => setSidebarOpen(true)} onChooseDrives={() => setPickerOpen(true)} />
+      <div data-testid="provider-banner" className="px-4 text-xs text-muted-foreground">{providerPresentation(repository.kind).banner}{connection && <p>{connection}</p>}</div>
       {error && <p role="alert" className="px-4 py-2 text-sm">{error}</p>}
-      <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">{cardsLoading && active?.messages.length === 0 && <p role="status" className="px-4 text-sm">Loading model-flagged drives…</p>}{cardsError && active?.messages.length === 0 && <p role="alert">Flagged cards unavailable: {cardsError}. General questions remain available.</p>}<div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">{active && (active.messages.length === 0 ? <EmptyState drives={cards} selected={active.selectedContext} onToggle={toggle} fixture={fixture} /> : <MessageList messages={active.messages} onCite={inspect} onRetry={retry} />)}</div></div>
-      <div className="mx-auto w-full max-w-3xl px-4 pb-4 sm:px-6 sm:pb-5">
+      <div ref={messageViewport} data-testid="chat-scroll" className="scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-y-contain">{cardsLoading && active?.messages.length === 0 && <p role="status" className="px-4 text-sm">Loading model-flagged drives…</p>}{cardsError && active?.messages.length === 0 && <p role="alert">Flagged cards unavailable: {cardsError}. General questions remain available.</p>}<div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">{active && (active.messages.length === 0 ? <EmptyState drives={cards} selected={active.selectedContext} onToggle={toggle} provider={repository.kind} /> : <MessageList messages={active.messages} onCite={inspect} onRetry={retry} scrollContainerRef={messageViewport} />)}</div></div>
+      <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pb-4 sm:px-6 sm:pb-5">
 
 
         <div className="mb-3 flex max-h-28 flex-wrap gap-2 overflow-y-auto" ref={selectedDrives} role="group" aria-label="Selected drives">{active?.selectedContext.map(c => <span key={c.driveId} className="inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-lavender/50 px-2.5 py-1.5 text-xs"><span className="min-w-0 break-words">{c.serial} · {c.predictionDate}</span><button type="button" aria-label={`Remove ${c.serial}`} onClick={() => removeContext(c.driveId)} className="workspace-action rounded p-1 hover:bg-card"><X className="size-3.5" aria-hidden="true" /></button></span>)}</div>
-        {active && <Composer key={active.id} onSend={send} onStop={attempt && !fixture ? stop : undefined} busy={!ready || Boolean(attempt) || submitting === active.id} value={drafts[active.id] ?? ''} onChange={value => setDrafts(prev => ({ ...prev, [active.id]: value }))} fixture={fixture} />}
+        {active && <Composer key={active.id} onSend={send} onStop={attempt && !fixture ? stop : undefined} busy={!ready || Boolean(attempt) || submitting === active.id} value={drafts[active.id] ?? ''} onChange={value => setDrafts(prev => ({ ...prev, [active.id]: value }))} provider={repository.kind} />}
       </div>
     </main>
     <Sheet open={pickerOpen} onOpenChange={setPickerOpen}><SheetContent ref={pickerContent} initialFocus={() => pickerContent.current?.querySelector<HTMLElement>(fixture ? 'input[type="checkbox"]' : 'input') ?? true} finalFocus={chooseButton} className="[scrollbar-gutter:stable] w-full overflow-y-auto bg-background px-4 pb-4 pt-12 sm:max-w-lg"><SheetTitle>Choose drives</SheetTitle><SheetDescription>Selecting drives only changes context for future messages. Up to 10 drives.</SheetDescription>

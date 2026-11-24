@@ -1,4 +1,6 @@
 # Navigation and placeholder cleanup (#5)
+> Historical verification. Frontend issue #5 and PR #46 are now complete; #55 removes the static Local demo row without reintroducing account placeholders.
+
 
 > Historical implementation report. PR #39 and cleanup PR #45 are now merged.
 > The user retained the original palette; the homepage scope update is in PR #46,

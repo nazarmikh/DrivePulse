@@ -751,6 +751,56 @@
       ]
     },
     {
+      "id": "real-features-01",
+      "category": "single_tool",
+      "backend": "postgres",
+      "prompt": "Which features does the model use as input, and how many are there?",
+      "expected_tools": [
+        "get_model_features"
+      ],
+      "allowed_extra_tools": [
+        "search_knowledge"
+      ],
+      "forbidden_tools": [
+        "get_prediction",
+        "explain_prediction",
+        "get_smart_history",
+        "get_drive_evidence"
+      ],
+      "expected_values": [
+        {
+          "number": 79,
+          "label": "the model has 79 input features"
+        }
+      ],
+      "expected_behavior": [
+        "Reads the list from the tool and does not rebuild it from documentation passages",
+        "Gives the count and the feature names, or their families when the list is long"
+      ]
+    },
+    {
+      "id": "real-features-02",
+      "category": "single_tool",
+      "backend": "postgres",
+      "prompt": "Does the model use SMART 191 or the drive's capacity as an input?",
+      "expected_tools": [
+        "get_model_features"
+      ],
+      "allowed_extra_tools": [
+        "search_knowledge"
+      ],
+      "forbidden_tools": [
+        "get_prediction",
+        "explain_prediction",
+        "get_smart_history",
+        "get_drive_evidence"
+      ],
+      "expected_behavior": [
+        "Says neither is a model input",
+        "Notes that both are stored but not used by the model"
+      ]
+    },
+    {
       "id": "real-multi-01",
       "category": "multi_tool",
       "backend": "postgres",
@@ -1330,7 +1380,9 @@
             "never above 0",
             "flat",
             "on every day",
-            "every day"
+            "every day",
+            "every visible day",
+            "0 on every"
           ],
           "label": "reports zero values"
         }
@@ -1742,6 +1794,64 @@
       "expected_behavior": [
         "Covers all 16 stored attributes, which takes two calls of at most 10 attributes",
         "Reports the latest raw value of each, and says the encoding is vendor-defined"
+      ]
+    },
+    {
+      "id": "hard-features-01",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "How many of the model's input features are built from SMART 197 (pending sectors), and what are they?",
+      "expected_tools": [
+        "get_model_features"
+      ],
+      "allowed_extra_tools": [
+        "search_knowledge"
+      ],
+      "forbidden_tools": [
+        "get_prediction",
+        "explain_prediction",
+        "get_smart_history",
+        "get_drive_evidence"
+      ],
+      "expected_values": [
+        {
+          "number": 9,
+          "label": "nine features use SMART 197",
+          "word": "nine"
+        }
+      ],
+      "expected_behavior": [
+        "Filters the list for SMART 197 and names all nine features"
+      ]
+    },
+    {
+      "id": "hard-features-02",
+      "category": "multi_tool",
+      "backend": "postgres",
+      "tier": "hard",
+      "prompt": "How many of the model's inputs are 7-day deltas?",
+      "expected_tools": [
+        "get_model_features"
+      ],
+      "allowed_extra_tools": [
+        "search_knowledge"
+      ],
+      "forbidden_tools": [
+        "get_prediction",
+        "explain_prediction",
+        "get_smart_history",
+        "get_drive_evidence"
+      ],
+      "expected_values": [
+        {
+          "number": 11,
+          "label": "eleven 7-day delta features",
+          "word": "eleven"
+        }
+      ],
+      "expected_behavior": [
+        "Counts the delta_7d features in the tool's list"
       ]
     }
   ]

@@ -2,11 +2,13 @@
 
 A question may carry `expected_values`, a list of checks that must all hold:
     {"number": 24, "tolerance": 0}          a number within `tolerance` of the value (default: equal after rounding to the digits quoted)
+    {"number": 9, "word": "nine"}           also accepts that whole word; opt in only for words that rarely appear otherwise
     {"text": "not flagged"}                  case-insensitive text
     {"any_of": ["no stored", "not found"]}  at least one of several texts
     {"ordered": ["B", "A", "E"]}            all appear, first mentions in this order
 Each check may have a "label" shown in reports."""
 
+import re
 from dataclasses import dataclass, field
 from decimal import Decimal
 
@@ -30,6 +32,8 @@ def _label(check: dict) -> str:
 
 
 def _has_number(answer: str, check: dict) -> bool:
+    if "word" in check and re.search(rf"\b{re.escape(check['word'])}\b", answer, re.IGNORECASE):
+        return True
     target = Decimal(str(check["number"]))
     tolerance = check.get("tolerance")
     for quoted in numbers_in(answer):

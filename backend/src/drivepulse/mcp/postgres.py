@@ -2,9 +2,10 @@
 import re
 
 from drivepulse.mcp.schemas import (
-    FailurePrediction, KnowledgeSearchResult, ModelPerformance,
+    FailurePrediction, KnowledgeSearchResult, ModelFeature, ModelFeatures, ModelPerformance,
     PredictionExplanation, SmartHistory, SmartPoint, SmartSeries, DriveEvidence, FeatureContribution,
 )
+from drivepulse.prediction.features import input_features
 from drivepulse.storage.database import connect
 from drivepulse.storage.repository import PredictionRepository
 
@@ -121,6 +122,17 @@ class PostgresBackend:
         if evidence is None:
             return DriveEvidence(found=False, drive_id=drive_id, reason="No matching stored drive/date/source/snapshot context")
         return DriveEvidence(found=True, drive_id=drive_id, date=selected, source_id=self.source_id, **evidence)
+
+    def model_features(self):
+        with connect(self.repository.url) as conn:
+            stream = conn.execute("SELECT configuration FROM alert_streams WHERE stream_id=%s", (self.stream_id,)).fetchone()["configuration"]
+            model = conn.execute("SELECT metadata FROM artifact_versions WHERE version_id=%s", ("model:" + stream["model_sha256"],)).fetchone()["metadata"]
+        schema = input_features()
+        if len(schema["features"]) != model["feature_count"]:
+            raise ValueError("The feature schema does not match the stored model's feature count")
+        return ModelFeatures(found=True, model_version=model["model_version"], pipeline_version=schema["pipeline_version"],
+            feature_count=len(schema["features"]), not_model_inputs=schema["not_model_inputs"],
+            features=[ModelFeature(position=p, name=n, meaning=m) for p, n, m in schema["features"]])
 
     def model_performance(self, drive_model):
         with connect(self.repository.url) as conn:

@@ -8,6 +8,7 @@ from drivepulse.mcp.backends import ToolBackend
 from drivepulse.mcp.schemas import (
     FailurePrediction,
     KnowledgeSearchResult,
+    ModelFeatures,
     ModelPerformance,
     PredictionExplanation,
     SmartHistory,
@@ -83,5 +84,12 @@ def build_server(backend: ToolBackend) -> MCPServer:
         """Get the predictive model's prediction horizon, decision threshold, evaluation
         metrics and known limitations. drive_model selects the hardware model's threshold."""
         return _reported(tools.get_model_performance, backend, drive_model)
+
+    @server.tool()
+    def get_model_features() -> ModelFeatures:
+        """List the predictive model's input features: all 79, in model order, each with its
+        position, name and meaning. not_model_inputs names stored data the model does not use.
+        Describes the model, not a drive. What a feature means is in the documentation."""
+        return _reported(tools.get_model_features, backend)
 
     return server

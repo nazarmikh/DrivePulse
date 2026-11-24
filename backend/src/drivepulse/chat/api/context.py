@@ -80,6 +80,9 @@ class EvidenceContext:
             return [{'kind': 'model_metadata', 'tool': call.name, 'source_id': self.backend.source_id,
                 'drive_model': call.arguments.get('drive_model'), 'model_version': value['model_version'],
                 'research_policy_id': value.get('research_policy_id')}]
+        if call.name == 'get_model_features' and value.get('found') and getattr(self.backend, 'source_id', None):
+            return [{'kind': 'model_metadata', 'tool': call.name, 'source_id': self.backend.source_id,
+                'model_version': value['model_version'], 'pipeline_version': value['pipeline_version']}]
         if value.get('found') and value.get('prediction_id') and value.get('snapshot_id'):
             # Persist bounded replay parameters, never model-generated labels or arbitrary arguments.
             parameters = {}

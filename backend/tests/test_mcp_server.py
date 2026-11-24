@@ -15,6 +15,7 @@ EXPECTED_TOOLS = {
     "get_smart_history",
     "get_model_performance",
     "get_drive_evidence",
+    "get_model_features",
 }
 
 

@@ -10,6 +10,7 @@ from drivepulse.mcp.backends import ToolBackend
 from drivepulse.mcp.schemas import (
     FailurePrediction,
     KnowledgeSearchResult,
+    ModelFeatures,
     ModelPerformance,
     PredictionExplanation,
     SmartHistory,
@@ -93,3 +94,7 @@ def get_model_performance(
     backend: ToolBackend, drive_model: str | None = None
 ) -> ModelPerformance:
     return backend.model_performance(drive_model)
+
+
+def get_model_features(backend: ToolBackend) -> ModelFeatures:
+    return backend.model_features()

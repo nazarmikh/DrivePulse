@@ -237,10 +237,18 @@ async def test_restart_recovery_and_exclusive_coordinator(database):
 
 async def test_history_rejected_before_call_and_remains_readable(database):
     fake = FakeStream([(['z'*8000],reply(text('z'*8000)))])
-    limits = Limits(context=26000,evidence=4000,output=2000,output_bytes=10000)
-    async with server(database,[fake],limits) as (client,_):
+    limits = Limits(evidence=4000,output=2000,output_bytes=10000)
+    async with server(database,[fake],limits) as (client,service):
+        from drivepulse.chat.api.store import user_turn
+        from drivepulse.chat.prompts import SYSTEM_PROMPT
+        question = 'q'*8000
+        # Fit the first request exactly, independently of prompt/tool-description edits.
+        # The persisted answer must then make a follow-up exceed this same budget.
+        initial_size = limits.check([user_turn(question, [])], service.tools, SYSTEM_PROMPT, preflight=True)
+        service.limits = Limits(context=initial_size+limits.evidence+limits.output,
+                               evidence=limits.evidence,output=limits.output,output_bytes=limits.output_bytes)
         chat = await create(client)
-        a = await submit(client,chat,question='q'*8000)
+        a = await submit(client,chat,question=question)
         assert a.status_code == 202,a.text
         first = await terminal(client,a.json()['id'])
         assert first['status'] == 'completed' and len(first['text']) == 8000, first

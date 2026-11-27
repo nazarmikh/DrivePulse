@@ -34,7 +34,7 @@ launcher-owned resources. Manual commands are in the [frontend integration guide
 - Streaming, explicit Stop, retry, chat reopening/deletion and bounded full history.
 - Packaged fixed-date telemetry, exact feature snapshots, stored predictions and separately prepared native SHAP explanations.
 - Bounded MCP access to stored evidence and reviewed reference passages, with exact context and source references.
-- CPU MiniLM embeddings and a local SQLite document index; PostgreSQL holds structured evidence and chats.
+- CPU MiniLM embeddings and bounded NumPy retrieval; PostgreSQL holds document indexes, structured evidence and chats.
 - Offline integration tests and GitHub backend checks with disposable PostgreSQL; a separate real-provider evaluation runner.
 
 The scripted browser flow exercises persistence, streaming, selection and stored
@@ -69,10 +69,12 @@ inventory, warranty or automated maintenance workflow.
 | `backend/src/drivepulse/chat/api` | Persistent chat service and streaming lifecycle |
 | `backend/src/drivepulse/mcp` | Investigation tools and bounded evidence access |
 | `backend/src/drivepulse/prediction`, `storage` | Frozen artifacts, packaged evidence, imports, explanations and migrations |
-| `backend/src/drivepulse/knowledge`, `knowledge/` | Retrieval implementation, reviewed corpus and coverage evaluation |
+| `backend/src/drivepulse/knowledge`, `knowledge/` | PostgreSQL document indexes, reviewed corpus, local embeddings and coverage evaluation |
 | `backend/src/drivepulse/evaluation`, `evaluation/` | Assistant evaluation and numeric-check mutation harness |
 | `scripts/` | Windows local-demo lifecycle helpers |
 | `docs/` | Current setup/contracts and dated verification records |
+
+Document storage was consolidated in [issue #59](docs/knowledge-postgres.md). The separate private spending ledger remains outside application storage so database resets cannot reset the allowance.
 
 Current interface captures are in [shared screenshots](docs/screenshots/README.md).
 

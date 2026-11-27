@@ -20,7 +20,7 @@ def test_ci_rejects_incomplete_reports(tmp_path, condition):
     report = ET.Element('testsuites')
     suite = ET.SubElement(report, 'testsuite')
     modules = ['test_postgres_predictions', 'test_demo_package', 'test_stored_explanations',
-               'test_agent', 'test_evaluation', 'test_chat_api', 'test_knowledge_retrieval', 'test_knowledge_coverage']
+               'test_agent', 'test_evaluation', 'test_chat_api', 'test_knowledge_retrieval', 'test_knowledge_coverage', 'test_knowledge_postgres']
     if condition == 'missing': modules.pop()
     if condition in ('missing_chat_api', 'misnamed_chat_api'): modules.remove('test_chat_api')
     if condition == 'misnamed_chat_api': modules.append('test_chat_api_optional')
@@ -41,7 +41,7 @@ def test_ci_accepts_complete_reports(tmp_path, extra_cases):
     report = ET.Element('testsuites')
     suite = ET.SubElement(report, 'testsuite')
     for name in ['test_postgres_predictions', 'test_demo_package', 'test_stored_explanations',
-                 'test_agent', 'test_evaluation', 'test_chat_api', 'test_knowledge_retrieval', 'test_knowledge_coverage']:
+                 'test_agent', 'test_evaluation', 'test_chat_api', 'test_knowledge_retrieval', 'test_knowledge_coverage', 'test_knowledge_postgres']:
         ET.SubElement(suite, 'testcase', classname=name, name='executed')
     path = tmp_path / 'report.xml'
     ET.ElementTree(report).write(path)

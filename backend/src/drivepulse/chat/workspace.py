@@ -20,16 +20,21 @@ def configuration(path):
     if not path.is_file():
         raise WorkspaceError('Create backend/.env from backend/.env.live.example first')
     values = {k:v for k,v in dotenv_values(path, interpolate=False).items() if v is not None}
-    required = ('DRIVEPULSE_DATABASE_URL','DRIVEPULSE_KNOWLEDGE_INDEX','DRIVEPULSE_EMBEDDING_DIR')
+    from drivepulse.knowledge.configuration import configured_index
+    try:
+        configured_index(values)
+    except ValueError as error:
+        raise WorkspaceError(str(error)) from None
+    required = ('DRIVEPULSE_DATABASE_URL','DRIVEPULSE_KNOWLEDGE_INDEX_ID','DRIVEPULSE_EMBEDDING_DIR')
     if any(not values.get(k) for k in required):
-        raise WorkspaceError('Set explicit database, index and embedding-directory paths')
+        raise WorkspaceError('Set explicit database, knowledge index ID and embedding-directory path')
     from psycopg.conninfo import conninfo_to_dict
     host = conninfo_to_dict(values['DRIVEPULSE_DATABASE_URL']).get('host')
     if host not in ('127.0.0.1','localhost','::1'):
         raise WorkspaceError('The presentation workspace requires a loopback PostgreSQL database')
     if values.get('LLM_MODEL','claude-haiku-5-5') != 'claude-haiku-5-5':
         raise WorkspaceError('The acceptance budget is priced for claude-haiku-5-5 only')
-    for k in ('DRIVEPULSE_KNOWLEDGE_INDEX','DRIVEPULSE_EMBEDDING_DIR'):
+    for k in ('DRIVEPULSE_EMBEDDING_DIR',):
         p = Path(values[k]).expanduser()
         values[k] = str((path.parent/p).resolve() if not p.is_absolute() else p.resolve())
     from drivepulse.chat.api.spending import project_ledger_path
@@ -66,7 +71,7 @@ def check(values):
         raise WorkspaceError('Expected 266 predictions and 266 stored explanations; run prepare first')
     from drivepulse.chat.api.__main__ import load_knowledge
     from drivepulse.knowledge.corpus import reviewed_corpus
-    index = load_knowledge(values['DRIVEPULSE_KNOWLEDGE_INDEX'],values['DRIVEPULSE_EMBEDDING_DIR'])
+    index = load_knowledge(values['DRIVEPULSE_DATABASE_URL'],values['DRIVEPULSE_KNOWLEDGE_INDEX_ID'],values['DRIVEPULSE_EMBEDDING_DIR'])
     try:
         _,chunks,fingerprint = reviewed_corpus(ROOT/'knowledge')
         if index.configuration['corpus_sha256'] != fingerprint or len(index._rows()) != len(chunks):
@@ -91,11 +96,13 @@ def prepare(values):
     # Separate process avoids Windows LightGBM/ONNX runtime initialization conflicts.
     env = os.environ.copy()
     env.pop('ANTHROPIC_API_KEY',None)
+    env.pop('DRIVEPULSE_KNOWLEDGE_INDEX',None)
+    env['DRIVEPULSE_DATABASE_URL'] = values['DRIVEPULSE_DATABASE_URL']
     command = [sys.executable,'-m','drivepulse.knowledge','ingest','--corpus',str(ROOT/'knowledge'),
-               '--index',values['DRIVEPULSE_KNOWLEDGE_INDEX'],'--model-dir',values['DRIVEPULSE_EMBEDDING_DIR']]
+               '--index-id',values['DRIVEPULSE_KNOWLEDGE_INDEX_ID'],'--model-dir',values['DRIVEPULSE_EMBEDDING_DIR']]
     result_index = subprocess.run(command,env=env,capture_output=True,text=True)
     if result_index.returncode:
-        raise WorkspaceError('Knowledge preparation failed; verify model files and use a fresh versioned index path')
+        raise WorkspaceError('Knowledge preparation failed; verify migrations/model files and use an explicit versioned PostgreSQL index ID')
     return dict(imported=result,explanations=explanations,index=json.loads(result_index.stdout))
 
 

@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import shutil
-import sqlite3
 
 import pytest
 from mcp import Client
@@ -14,6 +13,7 @@ from drivepulse.knowledge.backend import RetrievalBackend
 from drivepulse.knowledge.corpus import HARDWARE, reviewed_corpus
 from drivepulse.knowledge.embedding import Embedder, setup_model
 from drivepulse.knowledge.index import KnowledgeIndex, ingest, read_connection
+from drivepulse.storage.database import connect
 from drivepulse.knowledge.verification import evaluate
 from drivepulse.mcp.backends import SampleBackend
 from drivepulse.mcp.server import build_server
@@ -31,15 +31,15 @@ def embedder():
 
 
 @pytest.fixture(scope="module")
-def prepared(tmp_path_factory, embedder):
-    path = tmp_path_factory.mktemp("knowledge") / "index.sqlite3"
+def prepared(knowledge_database, embedder):
+    path = knowledge_database
     counts = ingest(CORPUS, path, embedder)
     return path, KnowledgeIndex(path, embedder), counts
 
 
 def rows(path):
     with read_connection(path) as conn:
-        return conn.execute("SELECT * FROM chunks ORDER BY chunk_id").fetchall()
+        return conn.execute("SELECT * FROM knowledge_chunks ORDER BY index_id,chunk_id").fetchall()
 
 
 def changed_corpus(tmp_path, mutate):
@@ -176,15 +176,16 @@ def test_no_repository_crawl_and_only_allowlisted_metadata(tmp_path):
         reviewed_corpus(root)
 
 
-def test_corrupt_passage_or_embedding_is_rejected(prepared, embedder, tmp_path):
-    path = tmp_path / "corrupt.sqlite3"
-    shutil.copy2(prepared[0], path)
-    with sqlite3.connect(path) as conn:
-        conn.execute("UPDATE chunks SET embedding=zeroblob(length(embedding)) WHERE chunk_id=(SELECT min(chunk_id) FROM chunks)")
+def test_corrupt_passage_or_embedding_is_rejected(prepared, embedder):
+    path = prepared[0]
+    with connect(path) as conn:
+        conn.execute("INSERT INTO knowledge_indexes SELECT 'corrupt',record,sha256,chunk_count FROM knowledge_indexes WHERE index_id='reviewed-v3'")
+        conn.execute("INSERT INTO knowledge_chunks SELECT 'corrupt',chunk_id,record,sha256,embedding,embedding_sha256 FROM knowledge_chunks WHERE index_id='reviewed-v3'")
+        conn.execute("UPDATE knowledge_chunks SET embedding=%s WHERE index_id='corrupt' AND chunk_id=(SELECT min(chunk_id) FROM knowledge_chunks WHERE index_id='corrupt')", (bytes(1536),))
     with pytest.raises(ValueError, match="Invalid stored embedding"):
-        KnowledgeIndex(path, embedder).search("SMART raw units")
+        KnowledgeIndex(path, embedder, index_id='corrupt').search("SMART raw units")
     with pytest.raises(ValueError, match="Conflicting persisted chunks"):
-        ingest(CORPUS, path, embedder)
+        ingest(CORPUS, path, embedder, index_id='corrupt')
 
 
 def test_queries_do_not_download_or_load_prediction_model(prepared, monkeypatch):
@@ -215,38 +216,23 @@ async def test_mcp_against_populated_index_preserves_structured_results(prepared
 
 
 async def test_document_retrieval_with_isolated_postgres_backend(prepared):
-    import uuid
-    import psycopg
-    from psycopg import sql
-    from psycopg.conninfo import make_conninfo
-    from drivepulse.storage.database import migrate, connect
     from drivepulse.mcp.postgres import PostgresBackend
-    url = os.environ.get("DRIVEPULSE_TEST_DATABASE_URL")
-    if not url:
-        pytest.skip("Set DRIVEPULSE_TEST_DATABASE_URL for isolated PostgreSQL integration")
-    schema = "knowledge_" + uuid.uuid4().hex
-    with psycopg.connect(url, autocommit=True) as conn:
-        conn.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
-    isolated = make_conninfo(url, options=f"-c search_path={schema}")
-    try:
-        migrate(isolated)
-        with connect(isolated) as conn:
-            conn.execute("INSERT INTO sources VALUES ('knowledge-regression','fixture','{}')")
-            conn.execute("INSERT INTO alert_streams VALUES ('knowledge-stream','knowledge-regression','{}',NULL)")
-        evidence = PostgresBackend(isolated, source_id="knowledge-regression", demo_date="2026-05-15", stream_id="knowledge-stream")
-        wrapped = RetrievalBackend(evidence, prepared[1])
-        assert wrapped.failure_prediction("missing", None) == evidence.failure_prediction("missing", None)
-        assert wrapped.explain_prediction("missing", None, 3) == evidence.explain_prediction("missing", None, 3)
-        async with Client(build_server(wrapped)) as client:
-            result = await client.call_tool("search_knowledge", {"query": "SMART 3 milliseconds", "top_k": 1})
-            assert not result.is_error
-            assert result.structured_content["results"][0]["chunk_id"] == "drivepulse-feature-dictionary-v1:smart-3"
-        with connect(isolated) as conn:
-            assert conn.execute("SELECT count(*) AS n FROM predictions").fetchone()["n"] == 0
-            assert conn.execute("SELECT count(*) AS n FROM prediction_explanations").fetchone()["n"] == 0
-    finally:
-        with psycopg.connect(url, autocommit=True) as conn:
-            conn.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))
+    url = prepared[0]
+    with connect(url) as conn:
+        conn.execute("INSERT INTO sources VALUES ('knowledge-regression','fixture','{}')")
+        conn.execute("INSERT INTO alert_streams VALUES ('knowledge-stream','knowledge-regression','{}',NULL)")
+    evidence = PostgresBackend(url, source_id="knowledge-regression", demo_date="2026-05-15", stream_id="knowledge-stream")
+    wrapped = RetrievalBackend(evidence, prepared[1])
+    assert evidence.repository.url == prepared[1].url
+    assert wrapped.failure_prediction("missing", None) == evidence.failure_prediction("missing", None)
+    assert wrapped.explain_prediction("missing", None, 3) == evidence.explain_prediction("missing", None, 3)
+    async with Client(build_server(wrapped)) as client:
+        result = await client.call_tool("search_knowledge", {"query": "SMART 3 milliseconds", "top_k": 1})
+        assert not result.is_error
+        assert result.structured_content["results"][0]["chunk_id"] == "drivepulse-feature-dictionary-v1:smart-3"
+    with connect(url) as conn:
+        assert conn.execute("SELECT count(*) AS n FROM predictions").fetchone()["n"] == 0
+        assert conn.execute("SELECT count(*) AS n FROM prediction_explanations").fetchone()["n"] == 0
 
 
 def test_explicit_setup_repeat_and_corruption_check(embedder, monkeypatch, tmp_path):

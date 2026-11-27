@@ -1,5 +1,9 @@
 # Snapshot scoring and local PostgreSQL storage
 
+> Retrieval storage update (#59): migration 005 adds `knowledge_indexes` and
+> `knowledge_chunks` to the same PostgreSQL database. Migrations 001-004 and stored
+> prediction/SHAP/chat contracts are unchanged. See [document storage](knowledge-postgres.md).
+
 This is the contract B milestone of issue #7: offline inference on precomputed causal
 feature snapshots, immutable scores, separate research-alert decisions, and stored
 retrieval. It needs no Databricks credentials, Spark runtime or LLM API calls.

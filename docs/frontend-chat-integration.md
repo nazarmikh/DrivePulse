@@ -60,6 +60,13 @@ using a fixed internal tool plan. Questions cannot supply arbitrary tools or
 change scenarios. No telemetry, inference, SHAP preparation, evaluation outcomes,
 or remote model calls are needed. A general question has no evidence sources.
 
+Optional reviewed-document retrieval now uses the same PostgreSQL database.
+Prepare it as in [knowledge setup](../knowledge/README.md), then explicitly set
+`DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-v3` and `DRIVEPULSE_EMBEDDING_DIR` in the
+backend environment. The scripted provider remains deterministic and does not
+choose documentation tools automatically. The migration changes no frontend
+contract or source-card fields.
+
 ## HTTP additions
 
 Existing lifecycle routes and SSE ordering remain defined in `chat-api.md`.

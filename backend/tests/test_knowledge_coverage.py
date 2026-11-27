@@ -61,18 +61,19 @@ def test_evaluation_questions_are_not_indexed(prepared):
     assert "held_out" not in records
 
 
-def test_version_one_index_fails_without_mutation(prepared, embedder, tmp_path):
-    import shutil, sqlite3
-    path = tmp_path / "old.sqlite3"
-    shutil.copy2(prepared[0], path)
-    with sqlite3.connect(path) as conn:
-        config = json.loads(conn.execute("SELECT record FROM configuration").fetchone()[0])
-        config["index_version"] = "sqlite-f32-cosine-hybrid-v1"
-        conn.execute("UPDATE configuration SET record=?", (json.dumps(config),))
-    before = path.read_bytes()
+def test_version_one_index_fails_without_mutation(prepared, embedder):
+    from psycopg.types.json import Jsonb
+    from drivepulse.storage.database import connect
+    from drivepulse.knowledge.corpus import digest
+    path = prepared[0]
+    config = dict(prepared[1].configuration, index_version='sqlite-f32-cosine-hybrid-v1')
+    with connect(path) as conn:
+        conn.execute("INSERT INTO knowledge_indexes VALUES ('legacy',%s,%s,41)", (Jsonb(config),digest(config)))
     with pytest.raises(ValueError, match="Incompatible"):
-        KnowledgeIndex(path, embedder)
-    assert path.read_bytes() == before
+        KnowledgeIndex(path, embedder, index_id='legacy')
+    with connect(path) as conn:
+        row = conn.execute("SELECT record,sha256 FROM knowledge_indexes WHERE index_id='legacy'").fetchone()
+        assert row == {'record':config,'sha256':digest(config)}
 
 
 def test_evaluator_requires_all_parts_not_any_hit_and_does_not_score_sql(tmp_path):

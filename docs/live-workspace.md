@@ -11,7 +11,8 @@ Copy `backend/.env.live.example` to the ignored `backend/.env`. Paste the key on
 in `ANTHROPIC_API_KEY` there. Never put it in a frontend file or a `NEXT_PUBLIC_*`
 variable. The supplied live-workspace commands load this file explicitly; the
 lower-level chat CLI still reads shell variables rather than automatically loading it.
-Paths inside this file are relative to the file's directory. Use a private local
+The embedding-directory path inside this file is relative to the file's directory.
+`DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-v3` selects an immutable PostgreSQL index, not a file. Use a private local
 PostgreSQL URL. This development worktree uses a separate database on port 5434;
 old scripted-demo chats and volumes are left untouched.
 
@@ -36,10 +37,16 @@ port if 5434 is occupied and update both settings together. With PostgreSQL read
 
 Preparation applies existing migrations, repeat-safely imports the packaged demo,
 explicitly prepares all 266 stored SHAP explanations and ingests the reviewed
-corpus into a versioned index. It does not change model thresholds, generate new
+corpus into the same PostgreSQL database under the configured index ID. It does not change model thresholds, generate new
 features, or read evaluation-only outcomes. Re-running preserves chats and rejects
 conflicting evidence. `check` is read-only for evidence and exercises real retrieval;
 it initializes the private allowance ledger if absent and reports only key presence.
+
+For an existing pre-#59 configuration, replace `DRIVEPULSE_KNOWLEDGE_INDEX` with
+`DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-v3`, retain the database URL and embedding
+directory, then run `prepare` and `check` above. Legacy SQLite index files are
+preserved; the reviewed corpus is re-ingested locally without paid calls. Existing
+evidence, SHAP and chats are not reset. See [migration details](knowledge-postgres.md).
 
 ## Run after adding the key
 

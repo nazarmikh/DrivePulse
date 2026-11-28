@@ -12,13 +12,15 @@ PostgreSQL migrations/imports/SHAP/MCP, and reviewed reference retrieval. It has
 frontend job, provider keys, production credentials, deployment or branch-protection
 changes. Its disposable PostgreSQL credentials are not application credentials.
 
+BM25 is the default application retriever and needs no model files. CI deliberately also installs the optional `embeddings` extra and verifies the retained MiniLM path; its model cache is regression-test infrastructure, not a BM25 startup dependency.
+
 ## Reproduce locally
 
 Python 3.11 is the CI version (3.11.16); the declared package range is 3.11-3.12
 because the frozen numerical dependencies predate Python 3.13. The workflow pins
 uv 0.12.19 and the setuptools build backend. `backend/uv.lock` pins transitive
 versions and distribution hashes across supported platforms. All extras are
-installed, including `api`, `prediction`, `demo`, `retrieval` and `dev`; a stale
+installed, including `api`, `prediction`, `demo`, `retrieval`, `embeddings` and `dev`; a stale
 lock fails instead of silently resolving new versions. The merged application pins
 remain authoritative: Starlette is 1.7.0, not the old lock's 1.8.0. The lock refresh
 retained every other resolved package version; no application pin was relaxed.
@@ -49,7 +51,7 @@ outcomes remain outside application retrieval. Authoritative reference-download
 auditing remains an explicit separate preparation operation from #17.
 
 Document-ingestion and retrieval tests now also use unique schemas in that
-PostgreSQL service. They require migration 005, exercise the PostgreSQL knowledge
+PostgreSQL service. They apply migrations through 006, exercise the PostgreSQL knowledge
 CLI and repeat-safe ingestion, and make no SQLite document index. The private
 spending-ledger SQLite tests remain separate.
 

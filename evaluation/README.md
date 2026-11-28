@@ -30,8 +30,8 @@ backend/.venv/Scripts/python -m drivepulse.evaluation --backend postgres --dry-r
 
 `--backend postgres` reads the stored evidence the same way the MCP server does, from
 `DRIVEPULSE_DATABASE_URL`, `DRIVEPULSE_SOURCE_ID`, `DRIVEPULSE_DEMO_DATE` and
-`DRIVEPULSE_ALERT_STREAM_ID`. Set `DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-v3` and
-`DRIVEPULSE_EMBEDDING_DIR` to attach the prepared document index in the same PostgreSQL database; citations are scored only
+`DRIVEPULSE_ALERT_STREAM_ID`. Set `DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-bm25-v1` to
+attach the prepared document index in the same PostgreSQL database; BM25 needs no embedding directory. Citations are scored only
 when it is attached. Without `--ids`, a run uses the questions written for the chosen backend.
 
 ### Through the chat service
@@ -154,3 +154,14 @@ Both direct and chat-service live evaluation use the same cumulative US$2 allowa
 as website chat and retries. Changing effort, running another set or restarting
 does not reset it. Unpriced models are refused before a model request. Scripted
 tests and dry runs cost zero. See [the allowance and billing boundary](../docs/live-workspace.md).
+
+## Local embedding comparison
+
+The offline [four-model embedding comparison](embedding-comparison/README.md) records
+CPU resource use, frozen development/test retrieval results and the current encoder
+recommendation. It is a separate optional research tool, not part of startup or paid
+LLM evaluation.
+
+The [expanded encoder-selection study](embedding-comparison/expanded-study/report.md)
+compares six local encoders and BM25, records the failed first selection and fresh
+confirmation, and recommends Arctic if a semantic encoder is needed. BM25 was stronger as a standalone retriever and is now the application default. See [integration and verification](../docs/bm25-retrieval.md) for the production profile and its separate regression results; no semantic fallback is enabled.

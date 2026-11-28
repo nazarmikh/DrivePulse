@@ -7,7 +7,7 @@ from .provider import AnthropicProvider
 from .budgets import Limits
 
 
-def load_knowledge(database_url, index_id, model_dir):
+def load_knowledge(database_url, index_id, model_dir=None):
     """Read a prepared PostgreSQL index without migrating or altering it."""
     from drivepulse.knowledge.configuration import load_index
     try:
@@ -63,7 +63,8 @@ def main():
         uvicorn.run(app, host='127.0.0.1', port=int(os.environ.get('DRIVEPULSE_CHAT_PORT','8000')))
     finally:
         if knowledge is not None:
-            knowledge.embedder.close()
+            from drivepulse.knowledge.configuration import close_index
+            close_index(knowledge)
 
 
 if __name__ == '__main__':

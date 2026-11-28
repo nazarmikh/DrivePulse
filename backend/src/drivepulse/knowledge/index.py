@@ -9,7 +9,7 @@ from psycopg.types.json import Jsonb
 from drivepulse.mcp.schemas import KnowledgeSearchResult, Passage
 from drivepulse.storage.database import connect
 from .corpus import digest, reviewed_corpus, HARDWARE, MAX_CHUNKS, CHUNKING_VERSION
-from .configuration import DEFAULT_INDEX_ID, validate_index_id
+from .configuration import LEGACY_INDEX_ID as DEFAULT_INDEX_ID, validate_index_id
 
 INDEX_VERSION = "postgres-f32-cosine-hybrid-v2"
 MAX_QUERY = 512
@@ -69,6 +69,8 @@ def _validated_rows(rows, dimensions, expected_count):
         raise ValueError("Stored passage count mismatch")
     result = []
     for row in rows:
+        if row['embedding'] is None or row['embedding_sha256'] is None:
+            raise ValueError("Invalid stored embedding")
         chunk, blob = row['record'], bytes(row['embedding'])
         if chunk.get('chunk_id') != row['chunk_id'] or digest(chunk) != row['sha256']:
             raise ValueError("Stored passage checksum mismatch")
@@ -126,6 +128,9 @@ class KnowledgeIndex:
         self.embedder = embedder
         with read_connection(self.url) as conn:
             self.configuration, self.chunk_count = _configuration(conn, self.index_id, embedder)
+
+    def close(self):
+        self.embedder.close()
 
     def _rows(self):
         with read_connection(self.url) as conn:

@@ -153,13 +153,12 @@ $env:DRIVEPULSE_ALERT_STREAM_ID = $demo.stream_id
 $env:DRIVEPULSE_CHAT_PROVIDER = 'anthropic' # intentional paid use; browser must explicitly match anthropic mode
 $env:ANTHROPIC_API_KEY = '<your key; only needed for an intentional real run>'
 # Optional reviewed index; without it document retrieval reports unavailable.
-# First follow knowledge/README.md from backend/: apply migration 005 and ingest:
+# First follow knowledge/README.md from backend/: apply migrations through 006 and ingest:
 # python -m drivepulse.prediction migrate
-# python -m drivepulse.knowledge ingest --corpus ../knowledge --index-id reviewed-v3
+# python -m drivepulse.knowledge ingest --corpus ../knowledge --index-id reviewed-bm25-v1
 # Preserve old SQLite files; they are not application retrieval stores anymore.
-# Uncomment only after preparing the PostgreSQL index and embedding files:
-# $env:DRIVEPULSE_KNOWLEDGE_INDEX_ID = "reviewed-v3"
-# $env:DRIVEPULSE_EMBEDDING_DIR = (Resolve-Path ../knowledge/processed/model).Path
+# Uncomment only after preparing the PostgreSQL BM25 index (no embedding files needed):
+# $env:DRIVEPULSE_KNOWLEDGE_INDEX_ID = "reviewed-bm25-v1"
 python -m drivepulse.chat.api
 ```
 
@@ -248,7 +247,7 @@ stop reason. No paid model/provider calls were made.
 
 Retrieval paths above are resolved from `backend/` to absolute paths. When the model
 directory is omitted, the CLI uses `model` alongside the explicitly selected index.
-Startup validates the existing index version and embedding configuration and never
+Startup validates the existing index version and its retrieval configuration (including embeddings for legacy indexes) and never
 creates, migrates, replaces or silently falls back to another index. Missing or
 incompatible indexes report their resolved path and preparation guidance. These
 checks do not authorize overwriting an existing index.
@@ -360,14 +359,12 @@ the correct batches, grounds its prose or completes within 180 seconds. Live pro
 stream/cancellation behavior, usage incurred in interrupted requests and account
 access remain unverified; cancellation cannot undo already incurred usage.
 
-Preparation and chat setup use PostgreSQL index ID `reviewed-v3` and checksum-verified
-local embedding files. Apply migration 005 and explicitly ingest before starting
-retrieval; startup never writes an index. Old SQLite files remain untouched.
+Preparation and chat setup use PostgreSQL BM25 index ID `reviewed-bm25-v1`, without embedding files. Apply migrations through 006 and explicitly ingest before starting retrieval; startup never writes an index. Old SQLite files remain untouched.
 Example commands above resolve from `backend/`; see [storage migration](knowledge-postgres.md).
 
 ### Reproducing offline verification
 
-From `backend/`, with declared `.[api,prediction,demo,retrieval,dev]` dependencies,
+From `backend/`, with declared `.[api,prediction,demo,retrieval,embeddings,dev]` dependencies,
 set `DRIVEPULSE_TEST_DATABASE_URL` to a **disposable** local PostgreSQL database
 and `DRIVEPULSE_TEST_EMBEDDING_DIR` to checksum-verified local model files:
 

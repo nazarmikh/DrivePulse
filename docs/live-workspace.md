@@ -11,14 +11,11 @@ Copy `backend/.env.live.example` to the ignored `backend/.env`. Paste the key on
 in `ANTHROPIC_API_KEY` there. Never put it in a frontend file or a `NEXT_PUBLIC_*`
 variable. The supplied live-workspace commands load this file explicitly; the
 lower-level chat CLI still reads shell variables rather than automatically loading it.
-The embedding-directory path inside this file is relative to the file's directory.
-`DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-v3` selects an immutable PostgreSQL index, not a file. Use a private local
+`DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-bm25-v1` selects an immutable PostgreSQL BM25 index, not a file. `DRIVEPULSE_KNOWLEDGE_RETRIEVER=bm25` selects its preparation profile. Use a private local
 PostgreSQL URL. This development worktree uses a separate database on port 5434;
 old scripted-demo chats and volumes are left untouched.
 
-Prepare the pinned embedding artifacts using `python -m drivepulse.knowledge
-setup-model` with the explicit `--model-dir` from your configuration. Existing
-verified files may be reused. This is a download, not a paid LLM call.
+BM25 preparation needs no embedding artifacts, model download or paid call. Optional legacy MiniLM indexes require the `embeddings` extra and pinned model files; see [knowledge setup](../knowledge/README.md).
 
 For a separate persistent local PostgreSQL volume, start Docker Desktop, set the
 same private password in both database settings, then run from the repository root:
@@ -43,8 +40,7 @@ conflicting evidence. `check` is read-only for evidence and exercises real retri
 it initializes the private allowance ledger if absent and reports only key presence.
 
 For an existing pre-#59 configuration, replace `DRIVEPULSE_KNOWLEDGE_INDEX` with
-`DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-v3`, retain the database URL and embedding
-directory, then run `prepare` and `check` above. Legacy SQLite index files are
+`DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-bm25-v1`, set `DRIVEPULSE_KNOWLEDGE_RETRIEVER=bm25`, retain the database URL, then run `prepare` and `check` above. Legacy PostgreSQL vector indexes and SQLite index files are
 preserved; the reviewed corpus is re-ingested locally without paid calls. Existing
 evidence, SHAP and chats are not reset. See [migration details](knowledge-postgres.md).
 

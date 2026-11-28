@@ -62,8 +62,7 @@ or remote model calls are needed. A general question has no evidence sources.
 
 Optional reviewed-document retrieval now uses the same PostgreSQL database.
 Prepare it as in [knowledge setup](../knowledge/README.md), then explicitly set
-`DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-v3` and `DRIVEPULSE_EMBEDDING_DIR` in the
-backend environment. The scripted provider remains deterministic and does not
+`DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-bm25-v1` in the backend environment. BM25 needs no embedding directory. The scripted provider remains deterministic and does not
 choose documentation tools automatically. The migration changes no frontend
 contract or source-card fields.
 

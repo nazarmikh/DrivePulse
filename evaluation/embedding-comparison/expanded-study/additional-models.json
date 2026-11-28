@@ -1,0 +1,101 @@
+{
+  "bge": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "bytes": 711396,
+        "published_lfs_sha256": null
+      },
+      "tokenizer_config.json": {
+        "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+        "bytes": 366,
+        "published_lfs_sha256": null
+      },
+      "config.json": {
+        "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+        "bytes": 743,
+        "published_lfs_sha256": null
+      },
+      "onnx/model.onnx": {
+        "sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+        "bytes": 133093490,
+        "published_lfs_sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+      },
+      "1_Pooling/config.json": {
+        "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c",
+        "bytes": 190,
+        "published_lfs_sha256": null
+      },
+      "config_sentence_transformers.json": {
+        "sha256": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56",
+        "bytes": 124,
+        "published_lfs_sha256": null
+      },
+      "special_tokens_map.json": {
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "bytes": 125,
+        "published_lfs_sha256": null
+      },
+      "sentence_bert_config.json": {
+        "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf",
+        "bytes": 52,
+        "published_lfs_sha256": null
+      },
+      "README.md": {
+        "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837",
+        "bytes": 94783,
+        "published_lfs_sha256": null
+      }
+    },
+    "license": "MIT"
+  },
+  "e5": {
+    "model_id": "intfloat/e5-small-v2",
+    "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "bytes": 711396,
+        "published_lfs_sha256": null
+      },
+      "tokenizer_config.json": {
+        "sha256": "ae83fa6ca0333117ff12606020af925d648667ef70d92ff7f27d781ba0ca4544",
+        "bytes": 314,
+        "published_lfs_sha256": null
+      },
+      "config.json": {
+        "sha256": "5dfb0363cd0243be179c03bcaafd1542d0fbb95e8cbcf575fff3e229342adc2f",
+        "bytes": 615,
+        "published_lfs_sha256": null
+      },
+      "model.onnx": {
+        "sha256": "4b8205be2a3c5fc53c6534d76a2012064f7309c162b806f2889c6ec8ec4fdcba",
+        "bytes": 133093468,
+        "published_lfs_sha256": "4b8205be2a3c5fc53c6534d76a2012064f7309c162b806f2889c6ec8ec4fdcba"
+      },
+      "1_Pooling/config.json": {
+        "sha256": "987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0",
+        "bytes": 200,
+        "published_lfs_sha256": null
+      },
+      "special_tokens_map.json": {
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "bytes": 125,
+        "published_lfs_sha256": null
+      },
+      "sentence_bert_config.json": {
+        "sha256": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+        "bytes": 57,
+        "published_lfs_sha256": null
+      },
+      "README.md": {
+        "sha256": "0d57eda4766cc7ac045f2bf7e700286ea5a8360bb9b57278f67f9b8ef60b0b24",
+        "bytes": 67791,
+        "published_lfs_sha256": null
+      }
+    },
+    "license": "MIT"
+  }
+}

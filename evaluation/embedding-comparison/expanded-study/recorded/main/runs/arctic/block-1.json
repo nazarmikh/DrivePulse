@@ -1,0 +1,125 @@
+{
+  "model": "arctic",
+  "block": 1,
+  "runtime": "ONNX Runtime 1.23.2 CPU float32",
+  "load_seconds": 0.36304190001101233,
+  "peak_process_rss_bytes": 230977536,
+  "timing_ms": [
+    8.068099996307865,
+    8.462700003292412,
+    8.261999988462776,
+    9.030899993376806,
+    9.490800002822652,
+    9.37120002345182,
+    9.13859999855049,
+    8.85409998591058,
+    10.598399996524677,
+    8.497500006342307,
+    7.96960000297986,
+    10.316800005966797,
+    9.174900013022125,
+    9.808600007090718,
+    9.982600022340193,
+    9.6246000030078,
+    10.025600000517443,
+    9.33099997928366,
+    10.186300001805648,
+    9.176400024443865,
+    8.621599990874529,
+    9.1281000059098,
+    11.340700002619997,
+    9.19200002681464,
+    9.170499979518354,
+    9.305100014898926,
+    9.286099986638874,
+    8.84229998337105,
+    8.797199989203364,
+    9.115799999563023,
+    9.01109998812899,
+    9.174300008453429,
+    10.235199995804578,
+    9.139900008449331,
+    7.706600008532405,
+    10.86750000831671,
+    9.297899989178404,
+    9.505099995294586,
+    9.803499997360632,
+    9.57860000198707,
+    9.736700012581423,
+    8.74600000679493,
+    10.267199977533892,
+    11.483100010082126,
+    11.674700013827533,
+    11.644899990642443,
+    15.137299982598051,
+    11.573399999178946
+  ],
+  "median_ms": 9.301500002038665,
+  "p95_ms": 11.61987499363022,
+  "max_input_tokens_seen": 37,
+  "prefixes": [
+    "Represent this sentence for searching relevant passages: ",
+    ""
+  ],
+  "dimensions": 384,
+  "batch_padding_max_abs_error": null,
+  "corpus_seconds": null,
+  "all_query_seconds": null,
+  "model_identity": {
+    "model_id": "Snowflake/snowflake-arctic-embed-xs",
+    "revision": "d8c86521100d3556476a063fc2342036d45c106f",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+        "bytes": 711649,
+        "published_lfs_sha256": null
+      },
+      "tokenizer_config.json": {
+        "sha256": "9ca59277519f6e3692c8685e26b94d4afca2d5438deff66483db495e48735810",
+        "bytes": 1433,
+        "published_lfs_sha256": null
+      },
+      "config.json": {
+        "sha256": "d7d071046ab952af96b7abad788db7ab3fc997b465e1b9914ff39707092254ec",
+        "bytes": 737,
+        "published_lfs_sha256": null
+      },
+      "config_sentence_transformers.json": {
+        "sha256": "26a4caecbc808973e5b3b3a04484db1389078b0458254e4dd617ff361e2f378a",
+        "bytes": 252,
+        "published_lfs_sha256": null
+      },
+      "1_Pooling/config.json": {
+        "sha256": "83eeb6d0c128b377a452f121f8c5a19bbbf9322092a87b856ef782f4ad2326b9",
+        "bytes": 296,
+        "published_lfs_sha256": null
+      },
+      "onnx/model.onnx": {
+        "sha256": "cf2698d30ff05da02c70a088313bad56e5c2f401d734cb24a8390d446111936c",
+        "bytes": 90387631,
+        "published_lfs_sha256": "cf2698d30ff05da02c70a088313bad56e5c2f401d734cb24a8390d446111936c"
+      },
+      "special_tokens_map.json": {
+        "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+        "bytes": 695,
+        "published_lfs_sha256": null
+      },
+      "sentence_bert_config.json": {
+        "sha256": "4dfc17a899f3ea25b5c8e9034a1d0d9ebd96eca0868b015a89d1d748c38e4b2f",
+        "bytes": 107,
+        "published_lfs_sha256": null
+      }
+    }
+  },
+  "input_hashes": {
+    "protocol.json": "f3ff521a3cca6e1b27ac33c3b27a941bf3894ade3f50836b306c00e09b1f8f60",
+    "cases.json": "446560efda37a7b953f9e410fed5531f9cb359de65b6808a757a980d0f278c2c",
+    "needs.json": "718bebea07ea09095e577bb5a76d13fa447f02d27d36e3cf8573490179859a15",
+    "corpus.json": "20e69a39cbf825298d6f23923b20811a0247580ad87edb7e15072d8a90eee5fe",
+    "label-audit.json": "7422307cf40f7a3b947f2262fbf08656c19c7505c9c97d809d7e288d8e790bf8"
+  },
+  "model_files_bytes": 91102800,
+  "study_source_sha256": "d124360da415996c26295ba54c457247ef8915dfc42d2a34a0622d51c771098b",
+  "baseline_source_sha256": "94f02b5502c811accc42298d2fa98ce41371df4f25237d480e2a8fd1f6accb5f",
+  "retrieval_source_sha256": "ad06ffddd28868b76afefac38a31b70401c8a8a033cdd8d75a0bf3f7efe6d3e7"
+}

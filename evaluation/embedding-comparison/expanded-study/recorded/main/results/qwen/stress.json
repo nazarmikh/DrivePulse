@@ -1,0 +1,134 @@
+{
+  "cutoff": 0.5702810883522034,
+  "metrics": {
+    "macro_complete": 0.5,
+    "macro_ndcg": 0.7758774252172416,
+    "macro_correct_empty": null,
+    "utility": null,
+    "positive_cases": 4,
+    "complete_cases": 2,
+    "negative_cases": 0,
+    "nonempty_unsupported": 0,
+    "part_hits": 2,
+    "part_count": 4,
+    "macro_mrr": 0.5
+  },
+  "cases": [
+    {
+      "id": "caveat:0",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "returned": [
+        "drivepulse-feature-dictionary-v1:smart-194",
+        "smartmontools-smartctl-7-5:vendor-units",
+        "drivepulse-feature-dictionary-v1:smart-198",
+        "drivepulse-feature-dictionary-v1:smart-5",
+        "drivepulse-feature-dictionary-v1:smart-220"
+      ],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-194",
+        "smartmontools-smartctl-7-5:vendor-units",
+        "drivepulse-feature-dictionary-v1:smart-198",
+        "drivepulse-feature-dictionary-v1:smart-5",
+        "drivepulse-feature-dictionary-v1:smart-220"
+      ],
+      "scores": [
+        0.6378462910652161,
+        0.5965011715888977,
+        0.5949060916900635,
+        0.5824459195137024,
+        0.578279435634613
+      ]
+    },
+    {
+      "id": "caveat:1",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "part_count": 1,
+      "rr": 0.0,
+      "ndcg": 0.6131471927654584,
+      "returned": [],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-3",
+        "drivepulse-feature-dictionary-v1:smart-9"
+      ],
+      "scores": [
+        0.5372134447097778,
+        0.5162131190299988,
+        0.5156623721122742,
+        0.49026578664779663,
+        0.48774656653404236
+      ]
+    },
+    {
+      "id": "caveat:2",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "part_count": 1,
+      "rr": 0.0,
+      "ndcg": 0.8772153153380493,
+      "returned": [],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "smartmontools-smartctl-7-5:vendor-units",
+        "drivepulse-feature-dictionary-v1:smart-12"
+      ],
+      "scores": [
+        0.5665907263755798,
+        0.5157598853111267,
+        0.5153084397315979,
+        0.5140518546104431,
+        0.4697168171405792
+      ]
+    },
+    {
+      "id": "caveat:3",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "returned": [
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "drivepulse-feature-dictionary-v1:smart-9",
+        "drivepulse-feature-dictionary-v1:smart-198"
+      ],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "drivepulse-feature-dictionary-v1:smart-9",
+        "drivepulse-feature-dictionary-v1:smart-198"
+      ],
+      "scores": [
+        0.6634213924407959,
+        0.6170840859413147,
+        0.609268069267273,
+        0.5920475125312805,
+        0.5793973803520203
+      ]
+    }
+  ]
+}

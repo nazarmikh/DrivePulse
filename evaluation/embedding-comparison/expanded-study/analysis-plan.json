@@ -1,0 +1,8 @@
+{
+  "stage": "Frozen before v2 development, selection or confirmation retrieval scoring; only encoder timing outputs had been observed.",
+  "primary_rule": "Use the unchanged protocol's 0.50 completeness / 0.25 ranking / 0.25 rejection utility for calibration and model selection.",
+  "weight_sensitivity": "After confirmation, report the observed quality ranking under all combinations completeness in [0.4,0.5,0.6], ranking in [0.2,0.3,0.4] and rejection=1-completeness-ranking constrained to [0.2,0.4]. Keep all cutoffs fixed. This diagnostic cannot alter the frozen selected winner.",
+  "rank_sensitivity": "Report top-three truncation of the existing top-five primary rankings after confirmation. No new tuning, no top-ten search and no changes to the primary selection.",
+  "label_ambiguity": "Keep all frozen source-first labels even if a later retrieved passage appears sufficient. Report limitations rather than silently changing the gold after results. Human adjudication remains outstanding.",
+  "scope": "A robust task-specific engineering recommendation among the tested candidates, never proof of a globally best embedding model."
+}

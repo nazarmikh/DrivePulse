@@ -1,0 +1,15 @@
+{
+  "input_hashes": {
+    "protocol.json": "81a87a6e86f5fe5306dcba6f71458cea3f7cf5b32e303e59ac0eb78d033404e1",
+    "cases.json": "b2fed8deac80a17d12479856beb975b5f7dafc6bf22842076d447b00edfe5ec6",
+    "corpus.json": "20e69a39cbf825298d6f23923b20811a0247580ad87edb7e15072d8a90eee5fe"
+  },
+  "settings_hashes": {
+    "minilm": "1a49cfe70a48c84ad6fc5cba3a46421fbc28a0ce99147c287613f542f0c97e73",
+    "arctic": "c8e81fddfbbce7f3c9b750e69392e9da257e5809546c565e454e7de5262a852a",
+    "jina": "f0274913ad32e473237e4efdcdc56aff387eeb982fac191455af62c82341354b",
+    "qwen": "249dbfe9146d5c8134e1c9d599960cf351aad61a19e341ad5e206dcb57d97f62"
+  },
+  "retrieval_source_sha256": "ad06ffddd28868b76afefac38a31b70401c8a8a033cdd8d75a0bf3f7efe6d3e7",
+  "frozen_before_test_scoring": true
+}

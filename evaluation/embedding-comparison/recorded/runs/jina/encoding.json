@@ -1,0 +1,145 @@
+{
+  "model": "jina",
+  "model_id": "jinaai/jina-embeddings-v5-text-nano-retrieval",
+  "revision": "ac5d898c8d382b17167c33e5c8af644a3519b47d",
+  "files": {
+    "tokenizer.json": {
+      "sha256": "98d4a1d32152d6cedf85b5e88f3b205106dca1fe72aaab34e0ac13c238421069",
+      "bytes": 17210235,
+      "published_lfs_sha256": "98d4a1d32152d6cedf85b5e88f3b205106dca1fe72aaab34e0ac13c238421069"
+    },
+    "tokenizer_config.json": {
+      "sha256": "6c4640d432db970b2436a4386d3ee992b99e756b62c37446c3f581c8d09cbb05",
+      "bytes": 487,
+      "published_lfs_sha256": null
+    },
+    "config.json": {
+      "sha256": "367857e3a726df6f1997bcb8443a4351e68b29c65f996e5874a4b3e7c5661a16",
+      "bytes": 1361,
+      "published_lfs_sha256": null
+    },
+    "config_sentence_transformers.json": {
+      "sha256": "916dede36f621cdfecd30fde3d66923dc45336fe75e051b8839374800148b560",
+      "bytes": 274,
+      "published_lfs_sha256": null
+    },
+    "1_Pooling/config.json": {
+      "sha256": "f54132064e1846eab44448285b505446bf085dc950595638fb94f40a31c7d1fd",
+      "bytes": 312,
+      "published_lfs_sha256": null
+    },
+    "onnx/model.onnx": {
+      "sha256": "ad8244eea593ae8488cfd821a7d573aa51a350bc817702d6da99f3bccab24f49",
+      "bytes": 90982,
+      "published_lfs_sha256": "ad8244eea593ae8488cfd821a7d573aa51a350bc817702d6da99f3bccab24f49"
+    },
+    "onnx/model.onnx_data": {
+      "sha256": "7eeca7c5e63a9047991df400cdd57c3cf05fabc0168700a4ecee42d1eba8093d",
+      "bytes": 849161216,
+      "published_lfs_sha256": "7eeca7c5e63a9047991df400cdd57c3cf05fabc0168700a4ecee42d1eba8093d"
+    }
+  },
+  "runtime": "ONNX Runtime 1.23.2 CPU float32",
+  "prefixes": [
+    "Query: ",
+    "Document: "
+  ],
+  "dimensions": 768,
+  "max_input_tokens_seen": 136,
+  "max_input_tokens_allowed": 8192,
+  "pooling": "last non-padding token",
+  "cpu_threads": 2,
+  "batch_size": 8,
+  "load_seconds": 1.5526341999939177,
+  "corpus_embedding_seconds": 12.215531399997417,
+  "all_query_embedding_seconds": 9.214216599997599,
+  "unique_query_count": 157,
+  "peak_process_rss_bytes": 685113344,
+  "model_files_bytes": 866464867,
+  "query_latency_ms": {
+    "median": 48.84004998893943,
+    "p95": 62.67764999793143,
+    "samples": 60,
+    "raw": [
+      53.90060000354424,
+      47.72050000610761,
+      49.53570000361651,
+      51.553199999034405,
+      49.86930001177825,
+      51.178299996536225,
+      39.66290000244044,
+      49.48549999971874,
+      56.34350000764243,
+      49.160299997311085,
+      37.2135000070557,
+      46.73719999846071,
+      44.88269999274053,
+      43.93399998662062,
+      44.19660000712611,
+      45.35469997790642,
+      44.76489999797195,
+      48.94189999322407,
+      45.656499976757914,
+      36.058800003957,
+      49.7138999926392,
+      52.073300001211464,
+      58.03919999743812,
+      64.97000000672415,
+      56.4005000051111,
+      49.258299986831844,
+      48.19239999051206,
+      40.49029998714104,
+      47.81139999977313,
+      52.99600001308136,
+      38.81239998736419,
+      44.63970000506379,
+      44.056100014131516,
+      41.97950000525452,
+      42.34829999040812,
+      47.32139999396168,
+      47.59329999797046,
+      44.72629999509081,
+      45.02570000477135,
+      32.1772999886889,
+      47.727600001962855,
+      48.79929998423904,
+      57.85529999411665,
+      51.16459997952916,
+      55.62090000603348,
+      61.79219999467023,
+      51.73149998881854,
+      47.20850000740029,
+      72.00030001695268,
+      62.556999997468665,
+      38.46640000119805,
+      56.50500001502223,
+      67.08420001086779,
+      48.88079999363981,
+      45.57089999434538,
+      51.86829998274334,
+      53.43520001042634,
+      50.12540001189336,
+      54.50630001723766,
+      38.747700018575415
+    ]
+  },
+  "batch_padding_max_absolute_error": 0.0,
+  "corpus_sha256": "e538bfa34753b56d3a86085a7aa177821e678fa1ab0be01c3691a1256514193c",
+  "input_hashes": {
+    "protocol.json": "81a87a6e86f5fe5306dcba6f71458cea3f7cf5b32e303e59ac0eb78d033404e1",
+    "cases.json": "b2fed8deac80a17d12479856beb975b5f7dafc6bf22842076d447b00edfe5ec6",
+    "corpus.json": "20e69a39cbf825298d6f23923b20811a0247580ad87edb7e15072d8a90eee5fe"
+  },
+  "files_sha256": {
+    "vectors.npz": "3fea1cae4dcb0ea9a7e67fa30ee46a16437f586a313375b32bb812da4d9467a3",
+    "queries.json": "818ba6a16c330de1c792859a7ecf267942a842e2df1cc3e3a6392270b8009153"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.1",
+    "psutil": "7.1.3"
+  }
+}

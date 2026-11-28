@@ -1,0 +1,818 @@
+[
+  {
+    "mode": "hybrid",
+    "cutoff": 0.0,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 16,
+      "unsupported_nonempty_rate": 0.5517241379310345,
+      "balanced_score": 0.7049071618037135
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.02,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 16,
+      "unsupported_nonempty_rate": 0.5517241379310345,
+      "balanced_score": 0.7049071618037135
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.04,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 16,
+      "unsupported_nonempty_rate": 0.5517241379310345,
+      "balanced_score": 0.7049071618037135
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.06,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 16,
+      "unsupported_nonempty_rate": 0.5517241379310345,
+      "balanced_score": 0.7049071618037135
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.08,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 15,
+      "unsupported_nonempty_rate": 0.5172413793103448,
+      "balanced_score": 0.7221485411140584
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.1,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 15,
+      "unsupported_nonempty_rate": 0.5172413793103448,
+      "balanced_score": 0.7221485411140584
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.12,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 15,
+      "unsupported_nonempty_rate": 0.5172413793103448,
+      "balanced_score": 0.7221485411140584
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.14,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 12,
+      "unsupported_nonempty_rate": 0.4137931034482759,
+      "balanced_score": 0.7738726790450928
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.16,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 11,
+      "unsupported_nonempty_rate": 0.3793103448275862,
+      "balanced_score": 0.7911140583554377
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.18,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 11,
+      "unsupported_nonempty_rate": 0.3793103448275862,
+      "balanced_score": 0.7911140583554377
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.2,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 11,
+      "unsupported_nonempty_rate": 0.3793103448275862,
+      "balanced_score": 0.7911140583554377
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.22,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 75,
+      "complete_rate": 0.9615384615384616,
+      "required_parts": 104,
+      "part_hits": 101,
+      "part_recall": 0.9711538461538461,
+      "mrr_at_5": 0.9262820512820513,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 10,
+      "unsupported_nonempty_rate": 0.3448275862068966,
+      "balanced_score": 0.8083554376657824
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.24,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 74,
+      "complete_rate": 0.9487179487179487,
+      "required_parts": 104,
+      "part_hits": 100,
+      "part_recall": 0.9615384615384616,
+      "mrr_at_5": 0.9134615384615384,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 9,
+      "unsupported_nonempty_rate": 0.31034482758620685,
+      "balanced_score": 0.8191865605658709
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.26,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 74,
+      "complete_rate": 0.9487179487179487,
+      "required_parts": 104,
+      "part_hits": 100,
+      "part_recall": 0.9615384615384616,
+      "mrr_at_5": 0.9134615384615384,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 8,
+      "unsupported_nonempty_rate": 0.27586206896551724,
+      "balanced_score": 0.8364279398762158
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.28,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 74,
+      "complete_rate": 0.9487179487179487,
+      "required_parts": 104,
+      "part_hits": 100,
+      "part_recall": 0.9615384615384616,
+      "mrr_at_5": 0.9134615384615384,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 7,
+      "unsupported_nonempty_rate": 0.24137931034482762,
+      "balanced_score": 0.8536693191865605
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.3,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 73,
+      "complete_rate": 0.9358974358974359,
+      "required_parts": 104,
+      "part_hits": 99,
+      "part_recall": 0.9519230769230769,
+      "mrr_at_5": 0.907051282051282,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 5,
+      "unsupported_nonempty_rate": 0.1724137931034483,
+      "balanced_score": 0.8817418213969939
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.32,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 72,
+      "complete_rate": 0.9230769230769231,
+      "required_parts": 104,
+      "part_hits": 98,
+      "part_recall": 0.9423076923076923,
+      "mrr_at_5": 0.9006410256410257,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 5,
+      "unsupported_nonempty_rate": 0.1724137931034483,
+      "balanced_score": 0.8753315649867375
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.34,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 71,
+      "complete_rate": 0.9102564102564102,
+      "required_parts": 104,
+      "part_hits": 97,
+      "part_recall": 0.9326923076923077,
+      "mrr_at_5": 0.8974358974358975,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 5,
+      "unsupported_nonempty_rate": 0.1724137931034483,
+      "balanced_score": 0.868921308576481
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.36,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 71,
+      "complete_rate": 0.9102564102564102,
+      "required_parts": 104,
+      "part_hits": 97,
+      "part_recall": 0.9326923076923077,
+      "mrr_at_5": 0.8974358974358975,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 3,
+      "unsupported_nonempty_rate": 0.10344827586206895,
+      "balanced_score": 0.9034040671971706
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.38,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 70,
+      "complete_rate": 0.8974358974358975,
+      "required_parts": 104,
+      "part_hits": 96,
+      "part_recall": 0.9230769230769231,
+      "mrr_at_5": 0.8846153846153846,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 2,
+      "unsupported_nonempty_rate": 0.06896551724137934,
+      "balanced_score": 0.9142351900972591
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.4,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 69,
+      "complete_rate": 0.8846153846153846,
+      "required_parts": 104,
+      "part_hits": 95,
+      "part_recall": 0.9134615384615384,
+      "mrr_at_5": 0.8846153846153846,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 1,
+      "unsupported_nonempty_rate": 0.03448275862068961,
+      "balanced_score": 0.9250663129973475
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.42,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 66,
+      "complete_rate": 0.8461538461538461,
+      "required_parts": 104,
+      "part_hits": 92,
+      "part_recall": 0.8846153846153846,
+      "mrr_at_5": 0.8525641025641025,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 1,
+      "unsupported_nonempty_rate": 0.03448275862068961,
+      "balanced_score": 0.9058355437665783
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.44,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 63,
+      "complete_rate": 0.8076923076923077,
+      "required_parts": 104,
+      "part_hits": 89,
+      "part_recall": 0.8557692307692307,
+      "mrr_at_5": 0.8205128205128205,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 1,
+      "unsupported_nonempty_rate": 0.03448275862068961,
+      "balanced_score": 0.886604774535809
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.46,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 60,
+      "complete_rate": 0.7692307692307693,
+      "required_parts": 104,
+      "part_hits": 86,
+      "part_recall": 0.8269230769230769,
+      "mrr_at_5": 0.7948717948717948,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.8846153846153846
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.48,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 57,
+      "complete_rate": 0.7307692307692307,
+      "required_parts": 104,
+      "part_hits": 83,
+      "part_recall": 0.7980769230769231,
+      "mrr_at_5": 0.7692307692307693,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.8653846153846154
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.5,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 48,
+      "complete_rate": 0.6153846153846154,
+      "required_parts": 104,
+      "part_hits": 74,
+      "part_recall": 0.7115384615384616,
+      "mrr_at_5": 0.6666666666666666,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.8076923076923077
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.52,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 46,
+      "complete_rate": 0.5897435897435898,
+      "required_parts": 104,
+      "part_hits": 71,
+      "part_recall": 0.6826923076923077,
+      "mrr_at_5": 0.6282051282051282,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.7948717948717949
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.54,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 46,
+      "complete_rate": 0.5897435897435898,
+      "required_parts": 104,
+      "part_hits": 70,
+      "part_recall": 0.6730769230769231,
+      "mrr_at_5": 0.6153846153846154,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.7948717948717949
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.56,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 44,
+      "complete_rate": 0.5641025641025641,
+      "required_parts": 104,
+      "part_hits": 66,
+      "part_recall": 0.6346153846153846,
+      "mrr_at_5": 0.5833333333333334,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.782051282051282
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.58,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 40,
+      "complete_rate": 0.5128205128205128,
+      "required_parts": 104,
+      "part_hits": 62,
+      "part_recall": 0.5961538461538461,
+      "mrr_at_5": 0.5448717948717948,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.7564102564102564
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.6,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 30,
+      "complete_rate": 0.38461538461538464,
+      "required_parts": 104,
+      "part_hits": 51,
+      "part_recall": 0.49038461538461536,
+      "mrr_at_5": 0.5064102564102564,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.6923076923076923
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.62,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 28,
+      "complete_rate": 0.358974358974359,
+      "required_parts": 104,
+      "part_hits": 48,
+      "part_recall": 0.46153846153846156,
+      "mrr_at_5": 0.47435897435897434,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.6794871794871795
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.64,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 26,
+      "complete_rate": 0.3333333333333333,
+      "required_parts": 104,
+      "part_hits": 45,
+      "part_recall": 0.4326923076923077,
+      "mrr_at_5": 0.44871794871794873,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.6666666666666666
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.66,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 22,
+      "complete_rate": 0.28205128205128205,
+      "required_parts": 104,
+      "part_hits": 41,
+      "part_recall": 0.3942307692307692,
+      "mrr_at_5": 0.4230769230769231,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.641025641025641
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.68,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 18,
+      "complete_rate": 0.23076923076923078,
+      "required_parts": 104,
+      "part_hits": 36,
+      "part_recall": 0.34615384615384615,
+      "mrr_at_5": 0.358974358974359,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.6153846153846154
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.7,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 13,
+      "complete_rate": 0.16666666666666666,
+      "required_parts": 104,
+      "part_hits": 29,
+      "part_recall": 0.27884615384615385,
+      "mrr_at_5": 0.2692307692307692,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5833333333333334
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.72,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 13,
+      "complete_rate": 0.16666666666666666,
+      "required_parts": 104,
+      "part_hits": 21,
+      "part_recall": 0.20192307692307693,
+      "mrr_at_5": 0.2692307692307692,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5833333333333334
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.74,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 10,
+      "complete_rate": 0.1282051282051282,
+      "required_parts": 104,
+      "part_hits": 18,
+      "part_recall": 0.17307692307692307,
+      "mrr_at_5": 0.23076923076923078,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5641025641025641
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.76,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 8,
+      "complete_rate": 0.10256410256410256,
+      "required_parts": 104,
+      "part_hits": 16,
+      "part_recall": 0.15384615384615385,
+      "mrr_at_5": 0.20512820512820512,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5512820512820513
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.78,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 7,
+      "complete_rate": 0.08974358974358974,
+      "required_parts": 104,
+      "part_hits": 15,
+      "part_recall": 0.14423076923076922,
+      "mrr_at_5": 0.19230769230769232,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5448717948717948
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.8,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 5,
+      "complete_rate": 0.0641025641025641,
+      "required_parts": 104,
+      "part_hits": 5,
+      "part_recall": 0.04807692307692308,
+      "mrr_at_5": 0.0641025641025641,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.532051282051282
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.82,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 3,
+      "complete_rate": 0.038461538461538464,
+      "required_parts": 104,
+      "part_hits": 3,
+      "part_recall": 0.028846153846153848,
+      "mrr_at_5": 0.038461538461538464,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5192307692307693
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.84,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 2,
+      "complete_rate": 0.02564102564102564,
+      "required_parts": 104,
+      "part_hits": 2,
+      "part_recall": 0.019230769230769232,
+      "mrr_at_5": 0.02564102564102564,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5128205128205128
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.86,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 1,
+      "complete_rate": 0.01282051282051282,
+      "required_parts": 104,
+      "part_hits": 1,
+      "part_recall": 0.009615384615384616,
+      "mrr_at_5": 0.01282051282051282,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5064102564102564
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.88,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 1,
+      "complete_rate": 0.01282051282051282,
+      "required_parts": 104,
+      "part_hits": 1,
+      "part_recall": 0.009615384615384616,
+      "mrr_at_5": 0.01282051282051282,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5064102564102564
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.9,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 0,
+      "complete_rate": 0.0,
+      "required_parts": 104,
+      "part_hits": 0,
+      "part_recall": 0.0,
+      "mrr_at_5": 0.0,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.92,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 0,
+      "complete_rate": 0.0,
+      "required_parts": 104,
+      "part_hits": 0,
+      "part_recall": 0.0,
+      "mrr_at_5": 0.0,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5
+    }
+  },
+  {
+    "mode": "hybrid",
+    "cutoff": 0.94,
+    "metrics": {
+      "supported_cases": 78,
+      "complete_supported": 0,
+      "complete_rate": 0.0,
+      "required_parts": 104,
+      "part_hits": 0,
+      "part_recall": 0.0,
+      "mrr_at_5": 0.0,
+      "unsupported_cases": 29,
+      "unsupported_nonempty": 0,
+      "unsupported_nonempty_rate": 0.0,
+      "balanced_score": 0.5
+    }
+  }
+]

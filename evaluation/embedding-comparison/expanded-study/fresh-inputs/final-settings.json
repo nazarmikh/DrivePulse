@@ -1,0 +1,25 @@
+{
+  "scope": "Fresh query-wording confirmation after an explicitly exploratory calibration-stability analysis. No new model or cutoff selected here.",
+  "chosen_embedding": "arctic",
+  "models": [
+    "minilm",
+    "arctic",
+    "e5",
+    "bm25"
+  ],
+  "cutoffs": {
+    "minilm": 0.40130603313446045,
+    "arctic": 0.6294352114200592,
+    "e5": 0.8299355208873749,
+    "bm25": 7.514875904697736
+  },
+  "stability_result_sha256": "6bc87ac0c4537743af0d26fa8436ba714d675cd248d54ccd1aa0ce5f0bf61047",
+  "decision_criteria": {
+    "quality": "0.50 * category-macro claim-complete@5 after cutoff + 0.25 * category-macro nDCG@5 before cutoff + 0.25 * category-macro correct-empty rate on hard unsupported questions",
+    "graded_relevance": "grade 2: sufficient for a required claim; grade 1: explicitly annotated useful context; grade 0: unlabelled or irrelevant. No redundant sources required.",
+    "recall": "All claim groups must have a sufficient alternative in the top five; alternatives are accepted as OR.",
+    "controls": "Easy out-of-domain/hardware/SMART rejections and exact-unit caveats reported separately, never inflate primary selection."
+  },
+  "independent_human_labels": false,
+  "acceptance": "Report all fresh results transparently. A deficit exceeding 0.02 utility flags the recommendation as unstable; no further winner/threshold search using these questions."
+}

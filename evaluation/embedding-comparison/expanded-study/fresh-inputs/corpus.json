@@ -1,0 +1,1769 @@
+[
+  {
+    "id": "demo-limits",
+    "section": "Fixed-date dataset integration; Evidence access and MCP",
+    "page": null,
+    "text": "This is a fixed-date investigation sample, not a representative fleet or a daily monitoring pipeline. All flagged means all saved flags in the eligible scoring population, not all drives in the raw fleet. Historical today is 15 May 2026; future outcomes are not application evidence. Reads require the correct source, drive, prediction date and optional exact snapshot; a mismatched context returns missing evidence rather than another record. Research flags do not establish maintenance actions or recorded failures.",
+    "topics": [
+      "demo_context",
+      "model_limits"
+    ],
+    "identifiers": [
+      "source_id",
+      "snapshot_id",
+      "prediction_id",
+      "2026-05-15"
+    ],
+    "chunk_id": "drivepulse-demo-evidence-v1:demo-limits",
+    "source": {
+      "source_id": "drivepulse-demo-evidence-v1",
+      "title": "DrivePulse fixed-date application evidence contract",
+      "publisher": "DrivePulse project",
+      "url": null,
+      "version": "fixed-date-demo-contract-v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "demo_context",
+        "feature_history",
+        "model_limits",
+        "smart_units"
+      ],
+      "reuse_constraints": "Internal project documentation; reviewed application contract only, not manufacturer authority or fleet outcome evidence.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-demo-evidence-v1.json",
+      "document_sha256": "c5565c199bdf7a1ae3321caa2d546102a14103324cb44612f522b6397352a9a7",
+      "original_sha256": "ae069b5721f807d91fe98e32d85a25e03f5a064fe76dccf4cf7ac692544beb32",
+      "original_url": null,
+      "local_reference": "knowledge/references/drivepulse-demo-evidence-v1.md",
+      "extraction": "Reviewed application semantics only: calendar boundaries, missing values, immutable references, telemetry/model distinction and saved statuses. No drive records or retrospective outcomes are indexed."
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "exploration-window",
+    "section": "Types, windows and references",
+    "page": null,
+    "text": "Historical today is 15 May 2026. Visible telemetry exploration is 16 April through 15 May inclusive. Separate 15 April warm-up supports a delta30 endpoint where available; standard MCP history excludes warm-up even for a longer requested window. Earlier saved predictions and daily replay are not supplied by the fixed-date dataset. Historical changes of observed raw measurements require the stored telemetry tool; comparisons of drives require separate bounded calls with exact drive/date/snapshot context.",
+    "topics": [
+      "demo_context",
+      "feature_history"
+    ],
+    "identifiers": [
+      "2026-05-15",
+      "2026-04-16",
+      "2026-04-15",
+      "warmup",
+      "visible"
+    ],
+    "chunk_id": "drivepulse-demo-evidence-v1:exploration-window",
+    "source": {
+      "source_id": "drivepulse-demo-evidence-v1",
+      "title": "DrivePulse fixed-date application evidence contract",
+      "publisher": "DrivePulse project",
+      "url": null,
+      "version": "fixed-date-demo-contract-v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "demo_context",
+        "feature_history",
+        "model_limits",
+        "smart_units"
+      ],
+      "reuse_constraints": "Internal project documentation; reviewed application contract only, not manufacturer authority or fleet outcome evidence.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-demo-evidence-v1.json",
+      "document_sha256": "c5565c199bdf7a1ae3321caa2d546102a14103324cb44612f522b6397352a9a7",
+      "original_sha256": "ae069b5721f807d91fe98e32d85a25e03f5a064fe76dccf4cf7ac692544beb32",
+      "original_url": null,
+      "local_reference": "knowledge/references/drivepulse-demo-evidence-v1.md",
+      "extraction": "Reviewed application semantics only: calendar boundaries, missing values, immutable references, telemetry/model distinction and saved statuses. No drive records or retrospective outcomes are indexed."
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "missing-data",
+    "section": "Types, windows and references / missing observations",
+    "page": null,
+    "text": "Absent observation dates remain absent: no interpolation or placeholder row is supplied. A present observation can have a NULL measurement. A real measured zero is retained as zero, not substituted for either kind of missing evidence. Missing history is not evidence of health or a physical failure. Row presence and finite values have different derived-feature requirements; consult the feature dictionary and exact stored snapshot.",
+    "topics": [
+      "demo_context",
+      "feature_history"
+    ],
+    "identifiers": [
+      "NULL",
+      "zero",
+      "observation_scope"
+    ],
+    "chunk_id": "drivepulse-demo-evidence-v1:missing-data",
+    "source": {
+      "source_id": "drivepulse-demo-evidence-v1",
+      "title": "DrivePulse fixed-date application evidence contract",
+      "publisher": "DrivePulse project",
+      "url": null,
+      "version": "fixed-date-demo-contract-v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "demo_context",
+        "feature_history",
+        "model_limits",
+        "smart_units"
+      ],
+      "reuse_constraints": "Internal project documentation; reviewed application contract only, not manufacturer authority or fleet outcome evidence.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-demo-evidence-v1.json",
+      "document_sha256": "c5565c199bdf7a1ae3321caa2d546102a14103324cb44612f522b6397352a9a7",
+      "original_sha256": "ae069b5721f807d91fe98e32d85a25e03f5a064fe76dccf4cf7ac692544beb32",
+      "original_url": null,
+      "local_reference": "knowledge/references/drivepulse-demo-evidence-v1.md",
+      "extraction": "Reviewed application semantics only: calendar boundaries, missing values, immutable references, telemetry/model distinction and saved statuses. No drive records or retrospective outcomes are indexed."
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "saved-status",
+    "section": "Saved operational statuses",
+    "page": null,
+    "text": "A model threshold crossing and a saved emitted research alert are separate records. Crossing uses the saved family threshold; emission is the recorded operational status from the original stream. A non-emission does not establish cooldown suppression: suppressed_by_cooldown is NULL because it was not exported. The stream is saved_operational_status_only with NULL resumable cooldown state. Do not replay this single day or infer missing state. Scores remain separate from policy decisions.",
+    "topics": [
+      "demo_context",
+      "model_limits"
+    ],
+    "identifiers": [
+      "threshold_crossing",
+      "emitted_research_alert",
+      "suppressed_by_cooldown",
+      "saved_operational_status_only"
+    ],
+    "chunk_id": "drivepulse-demo-evidence-v1:saved-status",
+    "source": {
+      "source_id": "drivepulse-demo-evidence-v1",
+      "title": "DrivePulse fixed-date application evidence contract",
+      "publisher": "DrivePulse project",
+      "url": null,
+      "version": "fixed-date-demo-contract-v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "demo_context",
+        "feature_history",
+        "model_limits",
+        "smart_units"
+      ],
+      "reuse_constraints": "Internal project documentation; reviewed application contract only, not manufacturer authority or fleet outcome evidence.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-demo-evidence-v1.json",
+      "document_sha256": "c5565c199bdf7a1ae3321caa2d546102a14103324cb44612f522b6397352a9a7",
+      "original_sha256": "ae069b5721f807d91fe98e32d85a25e03f5a064fe76dccf4cf7ac692544beb32",
+      "original_url": null,
+      "local_reference": "knowledge/references/drivepulse-demo-evidence-v1.md",
+      "extraction": "Reviewed application semantics only: calendar boundaries, missing values, immutable references, telemetry/model distinction and saved statuses. No drive records or retrospective outcomes are indexed."
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "telemetry-features",
+    "section": "Types, windows and references / model versus telemetry",
+    "page": null,
+    "text": "Stored telemetry includes 16 raw SMART measurements, including SMART 191 for investigation. The model has its exact 79-feature snapshot; SMART 191 and capacity are not model inputs and have no model-feature SHAP contribution. Observed raw telemetry, calculated features and model attributions are distinct evidence. Physical units and vendor raw packing remain unverified where the handoff supplies no encoding. A telemetry field name does not establish a physical diagnosis.",
+    "topics": [
+      "demo_context",
+      "smart_units",
+      "feature_history"
+    ],
+    "identifiers": [
+      "SMART 191",
+      "smart_191_raw",
+      "snapshot_id",
+      "prediction_id"
+    ],
+    "chunk_id": "drivepulse-demo-evidence-v1:telemetry-features",
+    "source": {
+      "source_id": "drivepulse-demo-evidence-v1",
+      "title": "DrivePulse fixed-date application evidence contract",
+      "publisher": "DrivePulse project",
+      "url": null,
+      "version": "fixed-date-demo-contract-v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "demo_context",
+        "feature_history",
+        "model_limits",
+        "smart_units"
+      ],
+      "reuse_constraints": "Internal project documentation; reviewed application contract only, not manufacturer authority or fleet outcome evidence.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-demo-evidence-v1.json",
+      "document_sha256": "c5565c199bdf7a1ae3321caa2d546102a14103324cb44612f522b6397352a9a7",
+      "original_sha256": "ae069b5721f807d91fe98e32d85a25e03f5a064fe76dccf4cf7ac692544beb32",
+      "original_url": null,
+      "local_reference": "knowledge/references/drivepulse-demo-evidence-v1.md",
+      "extraction": "Reviewed application semantics only: calendar boundaries, missing values, immutable references, telemetry/model distinction and saved statuses. No drive records or retrospective outcomes are indexed."
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "consecutive-history",
+    "section": "Ordered79 table: features 1-3 and 48-63",
+    "page": null,
+    "text": "history_days_available is min(consecutive calendar observations ending at prediction date t, 30); an absent date restarts the run. has_7d_history and has_30d_history are 1 iff that run has at least 7 or 30 observations, otherwise 0. Observation presence is distinct from a finite measurement: a row with a NULL value still counts as an observation. A full finite consecutive window is separately required for OLS slopes.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "history_days_available",
+      "has_7d_history",
+      "has_30d_history",
+      "NULL"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:consecutive-history",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "delta-history",
+    "section": "Ordered79-feature dictionary / delta rows 19-21, 27-29, 35-37, 43-45, 63-78",
+    "page": null,
+    "text": "A delta_1d, delta_7d or delta_30d is x(t)-x(t-k), k=1,7,30. Both finite endpoints must belong to the same consecutive calendar run; a NULL endpoint or interior absent date makes the delta NULL even if the older endpoint exists. Delta30 needs t-30 through t (31 observation dates), whereas a 30-day aggregate uses t-29 through t. Negative deltas are retained, not interpreted as repairs.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "delta_7d",
+      "delta_30d",
+      "NULL",
+      "delta_1d__smart_5_reallocated_sectors_raw",
+      "delta_7d__smart_5_reallocated_sectors_raw",
+      "delta_30d__smart_5_reallocated_sectors_raw",
+      "delta_1d__smart_193_load_cycle_count_raw",
+      "delta_7d__smart_193_load_cycle_count_raw",
+      "delta_30d__smart_193_load_cycle_count_raw",
+      "delta_1d__smart_196_reallocation_event_count_raw",
+      "delta_7d__smart_196_reallocation_event_count_raw",
+      "delta_30d__smart_196_reallocation_event_count_raw",
+      "delta_1d__smart_197_pending_sectors_raw",
+      "delta_7d__smart_197_pending_sectors_raw",
+      "delta_30d__smart_197_pending_sectors_raw",
+      "delta_7d__smart_4_start_stop_count_raw",
+      "delta_30d__smart_4_start_stop_count_raw",
+      "delta_7d__smart_9_power_on_hours_raw",
+      "delta_30d__smart_9_power_on_hours_raw",
+      "delta_7d__smart_12_power_cycle_count_raw",
+      "delta_30d__smart_12_power_cycle_count_raw",
+      "delta_7d__smart_192_power_off_retract_count_raw",
+      "delta_30d__smart_192_power_off_retract_count_raw",
+      "delta_7d__smart_222_loaded_hours_raw",
+      "delta_30d__smart_222_loaded_hours_raw",
+      "delta_1d__smart_198_offline_uncorrectable_raw",
+      "delta_7d__smart_198_offline_uncorrectable_raw",
+      "delta_30d__smart_198_offline_uncorrectable_raw",
+      "delta_1d__smart_199_udma_crc_errors_raw",
+      "delta_7d__smart_199_udma_crc_errors_raw",
+      "delta_30d__smart_199_udma_crc_errors_raw",
+      "SMART 4",
+      "SMART 5",
+      "SMART 9",
+      "SMART 12",
+      "SMART 192",
+      "SMART 193",
+      "SMART 196",
+      "SMART 197",
+      "SMART 198",
+      "SMART 199",
+      "SMART 222"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:delta-history",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "increase-recency",
+    "section": "Ordered79-feature dictionary / Last-increase rows 26,34,42,50",
+    "page": null,
+    "text": "days_since_last_increase_30d is calendar days since the most recent positive adjacent change in the 29 transitions ending at t (increase dates t-28..t). Use the available consecutive history if shorter. Output is 0..28, or NULL when no positive finite adjacent change is available. An absent date restarts the consecutive run; NULL is not zero days and does not establish a repair or a healthy drive.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "days_since_last_increase_30d__smart_5_reallocated_sectors_raw",
+      "days_since_last_increase_30d__smart_193_load_cycle_count_raw",
+      "days_since_last_increase_30d__smart_196_reallocation_event_count_raw",
+      "days_since_last_increase_30d__smart_197_pending_sectors_raw",
+      "SMART 193",
+      "SMART 196",
+      "SMART 197",
+      "SMART 5"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:increase-recency",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "model-input",
+    "section": "Ordered79-feature dictionary / rows 0-18",
+    "page": null,
+    "text": "The saved input has 79 ordered features. model is the native unordered categorical input with a saved two-model category order; history indicators and current raw SMART values are separate fields. Capacity and telemetry SMART 191 are not model inputs. A current raw feature is cast to DOUBLE without normalization; the feature snapshot and its pipeline version define the input. Exported-snapshot verification is not a production raw-to-feature generator.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "model",
+      "history_days_available",
+      "has_7d_history",
+      "has_30d_history"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:model-input",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "ols-slopes",
+    "section": "Ordered79-feature dictionary / OLS slope rows 22-23, 30-31, 38-39, 46-47",
+    "page": null,
+    "text": "slope_7d uses t-6..t; slope_30d uses t-29..t. Ordinary least squares uses calendar date in days as x: sum((x-mean(x))*(y-mean(y)))/sum((x-mean(x))**2). Require the full 7 or 30 consecutive calendar observations AND 7 or 30 finite measurements; otherwise NULL. Units are the corresponding raw encoding per calendar day, not SHAP log-odds or verified physical units.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "slope_7d__smart_5_reallocated_sectors_raw",
+      "slope_30d__smart_5_reallocated_sectors_raw",
+      "slope_7d__smart_193_load_cycle_count_raw",
+      "slope_30d__smart_193_load_cycle_count_raw",
+      "slope_7d__smart_196_reallocation_event_count_raw",
+      "slope_30d__smart_196_reallocation_event_count_raw",
+      "slope_7d__smart_197_pending_sectors_raw",
+      "slope_30d__smart_197_pending_sectors_raw",
+      "SMART 193",
+      "SMART 196",
+      "SMART 197",
+      "SMART 5"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:ols-slopes",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "positive-transitions",
+    "section": "Ordered79-feature dictionary / Positive-change rows 24-25, 32-33, 40-41, 48-49",
+    "page": null,
+    "text": "positive_changes_7d counts positive adjacent finite differences inside t-6..t (6 transitions); positive_changes_30d uses t-29..t (29 transitions). Require 7 or 30 consecutive observations respectively. A NULL adjacent difference counts as not positive, not as a measured zero change. Negative differences do not count positive and are not cleaned. This is a count of positive transitions, not a difference between endpoints or a physical failure count.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "positive_changes_7d__smart_5_reallocated_sectors_raw",
+      "positive_changes_30d__smart_5_reallocated_sectors_raw",
+      "positive_changes_7d__smart_193_load_cycle_count_raw",
+      "positive_changes_30d__smart_193_load_cycle_count_raw",
+      "positive_changes_7d__smart_196_reallocation_event_count_raw",
+      "positive_changes_30d__smart_196_reallocation_event_count_raw",
+      "positive_changes_7d__smart_197_pending_sectors_raw",
+      "positive_changes_30d__smart_197_pending_sectors_raw",
+      "SMART 193",
+      "SMART 196",
+      "SMART 197",
+      "SMART 5"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:positive-transitions",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "rolling-aggregates",
+    "section": "Ordered79-feature dictionary / Aggregate rows 51-62",
+    "page": null,
+    "text": "mean_7d/max_7d/std_7d use t-6..t; 30d variants use t-29..t. Require 7 or 30 consecutive calendar observations. Historical Spark aggregates ignore NULL measurements: mean is the finite-value mean, max the finite maximum; all-NULL windows return NULL. std is sample standard deviation (ddof=1), NULL with fewer than two finite values. These SMART 3/194 features keep the original raw units; they are not physical-unit conversions. A NULL measurement differs from an absent observation date.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "mean_7d__smart_3_spin_up_time_raw",
+      "mean_30d__smart_3_spin_up_time_raw",
+      "max_7d__smart_3_spin_up_time_raw",
+      "max_30d__smart_3_spin_up_time_raw",
+      "std_7d__smart_3_spin_up_time_raw",
+      "std_30d__smart_3_spin_up_time_raw",
+      "mean_7d__smart_194_temperature_raw",
+      "mean_30d__smart_194_temperature_raw",
+      "max_7d__smart_194_temperature_raw",
+      "max_30d__smart_194_temperature_raw",
+      "std_7d__smart_194_temperature_raw",
+      "std_30d__smart_194_temperature_raw",
+      "SMART 194",
+      "SMART 3"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:rolling-aggregates",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-12",
+    "section": "Ordered79 table: feature 8",
+    "page": null,
+    "text": "SMART 12 / smart_12_raw: smart_12_power_cycle_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: event count. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 12",
+      "smart_12_power_cycle_count_raw",
+      "smart_12_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-12",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-192",
+    "section": "Ordered79 table: feature 9",
+    "page": null,
+    "text": "SMART 192 / smart_192_raw: smart_192_power_off_retract_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor event encoding; not evidence of repair. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 192",
+      "smart_192_power_off_retract_count_raw",
+      "smart_192_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-192",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-193",
+    "section": "Ordered79 table: feature 10",
+    "page": null,
+    "text": "SMART 193 / smart_193_raw: smart_193_load_cycle_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: cycle count; decreases may occur and are not cleaned. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 193",
+      "smart_193_load_cycle_count_raw",
+      "smart_193_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-193",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-194",
+    "section": "Ordered79 table: feature 11",
+    "page": null,
+    "text": "SMART 194 / smart_194_raw: smart_194_temperature_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: temperature-like raw value; commonly Celsius, firmware-specific packing not verified. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 194",
+      "smart_194_temperature_raw",
+      "smart_194_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-194",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-196",
+    "section": "Ordered79 table: feature 12",
+    "page": null,
+    "text": "SMART 196 / smart_196_raw: smart_196_reallocation_event_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: event count; vendor-specific details. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 196",
+      "smart_196_reallocation_event_count_raw",
+      "smart_196_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-196",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-197",
+    "section": "Ordered79 table: feature 13",
+    "page": null,
+    "text": "SMART 197 / smart_197_raw: smart_197_pending_sectors_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: sector-count-like state; not a guaranteed cumulative counter. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 197",
+      "smart_197_pending_sectors_raw",
+      "smart_197_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-197",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-198",
+    "section": "Ordered79 table: feature 14",
+    "page": null,
+    "text": "SMART 198 / smart_198_raw: smart_198_offline_uncorrectable_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-dependent error/sector-count-like state. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 198",
+      "smart_198_offline_uncorrectable_raw",
+      "smart_198_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-198",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-199",
+    "section": "Ordered79 table: feature 15",
+    "page": null,
+    "text": "SMART 199 / smart_199_raw: smart_199_udma_crc_errors_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: interface error-event count; not necessarily media degradation. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 199",
+      "smart_199_udma_crc_errors_raw",
+      "smart_199_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-199",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-220",
+    "section": "Ordered79 table: feature 16",
+    "page": null,
+    "text": "SMART 220 / smart_220_raw: smart_220_disk_shift_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-specific measurement, units unknown. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 220",
+      "smart_220_disk_shift_raw",
+      "smart_220_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-220",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-222",
+    "section": "Ordered79 table: feature 17",
+    "page": null,
+    "text": "SMART 222 / smart_222_raw: smart_222_loaded_hours_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: usage-like raw counter; vendor details uncertain. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 222",
+      "smart_222_loaded_hours_raw",
+      "smart_222_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-222",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-226",
+    "section": "Ordered79 table: feature 18",
+    "page": null,
+    "text": "SMART 226 / smart_226_raw: smart_226_load_in_time_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-specific raw time encoding, units unknown. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 226",
+      "smart_226_load_in_time_raw",
+      "smart_226_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-226",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-3",
+    "section": "Ordered79 table: feature 4",
+    "page": null,
+    "text": "SMART 3 / smart_3_raw: smart_3_spin_up_time_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-specific raw time encoding; milliseconds NOT established. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 3",
+      "smart_3_spin_up_time_raw",
+      "smart_3_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-3",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-4",
+    "section": "Ordered79 table: feature 5",
+    "page": null,
+    "text": "SMART 4 / smart_4_raw: smart_4_start_stop_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: event count, approximate usage counter. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 4",
+      "smart_4_start_stop_count_raw",
+      "smart_4_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-4",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-5",
+    "section": "Ordered79 table: feature 6",
+    "page": null,
+    "text": "SMART 5 / smart_5_raw: smart_5_reallocated_sectors_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: sector-count-like; encoding/vendor dependence remains. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 5",
+      "smart_5_reallocated_sectors_raw",
+      "smart_5_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-5",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "smart-9",
+    "section": "Ordered79 table: feature 7",
+    "page": null,
+    "text": "SMART 9 / smart_9_raw: smart_9_power_on_hours_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: nominal hours; vendor encoding not independently established. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART 9",
+      "smart_9_power_on_hours_raw",
+      "smart_9_raw"
+    ],
+    "chunk_id": "drivepulse-feature-dictionary-v1:smart-9",
+    "source": {
+      "source_id": "drivepulse-feature-dictionary-v1",
+      "title": "feature dictionary.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "temperature",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-feature-dictionary-v1.json",
+      "document_sha256": "439b0a7638591b15c2e7702201149a920bd3cba0e4901458be0791f1031e0b95",
+      "original_sha256": "fd4bbe3ce1cc6fd47e9d7a404c61e41ad31b32599257bad4728483db97a15e74",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/feature_dictionary.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "intended-use",
+    "section": "Intended use",
+    "page": null,
+    "text": "The retained shared seven-day LightGBM model uses precomputed as-of Gold-v1 feature snapshots for TOSHIBA MG07ACA14TA and MG08ACA16TA. Its score is uncalibrated: a high score is not a percentage chance of drive failure. It does not estimate remaining useful life. Raw SMART observations, model-derived features and SHAP model attribution do not establish physical failure causes or maintenance recommendations.",
+    "topics": [
+      "model_limits"
+    ],
+    "identifiers": [
+      "TOSHIBA MG07ACA14TA",
+      "TOSHIBA MG08ACA16TA"
+    ],
+    "chunk_id": "drivepulse-model-card-v1:intended-use",
+    "source": {
+      "source_id": "drivepulse-model-card-v1",
+      "title": "model card.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "model_limits",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-model-card-v1.json",
+      "document_sha256": "84d8e96cf89053aac7630dd37d422ecd959eb892d4827d39a181ccd6601d4a00",
+      "original_sha256": "4e513ec7e15c07ece8848771f6d6d57a1536662e6f457d6cc881467eb83ddcf2",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/model_card.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "limitations",
+    "section": "Main results under THIS policy: limitations",
+    "page": null,
+    "text": "Whether a particular drive was repaired is unknown: public recorded failure does not establish repairs or maintenance history. The model card does not claim calibrated probabilities, physical failure causes, causal maintenance benefit or proven financial savings. Retain the economic decision of no additional model-driven maintenance action. Research flags cannot determine what to replace.",
+    "topics": [
+      "model_limits"
+    ],
+    "identifiers": [
+      "uncalibrated",
+      "financial savings"
+    ],
+    "chunk_id": "drivepulse-model-card-v1:limitations",
+    "source": {
+      "source_id": "drivepulse-model-card-v1",
+      "title": "model card.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "model_limits",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-model-card-v1.json",
+      "document_sha256": "84d8e96cf89053aac7630dd37d422ecd959eb892d4827d39a181ccd6601d4a00",
+      "original_sha256": "4e513ec7e15c07ece8848771f6d6d57a1536662e6f457d6cc881467eb83ddcf2",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/model_card.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "strict-slope",
+    "section": "Serving feature version and policy",
+    "page": null,
+    "text": "The strict-slope-NULL correction preserves all 79 feature names and their order. OLS slopes require 7 or 30 consecutive calendar observations and 7 or 30 finite values; otherwise the slope is NULL. This is a snapshot feature contract, not proof that a production feature-generation pipeline exists.",
+    "topics": [
+      "feature_history"
+    ],
+    "identifiers": [
+      "OLS",
+      "79",
+      "NULL"
+    ],
+    "chunk_id": "drivepulse-model-card-v1:strict-slope",
+    "source": {
+      "source_id": "drivepulse-model-card-v1",
+      "title": "model card.md",
+      "publisher": "DrivePulse frozen model handoff",
+      "url": null,
+      "version": "cutoff_correct_h1_20261001_v1",
+      "reviewed_on": "2026-10-16",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "model_limits",
+        "feature_history"
+      ],
+      "reuse_constraints": "Internal project reference. Reviewed only intended-use, limitation and feature-definition sections; excludes retrospective outcome tables, curation and case labels.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-model-card-v1.json",
+      "document_sha256": "84d8e96cf89053aac7630dd37d422ecd959eb892d4827d39a181ccd6601d4a00",
+      "original_sha256": "4e513ec7e15c07ece8848771f6d6d57a1536662e6f457d6cc881467eb83ddcf2",
+      "original_url": null,
+      "local_reference": "backend/src/drivepulse/prediction/handoff/documentation/model_card.md",
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "exact-references",
+    "section": "Migration and persisted contract / MCP contract",
+    "page": null,
+    "text": "A stored explanation is tied to the exact prediction, feature snapshot checksum, model checksum and pipeline version. Missing matching explanations are explicitly unavailable. Reading a stored explanation does not calculate SHAP or trigger fresh inference.",
+    "topics": [
+      "shap_scale"
+    ],
+    "identifiers": [
+      "SHAP",
+      "prediction_id",
+      "snapshot_id",
+      "model_sha256",
+      "pipeline_version"
+    ],
+    "chunk_id": "drivepulse-shap-contract-v1:exact-references",
+    "source": {
+      "source_id": "drivepulse-shap-contract-v1",
+      "title": "DrivePulse stored native LightGBM explanation contract",
+      "publisher": "DrivePulse project",
+      "url": null,
+      "version": "native-lightgbm-tree-shap-v1",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "shap_scale"
+      ],
+      "reuse_constraints": "Internal project reference; only interpretation/reference contract reviewed; no actual explanation values, telemetry, outcome or conversation records ingested.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-shap-contract-v1.json",
+      "document_sha256": "c15b67d5914e0d24be861b2a4a703e1312d4055ee8e365abbe96cf3258319498",
+      "original_sha256": "c424314766eb9d7350e47d5ec9b55af730a4a63eae288cc2f00ed7cfab6dcb5b",
+      "original_url": null,
+      "local_reference": "knowledge/references/drivepulse-shap-contract-v1.md",
+      "extraction": "reviewed selected interpretation and reference-contract paraphrases"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "raw-log-odds",
+    "section": "Interpretation and stored explanation contract",
+    "page": null,
+    "text": "Native LightGBM SHAP contributions and the fitted baseline are raw log-odds, not probability percentage points or SMART units. Baseline plus all 79 contributions reconstructs the raw model margin. Applying sigmoid gives the stored uncalibrated score; a returned top-N subset alone cannot reconstruct it. Attribution explains model output, not physical failure causes or maintenance actions.",
+    "topics": [
+      "shap_scale"
+    ],
+    "identifiers": [
+      "SHAP",
+      "raw_log_odds",
+      "baseline",
+      "sigmoid",
+      "79"
+    ],
+    "chunk_id": "drivepulse-shap-contract-v1:raw-log-odds",
+    "source": {
+      "source_id": "drivepulse-shap-contract-v1",
+      "title": "DrivePulse stored native LightGBM explanation contract",
+      "publisher": "DrivePulse project",
+      "url": null,
+      "version": "native-lightgbm-tree-shap-v1",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "shap_scale"
+      ],
+      "reuse_constraints": "Internal project reference; only interpretation/reference contract reviewed; no actual explanation values, telemetry, outcome or conversation records ingested.",
+      "review_status": "reviewed",
+      "document": "documents/drivepulse-shap-contract-v1.json",
+      "document_sha256": "c15b67d5914e0d24be861b2a4a703e1312d4055ee8e365abbe96cf3258319498",
+      "original_sha256": "c424314766eb9d7350e47d5ec9b55af730a4a63eae288cc2f00ed7cfab6dcb5b",
+      "original_url": null,
+      "local_reference": "knowledge/references/drivepulse-shap-contract-v1.md",
+      "extraction": "reviewed selected interpretation and reference-contract paraphrases"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "pre-fail",
+    "section": "-A / --attributes: TYPE and WHEN_FAILED",
+    "page": null,
+    "text": "The Pre-fail type alone does not mean imminent disk failure. Interpretation also depends on the current normalized value and its manufacturer threshold. The normalized value is compared with that threshold. This device SMART threshold is distinct from the DrivePulse model research-alert threshold.",
+    "topics": [
+      "smart_thresholds"
+    ],
+    "identifiers": [
+      "Pre-fail",
+      "THRESH",
+      "VALUE"
+    ],
+    "chunk_id": "smartmontools-smartctl-7-5:pre-fail",
+    "source": {
+      "source_id": "smartmontools-smartctl-7-5",
+      "title": "smartctl manual 7.5",
+      "publisher": "smartmontools developers",
+      "url": "https://github.com/smartmontools/smartmontools/blob/f276b249fdc84019403491303479485030ac7c80/smartmontools/smartctl.8.in",
+      "version": "RELEASE_7_5 f276b249fdc84019403491303479485030ac7c80",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "smart_thresholds",
+        "diagnostic"
+      ],
+      "reuse_constraints": "Original manual GPL-2.0-or-later; source revision linked. Shipped content is reviewed paraphrase, not the full manual. See smartmontools COPYING for original license.",
+      "review_status": "reviewed",
+      "document": "documents/smartmontools-smartctl-7-5.json",
+      "document_sha256": "175843484d50778e29877d2f7cde4bf5146f31191520d4e929ba2c52a41938c1",
+      "original_sha256": "b689ed3b4e1aa2acf028976c3f8acc6b4f234550730d514f892f1b24781236aa",
+      "original_url": "https://raw.githubusercontent.com/smartmontools/smartmontools/f276b249fdc84019403491303479485030ac7c80/smartmontools/smartctl.8.in",
+      "local_reference": null,
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "self-test",
+    "section": "-t / --test and -l selftest",
+    "page": null,
+    "text": "smartctl supports device self-tests and reports the self-test log. Diagnostic test results and logs are device evidence, not a calibrated model probability. This reference does not establish vendor-specific SMART raw encodings or automatic maintenance instructions.",
+    "topics": [
+      "diagnostic"
+    ],
+    "identifiers": [
+      "smartctl",
+      "selftest"
+    ],
+    "chunk_id": "smartmontools-smartctl-7-5:self-test",
+    "source": {
+      "source_id": "smartmontools-smartctl-7-5",
+      "title": "smartctl manual 7.5",
+      "publisher": "smartmontools developers",
+      "url": "https://github.com/smartmontools/smartmontools/blob/f276b249fdc84019403491303479485030ac7c80/smartmontools/smartctl.8.in",
+      "version": "RELEASE_7_5 f276b249fdc84019403491303479485030ac7c80",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "smart_thresholds",
+        "diagnostic"
+      ],
+      "reuse_constraints": "Original manual GPL-2.0-or-later; source revision linked. Shipped content is reviewed paraphrase, not the full manual. See smartmontools COPYING for original license.",
+      "review_status": "reviewed",
+      "document": "documents/smartmontools-smartctl-7-5.json",
+      "document_sha256": "175843484d50778e29877d2f7cde4bf5146f31191520d4e929ba2c52a41938c1",
+      "original_sha256": "b689ed3b4e1aa2acf028976c3f8acc6b4f234550730d514f892f1b24781236aa",
+      "original_url": "https://raw.githubusercontent.com/smartmontools/smartmontools/f276b249fdc84019403491303479485030ac7c80/smartmontools/smartctl.8.in",
+      "local_reference": null,
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "vendor-units",
+    "section": "-A / --attributes: raw and normalized attributes",
+    "page": null,
+    "text": "SMART raw-value conversion to physical units is not defined by the SMART standard. Device vendors may use different encodings. Normalized attribute values and vendor thresholds are distinct from raw measurements. smartctl reports these values from the device; it does not calculate them. A generic SMART name does not establish a Toshiba-specific raw unit.",
+    "topics": [
+      "smart_units"
+    ],
+    "identifiers": [
+      "SMART",
+      "RAW_VALUE",
+      "VALUE",
+      "THRESH"
+    ],
+    "chunk_id": "smartmontools-smartctl-7-5:vendor-units",
+    "source": {
+      "source_id": "smartmontools-smartctl-7-5",
+      "title": "smartctl manual 7.5",
+      "publisher": "smartmontools developers",
+      "url": "https://github.com/smartmontools/smartmontools/blob/f276b249fdc84019403491303479485030ac7c80/smartmontools/smartctl.8.in",
+      "version": "RELEASE_7_5 f276b249fdc84019403491303479485030ac7c80",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA",
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "smart_units",
+        "smart_thresholds",
+        "diagnostic"
+      ],
+      "reuse_constraints": "Original manual GPL-2.0-or-later; source revision linked. Shipped content is reviewed paraphrase, not the full manual. See smartmontools COPYING for original license.",
+      "review_status": "reviewed",
+      "document": "documents/smartmontools-smartctl-7-5.json",
+      "document_sha256": "175843484d50778e29877d2f7cde4bf5146f31191520d4e929ba2c52a41938c1",
+      "original_sha256": "b689ed3b4e1aa2acf028976c3f8acc6b4f234550730d514f892f1b24781236aa",
+      "original_url": "https://raw.githubusercontent.com/smartmontools/smartmontools/f276b249fdc84019403491303479485030ac7c80/smartmontools/smartctl.8.in",
+      "local_reference": null,
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "ambient-temperature",
+    "section": "ENVIRONMENTAL LIMITS",
+    "page": 2,
+    "text": "TOSHIBA MG07ACA14TA: specified operating ambient temperature is 5 to 55 degrees Celsius, with no condensation. This is an ambient operating specification, not a decoding rule for SMART 194 raw temperature values.",
+    "topics": [
+      "temperature"
+    ],
+    "identifiers": [
+      "TOSHIBA MG07ACA14TA",
+      "SMART 194"
+    ],
+    "chunk_id": "toshiba-mg07-manual-r02:ambient-temperature",
+    "source": {
+      "source_id": "toshiba-mg07-manual-r02",
+      "title": "Toshiba MG07 enterprise capacity HDD product manual",
+      "publisher": "Toshiba Electronic Devices & Storage Corporation",
+      "url": "https://toshiba-semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/data-center-enterprise/eHDD-MG07ACA-Product-Manual_r2.pdf",
+      "version": "Rev. 02, 2020-11",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA"
+      ],
+      "topics": [
+        "capacity",
+        "sector_format",
+        "temperature",
+        "workload"
+      ],
+      "reuse_constraints": "Copyright Toshiba; public download, no explicit redistribution license identified. Only short reviewed factual table transcriptions/paraphrases are shipped; full PDF stays in ignored local cache. Consult original terms before redistribution.",
+      "review_status": "reviewed",
+      "document": "documents/toshiba-mg07-manual-r02.json",
+      "document_sha256": "792b04e8a6657ab927849e7883da299f8a4a95b154bf7022207520cdb8ae307d",
+      "original_sha256": "3410eefac39cca3fcb01c3762496f0e3baad58d4ff0dc6d110bd647e63f26f13",
+      "original_url": "https://toshiba-semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/data-center-enterprise/eHDD-MG07ACA-Product-Manual_r2.pdf",
+      "local_reference": null,
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "model-table",
+    "section": "MODEL NUMBERS (p.3); capacity footnote [2] (p.2)",
+    "page": 3,
+    "text": "Model-number table, selected row:\nModel | Interface | Formatted capacity | Sector format\nMG07ACA14TA | SATA-3.3 | 14 TB | 4Kn\nCapacity uses decimal TB (10^12 bytes). This exact A-suffix model uses 4Kn; do not substitute the TE/512e variant.",
+    "topics": [
+      "capacity",
+      "sector_format"
+    ],
+    "identifiers": [
+      "TOSHIBA MG07ACA14TA",
+      "MG07ACA14TA",
+      "4Kn",
+      "SATA-3.3"
+    ],
+    "chunk_id": "toshiba-mg07-manual-r02:model-table",
+    "source": {
+      "source_id": "toshiba-mg07-manual-r02",
+      "title": "Toshiba MG07 enterprise capacity HDD product manual",
+      "publisher": "Toshiba Electronic Devices & Storage Corporation",
+      "url": "https://toshiba-semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/data-center-enterprise/eHDD-MG07ACA-Product-Manual_r2.pdf",
+      "version": "Rev. 02, 2020-11",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA"
+      ],
+      "topics": [
+        "capacity",
+        "sector_format",
+        "temperature",
+        "workload"
+      ],
+      "reuse_constraints": "Copyright Toshiba; public download, no explicit redistribution license identified. Only short reviewed factual table transcriptions/paraphrases are shipped; full PDF stays in ignored local cache. Consult original terms before redistribution.",
+      "review_status": "reviewed",
+      "document": "documents/toshiba-mg07-manual-r02.json",
+      "document_sha256": "792b04e8a6657ab927849e7883da299f8a4a95b154bf7022207520cdb8ae307d",
+      "original_sha256": "3410eefac39cca3fcb01c3762496f0e3baad58d4ff0dc6d110bd647e63f26f13",
+      "original_url": "https://toshiba-semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/data-center-enterprise/eHDD-MG07ACA-Product-Manual_r2.pdf",
+      "local_reference": null,
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "workload",
+    "section": "RELIABILITY / workload table (p.3); workload footnote [5] (p.2)",
+    "page": 3,
+    "text": "TOSHIBA MG07ACA14TA: rated annual workload is 550 TB/year. The manual defines workload as data written, read or verified by host commands. This specification is not a guarantee of a particular drive lifespan.",
+    "topics": [
+      "workload"
+    ],
+    "identifiers": [
+      "TOSHIBA MG07ACA14TA",
+      "550 TB/year"
+    ],
+    "chunk_id": "toshiba-mg07-manual-r02:workload",
+    "source": {
+      "source_id": "toshiba-mg07-manual-r02",
+      "title": "Toshiba MG07 enterprise capacity HDD product manual",
+      "publisher": "Toshiba Electronic Devices & Storage Corporation",
+      "url": "https://toshiba-semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/data-center-enterprise/eHDD-MG07ACA-Product-Manual_r2.pdf",
+      "version": "Rev. 02, 2020-11",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG07ACA14TA"
+      ],
+      "topics": [
+        "capacity",
+        "sector_format",
+        "temperature",
+        "workload"
+      ],
+      "reuse_constraints": "Copyright Toshiba; public download, no explicit redistribution license identified. Only short reviewed factual table transcriptions/paraphrases are shipped; full PDF stays in ignored local cache. Consult original terms before redistribution.",
+      "review_status": "reviewed",
+      "document": "documents/toshiba-mg07-manual-r02.json",
+      "document_sha256": "792b04e8a6657ab927849e7883da299f8a4a95b154bf7022207520cdb8ae307d",
+      "original_sha256": "3410eefac39cca3fcb01c3762496f0e3baad58d4ff0dc6d110bd647e63f26f13",
+      "original_url": "https://toshiba-semicon-storage.com/content/dam/toshiba-ss-v3/master/en/storage/product/data-center-enterprise/eHDD-MG07ACA-Product-Manual_r2.pdf",
+      "local_reference": null,
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "ambient-temperature",
+    "section": "ENVIRONMENTAL LIMITS",
+    "page": 2,
+    "text": "TOSHIBA MG08ACA16TA: specified operating ambient temperature is 5 to 55 degrees Celsius, with no condensation. This is an ambient operating specification, not a decoding rule for SMART 194 raw temperature values.",
+    "topics": [
+      "temperature"
+    ],
+    "identifiers": [
+      "TOSHIBA MG08ACA16TA",
+      "SMART 194"
+    ],
+    "chunk_id": "toshiba-mg08-manual-r03:ambient-temperature",
+    "source": {
+      "source_id": "toshiba-mg08-manual-r03",
+      "title": "Toshiba MG08 enterprise capacity HDD product manual",
+      "publisher": "Toshiba Electronic Devices & Storage Corporation",
+      "url": "https://storage.toshiba.com/docs/enterprise-hdd-documents/ehdd_mg08_product-manual_rev-3.pdf",
+      "version": "Rev. 03, 2021-07",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "capacity",
+        "sector_format",
+        "temperature",
+        "workload"
+      ],
+      "reuse_constraints": "Copyright Toshiba; public download, no explicit redistribution license identified. Only short reviewed factual table transcriptions/paraphrases are shipped; full PDF stays in ignored local cache. Consult original terms before redistribution.",
+      "review_status": "reviewed",
+      "document": "documents/toshiba-mg08-manual-r03.json",
+      "document_sha256": "7c02ca41188ad0c864abd66048fa6163126801b09b5eee56dec7874c56b19d86",
+      "original_sha256": "b7e44b0ee09b99311378350640bfaa16890c05982b77e4619c52b323741996ec",
+      "original_url": "https://storage.toshiba.com/docs/enterprise-hdd-documents/ehdd_mg08_product-manual_rev-3.pdf",
+      "local_reference": null,
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "model-table",
+    "section": "MODEL NUMBERS (p.3); capacity footnote [2] (p.2)",
+    "page": 3,
+    "text": "Model-number table, selected row:\nModel | Interface | Formatted capacity | Sector format\nMG08ACA16TA | SATA-3.3 | 16 TB | 4Kn\nCapacity uses decimal TB (10^12 bytes). This exact A-suffix model uses 4Kn; do not substitute the TE/512e variant.",
+    "topics": [
+      "capacity",
+      "sector_format"
+    ],
+    "identifiers": [
+      "TOSHIBA MG08ACA16TA",
+      "MG08ACA16TA",
+      "4Kn",
+      "SATA-3.3"
+    ],
+    "chunk_id": "toshiba-mg08-manual-r03:model-table",
+    "source": {
+      "source_id": "toshiba-mg08-manual-r03",
+      "title": "Toshiba MG08 enterprise capacity HDD product manual",
+      "publisher": "Toshiba Electronic Devices & Storage Corporation",
+      "url": "https://storage.toshiba.com/docs/enterprise-hdd-documents/ehdd_mg08_product-manual_rev-3.pdf",
+      "version": "Rev. 03, 2021-07",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "capacity",
+        "sector_format",
+        "temperature",
+        "workload"
+      ],
+      "reuse_constraints": "Copyright Toshiba; public download, no explicit redistribution license identified. Only short reviewed factual table transcriptions/paraphrases are shipped; full PDF stays in ignored local cache. Consult original terms before redistribution.",
+      "review_status": "reviewed",
+      "document": "documents/toshiba-mg08-manual-r03.json",
+      "document_sha256": "7c02ca41188ad0c864abd66048fa6163126801b09b5eee56dec7874c56b19d86",
+      "original_sha256": "b7e44b0ee09b99311378350640bfaa16890c05982b77e4619c52b323741996ec",
+      "original_url": "https://storage.toshiba.com/docs/enterprise-hdd-documents/ehdd_mg08_product-manual_rev-3.pdf",
+      "local_reference": null,
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  },
+  {
+    "id": "workload",
+    "section": "RELIABILITY / workload table (p.3); workload footnote [5] (p.2)",
+    "page": 3,
+    "text": "TOSHIBA MG08ACA16TA: rated annual workload is 550 TB/year. The manual defines workload as data written, read or verified by host commands. This specification is not a guarantee of a particular drive lifespan.",
+    "topics": [
+      "workload"
+    ],
+    "identifiers": [
+      "TOSHIBA MG08ACA16TA",
+      "550 TB/year"
+    ],
+    "chunk_id": "toshiba-mg08-manual-r03:workload",
+    "source": {
+      "source_id": "toshiba-mg08-manual-r03",
+      "title": "Toshiba MG08 enterprise capacity HDD product manual",
+      "publisher": "Toshiba Electronic Devices & Storage Corporation",
+      "url": "https://storage.toshiba.com/docs/enterprise-hdd-documents/ehdd_mg08_product-manual_rev-3.pdf",
+      "version": "Rev. 03, 2021-07",
+      "reviewed_on": "2026-10-14",
+      "hardware": [
+        "TOSHIBA MG08ACA16TA"
+      ],
+      "topics": [
+        "capacity",
+        "sector_format",
+        "temperature",
+        "workload"
+      ],
+      "reuse_constraints": "Copyright Toshiba; public download, no explicit redistribution license identified. Only short reviewed factual table transcriptions/paraphrases are shipped; full PDF stays in ignored local cache. Consult original terms before redistribution.",
+      "review_status": "reviewed",
+      "document": "documents/toshiba-mg08-manual-r03.json",
+      "document_sha256": "7c02ca41188ad0c864abd66048fa6163126801b09b5eee56dec7874c56b19d86",
+      "original_sha256": "b7e44b0ee09b99311378350640bfaa16890c05982b77e4619c52b323741996ec",
+      "original_url": "https://storage.toshiba.com/docs/enterprise-hdd-documents/ehdd_mg08_product-manual_rev-3.pdf",
+      "local_reference": null,
+      "extraction": "reviewed selected passages; original source page/section and identifiers retained; paraphrase unless marked as table row"
+    },
+    "chunking_version": "reviewed-section-row-v1"
+  }
+]

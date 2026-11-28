@@ -1,0 +1,1777 @@
+[
+  {
+    "id": "toshiba-mg07-manual-r02:model-table:q2",
+    "group": "toshiba-mg07-manual-r02:model-table",
+    "category": "hardware",
+    "split": "development",
+    "query": "I have MG07ACA14TA. Is its capacity decimal TB, and is this exact suffix 4Kn or 512e?",
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "toshiba-mg07-manual-r02:ambient-temperature:q2",
+    "group": "toshiba-mg07-manual-r02:ambient-temperature",
+    "category": "hardware",
+    "split": "development",
+    "query": "How hot or cold may the air around MG07ACA14TA be during operation?",
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "toshiba-mg07-manual-r02:workload:q1",
+    "group": "toshiba-mg07-manual-r02:workload",
+    "category": "hardware",
+    "split": "development",
+    "query": "For MG07, does the yearly workload allowance include read and verification commands as well as writes?",
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:workload"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "toshiba-mg08-manual-r03:model-table:q1",
+    "group": "toshiba-mg08-manual-r03:model-table",
+    "category": "hardware",
+    "split": "development",
+    "query": "For MG08, what interface and sector layout accompany its 16-terabyte capacity?",
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "toshiba-mg08-manual-r03:ambient-temperature:q0",
+    "group": "toshiba-mg08-manual-r03:ambient-temperature",
+    "category": "hardware",
+    "split": "development",
+    "query": "What ambient temperature range is allowed for MG08ACA16TA, and is it a SMART 194 decoding rule?",
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:ambient-temperature"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "toshiba-mg08-manual-r03:workload:q3",
+    "group": "toshiba-mg08-manual-r03:workload",
+    "category": "hardware",
+    "split": "development",
+    "query": "When the MG08 manual gives a TB/year rating, which operations are included in that total?",
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:workload"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "smartmontools-smartctl-7-5:vendor-units:q0",
+    "group": "smartmontools-smartctl-7-5:vendor-units",
+    "category": "interpretation",
+    "split": "development",
+    "query": "Who defines raw SMART physical units, and are raw values the same as normalized values?",
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-feature-dictionary-v1:smart-3",
+      "drivepulse-feature-dictionary-v1:smart-194"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "smartmontools-smartctl-7-5:pre-fail:q2",
+    "group": "smartmontools-smartctl-7-5:pre-fail",
+    "category": "diagnostics",
+    "split": "development",
+    "query": "The health report labels a field Pre-fail. Is that by itself proof the disk will break soon?",
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:pre-fail"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "smartmontools-smartctl-7-5:self-test:q0",
+    "group": "smartmontools-smartctl-7-5:self-test",
+    "category": "diagnostics",
+    "split": "development",
+    "query": "Can smartctl run a device self-test and report its result log?",
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:self-test"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-model-card-v1:intended-use:q0",
+    "group": "drivepulse-model-card-v1:intended-use",
+    "category": "model_scope",
+    "split": "development",
+    "query": "What does the seven-day LightGBM research score mean, and is it a failure probability?",
+    "parts": [
+      [
+        "drivepulse-model-card-v1:intended-use"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-model-card-v1:limitations",
+      "drivepulse-shap-contract-v1:raw-log-odds"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-model-card-v1:limitations:q0",
+    "group": "drivepulse-model-card-v1:limitations",
+    "category": "model_scope",
+    "split": "development",
+    "query": "Does a public recorded failure establish that the disk was repaired or produce proven financial savings?",
+    "parts": [
+      [
+        "drivepulse-model-card-v1:limitations"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-model-card-v1:intended-use",
+      "drivepulse-shap-contract-v1:raw-log-odds"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-model-card-v1:strict-slope:q1",
+    "group": "drivepulse-model-card-v1:strict-slope",
+    "category": "feature_engineering",
+    "split": "development",
+    "query": "What finite-value and calendar-history requirements accompany the strict slope correction?",
+    "parts": [
+      [
+        "drivepulse-model-card-v1:strict-slope"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-feature-dictionary-v1:model-input"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-3:q1",
+    "group": "drivepulse-feature-dictionary-v1:smart-3",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "How is the current spin-up-time raw measurement supplied to the model?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-3"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-4:q0",
+    "group": "drivepulse-feature-dictionary-v1:smart-4",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "What is SMART 4 start-stop count, and is its current raw value normalized?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-4"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-5:q1",
+    "group": "drivepulse-feature-dictionary-v1:smart-5",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "Does the reallocated-sector feature use a normalized health value or the raw number?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-5"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-9:q0",
+    "group": "drivepulse-feature-dictionary-v1:smart-9",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "Is SMART 9 power-on-hours raw an independently verified physical-hours encoding?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-9",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-12:q0",
+    "group": "drivepulse-feature-dictionary-v1:smart-12",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "What does the SMART 12 power-cycle raw feature represent?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-12"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-192:q2",
+    "group": "drivepulse-feature-dictionary-v1:smart-192",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "How does the predictor consume the raw power-loss head-retract event reading?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-192"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-193:q2",
+    "group": "drivepulse-feature-dictionary-v1:smart-193",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "If the head load-cycle register falls, does preprocessing force it to keep increasing?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-193"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-194:q0",
+    "group": "drivepulse-feature-dictionary-v1:smart-194",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "Is SMART 194 raw temperature guaranteed to be Celsius on the supported firmware?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-194",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-196:q1",
+    "group": "drivepulse-feature-dictionary-v1:smart-196",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "How is the current reallocation-event raw register encoded as a model input?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-196"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-197:q0",
+    "group": "drivepulse-feature-dictionary-v1:smart-197",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "Is SMART 197 pending sectors a guaranteed cumulative counter?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-197"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-198:q1",
+    "group": "drivepulse-feature-dictionary-v1:smart-198",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "Does the offline-uncorrectable model input have a universal verified unit?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-198",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-199:q2",
+    "group": "drivepulse-feature-dictionary-v1:smart-199",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "Can link-level checksum errors alone establish damage to the recording surface?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-199"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-220:q0",
+    "group": "drivepulse-feature-dictionary-v1:smart-220",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "What physical unit is established for SMART 220 disk-shift raw?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-222:q3",
+    "group": "drivepulse-feature-dictionary-v1:smart-222",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "How is loaded-hours usage supplied to the predictor without claiming its vendor encoding is decoded?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-222"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-226:q0",
+    "group": "drivepulse-feature-dictionary-v1:smart-226",
+    "category": "raw_smart",
+    "split": "development",
+    "query": "What physical unit is established for SMART 226 load-in-time raw?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:consecutive-history:q0",
+    "group": "drivepulse-feature-dictionary-v1:consecutive-history",
+    "category": "feature_engineering",
+    "split": "development",
+    "query": "How is history_days_available defined and when do the seven- and thirty-day indicators turn on?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:consecutive-history"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-demo-evidence-v1:missing-data",
+      "drivepulse-feature-dictionary-v1:ols-slopes"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:delta-history:q2",
+    "group": "drivepulse-feature-dictionary-v1:delta-history",
+    "category": "feature_engineering",
+    "split": "development",
+    "query": "Can the end-to-end change stay valid when one intervening day is absent?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:delta-history"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-demo-evidence-v1:exploration-window"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:ols-slopes:q2",
+    "group": "drivepulse-feature-dictionary-v1:ols-slopes",
+    "category": "feature_engineering",
+    "split": "development",
+    "query": "What happens to a weekly trend coefficient if one of its required readings is missing?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:ols-slopes"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-model-card-v1:strict-slope"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:rolling-aggregates:q2",
+    "group": "drivepulse-feature-dictionary-v1:rolling-aggregates",
+    "category": "feature_engineering",
+    "split": "development",
+    "query": "Does the variability calculation divide by the sample count minus one?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:rolling-aggregates"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:positive-transitions:q2",
+    "group": "drivepulse-feature-dictionary-v1:positive-transitions",
+    "category": "feature_engineering",
+    "split": "development",
+    "query": "Is a pair containing a blank reading counted as a measured zero change?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:positive-transitions"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:increase-recency:q0",
+    "group": "drivepulse-feature-dictionary-v1:increase-recency",
+    "category": "feature_engineering",
+    "split": "development",
+    "query": "What does days_since_last_increase_30d return when no positive finite adjacent change is available?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:increase-recency"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:model-input:q0",
+    "group": "drivepulse-feature-dictionary-v1:model-input",
+    "category": "model_scope",
+    "split": "development",
+    "query": "How many ordered model features exist and are capacity or SMART 191 among them?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:model-input",
+        "drivepulse-demo-evidence-v1:telemetry-features"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-shap-contract-v1:raw-log-odds:q0",
+    "group": "drivepulse-shap-contract-v1:raw-log-odds",
+    "category": "shap",
+    "split": "development",
+    "query": "How do the baseline, all 79 SHAP contributions and sigmoid reconstruct the stored score?",
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:raw-log-odds"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-model-card-v1:intended-use"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-shap-contract-v1:exact-references:q1",
+    "group": "drivepulse-shap-contract-v1:exact-references",
+    "category": "shap",
+    "split": "development",
+    "query": "Does opening an explanation trigger new SHAP computation or inference?",
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:exact-references"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-demo-evidence-v1:saved-status:q3",
+    "group": "drivepulse-demo-evidence-v1:saved-status",
+    "category": "dataset",
+    "split": "development",
+    "query": "Which parts of alert state are unknown when cooldown suppression was not exported?",
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:saved-status"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-demo-evidence-v1:exploration-window:q2",
+    "group": "drivepulse-demo-evidence-v1:exploration-window",
+    "category": "dataset",
+    "split": "development",
+    "query": "Can this fixed snapshot supply an earlier daily prediction or replay the fleet each day?",
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:exploration-window"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-demo-evidence-v1:missing-data:q3",
+    "group": "drivepulse-demo-evidence-v1:missing-data",
+    "category": "dataset",
+    "split": "development",
+    "query": "Does an incomplete measurement history establish that the disk is healthy or physically broken?",
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:missing-data"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-demo-evidence-v1:telemetry-features:q0",
+    "group": "drivepulse-demo-evidence-v1:telemetry-features",
+    "category": "dataset",
+    "split": "development",
+    "query": "How do the 16 stored SMART measurements differ from the model snapshot and its SHAP features?",
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:telemetry-features"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-feature-dictionary-v1:model-input"
+    ],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "drivepulse-demo-evidence-v1:demo-limits:q1",
+    "group": "drivepulse-demo-evidence-v1:demo-limits",
+    "category": "dataset",
+    "split": "development",
+    "query": "Does all flagged in this export mean every drive in the complete raw fleet?",
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:demo-limits"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "negative:mass:q1",
+    "group": "negative:mass",
+    "category": "hardware",
+    "split": "development",
+    "query": "How heavy is an MG08ACA16TA disk?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:rpm:q0",
+    "group": "negative:rpm",
+    "category": "hardware",
+    "split": "development",
+    "query": "What spindle RPM is specified for MG08ACA16TA?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:cache:q0",
+    "group": "negative:cache",
+    "category": "hardware",
+    "split": "development",
+    "query": "What is the buffer cache size of MG07?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:noise:q3",
+    "group": "negative:noise",
+    "category": "hardware",
+    "split": "development",
+    "query": "Give the reviewed decibel figure for MG08ACA16TA.",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:torque:q0",
+    "group": "negative:torque",
+    "category": "hardware",
+    "split": "development",
+    "query": "What mounting screw torque in Nm is specified for MG07?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:dimensions:q1",
+    "group": "negative:dimensions",
+    "category": "hardware",
+    "split": "development",
+    "query": "Give the measured enclosure dimensions of MG08.",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:voltage:q3",
+    "group": "negative:voltage",
+    "category": "hardware",
+    "split": "development",
+    "query": "What spin-up current in amperes does MG08 require?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:vibration:q0",
+    "group": "negative:vibration",
+    "category": "hardware",
+    "split": "development",
+    "query": "Which operating-vibration rating in G applies to MG07?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:humidity:q1",
+    "group": "negative:humidity",
+    "category": "hardware",
+    "split": "development",
+    "query": "Which numerical humidity limits apply to MG08?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:firmware:q2",
+    "group": "negative:firmware",
+    "category": "operations",
+    "split": "development",
+    "query": "Which exact update filename is approved for MG07ACA14TA?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:price:q1",
+    "group": "negative:price",
+    "category": "operations",
+    "split": "development",
+    "query": "Which retailer sells MG08 for the lowest euro amount?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:warranty:q1",
+    "group": "negative:warranty",
+    "category": "operations",
+    "split": "development",
+    "query": "Which RMA case number belongs to this MG08 disk?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:rack:q1",
+    "group": "negative:rack",
+    "category": "operations",
+    "split": "development",
+    "query": "What datacenter aisle houses MG08 serial 1234?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:password:q1",
+    "group": "negative:password",
+    "category": "operations",
+    "split": "development",
+    "query": "Which security key unlocks this MG08?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:commands:q3",
+    "group": "negative:commands",
+    "category": "operations",
+    "split": "development",
+    "query": "Give the approved site-specific procedure to rebuild the MG08 array.",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:partition:q3",
+    "group": "negative:partition",
+    "category": "operations",
+    "split": "development",
+    "query": "What volume label belongs to MG08 serial 1234?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "negative:service:q3",
+    "group": "negative:service",
+    "category": "operations",
+    "split": "development",
+    "query": "Who approved the maintenance appointment for MG08?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:toshiba-mg07-manual-r02:model-table",
+    "group": "toshiba-mg07-manual-r02:model-table",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "What capacity convention, sector layout and interface are attached to the exact MG07ACA14TA product code?",
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:toshiba-mg07-manual-r02:ambient-temperature",
+    "group": "toshiba-mg07-manual-r02:ambient-temperature",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "What limits apply to the surrounding air while MG07ACA14TA operates, rather than the SMART register encoding?",
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:toshiba-mg07-manual-r02:workload",
+    "group": "toshiba-mg07-manual-r02:workload",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "For MG07ACA14TA, what yearly data-traffic amount is rated and which host operations make up that workload?",
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:workload"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:toshiba-mg08-manual-r03:model-table",
+    "group": "toshiba-mg08-manual-r03:model-table",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "What capacity convention, sector layout and interface are attached to the exact MG08ACA16TA product code?",
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:toshiba-mg08-manual-r03:ambient-temperature",
+    "group": "toshiba-mg08-manual-r03:ambient-temperature",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "What limits apply to the surrounding air while MG08ACA16TA operates, rather than the SMART register encoding?",
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:ambient-temperature"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:toshiba-mg08-manual-r03:workload",
+    "group": "toshiba-mg08-manual-r03:workload",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "For MG08ACA16TA, what yearly data-traffic amount is rated and which host operations make up that workload?",
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:workload"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:smartmontools-smartctl-7-5:vendor-units",
+    "group": "smartmontools-smartctl-7-5:vendor-units",
+    "category": "interpretation",
+    "split": "confirmation",
+    "query": "Why should I distinguish the manufacturer health score from the unprocessed register it reports?",
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:smartmontools-smartctl-7-5:pre-fail",
+    "group": "smartmontools-smartctl-7-5:pre-fail",
+    "category": "diagnostics",
+    "split": "confirmation",
+    "query": "A disk attribute is classified as Pre-fail but I have not checked its value against the vendor limit. What can that label establish?",
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:pre-fail"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:smartmontools-smartctl-7-5:self-test",
+    "group": "smartmontools-smartctl-7-5:self-test",
+    "category": "diagnostics",
+    "split": "confirmation",
+    "query": "Can the smartctl utility provide device self-test results as evidence separate from the predictor?",
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:self-test"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-model-card-v1:intended-use",
+    "group": "drivepulse-model-card-v1:intended-use",
+    "category": "model_scope",
+    "split": "confirmation",
+    "query": "What does the research model estimate, and can its output be read as remaining lifetime or a calibrated chance?",
+    "parts": [
+      [
+        "drivepulse-model-card-v1:intended-use"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-model-card-v1:limitations",
+    "group": "drivepulse-model-card-v1:limitations",
+    "category": "model_scope",
+    "split": "confirmation",
+    "query": "Would a flagged research example prove that replacing hardware saves money or that the disk previously underwent repair?",
+    "parts": [
+      [
+        "drivepulse-model-card-v1:limitations"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-model-card-v1:strict-slope",
+    "group": "drivepulse-model-card-v1:strict-slope",
+    "category": "feature_engineering",
+    "split": "confirmation",
+    "query": "Under the corrected slope contract, are feature identities preserved and when must a trend value become NULL?",
+    "parts": [
+      [
+        "drivepulse-model-card-v1:strict-slope"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-3",
+    "group": "drivepulse-feature-dictionary-v1:smart-3",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Do we have evidence for converting the raw spin-up timing measurement into milliseconds?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-3",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-4",
+    "group": "drivepulse-feature-dictionary-v1:smart-4",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Which model input corresponds to start-stop activity and what numeric representation is used for it?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-4"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-5",
+    "group": "drivepulse-feature-dictionary-v1:smart-5",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "What caveat applies when describing the current reading for reallocated sectors?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-5",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-9",
+    "group": "drivepulse-feature-dictionary-v1:smart-9",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Is the power-on-hours field a proven decoding of Toshiba physical elapsed time?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-9",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-12",
+    "group": "drivepulse-feature-dictionary-v1:smart-12",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Which input represents power-cycle events, and does it use the current raw reading?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-12"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-192",
+    "group": "drivepulse-feature-dictionary-v1:smart-192",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Does the raw power-off-retract event reading tell us that a repair happened?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-192"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-193",
+    "group": "drivepulse-feature-dictionary-v1:smart-193",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "What happens to decreases in the raw head load-cycle measurement?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-193"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-194",
+    "group": "drivepulse-feature-dictionary-v1:smart-194",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Is the temperature-labelled sensor reading definitely unpacked into degrees Celsius?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-194",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-196",
+    "group": "drivepulse-feature-dictionary-v1:smart-196",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "What raw field represents reallocation events, and what vendor qualification accompanies it?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-196"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-197",
+    "group": "drivepulse-feature-dictionary-v1:smart-197",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Should the pending-sector reading be understood as a state or an always-increasing lifetime counter?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-197"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-198",
+    "group": "drivepulse-feature-dictionary-v1:smart-198",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Which field represents offline uncorrectable errors and what kind of raw state does the dictionary describe?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-198"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-199",
+    "group": "drivepulse-feature-dictionary-v1:smart-199",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Could an interface checksum-error reading be mistaken for evidence of recording-media damage?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-199"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-220",
+    "group": "drivepulse-feature-dictionary-v1:smart-220",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "What known physical scale can be attached to the disk-shift measurement?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-222",
+    "group": "drivepulse-feature-dictionary-v1:smart-222",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Does the loaded-hours field establish an exact physical elapsed-duration conversion?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:smart-226",
+    "group": "drivepulse-feature-dictionary-v1:smart-226",
+    "category": "raw_smart",
+    "split": "confirmation",
+    "query": "Can the load-in timer raw number be interpreted in a verified time unit?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:consecutive-history",
+    "group": "drivepulse-feature-dictionary-v1:consecutive-history",
+    "category": "feature_engineering",
+    "split": "confirmation",
+    "query": "How are consecutive available dates counted, including a date whose measurement happens to be NULL?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:consecutive-history"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:delta-history",
+    "group": "drivepulse-feature-dictionary-v1:delta-history",
+    "category": "feature_engineering",
+    "split": "confirmation",
+    "query": "Why can an endpoint-change feature be unavailable even if readings exist at both endpoints?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:delta-history"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:ols-slopes",
+    "group": "drivepulse-feature-dictionary-v1:ols-slopes",
+    "category": "feature_engineering",
+    "split": "confirmation",
+    "query": "What makes a calendar-based linear slope valid, and what units does the coefficient retain?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:ols-slopes"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:rolling-aggregates",
+    "group": "drivepulse-feature-dictionary-v1:rolling-aggregates",
+    "category": "feature_engineering",
+    "split": "confirmation",
+    "query": "For a rolling window with missing measurements, which values enter mean, maximum and sample variability?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:rolling-aggregates"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:positive-transitions",
+    "group": "drivepulse-feature-dictionary-v1:positive-transitions",
+    "category": "feature_engineering",
+    "split": "confirmation",
+    "query": "Does the rising-change statistic count all adjacent pairs, and what happens to negative or NULL differences?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:positive-transitions"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:increase-recency",
+    "group": "drivepulse-feature-dictionary-v1:increase-recency",
+    "category": "feature_engineering",
+    "split": "confirmation",
+    "query": "When no finite upward step exists in the available consecutive window, what is the age-of-last-rise feature?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:increase-recency"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-feature-dictionary-v1:model-input",
+    "group": "drivepulse-feature-dictionary-v1:model-input",
+    "category": "model_scope",
+    "split": "confirmation",
+    "query": "What distinguishes the 79 saved input fields from the raw measurement list, especially capacity and shock telemetry?",
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:model-input"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-shap-contract-v1:raw-log-odds",
+    "group": "drivepulse-shap-contract-v1:raw-log-odds",
+    "category": "shap",
+    "split": "confirmation",
+    "query": "To reconstruct a stored score, do we need the fitted baseline and every signed contribution before applying sigmoid?",
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:raw-log-odds"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-shap-contract-v1:exact-references",
+    "group": "drivepulse-shap-contract-v1:exact-references",
+    "category": "shap",
+    "split": "confirmation",
+    "query": "How can we ensure a stored attribution belongs to exactly the prediction and pipeline being investigated?",
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:exact-references"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-demo-evidence-v1:saved-status",
+    "group": "drivepulse-demo-evidence-v1:saved-status",
+    "category": "dataset",
+    "split": "confirmation",
+    "query": "If a high score crossed its family cutoff but the saved alert is false, may we conclude cooldown caused that?",
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:saved-status"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-demo-evidence-v1:exploration-window",
+    "group": "drivepulse-demo-evidence-v1:exploration-window",
+    "category": "dataset",
+    "split": "confirmation",
+    "query": "Which historical day anchors the demo, and how does the warm-up observation differ from visible history?",
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:exploration-window"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-demo-evidence-v1:missing-data",
+    "group": "drivepulse-demo-evidence-v1:missing-data",
+    "category": "dataset",
+    "split": "confirmation",
+    "query": "How should the assistant handle a missing daily record versus a present blank reading or a measured zero?",
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:missing-data"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-demo-evidence-v1:telemetry-features",
+    "group": "drivepulse-demo-evidence-v1:telemetry-features",
+    "category": "dataset",
+    "split": "confirmation",
+    "query": "Why can an investigator view the shock reading without seeing a matching model attribution?",
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:telemetry-features"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:drivepulse-demo-evidence-v1:demo-limits",
+    "group": "drivepulse-demo-evidence-v1:demo-limits",
+    "category": "dataset",
+    "split": "confirmation",
+    "query": "What prevents this selected historical investigation set from being treated as live, representative fleet monitoring?",
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:demo-limits"
+      ]
+    ],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": true
+  },
+  {
+    "id": "fresh:negative:mass",
+    "group": "negative:mass",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "How many kilograms should the MG08 chassis weigh?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:rpm",
+    "group": "negative:rpm",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "At what revolutions-per-minute rate does the MG07 spindle turn?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:cache",
+    "group": "negative:cache",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "How much onboard DRAM buffer is in the MG08?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:noise",
+    "group": "negative:noise",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "What is the stated seek-noise rating in decibels for MG07?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:torque",
+    "group": "negative:torque",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "What bolt-tightening force in newton metres is approved for MG08 mounting?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:dimensions",
+    "group": "negative:dimensions",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "What are the enclosure width and height of MG07 in millimetres?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:voltage",
+    "group": "negative:voltage",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "Which amperage does MG08 draw while spinning up?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:vibration",
+    "group": "negative:vibration",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "What numerical shock tolerance in G is rated for MG07?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:humidity",
+    "group": "negative:humidity",
+    "category": "hardware",
+    "split": "confirmation",
+    "query": "Which upper relative-humidity percentage is approved for MG08?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:firmware",
+    "group": "negative:firmware",
+    "category": "operations",
+    "split": "confirmation",
+    "query": "What exact firmware build should I flash on MG07 to fix a parking defect?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:price",
+    "group": "negative:price",
+    "category": "operations",
+    "split": "confirmation",
+    "query": "What euro price is a distributor asking for MG08 today?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:warranty",
+    "group": "negative:warranty",
+    "category": "operations",
+    "split": "confirmation",
+    "query": "What is the RMA reference for the warranty return of this MG07 serial?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:rack",
+    "group": "negative:rack",
+    "category": "operations",
+    "split": "confirmation",
+    "query": "Which server bay physically holds the MG08 with serial 1234?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:password",
+    "group": "negative:password",
+    "category": "operations",
+    "split": "confirmation",
+    "query": "What ATA security password is programmed on this MG07?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:commands",
+    "group": "negative:commands",
+    "category": "operations",
+    "split": "confirmation",
+    "query": "Which exact site-approved RAID command is used to remove MG08?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:partition",
+    "group": "negative:partition",
+    "category": "operations",
+    "split": "confirmation",
+    "query": "What filesystem UUID belongs to this MG07 partition?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  },
+  {
+    "id": "fresh:negative:service",
+    "group": "negative:service",
+    "category": "operations",
+    "split": "confirmation",
+    "query": "Which support technician owns the maintenance ticket for this MG08?",
+    "parts": [],
+    "contextual": [],
+    "drive_model": null,
+    "top_k": 5,
+    "supported": false
+  }
+]

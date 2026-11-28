@@ -1,0 +1,264 @@
+{
+  "minilm": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "files": {
+      "model.onnx": {
+        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model.onnx",
+        "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+        "bytes": 90405214
+      },
+      "tokenizer.json": {
+        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+        "bytes": 466247
+      }
+    },
+    "license": "Apache-2.0",
+    "official_card": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+    "rationale": "Existing production baseline; retaining it is a valid outcome."
+  },
+  "arctic": {
+    "model_id": "Snowflake/snowflake-arctic-embed-xs",
+    "revision": "d8c86521100d3556476a063fc2342036d45c106f",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+        "bytes": 711649,
+        "published_lfs_sha256": null
+      },
+      "tokenizer_config.json": {
+        "sha256": "9ca59277519f6e3692c8685e26b94d4afca2d5438deff66483db495e48735810",
+        "bytes": 1433,
+        "published_lfs_sha256": null
+      },
+      "config.json": {
+        "sha256": "d7d071046ab952af96b7abad788db7ab3fc997b465e1b9914ff39707092254ec",
+        "bytes": 737,
+        "published_lfs_sha256": null
+      },
+      "config_sentence_transformers.json": {
+        "sha256": "26a4caecbc808973e5b3b3a04484db1389078b0458254e4dd617ff361e2f378a",
+        "bytes": 252,
+        "published_lfs_sha256": null
+      },
+      "1_Pooling/config.json": {
+        "sha256": "83eeb6d0c128b377a452f121f8c5a19bbbf9322092a87b856ef782f4ad2326b9",
+        "bytes": 296,
+        "published_lfs_sha256": null
+      },
+      "onnx/model.onnx": {
+        "sha256": "cf2698d30ff05da02c70a088313bad56e5c2f401d734cb24a8390d446111936c",
+        "bytes": 90387631,
+        "published_lfs_sha256": "cf2698d30ff05da02c70a088313bad56e5c2f401d734cb24a8390d446111936c"
+      },
+      "special_tokens_map.json": {
+        "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+        "bytes": 695,
+        "published_lfs_sha256": null
+      },
+      "sentence_bert_config.json": {
+        "sha256": "4dfc17a899f3ea25b5c8e9034a1d0d9ebd96eca0868b015a89d1d748c38e4b2f",
+        "bytes": 107,
+        "published_lfs_sha256": null
+      }
+    },
+    "license": "Apache-2.0",
+    "official_card": "https://huggingface.co/Snowflake/snowflake-arctic-embed-xs",
+    "rationale": "Similar parameter count and dimension to MiniLM; retrieval-focused training tests a low-overhead improvement."
+  },
+  "jina": {
+    "model_id": "jinaai/jina-embeddings-v5-text-nano-retrieval",
+    "revision": "ac5d898c8d382b17167c33e5c8af644a3519b47d",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "98d4a1d32152d6cedf85b5e88f3b205106dca1fe72aaab34e0ac13c238421069",
+        "bytes": 17210235,
+        "published_lfs_sha256": "98d4a1d32152d6cedf85b5e88f3b205106dca1fe72aaab34e0ac13c238421069"
+      },
+      "tokenizer_config.json": {
+        "sha256": "6c4640d432db970b2436a4386d3ee992b99e756b62c37446c3f581c8d09cbb05",
+        "bytes": 487,
+        "published_lfs_sha256": null
+      },
+      "config.json": {
+        "sha256": "367857e3a726df6f1997bcb8443a4351e68b29c65f996e5874a4b3e7c5661a16",
+        "bytes": 1361,
+        "published_lfs_sha256": null
+      },
+      "config_sentence_transformers.json": {
+        "sha256": "916dede36f621cdfecd30fde3d66923dc45336fe75e051b8839374800148b560",
+        "bytes": 274,
+        "published_lfs_sha256": null
+      },
+      "1_Pooling/config.json": {
+        "sha256": "f54132064e1846eab44448285b505446bf085dc950595638fb94f40a31c7d1fd",
+        "bytes": 312,
+        "published_lfs_sha256": null
+      },
+      "onnx/model.onnx": {
+        "sha256": "ad8244eea593ae8488cfd821a7d573aa51a350bc817702d6da99f3bccab24f49",
+        "bytes": 90982,
+        "published_lfs_sha256": "ad8244eea593ae8488cfd821a7d573aa51a350bc817702d6da99f3bccab24f49"
+      },
+      "onnx/model.onnx_data": {
+        "sha256": "7eeca7c5e63a9047991df400cdd57c3cf05fabc0168700a4ecee42d1eba8093d",
+        "bytes": 849161216,
+        "published_lfs_sha256": "7eeca7c5e63a9047991df400cdd57c3cf05fabc0168700a4ecee42d1eba8093d"
+      }
+    },
+    "license": "CC-BY-NC-4.0",
+    "official_card": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval",
+    "rationale": "Newer, intermediate-size retrieval-specialized encoder; tests whether greater capacity helps enough to justify its runtime/license cost."
+  },
+  "qwen": {
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "bytes": 11423705,
+        "published_lfs_sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+      },
+      "tokenizer_config.json": {
+        "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "bytes": 9706,
+        "published_lfs_sha256": null
+      },
+      "config.json": {
+        "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "bytes": 727,
+        "published_lfs_sha256": null
+      },
+      "config_sentence_transformers.json": {
+        "sha256": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961",
+        "bytes": 215,
+        "published_lfs_sha256": null
+      },
+      "1_Pooling/config.json": {
+        "sha256": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd",
+        "bytes": 313,
+        "published_lfs_sha256": null
+      },
+      "model.safetensors": {
+        "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "bytes": 1191586416,
+        "published_lfs_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833,
+        "published_lfs_sha256": null
+      },
+      "merges.txt": {
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "bytes": 1671853,
+        "published_lfs_sha256": null
+      }
+    },
+    "license": "Apache-2.0",
+    "official_card": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+    "rationale": "Larger instruction-aware encoder; quality reference that remains CPU-feasible on the measured laptop."
+  },
+  "bge": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "bytes": 711396,
+        "published_lfs_sha256": null
+      },
+      "tokenizer_config.json": {
+        "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+        "bytes": 366,
+        "published_lfs_sha256": null
+      },
+      "config.json": {
+        "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+        "bytes": 743,
+        "published_lfs_sha256": null
+      },
+      "onnx/model.onnx": {
+        "sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+        "bytes": 133093490,
+        "published_lfs_sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+      },
+      "1_Pooling/config.json": {
+        "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c",
+        "bytes": 190,
+        "published_lfs_sha256": null
+      },
+      "config_sentence_transformers.json": {
+        "sha256": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56",
+        "bytes": 124,
+        "published_lfs_sha256": null
+      },
+      "special_tokens_map.json": {
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "bytes": 125,
+        "published_lfs_sha256": null
+      },
+      "sentence_bert_config.json": {
+        "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf",
+        "bytes": 52,
+        "published_lfs_sha256": null
+      },
+      "README.md": {
+        "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837",
+        "bytes": 94783,
+        "published_lfs_sha256": null
+      }
+    },
+    "license": "MIT",
+    "official_card": "https://huggingface.co/BAAI/bge-small-en-v1.5"
+  },
+  "e5": {
+    "model_id": "intfloat/e5-small-v2",
+    "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "bytes": 711396,
+        "published_lfs_sha256": null
+      },
+      "tokenizer_config.json": {
+        "sha256": "ae83fa6ca0333117ff12606020af925d648667ef70d92ff7f27d781ba0ca4544",
+        "bytes": 314,
+        "published_lfs_sha256": null
+      },
+      "config.json": {
+        "sha256": "5dfb0363cd0243be179c03bcaafd1542d0fbb95e8cbcf575fff3e229342adc2f",
+        "bytes": 615,
+        "published_lfs_sha256": null
+      },
+      "model.onnx": {
+        "sha256": "4b8205be2a3c5fc53c6534d76a2012064f7309c162b806f2889c6ec8ec4fdcba",
+        "bytes": 133093468,
+        "published_lfs_sha256": "4b8205be2a3c5fc53c6534d76a2012064f7309c162b806f2889c6ec8ec4fdcba"
+      },
+      "1_Pooling/config.json": {
+        "sha256": "987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0",
+        "bytes": 200,
+        "published_lfs_sha256": null
+      },
+      "special_tokens_map.json": {
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "bytes": 125,
+        "published_lfs_sha256": null
+      },
+      "sentence_bert_config.json": {
+        "sha256": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+        "bytes": 57,
+        "published_lfs_sha256": null
+      },
+      "README.md": {
+        "sha256": "0d57eda4766cc7ac045f2bf7e700286ea5a8360bb9b57278f67f9b8ef60b0b24",
+        "bytes": 67791,
+        "published_lfs_sha256": null
+      }
+    },
+    "license": "MIT",
+    "official_card": "https://huggingface.co/intfloat/e5-small-v2"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "change": "Sort BM25 query terms, use 1e-12 numerical equality for CV objective tie-breaks, and deterministic CV metric summation. No tokenization, weights, labels, model or vector changes.",
+  "old_source_sha256": "d124360da415996c26295ba54c457247ef8915dfc42d2a34a0622d51c771098b",
+  "corrected_source_sha256": "fdbdd94e69fa51901852e19b24a6812240c4564a77f3a09fe7b25e35f6ec352e",
+  "max_numeric_metric_or_cutoff_delta": 0.005792289972305298,
+  "max_utility_delta": 2.220446049250313e-16,
+  "corrected_cv_source_sha256": "c81cd3e9deed658484a6f15905136da69093eebbc2274c7984db2041e3c887a2",
+  "discrete_result_field_changes": 11,
+  "discrete_changed_paths": [
+    "study-reviewed/calibration-stability.json/models/minilm/out_of_fold_predictions/2/12/returned",
+    "study-reviewed/calibration-stability.json/models/minilm/out_of_fold_predictions/2/37/returned",
+    "study-reviewed/calibration-stability.json/models/minilm/out_of_fold_predictions/2/63/returned",
+    "study-reviewed/calibration-stability.json/models/minilm/out_of_fold_predictions/2/89/returned",
+    "study-reviewed/calibration-stability.json/models/minilm/out_of_fold_predictions/2/164/returned",
+    "study-reviewed/calibration-stability.json/models/minilm/out_of_fold_predictions/2/189/returned",
+    "study-reviewed/calibration-stability.json/models/minilm/out_of_fold_predictions/4/12/returned",
+    "study-reviewed/calibration-stability.json/models/minilm/out_of_fold_predictions/4/47/returned",
+    "study-reviewed/calibration-stability.json/models/minilm/out_of_fold_predictions/4/89/returned",
+    "study-reviewed/calibration-stability.json/models/arctic/out_of_fold_predictions/4/85/returned",
+    "study-reviewed/calibration-stability.json/models/arctic/out_of_fold_predictions/4/155/returned"
+  ],
+  "first_selected_model_unchanged": true,
+  "cv_recommendation_unchanged": true,
+  "fresh_frozen_model_and_parameters_byte_content_unchanged": true,
+  "historical_cv_reference_sha256": "6bc87ac0c4537743af0d26fa8436ba714d675cd248d54ccd1aa0ce5f0bf61047",
+  "corrected_cv_sha256": "0b663882ecab6ba90c84427313ca4d5c4e04020b87565db66b945a2189b1aca6",
+  "provenance_note": "The original fresh-settings hash refers to pre-repair derived CV bytes. It is retained as historical provenance; corrected CV bytes have a new hash. Frozen fresh model/cutoffs remain unchanged."
+}

@@ -1,0 +1,54 @@
+{
+  "minilm": {
+    "supported_cases": 24,
+    "complete_supported": 21,
+    "complete_rate": 0.875,
+    "required_parts": 26,
+    "part_hits": 23,
+    "part_recall": 0.8846153846153846,
+    "mrr_at_5": 0.8541666666666666,
+    "unsupported_cases": 12,
+    "unsupported_nonempty": 12,
+    "unsupported_nonempty_rate": 1.0,
+    "balanced_score": 0.4375
+  },
+  "arctic": {
+    "supported_cases": 24,
+    "complete_supported": 22,
+    "complete_rate": 0.9166666666666666,
+    "required_parts": 26,
+    "part_hits": 24,
+    "part_recall": 0.9230769230769231,
+    "mrr_at_5": 0.9166666666666666,
+    "unsupported_cases": 12,
+    "unsupported_nonempty": 12,
+    "unsupported_nonempty_rate": 1.0,
+    "balanced_score": 0.4583333333333333
+  },
+  "jina": {
+    "supported_cases": 24,
+    "complete_supported": 21,
+    "complete_rate": 0.875,
+    "required_parts": 26,
+    "part_hits": 23,
+    "part_recall": 0.8846153846153846,
+    "mrr_at_5": 0.8958333333333334,
+    "unsupported_cases": 12,
+    "unsupported_nonempty": 12,
+    "unsupported_nonempty_rate": 1.0,
+    "balanced_score": 0.4375
+  },
+  "qwen": {
+    "supported_cases": 24,
+    "complete_supported": 22,
+    "complete_rate": 0.9166666666666666,
+    "required_parts": 26,
+    "part_hits": 24,
+    "part_recall": 0.9230769230769231,
+    "mrr_at_5": 0.9375,
+    "unsupported_cases": 12,
+    "unsupported_nonempty": 12,
+    "unsupported_nonempty_rate": 1.0,
+    "balanced_score": 0.4583333333333333
+  }
+}

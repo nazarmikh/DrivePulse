@@ -1,0 +1,125 @@
+{
+  "model": "qwen",
+  "block": 1,
+  "runtime": "PyTorch CPU float32 / SDPA",
+  "load_seconds": 9.85018750000745,
+  "peak_process_rss_bytes": 3925827584,
+  "timing_ms": [
+    563.6763999937102,
+    816.4743000234012,
+    585.2018999867141,
+    599.2298000201117,
+    618.4263000031933,
+    631.1810000042897,
+    612.6723000197671,
+    676.6962000110652,
+    602.8594000090379,
+    552.1890000090934,
+    474.3404999899212,
+    604.5818999991752,
+    555.6594999798108,
+    556.720900000073,
+    554.1722000052687,
+    611.5440000139643,
+    558.9067000255454,
+    607.1608999918681,
+    534.3399999837857,
+    583.365500002401,
+    516.7514999920968,
+    532.6620999840088,
+    720.3483000048436,
+    554.6015999861993,
+    545.4926999809686,
+    517.6317000004929,
+    492.2280999890063,
+    580.650699994294,
+    576.8180000013672,
+    622.1056999929715,
+    557.3819999990519,
+    519.8077000095509,
+    592.1393999888096,
+    554.8649000120349,
+    493.5124000185169,
+    570.5777000111993,
+    535.5448999907821,
+    556.7369000054896,
+    558.8659000059124,
+    580.1076000207104,
+    592.8103000042029,
+    619.8614000168163,
+    615.0006999960169,
+    543.2380999845918,
+    532.1453999786172,
+    526.0084999899846,
+    674.2211999953724,
+    531.6644000122324
+  ],
+  "median_ms": 561.2915500096278,
+  "p95_ms": 675.8299500055728,
+  "max_input_tokens_seen": 50,
+  "prefixes": [
+    "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+    ""
+  ],
+  "dimensions": 1024,
+  "batch_padding_max_abs_error": null,
+  "corpus_seconds": null,
+  "all_query_seconds": null,
+  "model_identity": {
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "bytes": 11423705,
+        "published_lfs_sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+      },
+      "tokenizer_config.json": {
+        "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+        "bytes": 9706,
+        "published_lfs_sha256": null
+      },
+      "config.json": {
+        "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+        "bytes": 727,
+        "published_lfs_sha256": null
+      },
+      "config_sentence_transformers.json": {
+        "sha256": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961",
+        "bytes": 215,
+        "published_lfs_sha256": null
+      },
+      "1_Pooling/config.json": {
+        "sha256": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd",
+        "bytes": 313,
+        "published_lfs_sha256": null
+      },
+      "model.safetensors": {
+        "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+        "bytes": 1191586416,
+        "published_lfs_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833,
+        "published_lfs_sha256": null
+      },
+      "merges.txt": {
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "bytes": 1671853,
+        "published_lfs_sha256": null
+      }
+    }
+  },
+  "input_hashes": {
+    "protocol.json": "f3ff521a3cca6e1b27ac33c3b27a941bf3894ade3f50836b306c00e09b1f8f60",
+    "cases.json": "446560efda37a7b953f9e410fed5531f9cb359de65b6808a757a980d0f278c2c",
+    "needs.json": "718bebea07ea09095e577bb5a76d13fa447f02d27d36e3cf8573490179859a15",
+    "corpus.json": "20e69a39cbf825298d6f23923b20811a0247580ad87edb7e15072d8a90eee5fe",
+    "label-audit.json": "7422307cf40f7a3b947f2262fbf08656c19c7505c9c97d809d7e288d8e790bf8"
+  },
+  "model_files_bytes": 1207469768,
+  "study_source_sha256": "d124360da415996c26295ba54c457247ef8915dfc42d2a34a0622d51c771098b",
+  "baseline_source_sha256": "94f02b5502c811accc42298d2fa98ce41371df4f25237d480e2a8fd1f6accb5f",
+  "retrieval_source_sha256": "ad06ffddd28868b76afefac38a31b70401c8a8a033cdd8d75a0bf3f7efe6d3e7"
+}

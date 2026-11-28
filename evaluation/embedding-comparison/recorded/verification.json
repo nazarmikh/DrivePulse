@@ -1,0 +1,26 @@
+{
+  "focused_tests": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baseline_document_vectors": {
+    "count": 41,
+    "maximum_absolute_error": 7.450580596923828e-08,
+    "tolerance": 1e-06
+  },
+  "repeat_scoring": {
+    "recorded_json_files_reproduced": 48,
+    "result": "identical SHA256 values",
+    "paid_calls": 0,
+    "database_connections": 0
+  },
+  "production_embedding_replaced": false,
+  "database_touched": false,
+  "paid_llm_calls": 0,
+  "full_backend_suite_rerun": false,
+  "git_staged": false,
+  "git_committed": false,
+  "git_pushed": false,
+  "scope": "Separate offline research scripts/data; backend application implementation unchanged."
+}

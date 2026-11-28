@@ -1,0 +1,52 @@
+{
+  "version": "drivepulse-embedding-selection-v2",
+  "date": "2026-11-27",
+  "corpus_sha256": "e538bfa34753b56d3a86085a7aa177821e678fa1ab0be01c3691a1256514193c",
+  "candidates": [
+    "minilm",
+    "arctic",
+    "bge",
+    "e5",
+    "jina",
+    "qwen"
+  ],
+  "lexical_baseline": "BM25 k1=1.2 b=0.75",
+  "primary_mode": "Cosine ranking with explicit hardware applicability only; no topic gates, SMART gates, lexical bonuses or query rewriting.",
+  "secondary_mode": "Unmodified production KnowledgeIndex.search; only its cutoff may be calibrated in an isolated evaluator.",
+  "metrics": {
+    "quality": "0.50 * category-macro claim-complete@5 after cutoff + 0.25 * category-macro nDCG@5 before cutoff + 0.25 * category-macro correct-empty rate on hard unsupported questions",
+    "graded_relevance": "grade 2: sufficient for a required claim; grade 1: explicitly annotated useful context; grade 0: unlabelled or irrelevant. No redundant sources required.",
+    "recall": "All claim groups must have a sufficient alternative in the top five; alternatives are accepted as OR.",
+    "controls": "Easy out-of-domain/hardware/SMART rejections and exact-unit caveats reported separately, never inflate primary selection."
+  },
+  "calibration": "Development only. Candidate cutoffs are midpoints of distinct top-five development scores, plus endpoints. Maximize primary utility; tie-break correct-empty rate, complete-claim coverage, then higher cutoff.",
+  "selection": "Choose the highest selection-split primary utility among resource-admissible encoders. Within 0.01 absolute utility of the maximum, prefer the lowest median latency across three fresh-process blocks; remaining ties lower peak RSS then model ID. BM25 is a comparator, not an embedding candidate.",
+  "admissibility": {
+    "p95_query_ms_max": 1000,
+    "peak_process_rss_GiB_max": 8,
+    "correct_finite_normalized_embeddings": true,
+    "no_paid_embedding_api": true
+  },
+  "confirmation": "Freeze selected model, all cutoffs and selected ranking before viewing confirmation scores. Report confirmation of all candidates transparently; do not silently choose a new winner or retune on confirmation.",
+  "uncertainty": "10,000 paired bootstrap replicates resampling information-need groups within categories; keep paraphrases together. Report 95% descriptive intervals, not proof of universal superiority.",
+  "practical_difference": "Utility gaps under 0.01 are treated as engineering ties in selection. Confirmation deficits over 0.02 relative to another model require an explicit unstable-selection flag.",
+  "timing": {
+    "blocks": 3,
+    "threads": 2,
+    "batch_size": 8,
+    "device": "CPU",
+    "precision": "float32",
+    "queries_per_block": 24,
+    "repetitions": 2,
+    "order": "Model order is rotated/reversed across fresh-process blocks. Same category-balanced development queries, no concurrent model inference.",
+    "memory": "Process peak working-set/RSS including runtime; report blocks, not rounded single measurements."
+  },
+  "labeling": "Agent-authored, source-first labelled and self-audited; not independently human-adjudicated. Evidence quotations are inspectable. One corpus-wide information-need group per reviewed passage, balanced by category.",
+  "generalization": "No training or fine-tuning. Splits reserve query wordings, not new documents or topics. Confirmation wording was frozen before new encoder outputs. Prior v1 outcomes are known and are development context, not fresh external validation.",
+  "constraints": "No production changes, paid LLM calls, database access or Git publication.",
+  "references": [
+    "https://arxiv.org/abs/2104.08663",
+    "https://arxiv.org/abs/2210.07316"
+  ],
+  "label_audit": "Source-first pre-scoring corrections are recorded in label-audit.json. No candidate output was used to revise labels."
+}

@@ -56,6 +56,33 @@ class EvidenceContext:
         c = matches[0]
         return {**arguments, 'date': c['date'], 'snapshot_id': c['snapshot_id']}
 
+    def discovery_contexts(self, citation):
+        """Only server-persisted fleet citations, never generated text, grant follow-ups."""
+        if citation.get('kind') != 'fleet_search':
+            return []
+        if citation.get('source_id') != self.backend.source_id or citation.get('stream_id') != self.backend.stream_id:
+            raise ValueError('Discovery source/stream does not match this backend')
+        # Replay validates criteria, ordering, page membership and immutable evidence.
+        value = self.replay_fleet(citation)
+        references = []
+        for group in value.groups:
+            for item in group.items:
+                selected = Selection(**{k:getattr(item, k) for k in Selection.model_fields})
+                validated = self.validate([selected])[0]
+                references.append({**validated, 'serial': item.serial, 'drive_model': group.drive_model})
+        if 'discoveries' in citation and citation['discoveries'] != references:
+            raise ValueError('Stored discovery references do not match the verified result page')
+        return references
+
+    def replay_fleet(self, citation):
+        from drivepulse.mcp.fleet import digest, parameters
+        if citation.get('source_id') != self.backend.source_id or citation.get('stream_id') != self.backend.stream_id:
+            raise ValueError('Fleet source/stream mismatch')
+        value = self.backend.find_drives(**parameters(**citation['parameters']))
+        if not value.available or digest(value.model_dump()) != citation['result_sha256']:
+            raise ValueError('Fleet evidence changed or is unavailable; run a new search')
+        return value
+
     def citations(self, call):
         if call.is_error:
             return []
@@ -63,6 +90,18 @@ class EvidenceContext:
             value = json.loads(call.result)
         except (ValueError, TypeError):
             return []
+        if call.name == 'find_drives' and value.get('available'):
+            from drivepulse.mcp.fleet import digest, parameters
+            criteria = parameters(**call.arguments)
+            authoritative = self.backend.find_drives(**criteria)
+            if digest(value) != digest(authoritative.model_dump()):
+                raise ValueError('Unresolved fleet source reference')
+            citation = {'kind': 'fleet_search', 'tool': call.name, 'title': 'Fleet discovery · stored evidence',
+                'source_id': self.backend.source_id, 'stream_id': self.backend.stream_id,
+                'date': self.backend.demo_date, 'parameters': criteria, 'result_sha256': digest(value)}
+            # Keep only exact page references in full conversation history, not raw telemetry.
+            citation['discoveries'] = self.discovery_contexts(citation)
+            return [citation]
         if call.name == 'search_knowledge' and self.knowledge:
             citations = []
             for p in value.get('results', []):

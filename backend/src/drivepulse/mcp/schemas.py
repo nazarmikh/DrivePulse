@@ -190,3 +190,57 @@ class ModelFeatures(Result):
     feature_count: int | None = None
     features: list[ModelFeature] = Field(default_factory=list)
     not_model_inputs: list[str] = Field(default_factory=list)
+
+
+class FleetChange(Result):
+    attribute_id: int
+    before: int | float
+    after: int | float
+    delta: int | float
+    missing_values: int
+
+
+class FleetDrive(Result):
+    dataset_id: str
+    drive_id: str
+    date: str
+    prediction_id: str
+    snapshot_id: str
+    serial: str
+    uncalibrated_score: float
+    threshold: float | None = None
+    threshold_crossing: bool | None = None
+    observed_days: int
+    missing_days: int
+    history_complete: bool
+    changes: list[FleetChange] = Field(default_factory=list)
+
+
+class FleetGroup(Result):
+    drive_model: str
+    population_count: int
+    matching_count: int
+    flagged_count: int
+    unflagged_count: int
+    unknown_flag_count: int
+    incomplete_history_count: int
+    unavailable_change_count: int
+    items: list[FleetDrive] = Field(default_factory=list)
+
+
+class FleetSearch(Result):
+    available: bool
+    reason: str | None = None
+    source_id: str | None = None
+    date: str | None = None
+    stream_id: str | None = None
+    window_start: str | None = None
+    window_end: str | None = None
+    expected_days: int | None = None
+    criteria: dict = Field(default_factory=dict)
+    population_count: int = 0
+    matching_count: int = 0
+    groups: list[FleetGroup] = Field(default_factory=list)
+    next_cursor: str | None = None
+    population_sha256: str | None = None
+    semantics: str = ('Curated demo population, not representative fleet rates. Scores are uncalibrated, not confidence or failure probabilities; rank separately by hardware family. Changes are end minus start raw values at exact window boundaries, not monotonic trends or physical diagnoses. Equal endpoints do not establish stability between them; inspect history for that. Complete history means all calendar rows and, when requested, non-null values for the specified attributes. Warm-up and future observations are excluded.')

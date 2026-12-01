@@ -67,6 +67,13 @@ def drive_summaries(backend, *, limit=20, cursor=None, flagged=None, query='', d
 
 
 def inspect_source(evidence, citation):
+    if citation.get('kind') == 'fleet_search':
+        try:
+            value = evidence.replay_fleet(citation)
+        except (ValueError, KeyError, TypeError):
+            raise ChatError('source_unavailable', 404) from None
+        return {'title':'Fleet discovery · stored evidence',
+                'body':json.dumps(value.model_dump(),ensure_ascii=False,indent=2),'reference':citation}
     if citation['kind'] == 'document':
         return {'title':citation['title'],'body':citation['excerpt'],'reference':citation}
     backend=evidence.backend

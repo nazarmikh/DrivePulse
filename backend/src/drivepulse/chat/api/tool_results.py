@@ -22,6 +22,7 @@ def compact_json(text, name=None):
 
 def oversize_error(name):
     advice = {
+        'find_drives': 'Reduce limit per family, specify one family, or request fewer SMART criteria.',
         'get_smart_history': 'Request fewer SMART attributes or a shorter available window.',
         'search_knowledge': 'Request fewer passages with a smaller top_k.',
         'explain_prediction': 'Request fewer contributors with a smaller top_n.',

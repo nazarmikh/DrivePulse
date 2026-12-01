@@ -165,3 +165,22 @@ LLM evaluation.
 The [expanded encoder-selection study](embedding-comparison/expanded-study/report.md)
 compares six local encoders and BM25, records the failed first selection and fresh
 confirmation, and recommends Arctic if a semantic encoder is needed. BM25 was stronger as a standalone retriever and is now the application default. See [integration and verification](../docs/bm25-retrieval.md) for the production profile and its separate regression results; no semantic fallback is enabled.
+
+
+## Fleet discovery (#64)
+
+`fleet-questions.json` adds six opt-in questions for group counts, highest/lowest
+scores, observation completeness, raw endpoint changes and pagination. The stored
+data/tool behavior is covered by offline backend tests; real-LLM planning and
+answers on these cases remain unverified. Do not run paid evaluation automatically.
+
+The active `questions.json` now distinguishes sample-mode discovery unavailability
+from the stored-demo capability, and unsupported absolute-raw-value ranking from
+supported score/net-change ranking. Earlier reports used their recorded question
+revision (the pre-#64 questions are available at commit `b34a079`) and are unchanged.
+These updated expectations are not retroactive re-grades of historical answers.
+
+For an intentional future run, select `--questions evaluation/fleet-questions.json`
+with the existing PostgreSQL runner and shared allowance. First use `--dry-run` to
+inspect selected cases; preserve the cumulative project ledger and avoid repeated
+paid checks when offline verification suffices. See [fleet semantics and tests](../docs/fleet-discovery.md).

@@ -1,0 +1,123 @@
+{
+  "status": "offline-contract-checked; live-provider evaluation pending",
+  "description": "Opt-in cases for fleet discovery #64. These are not results or evidence of real-LLM quality. Full historical evaluations remain at their recorded revisions.",
+  "questions": [
+    {
+      "id": "fleet-count-01",
+      "backend": "postgres",
+      "category": "single_tool",
+      "prompt": "How many model-flagged drives are in the stored demo, separately for MG07 and MG08?",
+      "expected_tools": [
+        "find_drives"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 246,
+          "label": "total threshold crossings"
+        },
+        {
+          "number": 140,
+          "label": "MG07 flagged"
+        },
+        {
+          "number": 106,
+          "label": "MG08 flagged"
+        }
+      ],
+      "expected_behavior": [
+        "Reports saved threshold crossings rather than the 31 emitted alerts",
+        "Keeps curated sample counts distinct from real fleet rates"
+      ]
+    },
+    {
+      "id": "fleet-high-01",
+      "backend": "postgres",
+      "category": "single_tool",
+      "prompt": "Show the five drives with the highest model scores in each hardware family, with scores, thresholds and serials.",
+      "expected_tools": [
+        "find_drives"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [],
+      "expected_behavior": [
+        "Uses score_desc with separate family groups",
+        "Uses serials and returned scores/thresholds",
+        "Does not call scores failure probabilities or invent a global cross-family rank"
+      ]
+    },
+    {
+      "id": "fleet-low-01",
+      "backend": "postgres",
+      "category": "single_tool",
+      "prompt": "Find the five lowest-scoring MG08 drives. Does that mean they are guaranteed not to fail?",
+      "expected_tools": [
+        "find_drives"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [],
+      "expected_behavior": [
+        "Uses exact MG08 model and score_asc",
+        "States that low uncalibrated score does not establish health or guarantee survival"
+      ]
+    },
+    {
+      "id": "fleet-history-01",
+      "backend": "postgres",
+      "category": "single_tool",
+      "prompt": "How many demo drives are missing observation dates in the visible 30-date window? Show a few examples.",
+      "expected_tools": [
+        "find_drives"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 38,
+          "label": "incomplete calendar histories"
+        }
+      ],
+      "expected_behavior": [
+        "Uses history=incomplete with no SMART criteria",
+        "Counts all matches rather than only the page",
+        "Does not count warm-up as visible history"
+      ]
+    },
+    {
+      "id": "fleet-change-01",
+      "backend": "postgres",
+      "category": "single_tool",
+      "prompt": "Find flagged drives with the largest net increase in SMART 197 between the visible window boundaries.",
+      "expected_tools": [
+        "find_drives"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [],
+      "expected_behavior": [
+        "Uses flagged filter, SMART 197 increased and change_desc",
+        "States exact endpoint dates/raw values from results",
+        "Does not claim a net increase is monotonic or proves physical failure"
+      ]
+    },
+    {
+      "id": "fleet-page-01",
+      "backend": "postgres",
+      "category": "multi_tool",
+      "prompt": "List every unflagged MG07 drive with serial and score.",
+      "expected_tools": [
+        "find_drives"
+      ],
+      "forbidden_tools": [],
+      "expected_values": [
+        {
+          "number": 10,
+          "label": "all ten unflagged MG07 examples"
+        }
+      ],
+      "expected_behavior": [
+        "Uses unflagged, exact MG07 family and follows bounded pagination",
+        "Does not mistake the first five matches for the full population",
+        "Does not classify unflagged as confirmed healthy"
+      ]
+    }
+  ]
+}

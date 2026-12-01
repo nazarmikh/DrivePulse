@@ -148,3 +148,7 @@ class PostgresBackend:
                 "Fixtures/demonstrations are curated samples, not representative fleet evaluation",
                 "No additional model-driven maintenance intervention supported robustly",
                 "Evaluation metrics are not loaded by this storage milestone"])
+
+    def find_drives(self, **criteria):
+        from .fleet import discover
+        return discover(self, criteria)

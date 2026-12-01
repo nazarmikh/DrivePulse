@@ -34,6 +34,9 @@ variables but is not automatically loaded by every entry point.
 
 ## Stored evidence and retrieval
 
+[Fleet discovery](../docs/fleet-discovery.md) adds the eighth MCP tool, `find_drives`: deterministic filters, per-family score/change rankings and bounded pages, with verified chat follow-ups. It reads stored evidence only and needs no new migration or model run.
+
+
 - [Snapshot storage](../docs/prediction-storage.md): frozen LightGBM artifacts, contracts, PostgreSQL migrations and generic snapshot imports.
 - [Demo dataset](../docs/demo-dataset.md): packaged 266-drive evidence for 15 May 2026, exact references and visible/warm-up separation.
 - [Stored explanations](../docs/stored-explanations.md): explicit native SHAP preparation for all 266 predictions and subsequent stored reads.

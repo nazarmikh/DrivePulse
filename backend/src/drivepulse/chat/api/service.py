@@ -171,9 +171,12 @@ class ChatService:
             if tool_bytes + length > self.limits.evidence:
                 raise BudgetExceeded('evidence_limit')
             tool_bytes += length
-            for citation in self.evidence.citations(call):
+            for citation in await asyncio.to_thread(self.evidence.citations, call):
                 if not await asyncio.to_thread(self.store.event, a['id'], 'citation', citation, citation=citation):
                     raise asyncio.CancelledError
+                # Evidence only becomes reusable after byte checks and durable delivery.
+                if citation.get('kind') == 'fleet_search':
+                    allowed.extend(citation['discoveries'])
 
         try:
             if not await asyncio.to_thread(self.store.event, a['id'], 'started', {'status': 'running'}, status='running'):
@@ -181,9 +184,15 @@ class ChatService:
             history = await asyncio.to_thread(self.store.request_history, a)
             conversation = await asyncio.to_thread(self.store.read, a['conversation_id'])
             message = next(m for m in conversation['messages'] if m['id'] == a['message_id'])
-            # Context comes only from immutable, validated user messages in this chat.
-            # This also covers retries without duplicating or changing stored selections.
+            # Context comes from validated selections and already-delivered discovery pages.
+            # Generated prose, guessed IDs and rejected/oversized tool results grant nothing.
             allowed = [c for m in conversation['messages'] if m['ordinal'] <= message['ordinal'] for c in m['context']]
+            for m in conversation['messages']:
+                if m['ordinal'] <= message['ordinal']:
+                    for previous in m['attempts']:
+                        for citation in previous['sources']:
+                            if citation.get('kind') == 'fleet_search':
+                                allowed.extend(await asyncio.to_thread(self.evidence.discovery_contexts, citation))
             provider = self.provider_factory()
             if self.provider_mode == 'scripted':
                 provider.attempt_number = a['attempt_number']

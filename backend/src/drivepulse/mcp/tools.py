@@ -98,3 +98,8 @@ def get_model_performance(
 
 def get_model_features(backend: ToolBackend) -> ModelFeatures:
     return backend.model_features()
+
+
+def find_drives(backend: ToolBackend, **criteria):
+    from .fleet import parameters
+    return backend.find_drives(**parameters(**criteria))

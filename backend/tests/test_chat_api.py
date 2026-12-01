@@ -1117,7 +1117,15 @@ async def test_actual_midloop_context_exhaustion_preserves_partial_evidence(data
     c = selected(database)[0]
     draft = 'Explicitly scripted context expansion. ' * 450
     fake = FakeStream([([draft], reply(text(draft), tool_use('p', 'get_prediction', drive_id=c['drive_id']), tokens=(30, 500)))])
-    async with server(database, [fake], Limits(context=25000, evidence=6000, output=2000)) as (client, _):
+    async with server(database, [fake], Limits(context=40000, evidence=6000, output=2000)) as (client, service):
+        from drivepulse.chat.api.context import Selection
+        from drivepulse.chat.api.store import user_turn
+        from drivepulse.chat.prompts import SYSTEM_PROMPT
+        validated=service.evidence.validate([Selection(**c)])
+        overhead=service.limits.check([user_turn('General question',validated)],service.tools,SYSTEM_PROMPT,preflight=True)
+        # Fill the actual request budget: new legitimate tools must not turn this
+        # mid-loop exhaustion fixture into a pre-submission rejection.
+        service.limits=Limits(context=overhead+6000+2000,evidence=6000,output=2000)
         a = (await submit(client, await create(client), context=[c])).json()['id']
         done = await terminal(client, a)
         assert done['status'] == 'incomplete' and done['stop_reason'] == 'context_limit'

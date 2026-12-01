@@ -22,6 +22,8 @@ from drivepulse.mcp.schemas import (
 
 
 class ToolBackend(Protocol):
+    def find_drives(self, **criteria): ...
+
     def search_knowledge(self, query: str, top_k: int, drive_model: str | None = None) -> KnowledgeSearchResult: ...
 
     def failure_prediction(self, drive_id: str, date: str | None, snapshot_id: str | None = None) -> FailurePrediction: ...
@@ -70,6 +72,12 @@ _SAMPLE_DRIVES: dict[str, dict] = {
 
 class SampleBackend:
     """Serves fixed sample data; the knowledge base is empty."""
+
+    def find_drives(self, **criteria):
+        from .fleet import FleetQuery
+        from .schemas import FleetSearch
+        FleetQuery(**criteria)
+        return FleetSearch(available=False, reason='Fleet discovery is unavailable in sample mode')
 
     def search_knowledge(self, query: str, top_k: int, drive_model: str | None = None) -> KnowledgeSearchResult:
         return KnowledgeSearchResult(query=query, results=[], no_relevant_results=True, reason="knowledge_retrieval_not_configured; not proof no source exists")

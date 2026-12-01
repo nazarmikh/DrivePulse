@@ -16,6 +16,7 @@ EXPECTED_TOOLS = {
     "get_model_performance",
     "get_drive_evidence",
     "get_model_features",
+    "find_drives",
 }
 
 

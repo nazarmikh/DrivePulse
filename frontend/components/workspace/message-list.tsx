@@ -20,7 +20,7 @@ export function MessageList({ messages, onCite, onRetry, scrollContainerRef }: {
         ? <div role={m.status === 'error' ? 'alert' : undefined}><AssistantMarkdown text={m.text} /></div>
         : <p className="whitespace-pre-wrap break-words leading-relaxed">{m.text}</p>}
       <p className="mt-2 text-xs text-muted-foreground" aria-label="Message context">{m.context.length ? m.context.map(c => `${c.serial} · ${c.predictionDate}`).join('; ') : 'General question · no drives attached'}</p>
-      {m.status === 'loading' && <span role="status" className="sr-only">Preparing response</span>}
+      {m.status === 'loading' && <p role="status" className="mt-2 text-xs text-muted-foreground">Preparing response</p>}
       {m.role === 'assistant' && m.status && !['done', 'loading'].includes(m.status) && <p role="status" className="mt-2 text-sm">{m.status === 'error' ? 'Response failed' : `Response ${m.status}`} · incomplete{m.reason ? ` (${reasonLabel(m.reason)})` : ''}</p>}
       {m.attemptNumber && <p className="text-xs text-muted-foreground">Attempt {m.attemptNumber}</p>}
       {onRetry && m === messages.at(-1) && m.status && !['done', 'loading'].includes(m.status) && <button type="button" className="workspace-action mt-2 rounded border px-3 py-1" onClick={() => onRetry(m.id)}>Retry response</button>}

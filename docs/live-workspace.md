@@ -56,7 +56,7 @@ Open two terminals in the repository root:
 ```
 
 Open http://127.0.0.1:3002/workspace (or the configured port). The workspace must
-say **Live Anthropic provider**. Frontend and backend must explicitly agree on
+say **Live AI · paid API usage · shared project allowance**. Frontend and backend must explicitly agree on
 `anthropic`; a mismatch fails before generation. HTTP requests and SSE reconnects
 send the same expected-provider header. A UI configured for scripted mode will
 not silently spend money if its backend changes. Stop each foreground service

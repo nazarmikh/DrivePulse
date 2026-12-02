@@ -64,7 +64,7 @@ def public(value):
     return value
 
 
-def create_app(service, *, origins=('http://localhost:3000', 'http://127.0.0.1:3000')):
+def create_app(service, *, upload_service=None, origins=('http://localhost:3000', 'http://127.0.0.1:3000')):
     if not origins or any(o == '*' or not o.startswith(('http://','https://')) for o in origins):
         raise ValueError('Explicit browser origins required; no wildcards')
 
@@ -72,8 +72,10 @@ def create_app(service, *, origins=('http://localhost:3000', 'http://127.0.0.1:3
     async def lifespan(app):
         try:
             await service.start()
+            if upload_service is not None: await upload_service.start()
             yield
         finally:
+            if upload_service is not None: await upload_service.close()
             await service.close()
 
     async def configuration(request):
@@ -81,6 +83,7 @@ def create_app(service, *, origins=('http://localhost:3000', 'http://127.0.0.1:3
 
     async def drives(request):
         from .catalog import drive_summaries
+        if service.store.workspace=='uploads': raise ChatError('not_found',404)
         q = request.query_params
         return Json(await asyncio.to_thread(drive_summaries, service.evidence.backend,
             limit=int(q.get('limit','20')), cursor=q.get('cursor'), flagged=q.get('flagged'),
@@ -92,7 +95,8 @@ def create_app(service, *, origins=('http://localhost:3000', 'http://127.0.0.1:3
         index = int(request.path_params['index'])
         if not 0 <= index < len(a['sources']):
             raise ChatError('source_unavailable',404)
-        return Json(await asyncio.to_thread(inspect_source, service.evidence, a['sources'][index]))
+        inspect = getattr(service.evidence,'inspect',None)
+        return Json(await asyncio.to_thread(inspect,a['sources'][index]) if inspect else await asyncio.to_thread(inspect_source, service.evidence, a['sources'][index]))
 
     async def chats(request):
         if request.method == 'GET':
@@ -110,7 +114,11 @@ def create_app(service, *, origins=('http://localhost:3000', 'http://127.0.0.1:3
         return Json(public(await asyncio.to_thread(service.store.read, ident)))
 
     async def submit(request):
-        item = await body(request, Submit)
+        if service.store.workspace=='uploads':
+            from drivepulse.uploads.http import UploadSubmit
+            item = await body(request, UploadSubmit)
+        else:
+            item = await body(request, Submit)
         a = await service.submit(UUID(request.path_params['id']), item.request_id, item.text, item.context)
         return Json(public(a), status_code=202)
 
@@ -173,6 +181,12 @@ def create_app(service, *, origins=('http://localhost:3000', 'http://127.0.0.1:3
         Route('/attempts/{id}/stop', stop, methods=['POST']), Route('/attempts/{id}/retry', retry, methods=['POST'])],
         lifespan=lifespan, exception_handlers={ChatError: error, BudgetExceeded: error,
                                              ValidationError: error, ValueError: error})
+    if service.store.workspace=='uploads':
+        from drivepulse.uploads.http import add_report_routes
+        add_report_routes(app,service)
+    if upload_service is not None:
+        from starlette.routing import Mount
+        app.routes.append(Mount('/uploads',app=create_app(upload_service,origins=origins)))
     app.add_middleware(ProviderGuard, mode=service.provider_mode)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost','127.0.0.1','[::1]'])
     app.add_middleware(CORSMiddleware, allow_origins=list(origins), allow_methods=['GET','POST','DELETE'],

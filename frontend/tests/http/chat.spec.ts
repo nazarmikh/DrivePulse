@@ -29,7 +29,7 @@ async function stored(page: Page) { const id = new URL(page.url()).searchParams.
 
 test('real catalog, bounded selection, multi-drive context, sources, history and deletion', async ({ page }) => {
   await page.goto('/workspace'); await expect(page.getByRole('checkbox')).toHaveCount(3)
-  await expect(page.getByText(process.env.DRIVEPULSE_HTTP_TEST_MODE === 'anthropic' ? /Live Anthropic provider/ : /Local scripted provider/)).toBeVisible()
+  await expect(page.getByText(process.env.DRIVEPULSE_HTTP_TEST_MODE === 'anthropic' ? /Live AI/ : /Local scripted provider/)).toBeVisible()
   await page.getByRole('button', { name: 'Choose drives', exact: true }).click()
   const dialog = page.getByRole('dialog'); await expect(dialog.getByRole('checkbox')).toHaveCount(20)
   for (let i=0;i<10;i++) await dialog.getByRole('checkbox').nth(i).check()
@@ -58,7 +58,7 @@ test('real catalog, bounded selection, multi-drive context, sources, history and
 
 test('general question needs no selection; saved metadata is filtered without generation', async ({ page }) => {
   await page.goto('/workspace'); await expect(page.getByRole('checkbox')).toHaveCount(3)
-  await expect(page.getByText(process.env.DRIVEPULSE_HTTP_TEST_MODE === 'anthropic' ? /Live Anthropic provider/ : /Local scripted provider/)).toBeVisible()
+  await expect(page.getByText(process.env.DRIVEPULSE_HTTP_TEST_MODE === 'anthropic' ? /Live AI/ : /Local scripted provider/)).toBeVisible()
   await page.getByRole('button', { name: 'Choose drives', exact: true }).click()
   await page.getByLabel('Saved flag', { exact: true }).selectOption('false')
   await expect(page.getByRole('dialog').getByRole('checkbox')).toHaveCount(20)
@@ -388,7 +388,7 @@ test('provider copy is consistent in empty, streaming and reopened chats on desk
   const live = process.env.DRIVEPULSE_HTTP_TEST_MODE === 'anthropic'
   await page.goto('/workspace'); await expect(page.getByRole('checkbox')).toHaveCount(3)
   const check = async () => {
-    await expect(page.getByTestId('provider-banner')).toContainText(live ? 'Live Anthropic provider' : 'Local scripted provider')
+    await expect(page.getByTestId('provider-banner')).toContainText(live ? 'Live AI' : 'Local scripted provider')
     await expect(page.getByTestId('composer-provider')).toContainText(live ? 'Live AI' : 'no real LLM')
     await expect(page.getByText('Frontend demo · 15 May 2026', { exact: true })).toHaveCount(0)
     // The offline provider deliberately returns scripted text even in the live-labelled

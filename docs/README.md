@@ -18,6 +18,7 @@ not claims about today's complete suite.
 | [Live review](answer-presentation-review.md) | Recorded real-provider results and remaining model-quality limits |
 | [Consistency review](consistency-review.md) | Provider labels, current documentation and offline UI verification |
 | [Current screenshots](screenshots/README.md) | Sanitized shared desktop/mobile UI captures |
+| [Uploaded HDD reports](uploaded-reports.md) | Separate report ingestion, evidence tools, chat and official documentation lookup |
 | [Fleet discovery](fleet-discovery.md) | Population filters, score/change rankings, pagination and verified follow-ups |
 | [Chat API](chat-api.md) | Persistence, SSE, cancellation/retry/recovery and budgets |
 | [Prediction storage](prediction-storage.md) | Frozen artifacts, snapshot contracts and migrations |

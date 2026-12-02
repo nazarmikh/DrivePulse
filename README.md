@@ -93,3 +93,5 @@ numeric/citation check does not establish answer correctness.
 
 The approved homepage refresh, automatic drive search and interaction refinements
 landed in PR #46. The original palette is retained.
+
+User-provided ATA/SATA HDD reports can be investigated in **Your HDD reports** mode on the shared `/workspace` page. See [uploaded reports](docs/uploaded-reports.md) for smartctl JSON, report histories and automatic official documentation lookup. Uploaded evidence receives no research prediction or SHAP.

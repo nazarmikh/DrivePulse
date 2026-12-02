@@ -20,20 +20,21 @@ def require(row):
 
 
 class ChatStore:
-    def __init__(self, url):
-        self.url = url
+    def __init__(self, url, workspace='research'):
+        if workspace not in ('research','uploads'): raise ValueError('Unknown workspace')
+        self.url, self.workspace = url, workspace
 
     def create(self, title):
         with connect(self.url) as c:
-            return c.execute('INSERT INTO chat_conversations(id,title) VALUES (%s,%s) RETURNING *', (uuid4(), title)).fetchone()
+            return c.execute('INSERT INTO chat_conversations(id,title,workspace) VALUES (%s,%s,%s) RETURNING *', (uuid4(), title,self.workspace)).fetchone()
 
     def list(self):
         with connect(self.url) as c:
-            return c.execute('SELECT * FROM chat_conversations ORDER BY updated_at DESC,id').fetchall()
+            return c.execute('SELECT * FROM chat_conversations WHERE workspace=%s ORDER BY updated_at DESC,id',(self.workspace,)).fetchall()
 
     def read(self, chat_id):
         with connect(self.url) as c:
-            chat = require(c.execute('SELECT * FROM chat_conversations WHERE id=%s', (chat_id,)).fetchone())
+            chat = require(c.execute('SELECT * FROM chat_conversations WHERE id=%s AND workspace=%s', (chat_id,self.workspace)).fetchone())
             chat['messages'] = c.execute('SELECT * FROM chat_messages WHERE conversation_id=%s ORDER BY ordinal', (chat_id,)).fetchall()
             for m in chat['messages']:
                 m['attempts'] = c.execute('SELECT * FROM chat_attempts WHERE message_id=%s ORDER BY attempt_number', (m['id'],)).fetchall()
@@ -41,7 +42,7 @@ class ChatStore:
 
     def attempt(self, attempt_id):
         with connect(self.url) as c:
-            return require(c.execute('SELECT * FROM chat_attempts WHERE id=%s', (attempt_id,)).fetchone())
+            return require(c.execute('SELECT a.* FROM chat_attempts a JOIN chat_conversations c ON c.id=a.conversation_id WHERE a.id=%s AND c.workspace=%s', (attempt_id,self.workspace)).fetchone())
 
     def _event(self, c, attempt_id, kind, data):
         # Caller holds the attempt row lock, or is creating the row.
@@ -59,7 +60,7 @@ class ChatStore:
 
     def submit(self, chat, request_id, text, context, preflight):
         with connect(self.url) as c:
-            require(c.execute('SELECT id FROM chat_conversations WHERE id=%s FOR UPDATE', (chat,)).fetchone())
+            require(c.execute('SELECT id FROM chat_conversations WHERE id=%s AND workspace=%s FOR UPDATE', (chat,self.workspace)).fetchone())
             existing = c.execute('SELECT * FROM chat_messages WHERE conversation_id=%s AND request_id=%s', (chat, request_id)).fetchone()
             if existing:
                 if existing['text'] != text or existing['context'] != context:
@@ -81,7 +82,7 @@ class ChatStore:
     def retry(self, parent_id, request_id, preflight):
         parent = self.attempt(parent_id)
         with connect(self.url) as c:
-            require(c.execute('SELECT id FROM chat_conversations WHERE id=%s FOR UPDATE', (parent['conversation_id'],)).fetchone())
+            require(c.execute('SELECT id FROM chat_conversations WHERE id=%s AND workspace=%s FOR UPDATE', (parent['conversation_id'],self.workspace)).fetchone())
             existing = c.execute('SELECT * FROM chat_attempts WHERE conversation_id=%s AND request_id=%s', (parent['conversation_id'], request_id)).fetchone()
             if existing:
                 if existing['parent_id'] != parent['id']:
@@ -163,7 +164,7 @@ class ChatStore:
 
     def recover(self):
         with connect(self.url) as c:
-            ids = c.execute("SELECT id FROM chat_attempts WHERE status IN ('queued','running')").fetchall()
+            ids = c.execute("SELECT a.id FROM chat_attempts a JOIN chat_conversations c ON c.id=a.conversation_id WHERE c.workspace=%s AND a.status IN ('queued','running')",(self.workspace,)).fetchall()
         for a in ids:
             self.terminal(a['id'], 'interrupted', 'backend_restart')
 
@@ -174,7 +175,7 @@ class ChatStore:
 
     def delete(self, chat):
         with connect(self.url) as c:
-            require(c.execute('DELETE FROM chat_conversations WHERE id=%s RETURNING id', (chat,)).fetchone())
+            require(c.execute('DELETE FROM chat_conversations WHERE id=%s AND workspace=%s RETURNING id', (chat,self.workspace)).fetchone())
 
 
 def user_turn(text, context):

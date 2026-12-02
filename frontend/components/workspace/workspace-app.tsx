@@ -5,7 +5,7 @@ import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetClose } from '@
 import { fixtureChatService } from '@/lib/demo/fixtures'
 import { FixtureRepository } from '@/lib/chat/fixture'
 import { HttpChatRepository } from '@/lib/chat/http'
-import { providerPresentation } from '@/lib/chat/presentation'
+import { ProviderBanner } from './provider-banner'
 import { activeAttempt } from '@/lib/chat/repository'
 import type { Conversation, DemoDrive, FrontendChatService, SourceReference } from '@/lib/demo/types'
 import { ChatHeader } from './chat-header'
@@ -14,8 +14,11 @@ import { DrivePicker } from './drive-picker'
 import { EmptyState } from './empty-state'
 import { MessageList } from './message-list'
 import { Sidebar } from './sidebar'
+import { WorkspaceModeSwitch, useWorkspaceModes } from './workspace-modes'
 const newChat = (): Conversation => ({ id: crypto.randomUUID(), title: 'New chat', updatedLabel: 'Just now', messages: [], selectedContext: [] })
 export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
+  const navigation = useWorkspaceModes()
+  const rememberChat = navigation?.rememberChat
   const [repository] = useState(() => service || process.env.NEXT_PUBLIC_DRIVEPULSE_FIXTURES === '1' ? new FixtureRepository(service ?? fixtureChatService) : new HttpChatRepository())
   const fixture = repository.kind === 'fixture'
   const [conversations, setConversations] = useState<Conversation[]>([])
@@ -43,15 +46,15 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
   const attempt = active && activeAttempt(active)
   function put(c: Conversation, preserveSelection = false) { setConversations(prev => { const old = prev.find(p => p.id === c.id); const value = preserveSelection && old ? { ...c, selectedContext: old.selectedContext } : c; return old ? prev.map(p => p.id === c.id ? value : p) : [value, ...prev] }) }
   function update(id: string, fn: (c: Conversation) => Conversation) { setConversations(prev => prev.map(c => c.id === id ? fn(c) : c)) }
-  function locate(id: string) { setActiveId(id); setSidebarOpen(false); if (!fixture) window.history.replaceState(null, '', `?chat=${id}`) }
-  function startChat() { const fresh = newChat(); put(fresh); setActiveId(fresh.id); setSidebarOpen(false); setError(''); if (!fixture) window.history.replaceState(null, '', window.location.pathname) }
+  function locate(id: string) { setActiveId(id); setSidebarOpen(false); if (!fixture) { if (rememberChat) rememberChat('research', id); else window.history.replaceState(null, '', `?chat=${id}`) } }
+  function startChat() { const fresh = newChat(); put(fresh); setActiveId(fresh.id); setSidebarOpen(false); setError(''); if (!fixture) { if (rememberChat) rememberChat('research', null); else window.history.replaceState(null, '', window.location.pathname) } }
   useEffect(() => {
     let live = true
     void (async () => { try {
       await repository.connect(); const chats = await repository.list(); if (!live) return
       void pageDrives()
       void repository.drives(undefined, 'true', '', 3).then(page => { if (live) setCards(page.items) }).catch(e => { if (live) setCardsError((e as Error).message) }).finally(() => { if (live) setCardsLoading(false) })
-      const id = !fixture ? new URLSearchParams(window.location.search).get('chat') : null
+      const id = !fixture ? (navigation ? navigation.initialChats.research : new URLSearchParams(window.location.search).get('chat')) : null
       const initial = id ? await repository.read(id) : newChat()
       if (!live) return; setConversations([initial, ...chats.filter(c => c.id !== initial.id)]); setActiveId(initial.id); setReady(true)
     } catch (e) { if (live) setError((e as Error).message || 'The local backend is unavailable. Start it with the configured provider and reload.') } })()
@@ -119,23 +122,39 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
       if (!request || request.signature !== signature) { request = { signature, id: crypto.randomUUID() }; requestKeys.current.set(chat.id, request) }
       const result = await repository.submit(chat.id, text, context, request.id); requestKeys.current.delete(chat.id); put(result, true)
       setDrafts(prev => ({ ...prev, [original.id]: prev[original.id] === draft ? '' : prev[original.id], [chat.id]: prev[chat.id] === draft ? '' : prev[chat.id] }))
-      if (!fixture && [original.id, chat.id].includes(activeRef.current)) window.history.replaceState(null, '', `?chat=${chat.id}`)
+      if (!fixture && [original.id, chat.id].includes(activeRef.current)) { if (rememberChat) rememberChat('research', chat.id); else window.history.replaceState(null, '', `?chat=${chat.id}`) }
     } catch (e) { setError((e as Error).message) }
     finally { sending.current.delete(original.id); sending.current.delete(persistedId); setSubmitting(null) }
   }
-  async function reopen(id: string) { try { const old = conversations.find(c => c.id === id); if (old?.persisted) { const fresh = await repository.read(id); put({ ...fresh, selectedContext: old.messages.length ? old.selectedContext : fresh.selectedContext }) }; locate(id); setError('') } catch (e) { setError((e as Error).message) } }
+  async function reopen(id: string) { try { const old = conversations.find(c => c.id === id); if (!old || old.persisted) { const fresh = await repository.read(id); put({ ...fresh, selectedContext: old?.messages.length ? old.selectedContext : fresh.selectedContext }) }; locate(id); setError('') } catch (e) { setError((e as Error).message) } }
   async function stop() { if (!attempt || !active) return; try { await repository.stop(attempt.id); put(await repository.read(active.id), true) } catch (e) { setError((e as Error).message) } }
   async function retry(id: string) { if (!active) return; try { await repository.retry(id, crypto.randomUUID()); put(await repository.read(active.id), true) } catch (e) { setError((e as Error).message) } }
   async function inspect(s: SourceReference) { const version = ++sourceVersion.current; setSource({ ...s, excerpt: 'Loading stored source…' }); try { const loaded = await repository.inspect(s); if (sourceVersion.current === version) setSource(loaded) } catch (e) { if (sourceVersion.current === version) setSource({ ...s, excerpt: (e as Error).message }) } }
   async function removeChat(id: string) { setError(''); try { await repository.delete(id); setConversations(prev => prev.filter(c => c.id !== id)); if (activeRef.current === id) startChat() } catch (e) { setError(`Could not delete chat: ${(e as Error).message}`) } }
+  useEffect(() => {
+    if (navigation && navigation.mode !== 'research') { ++sourceVersion.current; setPickerOpen(false); setSidebarOpen(false); setSource(null) }
+  }, [navigation?.mode])
+  const restore = navigation?.restore
+  useEffect(() => {
+    if (!ready || !restore || restore.mode !== 'research') return
+    setSidebarOpen(false)
+    if (restore.chat && restore.chat !== activeRef.current) void reopen(restore.chat)
+    else if (!restore.chat && (restore.reset || active?.persisted)) startChat()
+    // Browser Back/Forward restores the matching mode's persisted chat.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restore?.revision, ready])
   const sidebar = <Sidebar conversations={conversations} activeId={activeId} onSelectConversation={reopen} onNew={startChat} onDeleteConversation={removeChat} />
   return <div className="fixed inset-0 flex h-dvh overflow-hidden bg-background">
     <aside className="hidden w-64 shrink-0 border-r border-border lg:block">{sidebar}</aside>
-    <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}><SheetContent side="left" className="w-72 gap-0 bg-background p-0"><SheetTitle className="sr-only">Chat navigation</SheetTitle><SheetDescription className="sr-only">Start a new chat or reopen a recent conversation.</SheetDescription>{error && <p role="alert" className="px-4 py-2 text-sm">{error}</p>}{sidebar}</SheetContent></Sheet>
-    <main className="flex min-h-0 min-w-0 flex-1 flex-col"><ChatHeader ready={ready} chooseButtonRef={chooseButton} title={active?.title ?? 'New chat'} onOpenSidebar={() => setSidebarOpen(true)} onChooseDrives={() => setPickerOpen(true)} />
-      <div data-testid="provider-banner" className="px-4 text-xs text-muted-foreground">{providerPresentation(repository.kind).banner}{connection && <p>{connection}</p>}</div>
-      {error && <p role="alert" className="px-4 py-2 text-sm">{error}</p>}
-      <div ref={messageViewport} data-testid="chat-scroll" className="scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-y-contain">{cardsLoading && active?.messages.length === 0 && <p role="status" className="px-4 text-sm">Loading model-flagged drives…</p>}{cardsError && active?.messages.length === 0 && <p role="alert">Flagged cards unavailable: {cardsError}. General questions remain available.</p>}<div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">{active && (active.messages.length === 0 ? <EmptyState drives={cards} selected={active.selectedContext} onToggle={toggle} provider={repository.kind} /> : <MessageList messages={active.messages} onCite={inspect} onRetry={retry} scrollContainerRef={messageViewport} />)}</div></div>
+    <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}><SheetContent side="left" className="w-72 gap-0 bg-background p-0"><SheetTitle className="sr-only">Chat navigation</SheetTitle><SheetDescription className="sr-only">Start a new chat or reopen a recent conversation.</SheetDescription>{error && <p role="alert" className="shrink-0 px-4 py-2 text-sm text-destructive sm:px-6">{error}</p>}{sidebar}</SheetContent></Sheet>
+    <main className="flex min-h-0 min-w-0 flex-1 flex-col"><WorkspaceModeSwitch owner="research" hasMessages={Boolean(active?.messages.length)} ready={ready} busy={submitting === activeId} /><ChatHeader ready={ready} chooseButtonRef={chooseButton} title={active?.title ?? 'New chat'} onOpenSidebar={() => setSidebarOpen(true)} onChooseDrives={() => setPickerOpen(true)} />
+      <ProviderBanner provider={repository.kind} connection={connection} />
+      {error && <p role="alert" className="shrink-0 px-4 py-2 text-sm text-destructive sm:px-6">{error}</p>}
+      <div ref={messageViewport} data-testid="chat-scroll" className={'scrollbar-thin min-h-0 flex-1 overscroll-y-contain ' + (active?.messages.length ? 'overflow-y-auto' : 'overflow-hidden [container-type:size]')}>
+        {active && (active.messages.length === 0
+          ? <div className="mx-auto flex h-full min-h-0 w-full max-w-3xl items-center px-4 py-4 sm:px-6"><EmptyState drives={cards} selected={active.selectedContext} onToggle={toggle} provider={repository.kind} loading={cardsLoading} error={cardsError} /></div>
+          : <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6"><MessageList messages={active.messages} onCite={inspect} onRetry={retry} scrollContainerRef={messageViewport} /></div>)}
+      </div>
       <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pb-4 sm:px-6 sm:pb-5">
 
 

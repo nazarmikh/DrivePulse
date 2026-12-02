@@ -30,3 +30,8 @@ node_modules
 
 # Task-owned HTTP integration build output
 /.next-http/
+
+# Isolated uploaded-report verification output
+/.next-upload66/
+/.next-upload66-build/
+/.next-upload66-modes/

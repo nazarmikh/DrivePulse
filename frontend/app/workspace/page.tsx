@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { WorkspaceApp } from '@/components/workspace/workspace-app'
+import { WorkspaceShell } from '@/components/workspace/workspace-shell'
 
 export const metadata: Metadata = {
   title: 'Workspace',
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 }
 
 export default function WorkspacePage() {
-  return <WorkspaceApp />
+  return <WorkspaceShell />
 }

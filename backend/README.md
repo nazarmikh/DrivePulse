@@ -34,7 +34,7 @@ variables but is not automatically loaded by every entry point.
 
 ## Stored evidence and retrieval
 
-[Fleet discovery](../docs/fleet-discovery.md) adds the eighth MCP tool, `find_drives`: deterministic filters, per-family score/change rankings and bounded pages, with verified chat follow-ups. It reads stored evidence only and needs no new migration or model run.
+[Fleet discovery](../docs/fleet-discovery.md) adds the eighth research MCP tool, `find_drives`: deterministic filters, per-family score/change rankings and bounded pages, with verified chat follow-ups. It reads stored evidence only and needs no new migration or model run.
 
 
 - [Snapshot storage](../docs/prediction-storage.md): frozen LightGBM artifacts, contracts, PostgreSQL migrations and generic snapshot imports.
@@ -91,3 +91,7 @@ No provider key or paid API is used in offline verification.
 | `evaluation/` | Direct runner, citations/numbers and mutation tests |
 
 See the [documentation index](../docs/README.md) for current contracts and historical verification.
+
+## Uploaded HDD evidence
+
+The same HTTP entry point mounts /uploads with isolated conversations and report tools. Additive migration 007 preserves existing evidence. See [upload contracts and setup](../docs/uploaded-reports.md). No new API key or prediction model is required.

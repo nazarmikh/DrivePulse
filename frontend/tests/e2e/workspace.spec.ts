@@ -121,7 +121,6 @@ test('accessible controls and dialogs; removing a chip retains keyboard focus', 
 
 test('long conversations scroll inside the message pane without moving the page or composer', async ({ page }) => {
   const header = page.locator('main > header')
-  const initialHeader = await header.boundingBox()
   // Catch ancestor-scrolling regressions as well as visible page overflow.
   await page.evaluate(() => {
     const original = Element.prototype.scrollIntoView
@@ -136,6 +135,8 @@ test('long conversations scroll inside the message pane without moving the page 
   await composer(page).fill(question)
   await composer(page).press('Enter')
   await expect(page.locator('li[data-role="assistant"][data-status="done"]')).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Workspace mode' })).toHaveCount(0)
+  const initialHeader = await header.boundingBox()
   const pane = page.getByTestId('chat-scroll')
   await expect.poll(() => pane.evaluate(el => el.scrollHeight - el.clientHeight)).toBeGreaterThan(500)
   await expect.poll(() => pane.evaluate(el => Math.abs(el.scrollHeight - el.clientHeight - el.scrollTop))).toBeLessThanOrEqual(2)
@@ -170,4 +171,29 @@ test('long conversations scroll inside the message pane without moving the page 
   expect(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight)).toBe(true)
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+})
+
+
+test('new-chat introduction stays contained without scrolling at normal and short heights', async ({ page }) => {
+  const width = page.viewportSize()!.width
+  await page.getByRole('button', { name: 'Choose drives', exact: true }).click()
+  const picker = page.getByRole('dialog')
+  for (let i = 0; i < 3; i++) await picker.getByRole('checkbox').nth(i).check()
+  await picker.getByRole('button', { name: 'Done', exact: true }).click()
+  await expect(page.getByRole('group', { name: 'Selected drives' }).getByRole('button')).toHaveCount(3)
+  for (const height of [page.viewportSize()!.height, 600]) {
+    await page.setViewportSize({ width, height })
+    const pane = page.getByTestId('chat-scroll')
+    const heading = page.getByRole('heading', { name: 'What would you like to investigate?', exact: true })
+    await expect(heading).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Choose drives', exact: true })).toBeEnabled()
+    const before = await heading.boundingBox(), bounds = await pane.boundingBox()
+    const welcome = await page.getByTestId('research-empty').boundingBox()
+    expect(welcome!.y).toBeGreaterThanOrEqual(bounds!.y)
+    expect(welcome!.y + welcome!.height).toBeLessThanOrEqual(bounds!.y + bounds!.height + 1)
+    await pane.hover(); await page.mouse.wheel(0, 1000)
+    expect(await pane.evaluate(el => ({ top: el.scrollTop, overflow: el.scrollHeight - el.clientHeight }))).toEqual({ top: 0, overflow: 0 })
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+    expect((await heading.boundingBox())!.y).toBe(before!.y)
+  }
 })

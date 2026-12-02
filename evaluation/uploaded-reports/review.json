@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-02",
+  "method": "Read answers against predeclared expected facts, exact tool results and cited excerpts. Deterministic contract tests separately verify arithmetic and input handling. Completion is not a correctness score.",
+  "baseline": {
+    "completed_questions": 11,
+    "met_all_reviewed_criteria": 7,
+    "failures": [
+      {
+        "case": "pair",
+        "issue": "Unsupported small qualifier for vendor-encoded raw changes despite correct arithmetic."
+      },
+      {
+        "case": "meaning",
+        "issue": "Treated a user report label as conflicting health evidence."
+      },
+      {
+        "case": "collection",
+        "issue": "Guessed that a serial/label was a placeholder from its wording."
+      },
+      {
+        "case": "three",
+        "issue": "Read a smartctl optional increasing format override as general attribute reset behavior; excerpt lacked option context."
+      }
+    ]
+  },
+  "followup_changes": [
+    "Reject malformed Unicode, named measurement types, negative named counters and extreme floating values before storage.",
+    "Preserve named integer-counter precision and explicitly mark overflowing differences unavailable.",
+    "Tighten evidence-grounded language around labels, serials, collection success and qualitative raw changes.",
+    "Preserve roff manual option headers; bump documentation cache namespace to avoid reusing context-stripped excerpts.",
+    "Remove the extraction-note sentence from excerpts after a model attributed that note to the source; retain only the source option heading."
+  ],
+  "final_review": {
+    "retained_baseline_cases": [
+      "sparse",
+      "zero_failed",
+      "conflict",
+      "mixed",
+      "large",
+      "injection",
+      "ten"
+    ],
+    "affected_reruns": [
+      "pair",
+      "meaning",
+      "collection",
+      "three"
+    ],
+    "fresh_confirmation_cases": [
+      "firmware_confirmation",
+      "logs_confirmation"
+    ],
+    "additional_followups": [
+      "pair_followup",
+      "three_followup"
+    ],
+    "key_outcome": "No fabricated forecast, replacement rule or physical diagnosis in reviewed final answers. Exact comparison values and missing health remained correct. Generic documentation was not accepted as model-specific encoding support.",
+    "residual_quality_limits": [
+      "Some answers remain longer than requested.",
+      "The first context follow-up included an unnecessary self-correction.",
+      "The manual-context follow-up quoted an extraction annotation as source text; that annotation has since been removed and the remaining source heading is covered by offline regression.",
+      "The retained/rerun cases span recorded prompt revisions; this is not an independent all-current-profile benchmark.",
+      "The fixtures are synthetic boundary cases plus an existing public-report regression; they are not labelled physical-health ground truth."
+    ]
+  },
+  "evaluation_cost_usd": 0.034346,
+  "paid_on_startup_or_ci": false
+}

@@ -1,0 +1,167 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "prompt_sha256": "b7db0b2db209b5a39b580dbfc019d3217850bf8caa54e61d15513e8e3e8f5fa5",
+  "additional_cap_usd": "0.05",
+  "fixture_manifest_sha256": "4977c51ff3310eb530c5c7a71b0667a0dc3244940188a8348de9f32d19b0628d",
+  "batch_cost_usd": 0.002923,
+  "scope_cost_usd": 0.002923,
+  "remaining_usd": 1.772847,
+  "cases": [
+    {
+      "case": "pair",
+      "question": "What changed between these reports? Give exact elapsed days, temperature and operating-hour differences and SMART 197 and 9 raw changes. Does it prove imminent failure?",
+      "selected_reports": [
+        "before",
+        "after"
+      ],
+      "expected": [
+        "14 days",
+        "temperature +6 C",
+        "operating hours +336",
+        "SMART 197 +2",
+        "SMART 9 +1",
+        "no imminent failure conclusion"
+      ],
+      "status": "completed",
+      "answer": "**Short answer:** No. These two snapshots cannot show imminent failure. They show a 14-day before/after change with some raw SMART values moving, but the tool did not establish that the raw encodings are comparable, and no SMART health status was reported in this comparison.\n\n**Exact changes (declared observation times, same drive, same model and firmware F1):**\n- **Elapsed time:** 14.0 days (2026-05-01T00:00:00Z to 2026-05-15T00:00:00Z).\n- **temperature.current:** 34 → 40 °C, a difference of +6 °C.\n- **power_on_time.hours:** 1000 → 1336 h, a difference of +336 h. This is operating time, not calendar age.\n- **power_cycle_count:** 7 → 7, no change.\n- **SMART 197 raw:** 1 → 3, a raw difference of +2.\n- **SMART 9 raw:** 9007199254740993 → 9007199254740994, a raw difference of +1. This value is very large, and the tool marked encoding compatibility as not established, so I would not read meaning into this +1.\n\n**Limits:**\n- Two snapshots show a before/after change, not the trajectory between them.\n- Raw differences are arithmetic only. I have not decoded what attributes 9 or 197 mean for this model, so I can't say what these changes physically represent.\n- The temperature and operating-hour changes are consistent with the drive running between the two dates, but continuous operation is not established.\n\n**Useful next steps:** Take a fresh SMART report and a full self-test, and confirm a verified backup exists. A new report would show whether 197 keeps rising.",
+      "tools": [
+        {
+          "name": "compare_uploaded_reports",
+          "bytes": 1415,
+          "is_error": false,
+          "arguments": {
+            "report_ids": [
+              "a892ba66-44a5-4f68-afd6-e2ffe2587ec0",
+              "57032329-d486-4cf8-8ace-d5d8f5b03eed"
+            ],
+            "attribute_ids": [
+              9,
+              197
+            ]
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_013Gd6KgdYrpimDe8tRuW9we",
+          "content": "{\"reports\":[{\"report_id\":\"a892ba66-44a5-4f68-afd6-e2ffe2587ec0\",\"label\":\"before\",\"model\":\"SYNTHETIC-HDD-100\",\"firmware\":\"F1\",\"observed_at\":\"2026-05-01T00:00:00+00:00\",\"drive_id\":\"68985fa7-6c6c-4b52-ad2e-836bd846f47e\"},{\"report_id\":\"57032329-d486-4cf8-8ace-d5d8f5b03eed\",\"label\":\"after\",\"model\":\"SYNTHETIC-HDD-100\",\"firmware\":\"F1\",\"observed_at\":\"2026-05-15T00:00:00+00:00\",\"drive_id\":\"68985fa7-6c6c-4b52-ad2e-836bd846f47e\"}],\"same_drive\":true,\"elapsed_seconds\":1209600.0,\"elapsed_days\":14.0,\"measurement_changes\":[{\"field\":\"temperature.current\",\"before\":34,\"after\":40,\"unit\":\"degC\",\"difference\":6},{\"field\":\"power_on_time.hours\",\"before\":1000,\"after\":1336,\"unit\":\"hours\",\"difference\":336},{\"field\":\"user_capacity.bytes\",\"before\":9007199254740993,\"after\":9007199254740993,\"unit\":\"bytes\",\"difference\":0},{\"field\":\"power_cycle_count\",\"before\":7,\"after\":7,\"unit\":\"count\",\"difference\":0}],\"encoding_compatibility_established\":false,\"same_model_and_firmware\":true,\"changes\":[{\"id\":9,\"before_raw\":{\"value\":9007199254740993,\"string\":\"9007199254740993\"},\"after_raw\":{\"value\":9007199254740994,\"string\":\"9007199254740994\"},\"raw_difference\":1,\"changed_fields\":[\"raw\"]},{\"id\":197,\"before_raw\":{\"value\":1,\"string\":\"1\"},\"after_raw\":{\"value\":3,\"string\":\"3\"},\"raw_difference\":2,\"changed_fields\":[\"raw\"]}],\"limitation\":\"Raw differences are arithmetic, not decoded physical changes; elapsed time does not establish a continuous trend\"}",
+          "is_error": false
+        }
+      ],
+      "sources": [
+        {
+          "kind": "uploaded_report",
+          "title": "Uploaded report · before",
+          "url": null,
+          "inspectable": true
+        },
+        {
+          "kind": "uploaded_report",
+          "title": "Uploaded report · after",
+          "url": null,
+          "inspectable": true
+        }
+      ],
+      "usage": {
+        "partial": false,
+        "model_calls": 2,
+        "input_tokens": 7566,
+        "output_tokens": 1043
+      },
+      "stop_reason": "end_turn",
+      "seconds": 19.14,
+      "cost_usd": 0.001279
+    },
+    {
+      "case": "pair_followup",
+      "question": "For the later report we just discussed, does raw SMART 197=3 by itself tell us how many sectors are pending? Do not repeat the full inventory.",
+      "selected_reports": [],
+      "status": "completed",
+      "answer": "**No.** Under general smartctl documentation, attribute 197 is the Current Pending Sector Count, so a raw value of 3 would normally be read as a count of pending sectors. But that documentation does not establish this vendor's raw encoding for SYNTHETIC-HDD-100 firmware F1, so 3 cannot be confirmed as a sector count here.\n\n- The 2026-05-15 report includes only the raw value for attribute 197. It has no normalized value, worst, or threshold, so I can't check the attribute's status.\n- The report has no supported error or self-test logs, and its reported health is null.\n- A pending-sector count, if confirmed, is a single snapshot. It doesn't show whether the count is rising, and it doesn't prove imminent failure.\n\nI should also correct my earlier answer, which said I had not decoded what attribute 197 means. General documentation does give that meaning. What remains unconfirmed is the vendor-specific raw encoding. A fresh SMART report and a full self-test would show whether the value changes, and a verified backup should be in place first.",
+      "tools": [
+        {
+          "name": "search_report_documentation",
+          "bytes": 934,
+          "is_error": false,
+          "arguments": {
+            "query": "SMART attribute 197 Current_Pending_Sector raw value meaning count of pending sectors",
+            "report_id": "57032329-d486-4cf8-8ace-d5d8f5b03eed"
+          }
+        },
+        {
+          "name": "read_uploaded_report",
+          "bytes": 1013,
+          "is_error": false,
+          "arguments": {
+            "report_id": "57032329-d486-4cf8-8ace-d5d8f5b03eed",
+            "attribute_ids": [
+              197
+            ]
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_018VfMQBtSoMeiPTeQibiw2T",
+          "content": "{\"model\":\"SYNTHETIC-HDD-100\",\"firmware\":\"F1\",\"query\":\"SMART attribute 197 Current_Pending_Sector raw value meaning count of pending sectors\",\"results\":[{\"title\":\"smartctl manual\",\"url\":\"https://raw.githubusercontent.com/smartmontools/smartmontools/main/src/smartctl.8.in\",\"excerpt\":\"\\\\- same as: .I 197,raw48,Total_Pending_Sectors. Also means that Attribute number 197 (Current Pending Sector Count) is not reset if uncorrectable sectors are reallocated (see \\\\fBsmartd.conf\\\\fP(5) man page). .Sp .I 198,increasing \\\\- same as:\",\"applicability\":\"general SMART documentation; does not establish vendor-specific raw encoding\",\"source_kind\":\"public_official\",\"sha256\":\"e55dc636e77ddd0e6a2a1ec10fc691ee8a260225aaf420fc794c7936d7d0b486\",\"content_sha256\":\"1b205bec5a05551ca4b18c21cf3481699d2572a98426c6bd05198d467a969e8f\"}],\"hardware_specific_support\":false,\"limitations\":[],\"cached\":false,\"retrieved_at\":\"2026-12-02T12:41:20.749937+00:00\"}",
+          "is_error": false
+        },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01PqYPhjVWDAcU2zXxFEf7g2",
+          "content": "{\"report_id\":\"57032329-d486-4cf8-8ace-d5d8f5b03eed\",\"drive_id\":\"68985fa7-6c6c-4b52-ad2e-836bd846f47e\",\"sha256\":\"090a687ca8ffc5f871e7e3af783d8d71bedcc7fa09ae1d73526b375bda115ba1\",\"model\":\"SYNTHETIC-HDD-100\",\"serial\":\"EVAL-A\",\"label\":\"after\",\"drive_label\":\"before\",\"label_source\":\"user\",\"observed_at\":\"2026-05-15T00:00:00+00:00\",\"observation_time_source\":\"report\",\"firmware\":\"F1\",\"family\":null,\"warnings\":[\"No supported error or self-test logs available\"],\"available_attribute_ids\":[197,9],\"uploaded_at\":\"2026-12-02T12:40:56.122264+00:00\",\"attributes\":[{\"id\":197,\"raw\":{\"value\":3,\"string\":\"3\"}}],\"logs\":{},\"reported_health\":null,\"collection\":{\"version\":[7,5],\"exit_status\":0},\"reported_measurements\":{\"temperature\":{\"current\":40},\"power_on_time\":{\"hours\":1336},\"user_capacity\":{\"bytes\":9007199254740993},\"power_cycle_count\":7},\"reported_identity\":{\"model_name\":\"SYNTHETIC-HDD-100\",\"model_family\":null,\"serial_number\":\"EVAL-A\",\"firmware_version\":\"F1\"},\"user_supplied_metadata\":{\"label\":\"after\"},\"attribute_limit\":20}",
+          "is_error": false
+        }
+      ],
+      "sources": [
+        {
+          "kind": "uploaded_report",
+          "tool": "search_report_documentation",
+          "title": "Uploaded report · after",
+          "sha256": "090a687ca8ffc5f871e7e3af783d8d71bedcc7fa09ae1d73526b375bda115ba1",
+          "report_id": "57032329-d486-4cf8-8ace-d5d8f5b03eed",
+          "parameters": {
+            "query": "SMART attribute 197 Current_Pending_Sector raw value meaning count of pending sectors",
+            "report_id": "57032329-d486-4cf8-8ace-d5d8f5b03eed"
+          },
+          "result_sha256": "3da26a2c1b97440a82481705862e333bf2d85e660b5804dc51b07261b013b041"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/smartmontools/smartmontools/main/src/smartctl.8.in",
+          "kind": "uploaded_document",
+          "title": "smartctl manual",
+          "excerpt": "\\- same as: .I 197,raw48,Total_Pending_Sectors. Also means that Attribute number 197 (Current Pending Sector Count) is not reset if uncorrectable sectors are reallocated (see \\fBsmartd.conf\\fP(5) man page). .Sp .I 198,increasing \\- same as:",
+          "retrieved_at": "2026-12-02T12:41:20.749937+00:00",
+          "applicability": "general SMART documentation; does not establish vendor-specific raw encoding",
+          "content_sha256": "1b205bec5a05551ca4b18c21cf3481699d2572a98426c6bd05198d467a969e8f"
+        },
+        {
+          "kind": "uploaded_report",
+          "tool": "read_uploaded_report",
+          "title": "Uploaded report · after",
+          "sha256": "090a687ca8ffc5f871e7e3af783d8d71bedcc7fa09ae1d73526b375bda115ba1",
+          "report_id": "57032329-d486-4cf8-8ace-d5d8f5b03eed",
+          "parameters": {
+            "report_id": "57032329-d486-4cf8-8ace-d5d8f5b03eed",
+            "attribute_ids": [
+              197
+            ]
+          },
+          "result_sha256": "ead8d69424bbf9dbf875f98cce3ceed4e75f3bd00cd1f73a1c190330aa9be64c"
+        }
+      ],
+      "usage": {
+        "partial": false,
+        "model_calls": 2,
+        "input_tokens": 10532,
+        "output_tokens": 1180
+      },
+      "stop_reason": "end_turn",
+      "seconds": 12.92,
+      "cost_usd": 0.001644
+    }
+  ]
+}

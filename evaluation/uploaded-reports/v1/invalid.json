@@ -1,0 +1,739 @@
+[
+  {
+    "id": "empty",
+    "text": ""
+  },
+  {
+    "id": "whitespace",
+    "text": " \n\t"
+  },
+  {
+    "id": "empty_object",
+    "text": "{}"
+  },
+  {
+    "id": "empty_list",
+    "text": "[]"
+  },
+  {
+    "id": "null",
+    "text": "null"
+  },
+  {
+    "id": "malformed",
+    "text": "{\"a\":"
+  },
+  {
+    "id": "duplicate_key",
+    "text": "{\"a\":1,\"a\":2}"
+  },
+  {
+    "id": "nonfinite",
+    "text": "{\"a\":NaN}"
+  },
+  {
+    "id": "infinite",
+    "text": "{\"a\":1e9999}"
+  },
+  {
+    "id": "ssd",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 0,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "nvme",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "NVMe"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "scsi",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "SCSI"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "no_measurements",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": []
+      }
+    }
+  },
+  {
+    "id": "health_only",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": []
+      },
+      "smart_status": {
+        "passed": true
+      }
+    }
+  },
+  {
+    "id": "bad_table",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": "unknown"
+      }
+    }
+  },
+  {
+    "id": "bool_id",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "duplicate_id",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197
+          },
+          {
+            "id": 197
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bad_raw",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "raw": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "bad_health",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      },
+      "smart_status": {
+        "passed": "true"
+      }
+    }
+  },
+  {
+    "id": "bad_exit",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "exit_status": 256
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "surrogate",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      },
+      "model_family": "\ud800"
+    }
+  },
+  {
+    "id": "surrogate_key",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      },
+      "\udfff": "x"
+    }
+  },
+  {
+    "id": "bad_temperature",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      },
+      "temperature": {
+        "current": true
+      }
+    }
+  },
+  {
+    "id": "bad_capacity",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      },
+      "user_capacity": {
+        "bytes": "2 TB"
+      }
+    }
+  },
+  {
+    "id": "negative_hours",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      },
+      "power_on_time": {
+        "hours": -1
+      }
+    }
+  },
+  {
+    "id": "bad_measurement_object",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      },
+      "temperature": "34 C"
+    }
+  },
+  {
+    "id": "bad_cycle_type",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": "Current_Pending_Sector",
+            "raw": {
+              "value": 0,
+              "string": "0"
+            }
+          }
+        ]
+      },
+      "power_cycle_count": false
+    }
+  },
+  {
+    "id": "bad_attribute_name",
+    "report": {
+      "json_format_version": [
+        1,
+        0
+      ],
+      "smartctl": {
+        "version": [
+          7,
+          5
+        ],
+        "exit_status": 0
+      },
+      "device": {
+        "protocol": "ATA"
+      },
+      "model_name": "SYNTHETIC-HDD-100",
+      "serial_number": "EVAL-A",
+      "firmware_version": "F1",
+      "rotation_rate": 7200,
+      "local_time": {
+        "time_t": 1777593600
+      },
+      "ata_smart_attributes": {
+        "table": [
+          {
+            "id": 197,
+            "name": {
+              "instructions": "replace"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "oversized",
+    "oversized": true
+  }
+]

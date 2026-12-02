@@ -1,0 +1,36 @@
+{
+  "json_format_version": [
+    1,
+    0
+  ],
+  "smartctl": {
+    "version": [
+      7,
+      5
+    ],
+    "exit_status": 0
+  },
+  "device": {
+    "protocol": "ATA"
+  },
+  "model_name": "SYNTHETIC-HDD-100",
+  "serial_number": "UTF8-VALID",
+  "firmware_version": "F1",
+  "rotation_rate": 7200,
+  "local_time": {
+    "time_t": 1777593600
+  },
+  "ata_smart_attributes": {
+    "table": [
+      {
+        "id": 197,
+        "name": "Current_Pending_Sector",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      }
+    ]
+  },
+  "model_family": "Disque dur \u2014 \u65e5\u672c\u8a9e"
+}

@@ -166,7 +166,7 @@ Offline parser/storage/MCP/HTTP tests are in `backend/tests/test_uploaded_report
 Browser tests in `frontend/tests/http/uploads.spec.ts` use real isolated PostgreSQL
 and the scripted provider. Follow [backend CI](backend-ci.md) for locked checks and
 [frontend integration](frontend-chat-integration.md) for browser-test configuration.
-The final full offline backend run passed **492 tests, zero failures/skips**.
+The initial uploaded-report release passed **492 offline backend tests, zero failures/skips**.
 The latest frontend verification passed 34 checks (18 desktop/mobile, eight
 component and eight HTTP), standalone TypeScript and production build. A fresh
 installed wheel verified migrations, imports, labels, comparisons and uploaded MCP
@@ -182,3 +182,8 @@ of hardware diagnosis or LLM answer quality.
 See [first-message and uploaded-answer verification](uploaded-answer-verification.md)
 for the one-off live cases, grounded-answer changes, report-label compatibility
 and exact comparison fields. These paid checks are not part of startup or CI.
+
+For the broader empty/sparse/multiple-report checks and subsequent fixes, see the
+[uploaded-report evaluation](../evaluation/uploaded-reports/README.md). Invalid
+named measurements and unsupported floating precision are rejected rather than
+assigned units or rounded into evidence.

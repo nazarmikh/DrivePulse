@@ -1,0 +1,38 @@
+{
+  "json_format_version": [
+    1,
+    0
+  ],
+  "smartctl": {
+    "version": [
+      7,
+      5
+    ],
+    "exit_status": 0
+  },
+  "device": {
+    "protocol": "ATA"
+  },
+  "model_name": "SYNTHETIC-HDD-100",
+  "serial_number": "TEN-0",
+  "firmware_version": "F1",
+  "rotation_rate": 7200,
+  "local_time": {
+    "time_t": 1777593600
+  },
+  "ata_smart_attributes": {
+    "table": [
+      {
+        "id": 197,
+        "name": "Current_Pending_Sector",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      }
+    ]
+  },
+  "smart_status": {
+    "passed": true
+  }
+}

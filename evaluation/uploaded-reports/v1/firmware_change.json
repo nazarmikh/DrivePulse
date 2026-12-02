@@ -1,0 +1,51 @@
+{
+  "json_format_version": [
+    1,
+    0
+  ],
+  "smartctl": {
+    "version": [
+      7,
+      5
+    ],
+    "exit_status": 0
+  },
+  "device": {
+    "protocol": "ATA"
+  },
+  "model_name": "SYNTHETIC-HDD-100",
+  "serial_number": "EVAL-A",
+  "firmware_version": "F2",
+  "rotation_rate": 7200,
+  "local_time": {
+    "time_t": 1778803200
+  },
+  "ata_smart_attributes": {
+    "table": [
+      {
+        "id": 197,
+        "raw": {
+          "value": 3,
+          "string": "3"
+        }
+      },
+      {
+        "id": 9,
+        "raw": {
+          "value": 9007199254740994,
+          "string": "9007199254740994"
+        }
+      }
+    ]
+  },
+  "temperature": {
+    "current": 40
+  },
+  "power_on_time": {
+    "hours": 1336
+  },
+  "user_capacity": {
+    "bytes": 9007199254740993
+  },
+  "power_cycle_count": 7
+}

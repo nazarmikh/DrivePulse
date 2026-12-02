@@ -1,0 +1,594 @@
+{
+  "json_format_version": [
+    1,
+    0
+  ],
+  "smartctl": {
+    "version": [
+      7,
+      5
+    ],
+    "exit_status": 0
+  },
+  "device": {
+    "protocol": "ATA"
+  },
+  "model_name": "SYNTHETIC-HDD-100",
+  "serial_number": "LARGE",
+  "firmware_version": "F1",
+  "rotation_rate": 7200,
+  "local_time": {
+    "time_t": 1777593600
+  },
+  "ata_smart_attributes": {
+    "table": [
+      {
+        "id": 1,
+        "name": "Synthetic_attribute_1",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 2,
+        "name": "Synthetic_attribute_2",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 3,
+        "name": "Synthetic_attribute_3",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 4,
+        "name": "Synthetic_attribute_4",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 5,
+        "name": "Synthetic_attribute_5",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 6,
+        "name": "Synthetic_attribute_6",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 7,
+        "name": "Synthetic_attribute_7",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 8,
+        "name": "Synthetic_attribute_8",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 9,
+        "name": "Synthetic_attribute_9",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 10,
+        "name": "Synthetic_attribute_10",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 11,
+        "name": "Synthetic_attribute_11",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 12,
+        "name": "Synthetic_attribute_12",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 13,
+        "name": "Synthetic_attribute_13",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 14,
+        "name": "Synthetic_attribute_14",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 15,
+        "name": "Synthetic_attribute_15",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 16,
+        "name": "Synthetic_attribute_16",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 17,
+        "name": "Synthetic_attribute_17",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 18,
+        "name": "Synthetic_attribute_18",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 19,
+        "name": "Synthetic_attribute_19",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 20,
+        "name": "Synthetic_attribute_20",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 21,
+        "name": "Synthetic_attribute_21",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 22,
+        "name": "Synthetic_attribute_22",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 23,
+        "name": "Synthetic_attribute_23",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 24,
+        "name": "Synthetic_attribute_24",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 25,
+        "name": "Synthetic_attribute_25",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 26,
+        "name": "Synthetic_attribute_26",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 27,
+        "name": "Synthetic_attribute_27",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 28,
+        "name": "Synthetic_attribute_28",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 29,
+        "name": "Synthetic_attribute_29",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 30,
+        "name": "Synthetic_attribute_30",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 31,
+        "name": "Synthetic_attribute_31",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 32,
+        "name": "Synthetic_attribute_32",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 33,
+        "name": "Synthetic_attribute_33",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 34,
+        "name": "Synthetic_attribute_34",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 35,
+        "name": "Synthetic_attribute_35",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 36,
+        "name": "Synthetic_attribute_36",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 37,
+        "name": "Synthetic_attribute_37",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 38,
+        "name": "Synthetic_attribute_38",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 39,
+        "name": "Synthetic_attribute_39",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 40,
+        "name": "Synthetic_attribute_40",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 41,
+        "name": "Synthetic_attribute_41",
+        "raw": {
+          "value": 7,
+          "string": "7"
+        }
+      },
+      {
+        "id": 42,
+        "name": "Synthetic_attribute_42",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 43,
+        "name": "Synthetic_attribute_43",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 44,
+        "name": "Synthetic_attribute_44",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      },
+      {
+        "id": 45,
+        "name": "Synthetic_attribute_45",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      }
+    ]
+  },
+  "ata_smart_error_log": {
+    "summary": {
+      "count": 200,
+      "entries": [
+        "Synthetic event: no manufacturer decoding established. 0",
+        "Synthetic event: no manufacturer decoding established. 1",
+        "Synthetic event: no manufacturer decoding established. 2",
+        "Synthetic event: no manufacturer decoding established. 3",
+        "Synthetic event: no manufacturer decoding established. 4",
+        "Synthetic event: no manufacturer decoding established. 5",
+        "Synthetic event: no manufacturer decoding established. 6",
+        "Synthetic event: no manufacturer decoding established. 7",
+        "Synthetic event: no manufacturer decoding established. 8",
+        "Synthetic event: no manufacturer decoding established. 9",
+        "Synthetic event: no manufacturer decoding established. 10",
+        "Synthetic event: no manufacturer decoding established. 11",
+        "Synthetic event: no manufacturer decoding established. 12",
+        "Synthetic event: no manufacturer decoding established. 13",
+        "Synthetic event: no manufacturer decoding established. 14",
+        "Synthetic event: no manufacturer decoding established. 15",
+        "Synthetic event: no manufacturer decoding established. 16",
+        "Synthetic event: no manufacturer decoding established. 17",
+        "Synthetic event: no manufacturer decoding established. 18",
+        "Synthetic event: no manufacturer decoding established. 19",
+        "Synthetic event: no manufacturer decoding established. 20",
+        "Synthetic event: no manufacturer decoding established. 21",
+        "Synthetic event: no manufacturer decoding established. 22",
+        "Synthetic event: no manufacturer decoding established. 23",
+        "Synthetic event: no manufacturer decoding established. 24",
+        "Synthetic event: no manufacturer decoding established. 25",
+        "Synthetic event: no manufacturer decoding established. 26",
+        "Synthetic event: no manufacturer decoding established. 27",
+        "Synthetic event: no manufacturer decoding established. 28",
+        "Synthetic event: no manufacturer decoding established. 29",
+        "Synthetic event: no manufacturer decoding established. 30",
+        "Synthetic event: no manufacturer decoding established. 31",
+        "Synthetic event: no manufacturer decoding established. 32",
+        "Synthetic event: no manufacturer decoding established. 33",
+        "Synthetic event: no manufacturer decoding established. 34",
+        "Synthetic event: no manufacturer decoding established. 35",
+        "Synthetic event: no manufacturer decoding established. 36",
+        "Synthetic event: no manufacturer decoding established. 37",
+        "Synthetic event: no manufacturer decoding established. 38",
+        "Synthetic event: no manufacturer decoding established. 39",
+        "Synthetic event: no manufacturer decoding established. 40",
+        "Synthetic event: no manufacturer decoding established. 41",
+        "Synthetic event: no manufacturer decoding established. 42",
+        "Synthetic event: no manufacturer decoding established. 43",
+        "Synthetic event: no manufacturer decoding established. 44",
+        "Synthetic event: no manufacturer decoding established. 45",
+        "Synthetic event: no manufacturer decoding established. 46",
+        "Synthetic event: no manufacturer decoding established. 47",
+        "Synthetic event: no manufacturer decoding established. 48",
+        "Synthetic event: no manufacturer decoding established. 49",
+        "Synthetic event: no manufacturer decoding established. 50",
+        "Synthetic event: no manufacturer decoding established. 51",
+        "Synthetic event: no manufacturer decoding established. 52",
+        "Synthetic event: no manufacturer decoding established. 53",
+        "Synthetic event: no manufacturer decoding established. 54",
+        "Synthetic event: no manufacturer decoding established. 55",
+        "Synthetic event: no manufacturer decoding established. 56",
+        "Synthetic event: no manufacturer decoding established. 57",
+        "Synthetic event: no manufacturer decoding established. 58",
+        "Synthetic event: no manufacturer decoding established. 59",
+        "Synthetic event: no manufacturer decoding established. 60",
+        "Synthetic event: no manufacturer decoding established. 61",
+        "Synthetic event: no manufacturer decoding established. 62",
+        "Synthetic event: no manufacturer decoding established. 63",
+        "Synthetic event: no manufacturer decoding established. 64",
+        "Synthetic event: no manufacturer decoding established. 65",
+        "Synthetic event: no manufacturer decoding established. 66",
+        "Synthetic event: no manufacturer decoding established. 67",
+        "Synthetic event: no manufacturer decoding established. 68",
+        "Synthetic event: no manufacturer decoding established. 69",
+        "Synthetic event: no manufacturer decoding established. 70",
+        "Synthetic event: no manufacturer decoding established. 71",
+        "Synthetic event: no manufacturer decoding established. 72",
+        "Synthetic event: no manufacturer decoding established. 73",
+        "Synthetic event: no manufacturer decoding established. 74",
+        "Synthetic event: no manufacturer decoding established. 75",
+        "Synthetic event: no manufacturer decoding established. 76",
+        "Synthetic event: no manufacturer decoding established. 77",
+        "Synthetic event: no manufacturer decoding established. 78",
+        "Synthetic event: no manufacturer decoding established. 79",
+        "Synthetic event: no manufacturer decoding established. 80",
+        "Synthetic event: no manufacturer decoding established. 81",
+        "Synthetic event: no manufacturer decoding established. 82",
+        "Synthetic event: no manufacturer decoding established. 83",
+        "Synthetic event: no manufacturer decoding established. 84",
+        "Synthetic event: no manufacturer decoding established. 85",
+        "Synthetic event: no manufacturer decoding established. 86",
+        "Synthetic event: no manufacturer decoding established. 87",
+        "Synthetic event: no manufacturer decoding established. 88",
+        "Synthetic event: no manufacturer decoding established. 89",
+        "Synthetic event: no manufacturer decoding established. 90",
+        "Synthetic event: no manufacturer decoding established. 91",
+        "Synthetic event: no manufacturer decoding established. 92",
+        "Synthetic event: no manufacturer decoding established. 93",
+        "Synthetic event: no manufacturer decoding established. 94",
+        "Synthetic event: no manufacturer decoding established. 95",
+        "Synthetic event: no manufacturer decoding established. 96",
+        "Synthetic event: no manufacturer decoding established. 97",
+        "Synthetic event: no manufacturer decoding established. 98",
+        "Synthetic event: no manufacturer decoding established. 99",
+        "Synthetic event: no manufacturer decoding established. 100",
+        "Synthetic event: no manufacturer decoding established. 101",
+        "Synthetic event: no manufacturer decoding established. 102",
+        "Synthetic event: no manufacturer decoding established. 103",
+        "Synthetic event: no manufacturer decoding established. 104",
+        "Synthetic event: no manufacturer decoding established. 105",
+        "Synthetic event: no manufacturer decoding established. 106",
+        "Synthetic event: no manufacturer decoding established. 107",
+        "Synthetic event: no manufacturer decoding established. 108",
+        "Synthetic event: no manufacturer decoding established. 109",
+        "Synthetic event: no manufacturer decoding established. 110",
+        "Synthetic event: no manufacturer decoding established. 111",
+        "Synthetic event: no manufacturer decoding established. 112",
+        "Synthetic event: no manufacturer decoding established. 113",
+        "Synthetic event: no manufacturer decoding established. 114",
+        "Synthetic event: no manufacturer decoding established. 115",
+        "Synthetic event: no manufacturer decoding established. 116",
+        "Synthetic event: no manufacturer decoding established. 117",
+        "Synthetic event: no manufacturer decoding established. 118",
+        "Synthetic event: no manufacturer decoding established. 119",
+        "Synthetic event: no manufacturer decoding established. 120",
+        "Synthetic event: no manufacturer decoding established. 121",
+        "Synthetic event: no manufacturer decoding established. 122",
+        "Synthetic event: no manufacturer decoding established. 123",
+        "Synthetic event: no manufacturer decoding established. 124",
+        "Synthetic event: no manufacturer decoding established. 125",
+        "Synthetic event: no manufacturer decoding established. 126",
+        "Synthetic event: no manufacturer decoding established. 127",
+        "Synthetic event: no manufacturer decoding established. 128",
+        "Synthetic event: no manufacturer decoding established. 129",
+        "Synthetic event: no manufacturer decoding established. 130",
+        "Synthetic event: no manufacturer decoding established. 131",
+        "Synthetic event: no manufacturer decoding established. 132",
+        "Synthetic event: no manufacturer decoding established. 133",
+        "Synthetic event: no manufacturer decoding established. 134",
+        "Synthetic event: no manufacturer decoding established. 135",
+        "Synthetic event: no manufacturer decoding established. 136",
+        "Synthetic event: no manufacturer decoding established. 137",
+        "Synthetic event: no manufacturer decoding established. 138",
+        "Synthetic event: no manufacturer decoding established. 139",
+        "Synthetic event: no manufacturer decoding established. 140",
+        "Synthetic event: no manufacturer decoding established. 141",
+        "Synthetic event: no manufacturer decoding established. 142",
+        "Synthetic event: no manufacturer decoding established. 143",
+        "Synthetic event: no manufacturer decoding established. 144",
+        "Synthetic event: no manufacturer decoding established. 145",
+        "Synthetic event: no manufacturer decoding established. 146",
+        "Synthetic event: no manufacturer decoding established. 147",
+        "Synthetic event: no manufacturer decoding established. 148",
+        "Synthetic event: no manufacturer decoding established. 149",
+        "Synthetic event: no manufacturer decoding established. 150",
+        "Synthetic event: no manufacturer decoding established. 151",
+        "Synthetic event: no manufacturer decoding established. 152",
+        "Synthetic event: no manufacturer decoding established. 153",
+        "Synthetic event: no manufacturer decoding established. 154",
+        "Synthetic event: no manufacturer decoding established. 155",
+        "Synthetic event: no manufacturer decoding established. 156",
+        "Synthetic event: no manufacturer decoding established. 157",
+        "Synthetic event: no manufacturer decoding established. 158",
+        "Synthetic event: no manufacturer decoding established. 159",
+        "Synthetic event: no manufacturer decoding established. 160",
+        "Synthetic event: no manufacturer decoding established. 161",
+        "Synthetic event: no manufacturer decoding established. 162",
+        "Synthetic event: no manufacturer decoding established. 163",
+        "Synthetic event: no manufacturer decoding established. 164",
+        "Synthetic event: no manufacturer decoding established. 165",
+        "Synthetic event: no manufacturer decoding established. 166",
+        "Synthetic event: no manufacturer decoding established. 167",
+        "Synthetic event: no manufacturer decoding established. 168",
+        "Synthetic event: no manufacturer decoding established. 169",
+        "Synthetic event: no manufacturer decoding established. 170",
+        "Synthetic event: no manufacturer decoding established. 171",
+        "Synthetic event: no manufacturer decoding established. 172",
+        "Synthetic event: no manufacturer decoding established. 173",
+        "Synthetic event: no manufacturer decoding established. 174",
+        "Synthetic event: no manufacturer decoding established. 175",
+        "Synthetic event: no manufacturer decoding established. 176",
+        "Synthetic event: no manufacturer decoding established. 177",
+        "Synthetic event: no manufacturer decoding established. 178",
+        "Synthetic event: no manufacturer decoding established. 179",
+        "Synthetic event: no manufacturer decoding established. 180",
+        "Synthetic event: no manufacturer decoding established. 181",
+        "Synthetic event: no manufacturer decoding established. 182",
+        "Synthetic event: no manufacturer decoding established. 183",
+        "Synthetic event: no manufacturer decoding established. 184",
+        "Synthetic event: no manufacturer decoding established. 185",
+        "Synthetic event: no manufacturer decoding established. 186",
+        "Synthetic event: no manufacturer decoding established. 187",
+        "Synthetic event: no manufacturer decoding established. 188",
+        "Synthetic event: no manufacturer decoding established. 189",
+        "Synthetic event: no manufacturer decoding established. 190",
+        "Synthetic event: no manufacturer decoding established. 191",
+        "Synthetic event: no manufacturer decoding established. 192",
+        "Synthetic event: no manufacturer decoding established. 193",
+        "Synthetic event: no manufacturer decoding established. 194",
+        "Synthetic event: no manufacturer decoding established. 195",
+        "Synthetic event: no manufacturer decoding established. 196",
+        "Synthetic event: no manufacturer decoding established. 197",
+        "Synthetic event: no manufacturer decoding established. 198",
+        "Synthetic event: no manufacturer decoding established. 199"
+      ]
+    }
+  }
+}

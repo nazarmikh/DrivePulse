@@ -1,0 +1,32 @@
+{
+  "json_format_version": [
+    1,
+    0
+  ],
+  "smartctl": {
+    "version": [
+      7,
+      5
+    ],
+    "exit_status": 0
+  },
+  "device": {
+    "protocol": "ATA"
+  },
+  "model_name": "SYNTHETIC-HDD-200",
+  "serial_number": "EVAL-B",
+  "firmware_version": "F9",
+  "rotation_rate": 7200,
+  "local_time": null,
+  "ata_smart_attributes": {
+    "table": [
+      {
+        "id": 197,
+        "raw": {
+          "value": 500,
+          "string": "500"
+        }
+      }
+    ]
+  }
+}

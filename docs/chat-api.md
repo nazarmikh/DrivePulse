@@ -447,3 +447,7 @@ cannot grant access. Prior discovery references are revalidated against the stor
 page and exact prediction context before reuse. Saved sources can be reopened and
 inspected through the existing endpoint; stale/conflicting evidence is unavailable.
 No new route, migration, frontend redesign or paid-provider call is required.
+
+## Uploaded report conversations
+
+The same resources are mounted under /uploads, with report-only contexts and isolated conversation/attempt access. Existing records default to the research workspace. See [uploaded reports](uploaded-reports.md) for ingestion, selection, documentation lookup and deletion semantics.

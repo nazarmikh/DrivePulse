@@ -2,11 +2,16 @@
 
 import { ArrowUp, Square } from 'lucide-react'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { providerPresentation, type ProviderMode } from '@/lib/chat/presentation'
 
 interface ComposerProps {
+  id?: string
+  label?: string
+  testId?: string
+  maxLength?: number
+  attachment?: ReactNode
   value: string
   onChange: (value: string) => void
   provider?: ProviderMode
@@ -15,7 +20,7 @@ interface ComposerProps {
   busy: boolean
 }
 
-export function Composer({ onSend, busy, value, onChange, onStop, provider = 'fixture' }: ComposerProps) {
+export function Composer({ onSend, busy, value, onChange, onStop, provider = 'fixture', id = 'composer', label = 'Ask a general question or about selected drives', testId = 'chat-composer', maxLength, attachment }: ComposerProps) {
   const fixture = provider === 'fixture'
   const [stopping, setStopping] = useState(false)
   const stopIntent = useRef(false)
@@ -31,17 +36,19 @@ export function Composer({ onSend, busy, value, onChange, onStop, provider = 'fi
 
   return (
     <form
+      data-testid={testId}
       onSubmit={(e) => {
         e.preventDefault()
         submit()
       }}
       className="rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(48,55,68,0.04),0_8px_24px_-12px_rgba(48,55,68,0.12)] transition-colors focus-within:border-periwinkle/60"
     >
-      <label htmlFor="composer" className="sr-only">
-        Ask a general question or about selected drives
+      <label htmlFor={id} className="sr-only">
+        {label}
       </label>
       <textarea
-        id="composer"
+        id={id}
+        maxLength={maxLength}
         rows={1}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -56,9 +63,9 @@ export function Composer({ onSend, busy, value, onChange, onStop, provider = 'fi
         className="field-sizing-content block max-h-40 min-h-12 w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-[15px] leading-relaxed outline-none placeholder:text-muted-foreground"
       />
       <div className="flex items-center justify-between gap-3 px-3 pb-2.5">
-        <span data-testid="composer-provider" className="pl-1 text-xs text-muted-foreground">
+        <div className="flex min-w-0 items-center gap-2">{attachment}<span data-testid="composer-provider" className="min-w-0 truncate pl-1 text-xs text-muted-foreground">
           {providerPresentation(provider).composer}
-        </span>
+        </span></div>
         <button
           key={onStop ? 'stop' : 'send'}
           type="button"
@@ -69,7 +76,7 @@ export function Composer({ onSend, busy, value, onChange, onStop, provider = 'fi
           disabled={onStop ? stopping : !canSend}
           aria-label={onStop ? 'Stop response' : busy && !fixture ? 'Submitting message' : 'Send message'}
           className={cn(
-            'flex size-8 items-center justify-center rounded-lg transition-colors',
+            'flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors',
             (canSend || onStop) ? 'bg-primary text-primary-foreground hover:bg-[#4b5390]' : 'bg-stone text-muted-foreground',
           )}
         >

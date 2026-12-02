@@ -107,3 +107,13 @@ mode banner agree on the provider. The sidebar has Documentation and no dummy
 account/environment row. Current sanitized captures are in
 [shared screenshots](../docs/screenshots/README.md); old ignored Playwright captures
 remain historical test output, not files available in a fresh checkout.
+
+## Uploaded reports mode
+
+Open `/workspace` and choose **Your HDD reports** in the segmented mode selector. The **Research dataset** option returns to stored predictions. The centered selector changes mode. Both modes share one saved-chat list, with mode labels and automatic mode selection when reopening a chat. The selector appears only before the first message. New chat shows it again; choosing another mode prepares a new/unsent draft instead of reopening an older conversation. Saved chats open in their original mode from the shared list. Unsent drafts and selections are retained while choosing a mode, and navigation does not stop generation. Use the composer’s plus button to attach a smartctl JSON file in uploaded mode; research mode has no upload button. `/uploads` links redirect to the uploaded mode. Preview and confirm smartctl JSON reports, select dated observations and use the separate persistent chat. [Scope and setup](../docs/uploaded-reports.md). Provider settings match the research mode; scripted mode performs no live interpretation or web lookup.
+
+
+Both workspace modes share the composer, header and provider notice. The research
+welcome screen stays within the viewport; optional preview cards condense or hide
+on short screens, with full selection available through Choose drives. Uploaded
+reports keep their attachment plus and selected-report chips.

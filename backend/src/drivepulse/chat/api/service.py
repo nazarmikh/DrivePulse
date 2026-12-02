@@ -14,13 +14,14 @@ from .tool_results import compact_json, oversize_error
 
 
 class ChatService:
-    def __init__(self, url, backend, provider_factory, evidence, *, limits=None, model='claude-haiku-5-5', effort=None, provider_mode='anthropic'):
+    def __init__(self, url, backend, provider_factory, evidence, *, limits=None, model='claude-haiku-5-5', effort=None, provider_mode='anthropic', workspace='research', server_builder=build_server, system_prompt=SYSTEM_PROMPT):
         field = Settings.model_fields['llm_effort']
         self.effort = TypeAdapter(field.annotation).validate_python(field.default if effort is None else effort)
         if provider_mode not in ('anthropic', 'scripted'):
             raise ValueError('Unknown provider mode')
         self.provider_mode = provider_mode
-        self.store = ChatStore(url)
+        self.store = ChatStore(url,workspace)
+        self.server_builder,self.system_prompt=server_builder,system_prompt
         self.backend, self.provider_factory, self.evidence = backend, provider_factory, evidence
         self.limits, self.model = limits or Limits(), model
         self.jobs = {}
@@ -31,19 +32,19 @@ class ChatService:
         await asyncio.to_thread(migrate, self.store.url)
         self.lock = await asyncio.to_thread(connect, self.store.url)
         self.lock.autocommit = True
-        row = await asyncio.to_thread(self.lock.execute, 'SELECT pg_try_advisory_lock(7017019) AS acquired')
+        row = await asyncio.to_thread(self.lock.execute, 'SELECT pg_try_advisory_lock(%s) AS acquired', (7017019 if self.store.workspace=='research' else 7017069,))
         if not row.fetchone()['acquired']:
             self.lock.close(); self.lock = None
             raise RuntimeError('Another local chat coordinator is already running')
         await asyncio.to_thread(self.store.recover)
-        async with Client(build_server(self.backend)) as client:
+        async with Client(self.server_builder(self.backend)) as client:
             self.tools = anthropic_tools((await client.list_tools()).tools)
         self.dispatcher = asyncio.create_task(self.dispatch())
 
     async def dispatch(self):
         def queued_rows():
             with connect(self.store.url) as c:
-                return c.execute("SELECT * FROM chat_attempts WHERE status='queued'").fetchall()
+                return c.execute("SELECT a.* FROM chat_attempts a JOIN chat_conversations c ON c.id=a.conversation_id WHERE c.workspace=%s AND a.status='queued'",(self.store.workspace,)).fetchall()
         while True:
             queued = await asyncio.to_thread(queued_rows)
             for a in queued:
@@ -63,7 +64,7 @@ class ChatService:
             self.lock = None
 
     def preflight(self, messages):
-        self.limits.check(messages, self.tools, SYSTEM_PROMPT, preflight=True)
+        self.limits.check(messages, self.tools, self.system_prompt, preflight=True)
 
     async def submit(self, chat, request_id, text, selections):
         context = await asyncio.to_thread(self.evidence.validate, selections)
@@ -77,8 +78,11 @@ class ChatService:
         chat = await asyncio.to_thread(self.store.read, previous['conversation_id'])
         message = next(m for m in chat['messages'] if m['id'] == previous['message_id'])
         keys = ('dataset_id','drive_id','date','prediction_id','snapshot_id')
-        validated = await asyncio.to_thread(self.evidence.validate,
-            [Selection(**{k:c[k] for k in keys}) for c in message['context']])
+        if hasattr(self.evidence, 'restore'):
+            validated = await asyncio.to_thread(self.evidence.restore,message['context'])
+        else:
+            validated = await asyncio.to_thread(self.evidence.validate,
+                [Selection(**{k:c[k] for k in keys}) for c in message['context']])
         if validated != message['context']:
             raise ChatError('invalid_context', 422)
         a = await asyncio.to_thread(self.store.retry, parent, request_id, self.preflight)
@@ -196,9 +200,9 @@ class ChatService:
             provider = self.provider_factory()
             if self.provider_mode == 'scripted':
                 provider.attempt_number = a['attempt_number']
-            async with Client(build_server(self.backend)) as client:
+            async with Client(self.server_builder(self.backend)) as client:
                 result = await asyncio.wait_for(run_agent('', client=None, provider=provider, mcp_client=client,
-                    model=self.model, effort=self.effort, max_tokens=self.limits.output,
+                    model=self.model, effort=self.effort, system=self.system_prompt, max_tokens=self.limits.output,
                     output_budget=self.limits.output, max_tool_calls=self.limits.tool_calls,
                     initial_messages=history, on_text=emit, on_text_reset=reset_text, on_tool=tool, on_usage=usage,
                     before_call=lambda messages, tools, system: self.limits.check(messages, tools, system),

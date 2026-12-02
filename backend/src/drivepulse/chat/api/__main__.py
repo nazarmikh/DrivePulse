@@ -58,7 +58,15 @@ def main():
         factory, EvidenceContext(backend, knowledge),
         limits=limits, model='scripted-local' if mode == 'scripted' else os.environ.get('LLM_MODEL','claude-haiku-5-5'),
         effort=os.environ.get('LLM_EFFORT'), provider_mode=mode)
-    app = create_app(service, origins=tuple(os.environ.get('DRIVEPULSE_CHAT_ORIGINS','http://localhost:3000,http://127.0.0.1:3000').split(',')))
+    from drivepulse.uploads.factory import uploaded_service
+    upload_factory=factory
+    if mode=='scripted':
+        from drivepulse.uploads.scripted import UploadedScriptedProvider
+        upload_factory=lambda: UploadedScriptedProvider(scenario)
+    upload = uploaded_service(os.environ[required[0]],upload_factory,knowledge=knowledge,limits=limits,
+        model='scripted-local' if mode=='scripted' else os.environ.get('LLM_MODEL','claude-haiku-5-5'),
+        effort=os.environ.get('LLM_EFFORT'),provider_mode=mode)
+    app = create_app(service, upload_service=upload, origins=tuple(os.environ.get('DRIVEPULSE_CHAT_ORIGINS','http://localhost:3000,http://127.0.0.1:3000').split(',')))
     try:
         uvicorn.run(app, host='127.0.0.1', port=int(os.environ.get('DRIVEPULSE_CHAT_PORT','8000')))
     finally:

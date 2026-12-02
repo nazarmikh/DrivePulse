@@ -34,6 +34,7 @@ launcher-owned resources. Manual commands are in the [frontend integration guide
 - Streaming, explicit Stop, retry, chat reopening/deletion and bounded full history.
 - Packaged fixed-date telemetry, exact feature snapshots, stored predictions and separately prepared native SHAP explanations.
 - Bounded MCP access to stored evidence and reviewed reference passages, with exact context and source references.
+- Fleet discovery across the demo: per-family score rankings, combined flag/history/SMART-change filters, counts and verified follow-up references; see [fleet investigation](docs/fleet-discovery.md).
 - Local BM25 document retrieval; PostgreSQL holds reviewed passages, structured evidence and chats. No embedding download is needed for normal retrieval.
 - Offline integration tests and GitHub backend checks with disposable PostgreSQL; a separate real-provider evaluation runner.
 

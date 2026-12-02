@@ -139,6 +139,7 @@ async def test_request_uses_configured_model_effort_tools_and_system_prompt():
         "get_drive_evidence",
         "get_model_performance",
         "get_model_features",
+        "find_drives",
     }
     assert all(t["description"] and t["input_schema"] for t in request["tools"])
     assert "uncalibrated" in request["system"]

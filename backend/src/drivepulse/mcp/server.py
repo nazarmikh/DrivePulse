@@ -2,13 +2,17 @@
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from typing import Annotated
+from pydantic import Field
 
 from drivepulse.mcp import tools
+from drivepulse.mcp.fleet import SmartChange
 from drivepulse.mcp.backends import ToolBackend
 from drivepulse.mcp.schemas import (
     FailurePrediction,
     KnowledgeSearchResult,
     ModelFeatures,
+    FleetSearch,
     ModelPerformance,
     PredictionExplanation,
     SmartHistory,
@@ -16,10 +20,10 @@ from drivepulse.mcp.schemas import (
 )
 
 
-def _reported(call, *args):
+def _reported(call, *args, **kwargs):
     """Run a tool, passing invalid-input messages to the model instead of a generic error."""
     try:
-        return call(*args)
+        return call(*args, **kwargs)
     except ValueError as error:
         raise ToolError(str(error)) from error
 
@@ -94,5 +98,26 @@ def build_server(backend: ToolBackend) -> MCPServer:
         position, name and meaning. not_model_inputs names stored data the model does not use.
         Describes the model, not a drive. What a feature means is in the documentation."""
         return _reported(tools.get_model_features, backend)
+
+    @server.tool()
+    def find_drives(drive_model: str | None = None, flagged: str = 'any', history: str = 'any',
+                    days: Annotated[int, Field(strict=True)] = 30, smart_changes: list[SmartChange] | None = None,
+                    order: str = 'score_desc', limit: Annotated[int, Field(strict=True)] = 5, cursor: str | None = None) -> FleetSearch:
+        """Discover drives across the stored demo without attachments. Exact drive_model is
+        TOSHIBA MG07ACA14TA or TOSHIBA MG08ACA16TA; omit for separate family rankings.
+        flagged: any/flagged/unflagged/unknown. history: any/complete/incomplete.
+        days: 1..30 calendar days ending on historical today; warm-up excluded.
+        smart_changes: up to two AND criteria, each {attribute_id: SMART integer,
+        direction: increased/decreased/unchanged/any}. Change is exact end minus start
+        raw value; missing boundary values are excluded, never filled. It is not a
+        monotonic trend or verified physical unit. Complete history requires every
+        calendar row and, for specified attributes, every non-null reading.
+        order: score_desc/score_asc/change_desc/change_asc/serial; change ordering uses
+        the first SMART criterion. Scores are uncalibrated, not confidence or health.
+        limit: 1..5 per family. Counts cover all matches, not just the page. Use
+        next_cursor with identical criteria for more results. Returned exact references
+        support further investigation in this chat; non-returned drives do not."""
+        return _reported(tools.find_drives, backend, drive_model=drive_model, flagged=flagged,
+            history=history, days=days, smart_changes=smart_changes or [], order=order, limit=limit, cursor=cursor)
 
     return server

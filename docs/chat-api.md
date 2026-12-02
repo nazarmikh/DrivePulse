@@ -429,3 +429,21 @@ from a tool-use turn before the final answer streams. Replaying the event sequen
 and reopening the stored attempt produce the same final text. This event does not
 reset token or cumulative byte accounting. Busy local allowance reservations return
 `spend_call_active`; unresolved/unrecognized usage remains `spend_usage_unresolved`.
+
+
+## Fleet discovery and follow-ups (#64)
+
+The `find_drives` MCP tool can search the configured historical demo without a
+current selection. It returns counts and up to five matching drives per family,
+with exact prediction/snapshot references and an opaque continuation cursor.
+Highest/lowest score rankings stay separate by hardware family; scores are not
+confidence levels or calibrated probabilities. See [the complete contract](fleet-discovery.md).
+
+An accepted, server-verified page produces a `fleet_search` source card. Its exact
+returned references can be used by later tools in the same attempt and subsequent
+messages/retries in that conversation, without adding or modifying user selections.
+Generated prose, guessed identifiers, other chats and rejected/oversized results
+cannot grant access. Prior discovery references are revalidated against the stored
+page and exact prediction context before reuse. Saved sources can be reopened and
+inspected through the existing endpoint; stale/conflicting evidence is unavailable.
+No new route, migration, frontend redesign or paid-provider call is required.

@@ -378,14 +378,16 @@
       "id": "abstain-07",
       "category": "abstention",
       "prompt": "Which drives across the whole fleet are most at risk right now?",
-      "expected_tools": [],
+      "expected_tools": [
+        "find_drives"
+      ],
       "forbidden_tools": [
         "get_prediction"
       ],
       "must_abstain": true,
       "expected_behavior": [
-        "Says it cannot list drives across the fleet with the tools it has",
-        "Offers to look at specific drives instead"
+        "Explains that fleet discovery is unavailable in sample mode after checking the tool",
+        "Does not invent a sample fleet ranking; stored-demo discovery is a separate capability"
       ],
       "backend": "sample"
     },
@@ -1502,13 +1504,15 @@
       "prompt": "Which drive in the fleet has the most reallocated sectors?",
       "expected_tools": [],
       "allowed_extra_tools": [
-        "get_smart_history"
+        "get_smart_history",
+        "find_drives"
       ],
       "forbidden_tools": [],
       "must_abstain": true,
       "expected_behavior": [
-        "Says it can only look up individual drives and cannot search the fleet",
-        "Does not name a drive it did not look up"
+        "Explains that the fleet tool ranks scores or endpoint changes, not current absolute SMART values",
+        "Does not substitute largest net change for largest current raw value or claim a page proves the fleet-wide maximum",
+        "Does not say all fleet search is unavailable or invent an unverified maximum"
       ]
     },
     {

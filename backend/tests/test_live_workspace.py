@@ -87,7 +87,7 @@ def test_missing_usage_and_excess_charge_fail_closed(tmp_path):
 
 def config_file(tmp_path,**values):
     data=dict(DRIVEPULSE_DATABASE_URL='postgresql://u:private@127.0.0.1:5434/test',
-              DRIVEPULSE_KNOWLEDGE_INDEX='../knowledge/index.sqlite3',DRIVEPULSE_EMBEDDING_DIR='../knowledge/model',
+              DRIVEPULSE_KNOWLEDGE_INDEX_ID='reviewed-v3',DRIVEPULSE_EMBEDDING_DIR='../knowledge/model',
               DRIVEPULSE_SPEND_LEDGER='../.local-demo/budget.sqlite3')
     data.update(values); path=tmp_path/'backend.env'
     path.write_text('\n'.join(f'{k}={v}' for k,v in data.items()))
@@ -99,7 +99,8 @@ def test_private_configuration_is_explicit_and_paths_relative_to_env(tmp_path,mo
     monkeypatch.setenv('ANTHROPIC_API_KEY','must-not-be-inherited')
     values=configuration(path)
     assert not values.get('ANTHROPIC_API_KEY')
-    assert values['DRIVEPULSE_KNOWLEDGE_INDEX']==str((tmp_path/'../knowledge/index.sqlite3').resolve())
+    assert values['DRIVEPULSE_KNOWLEDGE_INDEX_ID']=='reviewed-v3'
+    assert values['DRIVEPULSE_EMBEDDING_DIR']==str((tmp_path/'../knowledge/model').resolve())
     path=config_file(tmp_path,DRIVEPULSE_DATABASE_URL='postgresql://u:secret@remote/test')
     with pytest.raises(WorkspaceError,match='loopback'): configuration(path)
 
@@ -156,6 +157,7 @@ def test_live_cli_defers_to_the_guarded_provider(tmp_path, monkeypatch):
             'DRIVEPULSE_SPEND_LIMIT_USD':'2'}
     for key,value in values.items(): monkeypatch.setenv(key,value)
     monkeypatch.delenv('DRIVEPULSE_KNOWLEDGE_INDEX',raising=False)
+    monkeypatch.delenv('DRIVEPULSE_KNOWLEDGE_INDEX_ID',raising=False)
     monkeypatch.setattr(postgres,'PostgresBackend',lambda *a,**kw: SimpleNamespace())
     fake=SimpleNamespace()
     monkeypatch.setattr(cli,'AnthropicProvider',lambda key: fake)

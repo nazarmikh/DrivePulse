@@ -1,18 +1,17 @@
-"""Versioned tiny SQLite vector store, hybrid ranking and explicit coverage gates."""
+"""Versioned PostgreSQL document storage with unchanged bounded hybrid retrieval."""
 import hashlib
-import json
-from contextlib import closing, contextmanager
-from pathlib import Path
 import re
-import sqlite3
-from urllib.parse import quote
+from contextlib import contextmanager
 
 import numpy as np
+from psycopg.types.json import Jsonb
 
 from drivepulse.mcp.schemas import KnowledgeSearchResult, Passage
-from .corpus import canonical, digest, reviewed_corpus, HARDWARE, MAX_CHUNKS, CHUNKING_VERSION
+from drivepulse.storage.database import connect
+from .corpus import digest, reviewed_corpus, HARDWARE, MAX_CHUNKS, CHUNKING_VERSION
+from .configuration import DEFAULT_INDEX_ID, validate_index_id
 
-INDEX_VERSION = "sqlite-f32-cosine-hybrid-v2"
+INDEX_VERSION = "postgres-f32-cosine-hybrid-v2"
 MAX_QUERY = 512
 MIN_COSINE = 0.30
 TOPICS = {
@@ -44,41 +43,75 @@ def without_hardware_identity(query):
 
 
 @contextmanager
-def read_connection(path):
-    path = Path(path).resolve()
-    with closing(sqlite3.connect("file:" + quote(path.as_posix(), safe="/:") + "?mode=ro", uri=True)) as conn:
+def read_connection(url):
+    """A consistent read-only view, with no schema/index creation on retrieval."""
+    with connect(url) as conn:
+        conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         yield conn
 
 
-def ingest(root, path, embedder):
+def _configuration(conn, index_id, embedder):
+    row = conn.execute("SELECT record,sha256,chunk_count FROM knowledge_indexes WHERE index_id=%s", (index_id,)).fetchone()
+    if row is None:
+        raise ValueError("Knowledge index not prepared; run migrations and explicit knowledge ingest")
+    configuration = row['record']
+    if digest(configuration) != row['sha256']:
+        raise ValueError("Stored index configuration checksum mismatch")
+    if configuration.get('index_version') != INDEX_VERSION or configuration.get('embedding') != embedder.metadata:
+        raise ValueError("Incompatible embedding/index settings")
+    return configuration, row['chunk_count']
+
+
+def _validated_rows(rows, dimensions, expected_count):
+    if len(rows) > MAX_CHUNKS:
+        raise ValueError("Index exceeds bounded chunk count")
+    if len(rows) != expected_count:
+        raise ValueError("Stored passage count mismatch")
+    result = []
+    for row in rows:
+        chunk, blob = row['record'], bytes(row['embedding'])
+        if chunk.get('chunk_id') != row['chunk_id'] or digest(chunk) != row['sha256']:
+            raise ValueError("Stored passage checksum mismatch")
+        if len(blob) != dimensions * 4 or hashlib.sha256(blob).hexdigest() != row['embedding_sha256']:
+            raise ValueError("Invalid stored embedding")
+        vector = np.frombuffer(blob, dtype='<f4')
+        if not np.isfinite(vector).all() or not np.isclose(np.linalg.norm(vector), 1, atol=1e-5):
+            raise ValueError("Invalid stored embedding")
+        result.append((chunk, vector))
+    return result
+
+
+def ingest(root, url, embedder, *, index_id=DEFAULT_INDEX_ID):
+    validate_index_id(index_id)
     sources, chunks, fingerprint = reviewed_corpus(root)
     configuration = {"index_version": INDEX_VERSION, "chunking_version": CHUNKING_VERSION,
                      "corpus_sha256": fingerprint, "embedding": embedder.metadata}
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with closing(sqlite3.connect(path)) as conn, conn:
-        conn.execute("BEGIN IMMEDIATE")
-        conn.execute("CREATE TABLE IF NOT EXISTS configuration (singleton INTEGER PRIMARY KEY CHECK(singleton=1), record TEXT NOT NULL)")
-        conn.execute("CREATE TABLE IF NOT EXISTS chunks (chunk_id TEXT PRIMARY KEY, record TEXT NOT NULL, sha256 TEXT NOT NULL, embedding BLOB NOT NULL, embedding_sha256 TEXT NOT NULL)")
-        previous = conn.execute("SELECT record FROM configuration WHERE singleton=1").fetchone()
+    with connect(url) as conn:
+        # Serialize preparation of one identity; concurrent repeats become verified no-ops.
+        conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))", ('drivepulse:knowledge:' + index_id,))
+        previous = conn.execute("SELECT record,sha256,chunk_count FROM knowledge_indexes WHERE index_id=%s", (index_id,)).fetchone()
         if previous:
-            if json.loads(previous[0]) != configuration:
-                raise ValueError("Conflicting immutable corpus/index configuration; build a new index path/version")
-            rows = conn.execute("SELECT chunk_id,record,sha256,embedding,embedding_sha256 FROM chunks").fetchall()
-            expected = {c["chunk_id"]: c for c in chunks}
-            if len(rows) != len(chunks) or any(cid not in expected or json.loads(rec) != expected[cid] or sha != digest(expected[cid]) or len(vector) != embedder.metadata["dimensions"] * 4 or hashlib.sha256(vector).hexdigest() != vector_sha for cid, rec, sha, vector, vector_sha in rows):
+            if previous['record'] != configuration or previous['sha256'] != digest(configuration) or previous['chunk_count'] != len(chunks):
+                raise ValueError("Conflicting immutable corpus/index configuration; choose a new index ID/version")
+            rows = conn.execute("SELECT chunk_id,record,sha256,embedding,embedding_sha256 FROM knowledge_chunks WHERE index_id=%s ORDER BY chunk_id LIMIT %s", (index_id, MAX_CHUNKS + 1)).fetchall()
+            try:
+                persisted = _validated_rows(rows, embedder.metadata['dimensions'], len(chunks))
+            except ValueError:
+                raise ValueError("Conflicting persisted chunks") from None
+            expected = {c['chunk_id']: c for c in chunks}
+            if any(expected.get(chunk['chunk_id']) != chunk for chunk, _ in persisted):
                 raise ValueError("Conflicting persisted chunks")
             return {"sources": len(sources), "chunks": len(chunks), "inserted": 0, "unchanged": len(chunks)}
-        if conn.execute("SELECT count(*) FROM chunks").fetchone()[0]:
-            raise ValueError("Index chunks without configuration")
-        texts = [c["source"]["title"] + "\n" + c["section"] + "\n" + c["text"] for c in chunks]
-        vectors = embedder.encode(texts)
-        if vectors.shape != (len(chunks), embedder.metadata["dimensions"]):
+        texts = [c['source']['title'] + '\n' + c['section'] + '\n' + c['text'] for c in chunks]
+        vectors = np.asarray(embedder.encode(texts), dtype='<f4')
+        if vectors.shape != (len(chunks), embedder.metadata['dimensions']):
             raise ValueError("Unexpected document embedding shape")
+        if not np.isfinite(vectors).all() or not np.allclose(np.linalg.norm(vectors, axis=1), 1, atol=1e-5):
+            raise ValueError("Invalid document embeddings")
+        conn.execute("INSERT INTO knowledge_indexes VALUES (%s,%s,%s,%s)", (index_id, Jsonb(configuration), digest(configuration), len(chunks)))
         for chunk, vector in zip(chunks, vectors):
-            blob = np.asarray(vector, dtype="<f4").tobytes()
-            conn.execute("INSERT INTO chunks VALUES (?,?,?,?,?)", (chunk["chunk_id"], canonical(chunk), digest(chunk), blob, hashlib.sha256(blob).hexdigest()))
-        conn.execute("INSERT INTO configuration VALUES (1,?)", (canonical(configuration),))
+            blob = vector.tobytes()
+            conn.execute("INSERT INTO knowledge_chunks VALUES (%s,%s,%s,%s,%s,%s)", (index_id, chunk['chunk_id'], Jsonb(chunk), digest(chunk), blob, hashlib.sha256(blob).hexdigest()))
     return {"sources": len(sources), "chunks": len(chunks), "inserted": len(chunks), "unchanged": 0}
 
 
@@ -87,32 +120,20 @@ def words(text):
 
 
 class KnowledgeIndex:
-    def __init__(self, path, embedder):
-        self.path = Path(path)
+    def __init__(self, url, embedder, *, index_id=DEFAULT_INDEX_ID):
+        self.url = url
+        self.index_id = validate_index_id(index_id)
         self.embedder = embedder
-        with read_connection(self.path) as conn:
-            record = conn.execute("SELECT record FROM configuration WHERE singleton=1").fetchone()
-            if not record:
-                raise ValueError("Index not prepared")
-            self.configuration = json.loads(record[0])
-            if self.configuration["index_version"] != INDEX_VERSION or self.configuration["embedding"] != embedder.metadata:
-                raise ValueError("Incompatible embedding/index settings")
+        with read_connection(self.url) as conn:
+            self.configuration, self.chunk_count = _configuration(conn, self.index_id, embedder)
 
     def _rows(self):
-        with read_connection(self.path) as conn:
-            rows = conn.execute("SELECT record,sha256,embedding,embedding_sha256 FROM chunks ORDER BY chunk_id LIMIT ?", (MAX_CHUNKS + 1,)).fetchall()
-        if len(rows) > MAX_CHUNKS:
-            raise ValueError("Index exceeds bounded chunk count")
-        result = []
-        for record, sha, blob, vector_sha in rows:
-            chunk = json.loads(record)
-            if digest(chunk) != sha:
-                raise ValueError("Stored passage checksum mismatch")
-            vector = np.frombuffer(blob, dtype="<f4")
-            if len(vector) != self.embedder.metadata["dimensions"] or not np.isfinite(vector).all() or hashlib.sha256(blob).hexdigest() != vector_sha:
-                raise ValueError("Invalid stored embedding")
-            result.append((chunk, vector))
-        return result
+        with read_connection(self.url) as conn:
+            configuration, count = _configuration(conn, self.index_id, self.embedder)
+            if configuration != self.configuration or count != self.chunk_count:
+                raise ValueError("Index configuration changed after startup")
+            rows = conn.execute("SELECT chunk_id,record,sha256,embedding,embedding_sha256 FROM knowledge_chunks WHERE index_id=%s ORDER BY chunk_id LIMIT %s", (self.index_id, MAX_CHUNKS + 1)).fetchall()
+        return _validated_rows(rows, self.embedder.metadata['dimensions'], count)
 
     def resolve(self, chunk_id):
         for chunk, _ in self._rows():

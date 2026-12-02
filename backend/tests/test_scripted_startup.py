@@ -12,6 +12,7 @@ def test_keyless_scripted_startup_uses_only_local_provider(monkeypatch):
         monkeypatch.setenv(key,value)
     monkeypatch.delenv('ANTHROPIC_API_KEY',raising=False)
     monkeypatch.delenv('DRIVEPULSE_KNOWLEDGE_INDEX',raising=False)
+    monkeypatch.delenv('DRIVEPULSE_KNOWLEDGE_INDEX_ID',raising=False)
     from drivepulse.mcp import postgres
     monkeypatch.setattr(postgres,'PostgresBackend',lambda *a,**kw: SimpleNamespace())
     def forbidden(*a,**kw):

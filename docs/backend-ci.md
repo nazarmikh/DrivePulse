@@ -48,6 +48,11 @@ download manufacturer originals or loosen integrity checks. Prior raw evaluation
 outcomes remain outside application retrieval. Authoritative reference-download
 auditing remains an explicit separate preparation operation from #17.
 
+Document-ingestion and retrieval tests now also use unique schemas in that
+PostgreSQL service. They require migration 005, exercise the PostgreSQL knowledge
+CLI and repeat-safe ingestion, and make no SQLite document index. The private
+spending-ledger SQLite tests remain separate.
+
 The runner removes provider/application database credentials from the child test
 environment and enables a pytest socket guard: outbound connections fail, while
 loopback HTTP fixtures and the explicit local PostgreSQL connection remain usable.

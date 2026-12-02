@@ -321,7 +321,7 @@ async def test_origin_guards_and_migrations_preserve_evidence(database):
     migrate(database[0])
     with connect(database[0]) as c:
         assert c.execute('SELECT count(*) AS n FROM predictions').fetchone()['n']==before==266
-        assert c.execute('SELECT count(*) AS n FROM schema_migrations').fetchone()['n']==4
+        assert c.execute('SELECT count(*) AS n FROM schema_migrations').fetchone()['n']==5
 
 
 async def test_tcp_stream_disconnect_replay_and_stop_race(database):
@@ -410,10 +410,11 @@ async def test_real_document_citations_resolve_and_survive_history(database, tmp
     from drivepulse.knowledge.backend import RetrievalBackend
     corpus = Path(__file__).resolve().parents[2] / 'knowledge'
     worker = Embedder(Path(os.environ.get('DRIVEPULSE_TEST_EMBEDDING_DIR', corpus / 'processed/model')))
-    path = tmp_path / 'knowledge.sqlite3'
+    path = database[0]
+    index_id = 'chat-citations'
     try:
-        await asyncio.to_thread(ingest, corpus, path, worker)
-        index = KnowledgeIndex(path, worker)
+        await asyncio.to_thread(ingest, corpus, path, worker, index_id=index_id)
+        index = KnowledgeIndex(path, worker, index_id=index_id)
         fakes = [FakeStream([([], reply(tool_use('doc', 'search_knowledge', query='What do SHAP contributions explain?', top_k=2))),
                              (['Model output, not physical causes.'], reply(text('Model output, not physical causes.')))]), FakeStream()]
         pending = list(fakes)
@@ -538,6 +539,7 @@ def test_cli_propagates_and_validates_configured_effort(monkeypatch, effort):
     for key in ['DRIVEPULSE_DATABASE_URL','DRIVEPULSE_SOURCE_ID','DRIVEPULSE_DEMO_DATE','DRIVEPULSE_ALERT_STREAM_ID','ANTHROPIC_API_KEY']:
         monkeypatch.setenv(key, 'fake')
     monkeypatch.delenv('DRIVEPULSE_KNOWLEDGE_INDEX', raising=False)
+    monkeypatch.delenv('DRIVEPULSE_KNOWLEDGE_INDEX_ID', raising=False)
     monkeypatch.delenv('LLM_EFFORT', raising=False)
     if effort is not None: monkeypatch.setenv('LLM_EFFORT', effort)
     monkeypatch.setattr(drivepulse.mcp.postgres, 'PostgresBackend', lambda *a, **kw: object())
@@ -792,38 +794,35 @@ def test_oversize_guidance_is_tool_specific():
         assert len(oversize_error(name).encode())<512
 
 
-def test_versioned_retrieval_setup_paths_and_immutable_invalid_indexes(tmp_path,monkeypatch):
+def test_versioned_retrieval_setup_paths_and_immutable_invalid_indexes(database,tmp_path,monkeypatch):
     from pathlib import Path
-    import hashlib,sqlite3,shutil
+    from psycopg.types.json import Jsonb
     from drivepulse.chat.api.__main__ import load_knowledge
     from drivepulse.knowledge.embedding import Embedder
     from drivepulse.knowledge.index import ingest,INDEX_VERSION
+    from drivepulse.knowledge.corpus import digest
     model=Path(os.environ['DRIVEPULSE_TEST_EMBEDDING_DIR']).resolve()
-    backend=tmp_path/'backend';backend.mkdir()
-    path=tmp_path/'knowledge/processed/index-v2.sqlite3'
+    directory=tmp_path/'backend';directory.mkdir()
     worker=Embedder(model)
-    try: ingest(Path(__file__).resolve().parents[2]/'knowledge',path,worker)
+    try: ingest(Path(__file__).resolve().parents[2]/'knowledge',database[0],worker,index_id='setup-test')
     finally: worker.close()
-    monkeypatch.chdir(backend)
-    relative_model=os.path.relpath(model,backend)
-    original=hashlib.sha256(path.read_bytes()).hexdigest()
-    index=load_knowledge('../knowledge/processed/index-v2.sqlite3',relative_model)
+    monkeypatch.chdir(directory)
+    relative_model=os.path.relpath(model,directory)
+    index=load_knowledge(database[0],'setup-test',relative_model)
     try:
-        assert index.path==path.resolve() and index.configuration['index_version']==INDEX_VERSION
+        assert index.url==database[0] and index.configuration['index_version']==INDEX_VERSION
         assert index.resolve('toshiba-mg07-manual-r02:model-table')['source']['hardware']
+        config = dict(index.configuration,index_version='v1')
     finally: index.embedder.close()
-    assert hashlib.sha256(path.read_bytes()).hexdigest()==original
-    old=path.with_name('index.sqlite3');shutil.copyfile(path,old)
-    with sqlite3.connect(old) as conn:
-        value=json.loads(conn.execute('SELECT record FROM configuration').fetchone()[0]);value['index_version']='v1'
-        conn.execute('UPDATE configuration SET record=?',(json.dumps(value),))
-    old_hash=hashlib.sha256(old.read_bytes()).hexdigest()
+    with connect(database[0]) as conn:
+        conn.execute("INSERT INTO knowledge_indexes VALUES ('old',%s,%s,41)",(Jsonb(config),digest(config)))
     with pytest.raises(SystemExit,match='Incompatible embedding/index settings'):
-        load_knowledge('../knowledge/processed/index.sqlite3',relative_model)
-    assert hashlib.sha256(old.read_bytes()).hexdigest()==old_hash
-    with pytest.raises(SystemExit,match='Knowledge index missing:'):
-        load_knowledge('../knowledge/processed/not-created.sqlite3',relative_model)
-    assert not path.with_name('not-created.sqlite3').exists()
+        load_knowledge(database[0],'old',relative_model)
+    with pytest.raises(SystemExit,match='Knowledge index not prepared'):
+        load_knowledge(database[0],'not-created',relative_model)
+    with connect(database[0]) as conn:
+        assert conn.execute("SELECT record FROM knowledge_indexes WHERE index_id='old'").fetchone()['record']==config
+        assert conn.execute("SELECT count(*) AS n FROM knowledge_indexes WHERE index_id='not-created'").fetchone()['n']==0
 
 
 async def test_synthetic_typed_mcp_nulls_and_available_normalized_values_remain_explicit():
@@ -902,9 +901,9 @@ def comparison_evidence(database, tmp_path_factory):
     assert prepare(database[0])['verified_explanations'] == 266
     worker = Embedder(Path(os.environ['DRIVEPULSE_TEST_EMBEDDING_DIR']))
     try:
-        path = tmp_path_factory.mktemp('comparison') / 'index-v2.sqlite3'
-        ingest(Path(__file__).resolve().parents[2] / 'knowledge', path, worker)
-        index = KnowledgeIndex(path, worker)
+        path = database[0]
+        ingest(Path(__file__).resolve().parents[2] / 'knowledge', path, worker, index_id='comparison')
+        index = KnowledgeIndex(path, worker, index_id='comparison')
         yield RetrievalBackend(database[1], index), index
     finally:
         worker.close()
@@ -1146,6 +1145,7 @@ def test_cli_budget_overrides_are_applied_and_validated(monkeypatch, invalid):
     for key in ['DRIVEPULSE_DATABASE_URL', 'DRIVEPULSE_SOURCE_ID', 'DRIVEPULSE_DEMO_DATE', 'DRIVEPULSE_ALERT_STREAM_ID', 'ANTHROPIC_API_KEY']:
         monkeypatch.setenv(key, 'fake')
     monkeypatch.delenv('DRIVEPULSE_KNOWLEDGE_INDEX', raising=False)
+    monkeypatch.delenv('DRIVEPULSE_KNOWLEDGE_INDEX_ID', raising=False)
     expected = dict(context=12000 if invalid else 64000, evidence=8192, output=4000, tool_calls=2,
                     tool_bytes=4096, output_bytes=8192, seconds=10.5)
     for key, value in expected.items():

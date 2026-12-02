@@ -153,11 +153,12 @@ $env:DRIVEPULSE_ALERT_STREAM_ID = $demo.stream_id
 $env:DRIVEPULSE_CHAT_PROVIDER = 'anthropic' # intentional paid use; browser must explicitly match anthropic mode
 $env:ANTHROPIC_API_KEY = '<your key; only needed for an intentional real run>'
 # Optional reviewed index; without it document retrieval reports unavailable.
-# First follow knowledge/README.md from backend/ to prepare index-v3.sqlite3:
-# python -m drivepulse.knowledge ingest --corpus ../knowledge --index ../knowledge/processed/index-v3.sqlite3
-# Preserve any old index.sqlite3; never rename it over the current version.
-# Uncomment only after preparing the optional index and embedding files:
-# $env:DRIVEPULSE_KNOWLEDGE_INDEX = (Resolve-Path ../knowledge/processed/index-v3.sqlite3).Path
+# First follow knowledge/README.md from backend/: apply migration 005 and ingest:
+# python -m drivepulse.prediction migrate
+# python -m drivepulse.knowledge ingest --corpus ../knowledge --index-id reviewed-v3
+# Preserve old SQLite files; they are not application retrieval stores anymore.
+# Uncomment only after preparing the PostgreSQL index and embedding files:
+# $env:DRIVEPULSE_KNOWLEDGE_INDEX_ID = "reviewed-v3"
 # $env:DRIVEPULSE_EMBEDDING_DIR = (Resolve-Path ../knowledge/processed/model).Path
 python -m drivepulse.chat.api
 ```
@@ -359,9 +360,10 @@ the correct batches, grounds its prose or completes within 180 seconds. Live pro
 stream/cancellation behavior, usage incurred in interrupted requests and account
 access remain unverified; cancellation cannot undo already incurred usage.
 
-Preparation and chat setup continue to use `knowledge/processed/index-v3.sqlite3`
-and checksum-verified embeddings. No existing user index is replaced, renamed or
-migrated implicitly. Example commands above resolve from `backend/`.
+Preparation and chat setup use PostgreSQL index ID `reviewed-v3` and checksum-verified
+local embedding files. Apply migration 005 and explicitly ingest before starting
+retrieval; startup never writes an index. Old SQLite files remain untouched.
+Example commands above resolve from `backend/`; see [storage migration](knowledge-postgres.md).
 
 ### Reproducing offline verification
 

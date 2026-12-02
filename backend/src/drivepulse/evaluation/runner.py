@@ -272,7 +272,7 @@ def parse_args(argv=None):
     parser.add_argument("--limit", type=int, help="run at most this many questions")
     parser.add_argument("--model", help="override LLM_MODEL")
     parser.add_argument("--effort", help="override LLM_EFFORT (low, medium, high, xhigh, max)")
-    parser.add_argument("--backend", choices=["sample", "postgres"], default="sample", help="evidence backend (postgres reads DRIVEPULSE_* variables; set DRIVEPULSE_KNOWLEDGE_INDEX to attach the document index)")
+    parser.add_argument("--backend", choices=["sample", "postgres"], default="sample", help="evidence backend (postgres reads DRIVEPULSE_* variables; set DRIVEPULSE_KNOWLEDGE_INDEX_ID and DRIVEPULSE_EMBEDDING_DIR to attach the PostgreSQL document index)")
     parser.add_argument("--path", choices=["direct", "chat"], default="direct", help="direct agent loop, or the chat service a user's question goes through (needs --backend postgres and a database no other chat service is using)")
     parser.add_argument("--max-tool-calls", type=int, default=DEFAULT_MAX_TOOL_CALLS)
     parser.add_argument("--dry-run", action="store_true", help="list the questions and estimated cost; no API calls")

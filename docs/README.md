@@ -22,7 +22,8 @@ not claims about today's complete suite.
 | [Prediction storage](prediction-storage.md) | Frozen artifacts, snapshot contracts and migrations |
 | [Demo dataset](demo-dataset.md) | Fixed-date evidence import, provenance and missing data |
 | [Stored explanations](stored-explanations.md) | Explicit SHAP preparation and interpretation |
-| [Knowledge](../knowledge/README.md) | Reviewed corpus, index preparation and coverage limits |
+| [Knowledge](../knowledge/README.md) | Reviewed corpus, PostgreSQL index preparation and coverage limits |
+| [PostgreSQL retrieval migration](knowledge-postgres.md) | Fresh setup, SQLite transition, storage design and verification |
 | [Evaluation](../evaluation/README.md) | Direct and chat-service runners, manual review and numeric-check limits |
 | [Backend checks](backend-ci.md) | Locked offline CI reproduction with disposable PostgreSQL |
 
@@ -53,8 +54,9 @@ their scope and any later decisions.
 Issue #47 recovers the exact reviewed demo/SHAP originals in
 [frozen references](../knowledge/references/README.md), retaining the existing
 source hashes and passage text. Current setup guides can now evolve separately.
-Fresh ingestion uses `index-v3.sqlite3`; old indexes are preserved and must not be
-overwritten. See the knowledge guide for preparation and verification.
+Fresh ingestion uses PostgreSQL index ID `reviewed-v3` after migration 005. Legacy
+SQLite files are preserved but are no longer used for retrieval. The corpus and
+source hashes are unchanged; see the knowledge guide for preparation and verification.
 
 ## Future documentation updates
 

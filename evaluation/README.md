@@ -30,8 +30,8 @@ backend/.venv/Scripts/python -m drivepulse.evaluation --backend postgres --dry-r
 
 `--backend postgres` reads the stored evidence the same way the MCP server does, from
 `DRIVEPULSE_DATABASE_URL`, `DRIVEPULSE_SOURCE_ID`, `DRIVEPULSE_DEMO_DATE` and
-`DRIVEPULSE_ALERT_STREAM_ID`. Set `DRIVEPULSE_KNOWLEDGE_INDEX` (and optionally
-`DRIVEPULSE_EMBEDDING_DIR`) to attach the reviewed document index; citations are scored only
+`DRIVEPULSE_ALERT_STREAM_ID`. Set `DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-v3` and
+`DRIVEPULSE_EMBEDDING_DIR` to attach the prepared document index in the same PostgreSQL database; citations are scored only
 when it is attached. Without `--ids`, a run uses the questions written for the chosen backend.
 
 ### Through the chat service

@@ -3,7 +3,6 @@
 import os
 from contextlib import contextmanager
 from dataclasses import dataclass
-from pathlib import Path
 
 from drivepulse.mcp.backends import SampleBackend, ToolBackend
 
@@ -49,18 +48,18 @@ def open_backend(mode: str, environ=None):
     else:
         raise BackendConfigError(f"Unknown backend {mode!r}; use sample or postgres")
 
-    embedder = None
-    index_path = environ.get("DRIVEPULSE_KNOWLEDGE_INDEX")
-    if index_path:
-        from drivepulse.knowledge.backend import RetrievalBackend
-        from drivepulse.knowledge.embedding import Embedder
-        from drivepulse.knowledge.index import KnowledgeIndex
-
-        model_dir = environ.get("DRIVEPULSE_EMBEDDING_DIR") or str(Path(index_path).parent / "model")
-        embedder = Embedder(model_dir)
-        backend = RetrievalBackend(backend, KnowledgeIndex(index_path, embedder))
+    from drivepulse.knowledge.configuration import configured_index, load_index
+    from drivepulse.knowledge.backend import RetrievalBackend
+    index = None
     try:
-        yield OpenBackend(backend, mode, retrieval=embedder is not None)
+        settings = configured_index(environ)
+        index = load_index(*settings) if settings else None
+        if index is not None:
+            backend = RetrievalBackend(backend, index)
+    except ValueError as error:
+        raise BackendConfigError(str(error)) from None
+    try:
+        yield OpenBackend(backend, mode, retrieval=index is not None)
     finally:
-        if embedder is not None:
-            embedder.close()
+        if index is not None:
+            index.embedder.close()

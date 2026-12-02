@@ -1,5 +1,9 @@
 # Reference retrieval verification — 14 October 2026
 
+> Historical SQLite-era verification. The recorded results and source provenance
+> below are retained as measured. Current PostgreSQL setup and storage verification
+> are in [the knowledge guide](README.md) and [issue #59 migration](../docs/knowledge-postgres.md).
+
 > Historical report. On 22 October 2026, the frozen CSV blocker recorded below
 > is resolved by merged PR #16; the current corpus is seven sources / 41 passages.
 > See [current setup](README.md), [coverage audit](coverage-audit.md) and

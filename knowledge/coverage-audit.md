@@ -1,5 +1,9 @@
 # Reference coverage audit — 16 October 2026
 
+> Historical SQLite-era verification. The recorded results and source provenance
+> below are retained as measured. Current PostgreSQL setup and storage verification
+> are in [the knowledge guide](README.md) and [issue #59 migration](../docs/knowledge-postgres.md).
+
 Scope: a storage operations engineer investigating stored HDD flags, historical
 today **15 May 2026**, Toshiba MG07ACA14TA/MG08ACA16TA. Issue #13 remains open;
 the retrieval implementation is unmerged on `feat/13-reference-retrieval`.

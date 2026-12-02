@@ -1,8 +1,11 @@
 # Reviewed reference corpus and local retrieval
 
-This issue #13 milestone supplies bounded documentation passages to the existing
-`search_knowledge` MCP tool. It does not implement the issue #12 agent loop, frontend,
-model inference, telemetry storage, SHAP calculation or a production RAG service.
+This module supplies bounded reviewed passages to the existing `search_knowledge`
+MCP tool. Since issue #59, passages, metadata and embeddings are stored in the same
+PostgreSQL database as structured evidence and chats. NumPy still performs the
+bounded exact cosine scan; no pgvector extension is required. The application
+agent loop uses this module, but ingestion does not run an LLM, score drives or
+calculate SHAP.
 The historical demo date remains 15 May 2026; document reviews occurred 14–16 October 2026.
 
 ## Reviewed coverage
@@ -47,17 +50,22 @@ terms before redistributing complete documents. MiniLM weights are Apache-2.0.
 ## Reproducible local setup
 
 From `backend/`, use an isolated Python 3.11–3.12 environment. No LLM/API key, Databricks,
-cloud resource, GPU, PostgreSQL extension or paid embedding service is required:
+cloud resource, GPU, PostgreSQL extension or paid embedding service is required.
+PostgreSQL must be running, with `DRIVEPULSE_DATABASE_URL` set privately to the
+application database (or a disposable database for tests). Apply migrations first:
 
 ```powershell
 uv sync --locked --all-extras --python 3.11
+# Set DRIVEPULSE_DATABASE_URL privately; never put real credentials in committed files.
+.\.venv\Scripts\python.exe -m drivepulse.prediction migrate
+$env:DRIVEPULSE_KNOWLEDGE_INDEX_ID = 'reviewed-v3'
 .\.venv\Scripts\python.exe -m drivepulse.knowledge setup-model --corpus ..\knowledge
 .\.venv\Scripts\python.exe -m drivepulse.knowledge verify-sources --corpus ..\knowledge
-.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3
-.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3
-.\.venv\Scripts\python.exe -m drivepulse.knowledge evaluate --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3
-.\.venv\Scripts\python.exe -m drivepulse.knowledge search --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3 --query "What sector format does MG07ACA14TA use?" --drive-model "TOSHIBA MG07ACA14TA" --top-k 3
-.\.venv\Scripts\python.exe -m drivepulse.knowledge resolve --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3 --chunk-id "toshiba-mg07-manual-r02:model-table"
+.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge --index-id reviewed-v3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge ingest --corpus ..\knowledge --index-id reviewed-v3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge evaluate --corpus ..\knowledge --index-id reviewed-v3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge search --corpus ..\knowledge --index-id reviewed-v3 --query "What sector format does MG07ACA14TA use?" --drive-model "TOSHIBA MG07ACA14TA" --top-k 3
+.\.venv\Scripts\python.exe -m drivepulse.knowledge resolve --corpus ..\knowledge --index-id reviewed-v3 --chunk-id "toshiba-mg07-manual-r02:model-table"
 ```
 
 `setup-model` is the only embedding download operation. It fetches two pinned files
@@ -97,18 +105,25 @@ checkouts. Never reformat the documents without updating reviewed hashes/version
   table row is one chunk; boundaries do not detach identifiers, units or caveats.
   No overlap or free-form automatic table splitting. Maximum 256 chunks, 1,500 text
   characters per passage. Current corpus has 41 chunks.
-- Index version: `sqlite-f32-cosine-hybrid-v2`. SQLite stores each passage, metadata,
+- Index version: `postgres-f32-cosine-hybrid-v2`. PostgreSQL stores each passage, metadata,
   content checksum, little-endian float32 vector and vector checksum. Corpus and
   embedding settings are recorded in immutable configuration. Preparation is one
   transaction; identical re-ingestion verifies records without re-embedding and
   inserts zero. Conflicting content/settings are rejected; build a new explicit
-  `--index` path/version rather than overwriting historical index content.
+  `--index-id`/version rather than overwriting historical index content.
 
-For this tiny corpus, an exact vector scan plus identifier/lexical ranking is simpler
-than introducing pgvector or a vector service. No PostgreSQL extension availability
-is assumed, and no existing database migration is modified. SQLite is a separate
-**document index**, not parallel drive-evidence storage. Larger corpora would require
-revisiting the bounded scan/concurrency tradeoff, not silently lifting the limit.
+`knowledge_indexes` stores the immutable configuration/checksum and expected chunk
+count per index ID. `knowledge_chunks` stores the reviewed JSONB record, content
+checksum and little-endian float32 vector/checksum, keyed by `(index_id, chunk_id)`.
+Migration 005 is additive; existing migrations and evidence tables are unchanged.
+Preparation locks one index identity and commits all rows atomically. Read paths
+use a read-only consistent transaction and validate configuration, counts, content,
+vector dimensions, finiteness, normalization and checksums.
+
+For 41 chunks, Python exact-vector scanning plus identifier/lexical ranking remains
+inexpensive. Centralizing storage removes the SQLite file-path/setup dependency;
+it does not change retrieval quality. Larger corpora would require revisiting the
+bounded scan/concurrency tradeoff, not silently lifting the limit.
 
 A private local stdio worker isolates ONNX native libraries from LightGBM: the
 combined Windows environment failed ONNX initialization after LightGBM loaded.
@@ -127,14 +142,15 @@ results from one model must not be relabelled as applicable to another.
 ## MCP integration and teammate handoff
 
 ```powershell
-$env:DRIVEPULSE_KNOWLEDGE_INDEX = (Resolve-Path ..\knowledge\processed\index-v3.sqlite3).Path
+$env:DRIVEPULSE_KNOWLEDGE_INDEX_ID = 'reviewed-v3'
 $env:DRIVEPULSE_EMBEDDING_DIR = (Resolve-Path ..\knowledge\processed\model).Path
 python -m drivepulse.mcp
 ```
 
-This enables retrieval over either the existing labelled sample backend or the
-configured PostgreSQL backend. PostgreSQL still requires its existing explicit
-source/date/stream configuration. Without an index, existing backends return
+This attaches the PostgreSQL document index to either the labelled sample evidence
+backend or the PostgreSQL evidence backend. Even sample-plus-retrieval now needs a
+prepared PostgreSQL database. Structured evidence still requires its existing explicit
+source/date/stream configuration. Without an index ID, existing backends return
 `knowledge_retrieval_not_configured`; startup does not ingest or generate embeddings.
 An invalid configured index fails explicitly rather than pretending retrieval works.
 
@@ -144,8 +160,8 @@ adds exact hardware context. Each passage returns `source_id`, stable `chunk_id`
 `hardware`, reuse constraints and a ranking `score` with explicit semantics. Results
 include `no_relevant_results`, reason, corpus fingerprint and searched hardware.
 `resolve` maps a chunk ID back to its exact indexed supporting passage and metadata.
-No answer generation is implemented or assessed here. Issue #12 can use the stable
-IDs in `evaluation-questions.json` and retain model-specific context per call.
+Retrieval evaluation does not assess answer generation. The agent retains stable
+chunk IDs in citations and model-specific context per call.
 
 ## Verification
 
@@ -155,10 +171,10 @@ setup (no automatic download/skip when model files are missing):
 
 ```powershell
 uv sync --locked --all-extras --python 3.11
-python -m pytest tests/test_knowledge_retrieval.py tests/test_knowledge_coverage.py tests/test_mcp_server.py tests/test_tools.py -q
+python -m pytest tests/test_knowledge_retrieval.py tests/test_knowledge_coverage.py tests/test_knowledge_postgres.py tests/test_mcp_server.py tests/test_tools.py -q
 ```
 
-For the isolated PostgreSQL integration case, set `DRIVEPULSE_TEST_DATABASE_URL` to a
+For every document-storage/retrieval integration test, set `DRIVEPULSE_TEST_DATABASE_URL` to a
 local disposable-test database. Full existing model/database tests additionally need
 `[prediction,demo,dev]`. An absent database URL produces an explicit integration
 skip; that is not a full pass. Tests seed and clean an isolated schema and do not
@@ -172,19 +188,17 @@ The new 42-case authored set and its development/held-out results are in
 `coverage-evaluation.json` and `coverage-results.json`; neither is indexed.
 
 The previous v1 and v2 corpus fingerprints are deliberately not overwritten.
-The provenance repair changes two local-reference paths, leaving all 41 passage
-texts and embedding inputs unchanged. The index engine version is still
-`sqlite-f32-cosine-hybrid-v2`; the v3 filename marks the new corpus revision. Build a new
-`--index ..\knowledge\processed\index-v3.sqlite3` as above, then set
-`DRIVEPULSE_KNOWLEDGE_INDEX` to that path for MCP. No SQL migration or automatic
-replacement of an existing index occurs. Identical v3-corpus re-ingestion inserts zero;
-conflicting records/configuration still reject transactionally.
+The #47 provenance repair left all 41 passage texts and embedding inputs unchanged.
+The current corpus is selected with PostgreSQL index ID `reviewed-v3`; the storage
+engine version is `postgres-f32-cosine-hybrid-v2`. Re-ingestion inserts zero when
+configuration and content match. A different corpus/model requires a new explicit
+index ID. Old SQLite files and historical evaluation reports are preserved.
 
 From `backend/`, evaluate evidence coverage (not generated answers):
 
 ```powershell
-python -m drivepulse.knowledge evaluate-coverage --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3 --split development
-python -m drivepulse.knowledge evaluate-coverage --corpus ..\knowledge --index ..\knowledge\processed\index-v3.sqlite3 --split held_out
+python -m drivepulse.knowledge evaluate-coverage --corpus ..\knowledge --index-id reviewed-v3 --split development
+python -m drivepulse.knowledge evaluate-coverage --corpus ..\knowledge --index-id reviewed-v3 --split held_out
 ```
 
 Held-out cases must remain unused during future tuning; because this set is now
@@ -211,8 +225,9 @@ hardware facts.
 
 The 0.30 minimum remains a cosine-similarity cutoff, not a threshold on the final
 hybrid ranking score. Result count/size bounds, source allowlist, exact SMART
-identifier checks, embedding model and stored index format are unchanged. Existing
-indexes need no rebuild because neither indexed text nor embeddings changed.
+identifier checks and embedding model were unchanged by the routing follow-up.
+The later #59 storage consolidation requires migration 005 and explicit PostgreSQL
+ingestion; the corpus and embedding inputs still remain unchanged.
 
 Fallback results are labelled candidate evidence. They can be related without
 answering the requested fact: for example, the warranty query can return workload
@@ -224,3 +239,18 @@ It must not substitute prediction-model settings for a hardware overview.
 [Routing checks and trade-off review](../docs/retrieval-routing.md) records the
 bounded verification. These checks run explicitly, never on normal application
 startup. No reviewed source or frozen artifact was rewritten.
+
+## Transition from SQLite (#59)
+
+See [PostgreSQL storage migration](../docs/knowledge-postgres.md) for the complete
+upgrade and verification. Stop the backend you intend to upgrade, apply migrations,
+remove the legacy `DRIVEPULSE_KNOWLEDGE_INDEX` path setting, set
+`DRIVEPULSE_KNOWLEDGE_INDEX_ID=reviewed-v3`, and explicitly ingest the reviewed
+corpus into the existing database. Retain `DRIVEPULSE_EMBEDDING_DIR` as a local
+filesystem path. Restart and check readiness. Startup rejects legacy paths rather
+than silently disabling retrieval, writing an empty index or falling back to SQLite.
+
+Rebuilding 41 document vectors uses the pinned CPU model and costs no API tokens.
+No conversations, prediction evidence, stored SHAP or old SQLite files are deleted.
+The independent private spending ledger still uses SQLite outside application
+storage; this migration does not reset, move or replace the shared allowance.

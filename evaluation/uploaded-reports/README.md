@@ -108,7 +108,12 @@ database migration was changed.
 Two full local backend attempts reached the existing 20-minute process limit,
 without an assertion failure being reported before timeout. The second used
 per-process `OMP_THREAD_LIMIT=1`, `OPENBLAS_NUM_THREADS=1` and `MKL_NUM_THREADS=1`;
-no product settings or assertions were changed. Those full runs are **inconclusive**,
+no product settings or assertions were changed. Those local runs are **inconclusive**,
 not full-suite passes. [Verification status](verification.json) records the scope.
-The already-published #67 hosted check passed, but does not verify the subsequent
-uncommitted #68 changes. Broad hosted verification remains pending publication.
+The full hosted Ubuntu check subsequently passed **554 backend tests, zero
+failures or skips**, including the required upload-edge module, all 45 frozen
+artifact hashes and the seven-source/41-passage corpus. This verifies code commit
+`4b9ae4fe372c983d56520ccab0dd05764285a9a7` in
+[run 46906891824](https://github.com/nazarmikh/DrivePulse/actions/runs/46906891824).
+The first hosted suite took 207.92 seconds. This record update changes only
+documentation; PR #69 carries the current publication and merge status.

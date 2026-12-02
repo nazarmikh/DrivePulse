@@ -1,0 +1,41 @@
+{
+  "focused_checks": {
+    "passed": 120,
+    "failed": 0,
+    "skipped": 0,
+    "final_targeted_rerun": {
+      "passed": 2,
+      "overlaps_focused_cases": true
+    }
+  },
+  "full_backend": {
+    "status": "hosted_passed",
+    "assertion_failure_reported_before_timeout": false,
+    "second_attempt_process_environment": {
+      "OMP_THREAD_LIMIT": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "unexecuted_checks_remain_unverified": false,
+    "local_attempts": 2,
+    "local_per_attempt_limit_seconds": 1200,
+    "hosted": {
+      "passed": 554,
+      "failed": 0,
+      "skipped": 0,
+      "platform": "Ubuntu / Python 3.11 / PostgreSQL",
+      "code_commit": "4b9ae4fe372c983d56520ccab0dd05764285a9a7",
+      "run_url": "https://github.com/nazarmikh/DrivePulse/actions/runs/46906891824",
+      "artifact_hashes_verified": 45,
+      "reviewed_sources": 7,
+      "reviewed_passages": 41
+    }
+  },
+  "feature_pr_67_hosted_check": "passed; applies to cb64385, not the uncommitted issue-68 changes",
+  "live_questions_completed": 20,
+  "live_scenarios": 15,
+  "live_model_calls": 44,
+  "additional_estimated_cost_usd": 0.034346,
+  "shared_allowance_remaining_usd": 1.769211,
+  "followup_changes_committed": true
+}

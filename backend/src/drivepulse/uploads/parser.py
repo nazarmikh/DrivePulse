@@ -35,15 +35,20 @@ def parse_report(raw):
             fail('Report structure exceeds supported limits')
         if isinstance(value, dict):
             for k, v in value.items():
-                if len(k) > 200: fail('Report field name is too long')
+                if len(k) > 200 or '\x00' in k: fail('Invalid report field name')
+                try: k.encode('utf-8')
+                except UnicodeError: fail('Invalid Unicode report field name')
                 bounded(v, depth+1)
         elif isinstance(value, list):
             for v in value: bounded(v, depth+1)
-        elif isinstance(value, str) and (len(value) > 16000 or '\x00' in value):
-            fail('Report string exceeds supported limits')
+        elif isinstance(value, str):
+            if len(value) > 16000 or '\x00' in value: fail('Report string exceeds supported limits')
+            try: value.encode('utf-8')
+            except UnicodeError: fail('Invalid Unicode report string')
         elif isinstance(value, float):
             import math
             if not math.isfinite(value): fail('Non-finite JSON numbers are not supported')
+            if abs(value)>2**53: fail('Floating-point value exceeds supported precision; use an integer counter')
     bounded(data)
     version=data.get('json_format_version') if isinstance(data,dict) else None
     if not isinstance(version,list) or not version or type(version[0]) is not int or version[0]!=1 or not isinstance(data.get('smartctl'), dict):
@@ -66,12 +71,27 @@ def parse_report(raw):
         if not isinstance(a, dict) or type(a.get('id')) is not int or not 1 <= a['id'] <= 253 or a['id'] in seen:
             fail('Invalid or duplicate SMART attribute ID')
         seen.add(a['id'])
+        for key in ('name','when_failed'):
+            if a.get(key) is not None and not isinstance(a[key],str): fail('Invalid SMART attribute text field')
         if 'raw' in a and a['raw'] is not None and not isinstance(a['raw'], dict): fail('Invalid raw attribute representation')
         for key in ('value', 'worst', 'thresh'):
             if key in a and a[key] is not None and type(a[key]) is not int: fail('Invalid normalized SMART value')
         if a.get('raw'):
             for key, v in a['raw'].items():
                 if isinstance(v, (dict,list)) or isinstance(v,bool): fail('Invalid raw attribute representation')
+    # These named smartctl fields have format-defined units, unlike vendor raw values.
+    # Reject malformed types rather than attach a unit to a string or boolean.
+    for field, key in (('temperature','current'),('power_on_time','hours'),('user_capacity','bytes')):
+        obj=data.get(field)
+        if obj is None: continue
+        if not isinstance(obj,dict): fail('Invalid named measurement object')
+        value=obj.get(key)
+        if value is None: continue
+        kinds=(int,float) if field=='temperature' else (int,)
+        if type(value) not in kinds or (field!='temperature' and value<0):
+            fail('Invalid named measurement value')
+    cycles=data.get('power_cycle_count')
+    if cycles is not None and (type(cycles) is not int or cycles<0): fail('Invalid power cycle count')
     logs = {k: data[k] for k in ('ata_smart_error_log','ata_smart_self_test_log','ata_smart_extended_self_test_log') if isinstance(data.get(k),dict) and data[k]}
     if not attributes and not logs:
         fail('No supported SMART attributes or diagnostic logs were collected; collection errors are not drive failures')

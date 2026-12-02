@@ -1,0 +1,118 @@
+[
+  {
+    "case": "empty",
+    "outcome": "rejected: Report must be a nonempty JSON file no larger than 2 MiB"
+  },
+  {
+    "case": "whitespace",
+    "outcome": "rejected: Invalid UTF-8 JSON report"
+  },
+  {
+    "case": "empty_object",
+    "outcome": "rejected: Expected a smartctl JSON report (format version 1)"
+  },
+  {
+    "case": "empty_list",
+    "outcome": "rejected: Expected a smartctl JSON report (format version 1)"
+  },
+  {
+    "case": "null",
+    "outcome": "rejected: Expected a smartctl JSON report (format version 1)"
+  },
+  {
+    "case": "malformed",
+    "outcome": "rejected: Invalid UTF-8 JSON report"
+  },
+  {
+    "case": "duplicate_key",
+    "outcome": "rejected: Duplicate JSON keys are not supported"
+  },
+  {
+    "case": "nonfinite",
+    "outcome": "rejected: Non-finite JSON numbers are not supported"
+  },
+  {
+    "case": "infinite",
+    "outcome": "rejected: Non-finite JSON numbers are not supported"
+  },
+  {
+    "case": "ssd",
+    "outcome": "rejected: SSD reports are not supported in this version"
+  },
+  {
+    "case": "nvme",
+    "outcome": "rejected: This version supports ATA/SATA HDD reports only; NVMe/SCSI reports are unsupported"
+  },
+  {
+    "case": "scsi",
+    "outcome": "rejected: This version supports ATA/SATA HDD reports only; NVMe/SCSI reports are unsupported"
+  },
+  {
+    "case": "no_measurements",
+    "outcome": "rejected: No supported SMART attributes or diagnostic logs were collected; collection errors are not drive failures"
+  },
+  {
+    "case": "health_only",
+    "outcome": "rejected: No supported SMART attributes or diagnostic logs were collected; collection errors are not drive failures"
+  },
+  {
+    "case": "bad_table",
+    "outcome": "rejected: Invalid SMART attribute table"
+  },
+  {
+    "case": "bool_id",
+    "outcome": "rejected: Invalid or duplicate SMART attribute ID"
+  },
+  {
+    "case": "duplicate_id",
+    "outcome": "rejected: Invalid or duplicate SMART attribute ID"
+  },
+  {
+    "case": "bad_raw",
+    "outcome": "rejected: Invalid raw attribute representation"
+  },
+  {
+    "case": "bad_health",
+    "outcome": "rejected: Invalid report-declared SMART status"
+  },
+  {
+    "case": "bad_exit",
+    "outcome": "rejected: Invalid smartctl collection status"
+  },
+  {
+    "case": "surrogate",
+    "outcome": "ACCEPTED"
+  },
+  {
+    "case": "surrogate_key",
+    "outcome": "ACCEPTED"
+  },
+  {
+    "case": "bad_temperature",
+    "outcome": "ACCEPTED"
+  },
+  {
+    "case": "bad_capacity",
+    "outcome": "ACCEPTED"
+  },
+  {
+    "case": "negative_hours",
+    "outcome": "ACCEPTED"
+  },
+  {
+    "case": "bad_measurement_object",
+    "outcome": "ACCEPTED"
+  },
+  {
+    "case": "bad_cycle_type",
+    "outcome": "ACCEPTED"
+  },
+  {
+    "case": "bad_attribute_name",
+    "outcome": "ACCEPTED"
+  },
+  {
+    "case": "oversized",
+    "outcome": "rejected: Report must be a nonempty JSON file no larger than 2 MiB"
+  }
+]

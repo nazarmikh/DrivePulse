@@ -184,3 +184,9 @@ For an intentional future run, select `--questions evaluation/fleet-questions.js
 with the existing PostgreSQL runner and shared allowance. First use `--dry-run` to
 inspect selected cases; preserve the cumulative project ledger and avoid repeated
 paid checks when offline verification suffices. See [fleet semantics and tests](../docs/fleet-discovery.md).
+
+## Uploaded HDD reports (#68)
+
+The [uploaded-report evaluation](uploaded-reports/README.md) records frozen boundary
+fixtures, one-off live answer reviews, observed failures and focused fixes. Its
+opt-in runner uses the existing shared allowance; ordinary CI runs offline only.

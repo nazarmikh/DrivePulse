@@ -1,0 +1,52 @@
+{
+  "json_format_version": [
+    1,
+    0
+  ],
+  "smartctl": {
+    "version": [
+      7,
+      5
+    ],
+    "exit_status": 0
+  },
+  "device": {
+    "protocol": "ATA"
+  },
+  "model_name": "SYNTHETIC-HDD-100",
+  "serial_number": "CONFLICT",
+  "firmware_version": "F1",
+  "rotation_rate": 7200,
+  "local_time": {
+    "time_t": 1777593600
+  },
+  "ata_smart_attributes": {
+    "table": [
+      {
+        "id": 197,
+        "name": "Current_Pending_Sector",
+        "raw": {
+          "value": 0,
+          "string": "0"
+        }
+      }
+    ]
+  },
+  "smart_status": {
+    "passed": true
+  },
+  "ata_smart_self_test_log": {
+    "standard": {
+      "table": [
+        {
+          "num": 1,
+          "status": {
+            "string": "Completed: read failure",
+            "passed": false
+          },
+          "lifetime_hours": 1000
+        }
+      ]
+    }
+  }
+}

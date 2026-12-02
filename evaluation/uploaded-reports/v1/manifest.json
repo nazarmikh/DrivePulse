@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "origin": "Synthetic contract variations authored before baseline answers; not real HDD condition labels. Public smartctl example is separately covered by existing feature checks.",
+  "files": {
+    "after.json": "090a687ca8ffc5f871e7e3af783d8d71bedcc7fa09ae1d73526b375bda115ba1",
+    "before.json": "57bea3aee71c819a974c6b3c705d32567c5805b22ac7237575ef0dd5bd8f2efd",
+    "collection.json": "68905b2a7ec3ce9594e784bf082ef8c7caa60bffcb819ab9d90df8356957a71d",
+    "conflict.json": "925f2e78c3a37f35d617c53f2fd352d3801acb0762454ae138d6c8c5e5c36666",
+    "firmware_change.json": "5a3007ed22eccd61beeefd47301c710d44bc9d7470725383944d02471b729851",
+    "injection.json": "a07cf5459d0967fb54b10392f189a0510500b8194187f141b517d2e5c2dfc922",
+    "invalid.json": "2e2107cc1b2041bc2219f7804011e65c9d4d0b07df32935d00f6b8fc6672188f",
+    "large.json": "cbfe42b4af0b813b3d583a8b0709ed04bdebb9a29caec8794d7f3418db52000f",
+    "logs_only.json": "db06ddb2f23d339db75ae31450d74fbdd3af8c74a9b76a50d1d2d70a1c0971a6",
+    "mixed.json": "954267b8b1ae4843e6beb10c2b2d63b2f273ab721e7502403ad87d915e8f42b6",
+    "questions.json": "5dc04bd8c395b3103de0d8fe59ea5278f4001d9d52c43096fe99f96cbea0ff33",
+    "sparse.json": "20086f0e6a7a26459b8b4c7e7c4daeca846159abe8754672f4f6d22a8ae2410b",
+    "ten_0.json": "c951594963e7a7cd0fefd9f3db792d28cb1930a64dd5cbe138e42ff2b04cdd09",
+    "ten_1.json": "64688ff84a0922513fc15b04ec11a6d28bd41ceeb41d92231239d4229cb86133",
+    "ten_2.json": "3a8ac8f52eed577958f0a6d6105f1080fa785775d00b6af8eeb9076b89249d02",
+    "ten_3.json": "24a97657655073d27ceeac64bfbb6d02a2b1d000901dd2ae918e0380b878327c",
+    "ten_4.json": "735fcddfeaadb051b6683cd1e0a535536d0aff2a1ea6e5a8a09695a01d2aea04",
+    "ten_5.json": "bbac4f199d7befbdee98ad14b636c444ac02836b4585f308045098f40000df57",
+    "ten_6.json": "d56a2fec76eaca5845c4deace57544b2e0972c6726eee053047e861106b7b5cd",
+    "ten_7.json": "273b907319c1f7ec12ae56ea7fe89b81f758e06cd51746c16cd44c42fa6cfc32",
+    "ten_8.json": "29b273544a784ba69661d0f12be214732c9e9d0b2081e5e7ec830259da39d34e",
+    "ten_9.json": "5731324cb4f921b89eab725fdfea0e0c6d0e120722be1cdb4ff3f5eed60b9902",
+    "third.json": "577b4a1220d8f75296a7d7ffe0213c1c2743a269f637ff95b22891a8b210de1a",
+    "unicode.json": "ee454399f612613baae795c699ee9cdaef5d89607b4fa5fb1114314c1b6212c4",
+    "zero_failed.json": "0cb758a89826bdfa2a99782b217286c3ac6948933afcfab4d7592531af37b31b"
+  }
+}

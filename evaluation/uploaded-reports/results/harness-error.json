@@ -1,0 +1,7 @@
+{
+  "excluded_from_answer_scoring": true,
+  "reason": "The recording wrapper assumed every provider content block was a dict. Assistant SDK model blocks caused AttributeError before subsequent provider calls. The wrapper was corrected; these runs do not establish an application or answer-quality failure.",
+  "questions": 11,
+  "model_calls": 11,
+  "cost_usd": 0.005123
+}

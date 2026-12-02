@@ -56,6 +56,25 @@ def fetch_public(url, *, search=False):
     raise ValueError('Too many official-source redirects')
 
 
+def _roff_excerpt(text,query):
+    """Keep the option header when a man-page paragraph describes an override."""
+    terms=set(re.findall(r'[a-z0-9]{2,}',query.lower()))
+    candidates=[]
+    boundary=r'(?ms)(?:\A|^\.(?:Sp|TP)\s*\n)(.*?)(?=^\.(?:Sp|TP)\s*\n|\Z)'
+    for match in re.finditer(boundary,text):
+        start=match.start(1)
+        context_start=max(text.rfind('\n.TP',0,start),text.rfind('\n.SH',0,start),text.rfind('\n.SS',0,start))
+        context=text[context_start:start].split('\n.Sp',1)[0] if context_start>=0 else ''
+        context=re.sub(r'\s+',' ',context).strip()[:350]
+        lines=[x.strip() for x in match.group(1).splitlines() if x.strip()]
+        for offset in range(0,len(lines),6):
+            body=' '.join(lines[offset:offset+8])[:900]
+            score=len(terms & set(re.findall(r'[a-z0-9]{2,}',body.lower())))
+            prefix=('Option/section heading from manual: '+context+'\n\n') if context else ''
+            candidates.append((score,(prefix+body)[:1400]))
+    return max(candidates,key=lambda v:v[0],default=(0,''))[1]
+
+
 def excerpt(raw,content_type,query):
     if 'pdf' in content_type or raw.startswith(b'%PDF'):
         from pypdf import PdfReader
@@ -64,6 +83,7 @@ def excerpt(raw,content_type,query):
         text='\n'.join((p.extract_text() or '')[:12000] for p in list(reader.pages)[:12])
     else:
         text=raw.decode('utf-8',errors='replace')
+        if re.search(r'(?m)^\.(?:TH|TP|SH)\b',text): return _roff_excerpt(text,query)
         text=re.sub(r'<(script|style)\b[^>]*>.*?</\1>',' ',text,flags=re.I|re.S)
         text=html.unescape(re.sub(r'<[^>]+>',' ',text))
     lines=[re.sub(r'\s+',' ',x).strip() for x in text.splitlines() if x.strip()]
@@ -79,7 +99,7 @@ class Documentation:
 
     def lookup(self,report,query):
         if not isinstance(query,str) or not 1<=len(query.strip())<=300: raise ValueError('Documentation query must be 1..300 characters')
-        key=hashlib.sha256(json.dumps(['official-v1',report['model'],report.get('firmware'),query],ensure_ascii=False).encode()).hexdigest()
+        key=hashlib.sha256(json.dumps(['official-v2',report['model'],report.get('firmware'),query],ensure_ascii=False).encode()).hexdigest()
         cached=self.store.cache_get(key)
         if cached: return {**cached,'cached':True}
         docs=[]

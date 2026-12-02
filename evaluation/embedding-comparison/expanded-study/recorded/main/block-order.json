@@ -1,0 +1,26 @@
+[
+  [
+    "arctic",
+    "qwen",
+    "e5",
+    "minilm",
+    "jina",
+    "bge"
+  ],
+  [
+    "bge",
+    "jina",
+    "minilm",
+    "e5",
+    "qwen",
+    "arctic"
+  ],
+  [
+    "e5",
+    "minilm",
+    "jina",
+    "bge",
+    "arctic",
+    "qwen"
+  ]
+]

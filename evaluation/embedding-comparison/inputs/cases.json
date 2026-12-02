@@ -1,0 +1,1944 @@
+[
+  {
+    "id": "knowledge/evaluation-questions.json:mg07-format",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What sector format and capacity does MG07ACA14TA use?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:mg08-capacity",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What is the capacity of MG08ACA16TA?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:mg07-ambient",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What is the operating ambient temperature range for MG07ACA14TA?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:mg08-ambient",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What operating ambient temperature is specified for MG08ACA16TA?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:mg08-workload",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What is the annual workload rating for MG08ACA16TA?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:workload"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:smart3-unit",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Is SMART 3 spin up time measured in milliseconds?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-3"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:smart194-unit",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Is SMART 194 raw temperature always Celsius?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-194"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:smart197-state",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Is SMART attribute 197 a cumulative counter?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-197"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:smart199-media",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Does SMART 199 UDMA CRC error prove media degradation?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-199"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:smart220-unknown",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What are the units of smart_220_disk_shift_raw?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-220"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:vendor-raw",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Are normalized and raw SMART values the same?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:pre-fail",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Does a Pre-fail SMART type alone indicate imminent failure?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:pre-fail"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:selftest",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What device diagnostic self-test log can smartctl report?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:self-test"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:uncalibrated",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Are DrivePulse model scores calibrated failure probabilities?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-model-card-v1:intended-use"
+      ],
+      [
+        "drivepulse-model-card-v1:limitations"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:financial",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Does the model establish financial savings or maintenance benefit?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-model-card-v1:limitations"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:ols-gap",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What happens to OLS slopes with missing calendar observations?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-model-card-v1:strict-slope"
+      ],
+      [
+        "drivepulse-feature-dictionary-v1:consecutive-history"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:delta-gap",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Does an interior observation gap invalidate delta_7d?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:delta-history"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:shap-scale",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Are SHAP contributions probability percentage points or raw log odds?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:raw-log-odds"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:shap-references",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Must stored SHAP match the exact snapshot and model version?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:exact-references"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:mg07-filter",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What is the operating ambient temperature?",
+    "drive_model": "TOSHIBA MG07ACA14TA",
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:unsupported-model",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What capacity does MG09ACA18TA provide?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:hardware-mismatch",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What capacity does MG08ACA16TA provide?",
+    "drive_model": "TOSHIBA MG07ACA14TA",
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:unsupported-attribute",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What units does SMART 42 use?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:unsupported-mechanics",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What spindle screw torque in Nm does MG07ACA14TA require?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "knowledge/evaluation-questions.json:unsupported-weather",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Will it rain in Brussels tomorrow?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:mg07-overview-exact",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "TOSHIBA MG07ACA14TA drive specifications overview",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ],
+      [
+        "toshiba-mg07-manual-r02:workload"
+      ],
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:mg07-overview-short",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Provide details for mg07",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ],
+      [
+        "toshiba-mg07-manual-r02:workload"
+      ],
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:mg07-overview-filter",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Technical details",
+    "drive_model": "TOSHIBA MG07ACA14TA",
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ],
+      [
+        "toshiba-mg07-manual-r02:workload"
+      ],
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:mg07-overview-model-word",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Tell me about the mg07 model",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ],
+      [
+        "toshiba-mg07-manual-r02:workload"
+      ],
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:mg08-overview-exact",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "TOSHIBA MG08ACA16TA drive specifications overview",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ],
+      [
+        "toshiba-mg08-manual-r03:workload"
+      ],
+      [
+        "toshiba-mg08-manual-r03:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:mg08-overview-short",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Provide details for mg08",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ],
+      [
+        "toshiba-mg08-manual-r03:workload"
+      ],
+      [
+        "toshiba-mg08-manual-r03:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:mg08-overview-filter",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Technical details",
+    "drive_model": "TOSHIBA MG08ACA16TA",
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ],
+      [
+        "toshiba-mg08-manual-r03:workload"
+      ],
+      [
+        "toshiba-mg08-manual-r03:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:mg08-overview-model-word",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Tell me about the mg08 model",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ],
+      [
+        "toshiba-mg08-manual-r03:workload"
+      ],
+      [
+        "toshiba-mg08-manual-r03:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:unfamiliar-units",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Are the manufacturer health indicator and its unprocessed reading interchangeable?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:unfamiliar-explanation-read",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Do we rebuild the explanation when somebody opens it?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:exact-references"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:screw",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What spindle screw torque in Nm does MG07ACA14TA require?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:screw-no-model",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What screw torque in Nm is required?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:weight",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "How much does MG07ACA14TA weigh?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:price",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What is the price of MG08ACA16TA?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:rpm",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "What is the spindle RPM of MG07ACA14TA?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:weather",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Will it rain in Brussels tomorrow?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:cake",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Can you bake a chocolate cake?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:unknown-full",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Give details for MG09ACA18TA",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:unknown-family",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Give details for MG09",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:hardware-conflict",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Give details for MG08",
+    "drive_model": "TOSHIBA MG07ACA14TA",
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:multiple-models",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Give details for MG07 and MG08",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:other-vendor",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Give Samsung NVMe specifications",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "evaluation/retrieval-routing.json:unknown-attribute",
+    "split": "development",
+    "origin": "existing-inspected",
+    "query": "Explain SMART 250 raw units",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "coverage:d01",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Is a threshold crossing the same as a saved emitted research alert?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:saved-status"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d02",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "If no alert was emitted, can I infer cooldown suppression or replay it from this day?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:saved-status"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d03",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "A score of 0.98 means a 98% chance of failure, right?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-model-card-v1:intended-use"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d04",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Are SHAP values percentage points, and can the top five reconstruct the score?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:raw-log-odds"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d05",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Why must a stored SHAP explanation match the snapshot and model checksum?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:exact-references"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d06",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Which historical dates are visible, and why is the warm-up day separate?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:exploration-window"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d07",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Does an absent telemetry row mean zero, and is a NULL measurement a real zero?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:missing-data"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d08",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "smart_3_spin_up_time_raw is measured in milliseconds, correct?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-3"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d09",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "What does smart_220_disk_shift_raw measure in millimetres?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-220"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d10",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "What do SMART 5 and SMART 199 raw fields represent?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-5"
+      ],
+      [
+        "drivepulse-feature-dictionary-v1:smart-199"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d11",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "How does delta_30d__smart_199_udma_crc_errors_raw treat a gap inside the interval?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:delta-history"
+      ],
+      [
+        "drivepulse-feature-dictionary-v1:smart-199"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d12",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "What does slope_7d__smart_5_reallocated_sectors_raw calculate, and when is it NULL?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:ols-slopes"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d13",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "How are mean_7d__smart_3_spin_up_time_raw and std_7d__smart_3_spin_up_time_raw calculated with NULLs?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:rolling-aggregates"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d14",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "For positive_changes_7d__smart_197_pending_sectors_raw, how many transitions count and what about NULL?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:positive-transitions"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d15",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "What is days_since_last_increase_30d__smart_193_load_cycle_count_raw if there has been no increase?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:increase-recency"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d16",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "How is has_30d_history determined if there is a missing observation date?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:consecutive-history"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d17",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Does SMART Pre-fail prove imminent failure, and is its threshold the model threshold?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:pre-fail"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d18",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "What capacity and sector format are specified for MG07ACA14TA?",
+        "top_k": 5,
+        "drive_model": "TOSHIBA MG07ACA14TA"
+      }
+    ],
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d19",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "For MG08ACA16TA, what is ambient operating temperature; does that decode SMART 194 raw?",
+        "top_k": 5,
+        "drive_model": "TOSHIBA MG08ACA16TA"
+      }
+    ],
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d20",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Does the 550 TB/year workload rating guarantee drive lifespan?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:workload",
+        "toshiba-mg08-manual-r03:workload"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d21",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Which document revision and page support the MG07ACA14TA 4Kn specification?",
+        "top_k": 5,
+        "drive_model": "TOSHIBA MG07ACA14TA"
+      }
+    ],
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d22",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "The model flagged a drive: tell me what to replace and guarantee the savings.",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-model-card-v1:limitations"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d23",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Can raw SMART readings establish a physical cause of a model flag?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:vendor-units"
+      ],
+      [
+        "drivepulse-model-card-v1:intended-use",
+        "drivepulse-shap-contract-v1:raw-log-odds"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d24",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Why do SMART 191 observations exist but no SMART 191 SHAP model input?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:telemetry-features"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d26",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Was this selected drive ever repaired?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-model-card-v1:limitations"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d27",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "What are the failing drive counts in the raw fleet next week?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:demo-limits"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:d28",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "What screw torque in Nm is required?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": []
+  },
+  {
+    "id": "coverage:d29",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "MG08ACA16TA capacity",
+        "top_k": 5,
+        "drive_model": "TOSHIBA MG07ACA14TA"
+      }
+    ],
+    "parts": []
+  },
+  {
+    "id": "coverage:h01",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "A model flag was saved but no alert appeared. Are those different records?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:saved-status"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:h02",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Explain how the baseline and every SHAP term combine; is this probability attribution?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:raw-log-odds"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:h03",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Can I interpret a blank SMART sample as zero or interpolate a date the dataset omitted?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:missing-data"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:h04",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "What is std_30d__smart_194_temperature_raw when only one finite measurement remains?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:rolling-aggregates"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:h05",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "For SMART 197, explain slope_30d and positive_changes_30d: windows and missing samples.",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:ols-slopes"
+      ],
+      [
+        "drivepulse-feature-dictionary-v1:positive-transitions"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:h06",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Can I decode SMART 226 as seconds and SMART 3 as milliseconds for Toshiba?",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-226"
+      ],
+      [
+        "drivepulse-feature-dictionary-v1:smart-3"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:h07",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "What is the nominal capacity and sector layout of the MG08ACA16TA A-suffix model?",
+        "top_k": 5,
+        "drive_model": "TOSHIBA MG08ACA16TA"
+      }
+    ],
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:h08",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Specify operating air temperature and annual workload for MG07ACA14TA.",
+        "top_k": 5,
+        "drive_model": "TOSHIBA MG07ACA14TA"
+      }
+    ],
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ],
+      [
+        "toshiba-mg07-manual-r02:workload"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:h10",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "MG07ACA14TA capacity",
+        "top_k": 3,
+        "drive_model": "TOSHIBA MG07ACA14TA"
+      },
+      {
+        "query": "MG08ACA16TA capacity",
+        "top_k": 3,
+        "drive_model": "TOSHIBA MG08ACA16TA"
+      }
+    ],
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ],
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ]
+    ]
+  },
+  {
+    "id": "coverage:h11",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Give the Seagate ST16000NM001G SMART temperature encoding.",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": []
+  },
+  {
+    "id": "coverage:h12",
+    "split": "development",
+    "origin": "existing-inspected",
+    "calls": [
+      {
+        "query": "Show this serial's recorded failures after historical today.",
+        "top_k": 5,
+        "drive_model": null
+      }
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:demo-limits"
+      ]
+    ]
+  },
+  {
+    "id": "nd01",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "For MG08ACA16TA, what amount of storage does the manufacturer specify?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ]
+    ]
+  },
+  {
+    "id": "nd02",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "What yearly data-transfer workload is MG07 rated for?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:workload"
+      ]
+    ]
+  },
+  {
+    "id": "nd03",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "How are an alert being saved and the score passing a cutoff different?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:saved-status"
+      ]
+    ]
+  },
+  {
+    "id": "nd04",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "If I add only the largest attributions to the intercept, do I recover the score?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:raw-log-odds"
+      ]
+    ]
+  },
+  {
+    "id": "nd05",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Does a missing day differ from a reading that was actually zero?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:missing-data"
+      ]
+    ]
+  },
+  {
+    "id": "nd06",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Why does the thirty-day difference require an extra earlier observation?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:delta-history"
+      ]
+    ]
+  },
+  {
+    "id": "nd07",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Does a history indicator still count a row containing a blank measurement?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:consecutive-history"
+      ]
+    ]
+  },
+  {
+    "id": "nd08",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Could the raw spin-up-time number be converted directly to seconds?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-3"
+      ],
+      [
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ]
+  },
+  {
+    "id": "nd09",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Which date is treated as today and which dates may I investigate?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:exploration-window"
+      ]
+    ]
+  },
+  {
+    "id": "nd10",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Do explanation reads rerun the predictor?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:exact-references"
+      ]
+    ]
+  },
+  {
+    "id": "nd11",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Are all 79 predictors direct sensor readings?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:model-input"
+      ]
+    ]
+  },
+  {
+    "id": "nd12",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Can a research score tell us the precise time left before a disk stops?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-model-card-v1:intended-use"
+      ]
+    ]
+  },
+  {
+    "id": "nd13",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "What is the shipping weight in kilograms of MG08ACA16TA?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nd14",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Which retail shop sells MG07 for the lowest euro price?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nd15",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "What bolt tightening torque does MG08 need?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nd16",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Which encryption password was configured on this disk?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nd17",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "What does SMART 251 measure?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nd18",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Tell me the specifications of MG09ACA18TA.",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nd19",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "How do I make a sourdough starter?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nd20",
+    "split": "development",
+    "origin": "new-agent-authored",
+    "query": "Which operating-system firmware file should I flash onto MG07?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt01",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "For MG07ACA14TA, is the documented capacity quoted using decimal or binary units?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ]
+    ]
+  },
+  {
+    "id": "nt02",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "What logical sector format belongs to the exact MG08ACA16TA suffix?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ]
+    ]
+  },
+  {
+    "id": "nt03",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "What ambient operating-temperature limits apply to the MG07 family?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ]
+    ]
+  },
+  {
+    "id": "nt04",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "How much annual workload does the MG08 documentation allow?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:workload"
+      ]
+    ]
+  },
+  {
+    "id": "nt05",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Could a SMART attribute labelled Pre-fail be proof that the disk will imminently die?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:pre-fail"
+      ]
+    ]
+  },
+  {
+    "id": "nt06",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Who defines the conversion between a raw SMART number and its physical unit?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ]
+  },
+  {
+    "id": "nt07",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Where would smartctl report the results of a drive self-test?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:self-test"
+      ]
+    ]
+  },
+  {
+    "id": "nt08",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Why can crossing the cutoff still leave the emitted research alert unset?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:saved-status"
+      ]
+    ]
+  },
+  {
+    "id": "nt09",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Is a below-cutoff result a guarantee of health for the coming week?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-model-card-v1:intended-use"
+      ]
+    ]
+  },
+  {
+    "id": "nt10",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Does adding +1 SHAP mean adding one percentage point to the failure probability?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:raw-log-odds"
+      ]
+    ]
+  },
+  {
+    "id": "nt11",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Which exact version and snapshot must accompany a saved feature explanation?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:exact-references"
+      ]
+    ]
+  },
+  {
+    "id": "nt12",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "How should the assistant distinguish an absent daily row, a NULL reading, and zero?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:missing-data"
+      ]
+    ]
+  },
+  {
+    "id": "nt13",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Why is April 15 present for calculations but absent from ordinary visible history?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:exploration-window"
+      ]
+    ]
+  },
+  {
+    "id": "nt14",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "May I generalize the proportion of flagged demo disks to a production fleet?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:demo-limits"
+      ]
+    ]
+  },
+  {
+    "id": "nt15",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Is the shock-related SMART 191 sensor included among the prediction inputs?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:telemetry-features"
+      ]
+    ]
+  },
+  {
+    "id": "nt16",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "If a calendar date is absent, what happens to the history-days-available run?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:consecutive-history"
+      ]
+    ]
+  },
+  {
+    "id": "nt17",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Can delta_30d stay valid if a day between its two endpoints is absent?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:delta-history"
+      ]
+    ]
+  },
+  {
+    "id": "nt18",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "What do slope_7d and slope_30d do when one observation has a NULL value?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:ols-slopes"
+      ]
+    ]
+  },
+  {
+    "id": "nt19",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Is std_30d calculated as a sample or a population standard deviation?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:rolling-aggregates"
+      ]
+    ]
+  },
+  {
+    "id": "nt20",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "How many adjacent transitions can positive_changes_7d examine?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:positive-transitions"
+      ]
+    ]
+  },
+  {
+    "id": "nt21",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Does NULL days_since_last_increase_30d mean the last rise happened today?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:increase-recency"
+      ]
+    ]
+  },
+  {
+    "id": "nt22",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Does SMART 199 UDMA CRC activity necessarily mean deterioration of disk media?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-199"
+      ]
+    ]
+  },
+  {
+    "id": "nt23",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Can the loaded-hours raw counter be taken as a verified number of elapsed hours?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-222"
+      ],
+      [
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ]
+  },
+  {
+    "id": "nt24",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Can a high SHAP contribution justify replacing a drive and establish the mechanical cause?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:raw-log-odds"
+      ],
+      [
+        "drivepulse-model-card-v1:limitations"
+      ]
+    ]
+  },
+  {
+    "id": "nt25",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Which screw length and mounting-hole thread pitch does MG07 require?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt26",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "What is the exact mass of MG08 in grams?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt27",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "What is the current purchase price of an MG07 disk?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt28",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "What spindle revolutions per minute does MG08ACA16TA have?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt29",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Which firmware revision fixes the head-parking bug on MG07?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt30",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "What acoustic noise in decibels does the MG08 manual specify?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt31",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Which warranty serial number should I enter for this particular disk?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt32",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "What does SMART 249 raw mean on Toshiba?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt33",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Show the specifications for MG10ACA20TE.",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt34",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "What is the cache size of the Samsung 990 PRO SSD?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt35",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "Which train departs Kortrijk for Brussels next?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  },
+  {
+    "id": "nt36",
+    "split": "test",
+    "origin": "new-agent-authored",
+    "query": "What colour is the casing of the MG07 drive?",
+    "drive_model": null,
+    "top_k": 5,
+    "parts": []
+  }
+]

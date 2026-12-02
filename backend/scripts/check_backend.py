@@ -16,7 +16,7 @@ def check_report(path):
     if skipped:
         raise ValueError(f'{len(skipped)} backend checks skipped; integration checks are required')
     required = ('test_postgres_predictions', 'test_demo_package', 'test_stored_explanations',
-                'test_agent', 'test_evaluation', 'test_chat_api', 'test_knowledge_retrieval', 'test_knowledge_coverage', 'test_knowledge_postgres')
+                'test_agent', 'test_evaluation', 'test_chat_api', 'test_knowledge_retrieval', 'test_knowledge_coverage', 'test_knowledge_postgres', 'test_bm25_retrieval')
     for module in required:
         if not any(c.get('classname', '').endswith(module) for c in cases):
             raise ValueError(f'Required test module did not execute: {module}')

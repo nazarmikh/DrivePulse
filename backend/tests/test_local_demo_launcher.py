@@ -148,7 +148,7 @@ def test_failed_start_cleans_only_registered_resources(local,monkeypatch):
     def database(c,state):
         state['database']={'id':'reused','owned':False}
     monkeypatch.setattr(demo,'database',database)
-    monkeypatch.setattr(demo,'prepare',lambda _:('private-url',{'source_id':'exact','stream_id':'exact-stream','date':'2026-05-15'},{}))
+    monkeypatch.setattr(demo,'prepare',lambda _:('private-url',{'source_id':'exact','stream_id':'exact-stream','date':'2026-05-15','knowledge_index_id':'reviewed-bm25-v1'},{}))
     launched=[]
     def launch(kind,command,cwd,env,secrets,state):
         launched.append((kind,env));state[kind]={'token':'registered'}
@@ -189,7 +189,7 @@ def test_success_forces_scripted_backend_and_secret_free_browser_environment(loc
     monkeypatch.setattr(demo,'preflight',lambda:None)
     monkeypatch.setattr(demo,'free_port',lambda _:None)
     monkeypatch.setattr(demo,'database',lambda c,s:None)
-    refs={'source_id':'exact-source','stream_id':'exact-stream','date':'2026-05-15'}
+    refs={'source_id':'exact-source','stream_id':'exact-stream','date':'2026-05-15','knowledge_index_id':'reviewed-bm25-v1'}
     monkeypatch.setattr(demo,'prepare',lambda c:('private-database-url',refs,{}))
     # Startup is mocked: command construction must not require host frontend tools.
     monkeypatch.setattr(demo,'pnpm_command',lambda args:['test-pnpm',*args])
@@ -202,6 +202,7 @@ def test_success_forces_scripted_backend_and_secret_free_browser_environment(loc
     demo.start(local)
     assert captured['backend']['DRIVEPULSE_CHAT_PROVIDER']=='scripted'
     assert captured['backend']['DRIVEPULSE_SOURCE_ID']==refs['source_id']
+    assert captured['backend']['DRIVEPULSE_KNOWLEDGE_INDEX_ID']=='reviewed-bm25-v1'
     assert captured['backend']['DRIVEPULSE_ALERT_STREAM_ID']==refs['stream_id']
     assert captured['frontend']['NEXT_PUBLIC_DRIVEPULSE_FIXTURES']=='0'
     assert captured['frontend']['NEXT_PUBLIC_DRIVEPULSE_API_URL']==f"http://127.0.0.1:{local['api_port']}"

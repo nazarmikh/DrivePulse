@@ -127,6 +127,8 @@ def test_failed_runtime_load_closes_worker_and_redacts_connection_errors(monkeyp
     import drivepulse.knowledge.index as indexes
     worker=type('Worker',(),{'close':lambda self:setattr(self,'closed',True),'closed':False})()
     monkeypatch.setattr(embeddings,'Embedder',lambda _:worker)
+    import drivepulse.knowledge.configuration as configuration
+    monkeypatch.setattr(configuration, 'index_profile', lambda *a: indexes.INDEX_VERSION)
     def fail(*args,**kwargs):raise psycopg.OperationalError('postgresql://user:private-password@localhost')
     monkeypatch.setattr(indexes,'KnowledgeIndex',fail)
     with pytest.raises(ValueError,match='Cannot read PostgreSQL') as error:
@@ -143,7 +145,7 @@ def test_knowledge_cli_ingest_repeat_search_and_resolve(knowledge_database):
     model=Path(os.environ.get('DRIVEPULSE_TEST_EMBEDDING_DIR',CORPUS/'processed/model'))
     def command(operation,*arguments):
         result=subprocess.run([sys.executable,'-m','drivepulse.knowledge',operation,'--index-id','cli-verified',
-                               '--corpus',str(CORPUS),'--model-dir',str(model),*arguments],
+                               '--corpus',str(CORPUS),'--retriever','minilm','--model-dir',str(model),*arguments],
                               env=env,capture_output=True,text=True,encoding='utf-8',timeout=60)
         assert result.returncode==0,result.stderr
         return json.loads(result.stdout)

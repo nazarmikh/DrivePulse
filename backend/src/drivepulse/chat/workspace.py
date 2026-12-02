@@ -25,9 +25,9 @@ def configuration(path):
         configured_index(values)
     except ValueError as error:
         raise WorkspaceError(str(error)) from None
-    required = ('DRIVEPULSE_DATABASE_URL','DRIVEPULSE_KNOWLEDGE_INDEX_ID','DRIVEPULSE_EMBEDDING_DIR')
+    required = ('DRIVEPULSE_DATABASE_URL','DRIVEPULSE_KNOWLEDGE_INDEX_ID')
     if any(not values.get(k) for k in required):
-        raise WorkspaceError('Set explicit database, knowledge index ID and embedding-directory path')
+        raise WorkspaceError('Set an explicit database and knowledge index ID')
     from psycopg.conninfo import conninfo_to_dict
     host = conninfo_to_dict(values['DRIVEPULSE_DATABASE_URL']).get('host')
     if host not in ('127.0.0.1','localhost','::1'):
@@ -35,6 +35,8 @@ def configuration(path):
     if values.get('LLM_MODEL','claude-haiku-5-5') != 'claude-haiku-5-5':
         raise WorkspaceError('The acceptance budget is priced for claude-haiku-5-5 only')
     for k in ('DRIVEPULSE_EMBEDDING_DIR',):
+        if not values.get(k):
+            continue
         p = Path(values[k]).expanduser()
         values[k] = str((path.parent/p).resolve() if not p.is_absolute() else p.resolve())
     from drivepulse.chat.api.spending import project_ledger_path
@@ -71,7 +73,7 @@ def check(values):
         raise WorkspaceError('Expected 266 predictions and 266 stored explanations; run prepare first')
     from drivepulse.chat.api.__main__ import load_knowledge
     from drivepulse.knowledge.corpus import reviewed_corpus
-    index = load_knowledge(values['DRIVEPULSE_DATABASE_URL'],values['DRIVEPULSE_KNOWLEDGE_INDEX_ID'],values['DRIVEPULSE_EMBEDDING_DIR'])
+    index = load_knowledge(values['DRIVEPULSE_DATABASE_URL'],values['DRIVEPULSE_KNOWLEDGE_INDEX_ID'],values.get('DRIVEPULSE_EMBEDDING_DIR'))
     try:
         _,chunks,fingerprint = reviewed_corpus(ROOT/'knowledge')
         if index.configuration['corpus_sha256'] != fingerprint or len(index._rows()) != len(chunks):
@@ -79,7 +81,8 @@ def check(values):
         if not index.search('SHAP raw log odds',3).results:
             raise WorkspaceError('Reviewed-document retrieval returned no readiness evidence')
     finally:
-        index.embedder.close()
+        from drivepulse.knowledge.configuration import close_index
+        close_index(index)
     from drivepulse.chat.api.spending import SpendingLedger
     ledger = SpendingLedger(values['DRIVEPULSE_SPEND_LEDGER'],values.get('DRIVEPULSE_SPEND_LIMIT_USD','2'))
     return dict(**row,passages=len(chunks),api_key_present=bool(values.get('ANTHROPIC_API_KEY','').strip()),budget=ledger.status())
@@ -93,16 +96,19 @@ def prepare(values):
     result = PredictionRepository(values['DRIVEPULSE_DATABASE_URL']).import_demo(DATASET_ROOT)
     from drivepulse.prediction.explanations import prepare as explain
     explanations = explain(values['DRIVEPULSE_DATABASE_URL'])
-    # Separate process avoids Windows LightGBM/ONNX runtime initialization conflicts.
+    # Preparation is explicit and isolated from provider configuration.
     env = os.environ.copy()
     env.pop('ANTHROPIC_API_KEY',None)
     env.pop('DRIVEPULSE_KNOWLEDGE_INDEX',None)
     env['DRIVEPULSE_DATABASE_URL'] = values['DRIVEPULSE_DATABASE_URL']
     command = [sys.executable,'-m','drivepulse.knowledge','ingest','--corpus',str(ROOT/'knowledge'),
-               '--index-id',values['DRIVEPULSE_KNOWLEDGE_INDEX_ID'],'--model-dir',values['DRIVEPULSE_EMBEDDING_DIR']]
+               '--index-id',values['DRIVEPULSE_KNOWLEDGE_INDEX_ID'],
+               '--retriever',values.get('DRIVEPULSE_KNOWLEDGE_RETRIEVER','bm25')]
+    if values.get('DRIVEPULSE_EMBEDDING_DIR'):
+        command += ['--model-dir',values['DRIVEPULSE_EMBEDDING_DIR']]
     result_index = subprocess.run(command,env=env,capture_output=True,text=True)
     if result_index.returncode:
-        raise WorkspaceError('Knowledge preparation failed; verify migrations/model files and use an explicit versioned PostgreSQL index ID')
+        raise WorkspaceError('Knowledge preparation failed; verify migrations and use a new versioned index ID; legacy MiniLM also needs prepared model files')
     return dict(imported=result,explanations=explanations,index=json.loads(result_index.stdout))
 
 

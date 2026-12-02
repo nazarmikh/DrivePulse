@@ -1,0 +1,469 @@
+{
+  "mode": "dense",
+  "cutoff": 0.64,
+  "metrics": {
+    "supported_cases": 24,
+    "complete_supported": 14,
+    "complete_rate": 0.5833333333333334,
+    "required_parts": 26,
+    "part_hits": 14,
+    "part_recall": 0.5384615384615384,
+    "mrr_at_5": 0.5833333333333334,
+    "unsupported_cases": 12,
+    "unsupported_nonempty": 2,
+    "unsupported_nonempty_rate": 0.16666666666666663,
+    "balanced_score": 0.7083333333333334
+  },
+  "cases": [
+    {
+      "id": "nt01",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "toshiba-mg07-manual-r02:model-table",
+          "toshiba-mg08-manual-r03:model-table",
+          "toshiba-mg07-manual-r02:workload"
+        ]
+      ]
+    },
+    {
+      "id": "nt02",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "toshiba-mg08-manual-r03:model-table",
+          "toshiba-mg07-manual-r02:model-table"
+        ]
+      ]
+    },
+    {
+      "id": "nt03",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "toshiba-mg07-manual-r02:ambient-temperature",
+          "toshiba-mg08-manual-r03:ambient-temperature"
+        ]
+      ]
+    },
+    {
+      "id": "nt04",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "toshiba-mg08-manual-r03:workload",
+          "toshiba-mg07-manual-r02:workload"
+        ]
+      ]
+    },
+    {
+      "id": "nt05",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "smartmontools-smartctl-7-5:pre-fail"
+        ]
+      ]
+    },
+    {
+      "id": "nt06",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 1,
+      "rr": 0.0,
+      "returned": [
+        [
+          "drivepulse-feature-dictionary-v1:smart-220",
+          "drivepulse-feature-dictionary-v1:smart-192",
+          "drivepulse-feature-dictionary-v1:smart-222",
+          "drivepulse-feature-dictionary-v1:smart-9",
+          "drivepulse-feature-dictionary-v1:smart-194"
+        ]
+      ]
+    },
+    {
+      "id": "nt07",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "smartmontools-smartctl-7-5:self-test",
+          "smartmontools-smartctl-7-5:pre-fail"
+        ]
+      ]
+    },
+    {
+      "id": "nt08",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "drivepulse-demo-evidence-v1:saved-status"
+        ]
+      ]
+    },
+    {
+      "id": "nt09",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 1,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt10",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 1,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt11",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "drivepulse-shap-contract-v1:exact-references",
+          "drivepulse-feature-dictionary-v1:model-input"
+        ]
+      ]
+    },
+    {
+      "id": "nt12",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "drivepulse-demo-evidence-v1:missing-data"
+        ]
+      ]
+    },
+    {
+      "id": "nt13",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 1,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt14",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 1,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt15",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 1,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt16",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "drivepulse-feature-dictionary-v1:consecutive-history"
+        ]
+      ]
+    },
+    {
+      "id": "nt17",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "drivepulse-feature-dictionary-v1:delta-history"
+        ]
+      ]
+    },
+    {
+      "id": "nt18",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "drivepulse-feature-dictionary-v1:ols-slopes",
+          "drivepulse-model-card-v1:strict-slope",
+          "drivepulse-feature-dictionary-v1:consecutive-history",
+          "drivepulse-feature-dictionary-v1:delta-history",
+          "drivepulse-feature-dictionary-v1:rolling-aggregates"
+        ]
+      ]
+    },
+    {
+      "id": "nt19",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 1,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt20",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "drivepulse-feature-dictionary-v1:positive-transitions"
+        ]
+      ]
+    },
+    {
+      "id": "nt21",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "parts": 1,
+      "rr": 1.0,
+      "returned": [
+        [
+          "drivepulse-feature-dictionary-v1:increase-recency"
+        ]
+      ]
+    },
+    {
+      "id": "nt22",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 1,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt23",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 2,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt24",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 2,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt25",
+      "supported": false,
+      "complete": true,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt26",
+      "supported": false,
+      "complete": true,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt27",
+      "supported": false,
+      "complete": true,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt28",
+      "supported": false,
+      "complete": true,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt29",
+      "supported": false,
+      "complete": true,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt30",
+      "supported": false,
+      "complete": true,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt31",
+      "supported": false,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        [
+          "toshiba-mg08-manual-r03:model-table",
+          "toshiba-mg07-manual-r02:model-table"
+        ]
+      ]
+    },
+    {
+      "id": "nt32",
+      "supported": false,
+      "complete": false,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        [
+          "drivepulse-feature-dictionary-v1:smart-194",
+          "drivepulse-feature-dictionary-v1:smart-222",
+          "drivepulse-feature-dictionary-v1:smart-226",
+          "drivepulse-feature-dictionary-v1:smart-197",
+          "drivepulse-feature-dictionary-v1:smart-9"
+        ]
+      ]
+    },
+    {
+      "id": "nt33",
+      "supported": false,
+      "complete": true,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt34",
+      "supported": false,
+      "complete": true,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt35",
+      "supported": false,
+      "complete": true,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    },
+    {
+      "id": "nt36",
+      "supported": false,
+      "complete": true,
+      "part_hits": 0,
+      "parts": 0,
+      "rr": 0.0,
+      "returned": [
+        []
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "stage": "before any v2 model scoring",
+  "reviewer": "same author, source-first self-audit; not independent human review",
+  "original_input_hashes": {
+    "protocol.json": "d63300102defa463e67203ad5a60e874abe47e836985d16a016b04426b00f8ce",
+    "cases.json": "f88a34cea2219e49bd3e4db30bf207266d82e004546d9095d3cbe903fb16cc3a",
+    "needs.json": "718bebea07ea09095e577bb5a76d13fa447f02d27d36e3cf8573490179859a15",
+    "corpus.json": "20e69a39cbf825298d6f23923b20811a0247580ad87edb7e15072d8a90eee5fe"
+  },
+  "corrections": [
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-3:q0",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-3:q2",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-4:q3",
+      "change": "Ask for the exact field as well as preprocessing so generic repeated raw-input boilerplate is not falsely labelled insufficient."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-5:q2",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-9:q0",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-9:q2",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-9:q3",
+      "change": "Ask for the exact field as well as preprocessing so generic repeated raw-input boilerplate is not falsely labelled insufficient."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-12:q3",
+      "change": "Ask for the exact field as well as preprocessing so generic repeated raw-input boilerplate is not falsely labelled insufficient."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-193:q3",
+      "change": "Ask for the exact field as well as preprocessing so generic repeated raw-input boilerplate is not falsely labelled insufficient."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-194:q0",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-194:q3",
+      "change": "Ask for the exact field as well as preprocessing so generic repeated raw-input boilerplate is not falsely labelled insufficient."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-194:q2",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-194:q1",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-196:q3",
+      "change": "Ask for the exact field as well as preprocessing so generic repeated raw-input boilerplate is not falsely labelled insufficient."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-198:q1",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-198:q3",
+      "change": "Ask for the exact field as well as preprocessing so generic repeated raw-input boilerplate is not falsely labelled insufficient."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-198:q2",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-220:q0",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-220:q1",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-220:q2",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-222:q2",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-222:q0",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-222:q1",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-226:q0",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-226:q3",
+      "change": "Ask for the exact field as well as preprocessing so generic repeated raw-input boilerplate is not falsely labelled insufficient."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-226:q1",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-feature-dictionary-v1:smart-226:q2",
+      "change": "Accept the generic vendor-unit warning as sufficient for a unit-certainty question, not only the specific feature row."
+    },
+    {
+      "id": "drivepulse-demo-evidence-v1:telemetry-features:q2",
+      "change": "Represent physical-unit certainty and physical-cause inference as two claims. The dataset passage supports both; the separate caveat sources each support one."
+    }
+  ]
+}

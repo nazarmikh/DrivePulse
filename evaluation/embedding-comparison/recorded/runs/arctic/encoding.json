@@ -1,0 +1,150 @@
+{
+  "model": "arctic",
+  "model_id": "Snowflake/snowflake-arctic-embed-xs",
+  "revision": "d8c86521100d3556476a063fc2342036d45c106f",
+  "files": {
+    "tokenizer.json": {
+      "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854",
+      "bytes": 711649,
+      "published_lfs_sha256": null
+    },
+    "tokenizer_config.json": {
+      "sha256": "9ca59277519f6e3692c8685e26b94d4afca2d5438deff66483db495e48735810",
+      "bytes": 1433,
+      "published_lfs_sha256": null
+    },
+    "config.json": {
+      "sha256": "d7d071046ab952af96b7abad788db7ab3fc997b465e1b9914ff39707092254ec",
+      "bytes": 737,
+      "published_lfs_sha256": null
+    },
+    "config_sentence_transformers.json": {
+      "sha256": "26a4caecbc808973e5b3b3a04484db1389078b0458254e4dd617ff361e2f378a",
+      "bytes": 252,
+      "published_lfs_sha256": null
+    },
+    "1_Pooling/config.json": {
+      "sha256": "83eeb6d0c128b377a452f121f8c5a19bbbf9322092a87b856ef782f4ad2326b9",
+      "bytes": 296,
+      "published_lfs_sha256": null
+    },
+    "onnx/model.onnx": {
+      "sha256": "cf2698d30ff05da02c70a088313bad56e5c2f401d734cb24a8390d446111936c",
+      "bytes": 90387631,
+      "published_lfs_sha256": "cf2698d30ff05da02c70a088313bad56e5c2f401d734cb24a8390d446111936c"
+    },
+    "special_tokens_map.json": {
+      "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+      "bytes": 695,
+      "published_lfs_sha256": null
+    },
+    "sentence_bert_config.json": {
+      "sha256": "4dfc17a899f3ea25b5c8e9034a1d0d9ebd96eca0868b015a89d1d748c38e4b2f",
+      "bytes": 107,
+      "published_lfs_sha256": null
+    }
+  },
+  "runtime": "ONNX Runtime 1.23.2 CPU float32",
+  "prefixes": [
+    "Represent this sentence for searching relevant passages: ",
+    ""
+  ],
+  "dimensions": 384,
+  "max_input_tokens_seen": 143,
+  "max_input_tokens_allowed": 512,
+  "pooling": "CLS",
+  "cpu_threads": 2,
+  "batch_size": 8,
+  "load_seconds": 0.4641462000145111,
+  "corpus_embedding_seconds": 1.3919256000081077,
+  "all_query_embedding_seconds": 1.4586201999918558,
+  "unique_query_count": 157,
+  "peak_process_rss_bytes": 230686720,
+  "model_files_bytes": 91102800,
+  "query_latency_ms": {
+    "median": 8.143099985318258,
+    "p95": 11.820939999597613,
+    "samples": 60,
+    "raw": [
+      8.791400003246963,
+      7.7025000064168125,
+      8.347700000740588,
+      7.847600005334243,
+      9.001899976283312,
+      7.519600010709837,
+      6.87309997738339,
+      6.566600000951439,
+      7.789600000251085,
+      8.397600002354011,
+      7.383399992249906,
+      8.798700000625104,
+      7.918899995274842,
+      8.187500003259629,
+      7.192699995357543,
+      7.443699985742569,
+      7.8498999937437475,
+      7.845699990866706,
+      7.818199985194951,
+      6.845900003099814,
+      8.274399995571002,
+      8.989299996756017,
+      11.655399983283132,
+      12.508599989814684,
+      11.802900000475347,
+      8.196500013582408,
+      7.387000019662082,
+      8.397099998546764,
+      12.163699982920662,
+      11.488899996038526,
+      9.544300002744421,
+      8.19629998295568,
+      8.181899989722297,
+      8.892199984984472,
+      7.775800011586398,
+      7.8477000060956925,
+      8.132099988870323,
+      8.180099976016209,
+      7.767900009639561,
+      6.293600017670542,
+      9.987700002966449,
+      8.038200001465157,
+      8.959099999628961,
+      8.298900007503107,
+      8.684600004926324,
+      8.612699981313199,
+      7.722499984083697,
+      6.553000013809651,
+      8.282000024337322,
+      15.19390000612475,
+      7.515800010878593,
+      7.071999978506938,
+      7.470800017472357,
+      8.440200006589293,
+      7.22719999612309,
+      7.395700027700514,
+      7.747900002868846,
+      8.154099981766194,
+      9.076499991351739,
+      7.324000005610287
+    ]
+  },
+  "batch_padding_max_absolute_error": 0.0,
+  "corpus_sha256": "e538bfa34753b56d3a86085a7aa177821e678fa1ab0be01c3691a1256514193c",
+  "input_hashes": {
+    "protocol.json": "81a87a6e86f5fe5306dcba6f71458cea3f7cf5b32e303e59ac0eb78d033404e1",
+    "cases.json": "b2fed8deac80a17d12479856beb975b5f7dafc6bf22842076d447b00edfe5ec6",
+    "corpus.json": "20e69a39cbf825298d6f23923b20811a0247580ad87edb7e15072d8a90eee5fe"
+  },
+  "files_sha256": {
+    "vectors.npz": "249aecc6237a2cd5c8bd4298de99b8fd3e8d97c1004f5d471c3476d2c9fa094a",
+    "queries.json": "818ba6a16c330de1c792859a7ecf267942a842e2df1cc3e3a6392270b8009153"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.1",
+    "psutil": "7.1.3"
+  }
+}

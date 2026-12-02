@@ -220,6 +220,10 @@ dev = [
     { name = "pytest" },
     { name = "pytest-asyncio" },
 ]
+embeddings = [
+    { name = "onnxruntime" },
+    { name = "tokenizers" },
+]
 prediction = [
     { name = "lightgbm" },
     { name = "numpy" },
@@ -229,10 +233,8 @@ prediction = [
 ]
 retrieval = [
     { name = "numpy" },
-    { name = "onnxruntime" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pypdf" },
-    { name = "tokenizers" },
 ]
 
 [package.metadata]
@@ -243,7 +245,7 @@ requires-dist = [
     { name = "mcp", specifier = ">=2,<3" },
     { name = "numpy", marker = "extra == 'prediction'", specifier = "==1.26.4" },
     { name = "numpy", marker = "extra == 'retrieval'", specifier = "==1.26.4" },
-    { name = "onnxruntime", marker = "extra == 'retrieval'", specifier = "==1.23.2" },
+    { name = "onnxruntime", marker = "extra == 'embeddings'", specifier = "==1.23.2" },
     { name = "pandas", marker = "extra == 'prediction'", specifier = "==2.1.4" },
     { name = "psycopg", extras = ["binary"], marker = "extra == 'prediction'", specifier = ">=3.3,<4" },
     { name = "psycopg", extras = ["binary"], marker = "extra == 'retrieval'", specifier = ">=3.3,<4" },
@@ -255,10 +257,10 @@ requires-dist = [
     { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = ">=1" },
     { name = "scipy", marker = "extra == 'prediction'", specifier = "==1.11.4" },
     { name = "starlette", marker = "extra == 'api'", specifier = "==1.7.0" },
-    { name = "tokenizers", marker = "extra == 'retrieval'", specifier = "==0.22.1" },
+    { name = "tokenizers", marker = "extra == 'embeddings'", specifier = "==0.22.1" },
     { name = "uvicorn", marker = "extra == 'api'", specifier = "==0.54.0" },
 ]
-provides-extras = ["api", "retrieval", "demo", "prediction", "dev"]
+provides-extras = ["api", "retrieval", "embeddings", "demo", "prediction", "dev"]
 
 [[package]]
 name = "filelock"

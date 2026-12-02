@@ -13,7 +13,7 @@ Use Python **3.11–3.12**; CI uses 3.11.16. From `backend/`, with uv installed:
 uv sync --locked --all-extras --python 3.11
 ```
 
-This installs the `api`, `prediction`, `demo`, `retrieval` and `dev` extras from
+This installs the `api`, `prediction`, `demo`, `retrieval`, `embeddings` and `dev` extras from
 `uv.lock`. Activate `.venv` when using bare `python` below, or use
 `.venv/Scripts/python.exe` explicitly on Windows (`.venv/bin/python` elsewhere).
 
@@ -37,7 +37,7 @@ variables but is not automatically loaded by every entry point.
 - [Snapshot storage](../docs/prediction-storage.md): frozen LightGBM artifacts, contracts, PostgreSQL migrations and generic snapshot imports.
 - [Demo dataset](../docs/demo-dataset.md): packaged 266-drive evidence for 15 May 2026, exact references and visible/warm-up separation.
 - [Stored explanations](../docs/stored-explanations.md): explicit native SHAP preparation for all 266 predictions and subsequent stored reads.
-- [Knowledge retrieval](../knowledge/README.md): seven reviewed sources, 41 passages, pinned CPU embeddings and PostgreSQL index preparation.
+- [Knowledge retrieval](../knowledge/README.md): seven reviewed sources, 41 passages, model-free BM25 and PostgreSQL index preparation. The optional `embeddings` extra retains legacy MiniLM regression support.
 
 Imports and preparation are explicit repeat-safe operations. Reads do not load a
 scorer, infer new predictions or calculate SHAP. The fixed-date demo uses
@@ -82,7 +82,7 @@ No provider key or paid API is used in offline verification.
 | `chat/`, `chat/api/` | Agent loop, providers and persistent HTTP service |
 | `config.py` | Settings for direct live-provider use |
 | `mcp/` | Tool contracts, server and sample/stored backends |
-| `knowledge/` | Corpus validation, embeddings, PostgreSQL document retrieval |
+| `knowledge/` | Corpus validation, BM25/legacy retrieval, PostgreSQL document indexes |
 | `prediction/` | Snapshot validation/scoring, packaged demo and explicit explanation preparation |
 | `storage/` | PostgreSQL repositories and additive migrations |
 | `evaluation/` | Direct runner, citations/numbers and mutation tests |

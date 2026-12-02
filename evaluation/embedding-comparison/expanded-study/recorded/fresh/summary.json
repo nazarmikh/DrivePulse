@@ -1,0 +1,62 @@
+{
+  "selected_before_fresh_scoring": "arctic",
+  "best_observed_encoder": "arctic",
+  "deficit_to_best": 0.0,
+  "metrics": {
+    "minilm": {
+      "macro_complete": 0.5851190476190476,
+      "macro_ndcg": 0.7602009368965525,
+      "macro_correct_empty": 0.7083333333333333,
+      "utility": 0.6596930913669953,
+      "positive_cases": 41,
+      "complete_cases": 26,
+      "negative_cases": 17,
+      "nonempty_unsupported": 5,
+      "part_hits": 26,
+      "part_count": 41,
+      "macro_mrr": 0.5712301587301587
+    },
+    "arctic": {
+      "macro_complete": 0.6738095238095239,
+      "macro_ndcg": 0.7764945728030723,
+      "macro_correct_empty": 0.8819444444444444,
+      "utility": 0.7515145162166412,
+      "positive_cases": 41,
+      "complete_cases": 27,
+      "negative_cases": 17,
+      "nonempty_unsupported": 2,
+      "part_hits": 27,
+      "part_count": 41,
+      "macro_mrr": 0.6351190476190476
+    },
+    "e5": {
+      "macro_complete": 0.6946428571428571,
+      "macro_ndcg": 0.9006687627346607,
+      "macro_correct_empty": 0.6527777777777778,
+      "utility": 0.7356830636995382,
+      "positive_cases": 41,
+      "complete_cases": 27,
+      "negative_cases": 17,
+      "nonempty_unsupported": 6,
+      "part_hits": 27,
+      "part_count": 41,
+      "macro_mrr": 0.6946428571428571
+    },
+    "bm25": {
+      "macro_complete": 0.8666666666666667,
+      "macro_ndcg": 0.9040558622997896,
+      "macro_correct_empty": 0.9375,
+      "utility": 0.8937222989082807,
+      "positive_cases": 41,
+      "complete_cases": 34,
+      "negative_cases": 17,
+      "nonempty_unsupported": 1,
+      "part_hits": 34,
+      "part_count": 41,
+      "macro_mrr": 0.834920634920635
+    }
+  },
+  "settings_hash": "960d4a295a6c141b20b74bf72a6856fb84fe7675ad85eb7b76f217bddf7d39df",
+  "scope": "New wordings on the same source-first self-labelled corpus, not independent human validation or unseen-topic generalization.",
+  "unstable_selection_flag": false
+}

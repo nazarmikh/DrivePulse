@@ -3,12 +3,8 @@
 The launcher starts PostgreSQL, imports the packaged historical demo, and starts
 the backend and frontend. Answers are **scripted test responses**, with real stored
 prediction references and PostgreSQL chat persistence. It never enables a live
-provider, computes predictions/SHAP, or prepares a retrieval index. This is a
-loopback-only demo without authentication or per-user privacy boundaries.
-The database migration now also creates empty document-index tables; the scripted
-launcher still does not prepare or use retrieval. For documented answers, use the
-explicit [PostgreSQL knowledge setup](../knowledge/README.md) and live-workspace
-readiness path. The separate spending ledger is unchanged.
+provider or computes predictions/SHAP. This is a loopback-only demo without authentication or per-user privacy boundaries.
+Startup explicitly prepares the 41 reviewed passages as a PostgreSQL BM25 index, without an embedding model or download. The scripted provider remains deterministic: it does not autonomously choose documentation tools. For actual question-driven document searches use the opt-in [live workspace](live-workspace.md). The separate spending ledger is unchanged.
 
 ## First-run prerequisites
 

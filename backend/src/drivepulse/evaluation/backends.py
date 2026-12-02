@@ -62,4 +62,5 @@ def open_backend(mode: str, environ=None):
         yield OpenBackend(backend, mode, retrieval=index is not None)
     finally:
         if index is not None:
-            index.embedder.close()
+            from drivepulse.knowledge.configuration import close_index
+            close_index(index)

@@ -1,0 +1,150 @@
+{
+  "model": "qwen",
+  "model_id": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "files": {
+    "tokenizer.json": {
+      "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+      "bytes": 11423705,
+      "published_lfs_sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+    },
+    "tokenizer_config.json": {
+      "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+      "bytes": 9706,
+      "published_lfs_sha256": null
+    },
+    "config.json": {
+      "sha256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+      "bytes": 727,
+      "published_lfs_sha256": null
+    },
+    "config_sentence_transformers.json": {
+      "sha256": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961",
+      "bytes": 215,
+      "published_lfs_sha256": null
+    },
+    "1_Pooling/config.json": {
+      "sha256": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd",
+      "bytes": 313,
+      "published_lfs_sha256": null
+    },
+    "model.safetensors": {
+      "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "bytes": 1191586416,
+      "published_lfs_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+    },
+    "vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "bytes": 2776833,
+      "published_lfs_sha256": null
+    },
+    "merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "bytes": 1671853,
+      "published_lfs_sha256": null
+    }
+  },
+  "runtime": "PyTorch CPU float32 / SDPA",
+  "prefixes": [
+    "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+    ""
+  ],
+  "dimensions": 1024,
+  "max_input_tokens_seen": 152,
+  "max_input_tokens_allowed": 32768,
+  "pooling": "last token, left padding",
+  "cpu_threads": 2,
+  "batch_size": 8,
+  "load_seconds": 31.256879099993967,
+  "corpus_embedding_seconds": 55.720696800010046,
+  "all_query_embedding_seconds": 73.97776940002223,
+  "unique_query_count": 157,
+  "peak_process_rss_bytes": 3949047808,
+  "model_files_bytes": 1207469768,
+  "query_latency_ms": {
+    "median": 538.0537999881199,
+    "p95": 692.2859250174952,
+    "samples": 60,
+    "raw": [
+      644.0604999952484,
+      526.3817000086419,
+      621.4859999890905,
+      575.0110000080895,
+      575.4060000181198,
+      629.2415000207257,
+      458.12510000541806,
+      565.9321999992244,
+      538.0119999754243,
+      648.0845999903977,
+      522.2620000131428,
+      502.8766000177711,
+      691.8291000183672,
+      449.76850002422,
+      790.7268000126351,
+      527.4628000042867,
+      526.6843999852426,
+      549.2739999899641,
+      486.9810999953188,
+      726.1102999909781,
+      700.9656000009272,
+      599.2153999977745,
+      605.0562000018544,
+      530.6020000134595,
+      691.4515000244137,
+      479.5432999962941,
+      563.5954999888781,
+      479.546799993841,
+      531.4874000032432,
+      573.6045000085142,
+      494.7747999976855,
+      538.0956000008155,
+      651.3727999990806,
+      534.7949000133667,
+      518.4994000010192,
+      513.8703999982681,
+      561.4538000081666,
+      545.9074999962468,
+      480.6995000108145,
+      489.1768000088632,
+      530.1834000274539,
+      525.8390000090003,
+      583.0857000255492,
+      610.4235000093468,
+      647.6202999765519,
+      483.5847000067588,
+      529.4388000038452,
+      513.0467000126373,
+      550.080999993952,
+      658.2515999907628,
+      480.521299992688,
+      543.1123999878764,
+      558.6975999758579,
+      487.22839998663403,
+      608.2483000063803,
+      498.37570000090636,
+      503.690599987749,
+      559.7325999988243,
+      478.4131999767851,
+      523.1048999994528
+    ]
+  },
+  "batch_padding_max_absolute_error": 1.73225998878479e-07,
+  "corpus_sha256": "e538bfa34753b56d3a86085a7aa177821e678fa1ab0be01c3691a1256514193c",
+  "input_hashes": {
+    "protocol.json": "81a87a6e86f5fe5306dcba6f71458cea3f7cf5b32e303e59ac0eb78d033404e1",
+    "cases.json": "b2fed8deac80a17d12479856beb975b5f7dafc6bf22842076d447b00edfe5ec6",
+    "corpus.json": "20e69a39cbf825298d6f23923b20811a0247580ad87edb7e15072d8a90eee5fe"
+  },
+  "files_sha256": {
+    "vectors.npz": "c583d1950f96199de92504c90d962ea7644c04b7f94a632300706b058851aae6",
+    "queries.json": "818ba6a16c330de1c792859a7ecf267942a842e2df1cc3e3a6392270b8009153"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.1",
+    "psutil": "7.1.3"
+  }
+}

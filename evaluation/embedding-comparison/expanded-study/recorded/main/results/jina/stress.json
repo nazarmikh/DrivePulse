@@ -1,0 +1,142 @@
+{
+  "cutoff": 0.5024430453777313,
+  "metrics": {
+    "macro_complete": 1.0,
+    "macro_ndcg": 0.8065735963827292,
+    "macro_correct_empty": null,
+    "utility": null,
+    "positive_cases": 4,
+    "complete_cases": 4,
+    "negative_cases": 0,
+    "nonempty_unsupported": 0,
+    "part_hits": 4,
+    "part_count": 4,
+    "macro_mrr": 1.0
+  },
+  "cases": [
+    {
+      "id": "caveat:0",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "returned": [
+        "drivepulse-feature-dictionary-v1:smart-194",
+        "smartmontools-smartctl-7-5:vendor-units",
+        "drivepulse-feature-dictionary-v1:smart-198",
+        "drivepulse-feature-dictionary-v1:smart-199",
+        "drivepulse-feature-dictionary-v1:smart-197"
+      ],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-194",
+        "smartmontools-smartctl-7-5:vendor-units",
+        "drivepulse-feature-dictionary-v1:smart-198",
+        "drivepulse-feature-dictionary-v1:smart-199",
+        "drivepulse-feature-dictionary-v1:smart-197"
+      ],
+      "scores": [
+        0.6272687315940857,
+        0.6018977761268616,
+        0.5507997870445251,
+        0.5315999984741211,
+        0.5149515867233276
+      ]
+    },
+    {
+      "id": "caveat:1",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "returned": [
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-222"
+      ],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "drivepulse-feature-dictionary-v1:smart-3",
+        "drivepulse-feature-dictionary-v1:smart-12"
+      ],
+      "scores": [
+        0.5658869743347168,
+        0.5192362666130066,
+        0.4782651662826538,
+        0.46375226974487305,
+        0.4410659372806549
+      ]
+    },
+    {
+      "id": "caveat:2",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "returned": [
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "smartmontools-smartctl-7-5:vendor-units",
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-226"
+      ],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "smartmontools-smartctl-7-5:vendor-units",
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-192"
+      ],
+      "scores": [
+        0.6049981713294983,
+        0.5867632627487183,
+        0.5803442597389221,
+        0.5603258609771729,
+        0.46100306510925293
+      ]
+    },
+    {
+      "id": "caveat:3",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "returned": [
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "drivepulse-feature-dictionary-v1:smart-9",
+        "drivepulse-feature-dictionary-v1:smart-3"
+      ],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "drivepulse-feature-dictionary-v1:smart-9",
+        "drivepulse-feature-dictionary-v1:smart-3"
+      ],
+      "scores": [
+        0.7135419845581055,
+        0.6664198040962219,
+        0.6172769069671631,
+        0.5827528834342957,
+        0.572628378868103
+      ]
+    }
+  ]
+}

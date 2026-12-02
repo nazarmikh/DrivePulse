@@ -1,0 +1,128 @@
+{
+  "cutoff": 0.8423206210136414,
+  "metrics": {
+    "macro_complete": 0.5,
+    "macro_ndcg": 0.8065735963827292,
+    "macro_correct_empty": null,
+    "utility": null,
+    "positive_cases": 4,
+    "complete_cases": 2,
+    "negative_cases": 0,
+    "nonempty_unsupported": 0,
+    "part_hits": 2,
+    "part_count": 4,
+    "macro_mrr": 0.5
+  },
+  "cases": [
+    {
+      "id": "caveat:0",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "returned": [
+        "drivepulse-feature-dictionary-v1:smart-194",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-194",
+        "smartmontools-smartctl-7-5:vendor-units",
+        "toshiba-mg08-manual-r03:ambient-temperature",
+        "toshiba-mg07-manual-r02:ambient-temperature",
+        "drivepulse-feature-dictionary-v1:smart-197"
+      ],
+      "scores": [
+        0.8440644145011902,
+        0.8426702618598938,
+        0.8401130437850952,
+        0.8390567302703857,
+        0.8220255970954895
+      ]
+    },
+    {
+      "id": "caveat:1",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "part_count": 1,
+      "rr": 0.0,
+      "ndcg": 0.6131471927654584,
+      "returned": [],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-196",
+        "drivepulse-feature-dictionary-v1:smart-193",
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-192"
+      ],
+      "scores": [
+        0.8408150672912598,
+        0.8334146738052368,
+        0.8301114439964294,
+        0.8283977508544922,
+        0.827736496925354
+      ]
+    },
+    {
+      "id": "caveat:2",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": false,
+      "part_hits": 0,
+      "part_count": 1,
+      "rr": 0.0,
+      "ndcg": 1.0,
+      "returned": [],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "smartmontools-smartctl-7-5:vendor-units",
+        "toshiba-mg08-manual-r03:ambient-temperature",
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-194"
+      ],
+      "scores": [
+        0.8329952359199524,
+        0.828231692314148,
+        0.8207518458366394,
+        0.8165894746780396,
+        0.8164997696876526
+      ]
+    },
+    {
+      "id": "caveat:3",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "returned": [
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-226"
+      ],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "drivepulse-feature-dictionary-v1:smart-9",
+        "drivepulse-feature-dictionary-v1:smart-192"
+      ],
+      "scores": [
+        0.8684014678001404,
+        0.8449355959892273,
+        0.8354867696762085,
+        0.8303557634353638,
+        0.8242309093475342
+      ]
+    }
+  ]
+}

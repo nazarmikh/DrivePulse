@@ -23,6 +23,7 @@ not claims about today's complete suite.
 | [Demo dataset](demo-dataset.md) | Fixed-date evidence import, provenance and missing data |
 | [Stored explanations](stored-explanations.md) | Explicit SHAP preparation and interpretation |
 | [Knowledge](../knowledge/README.md) | Reviewed corpus, PostgreSQL index preparation and coverage limits |
+| [BM25 retrieval](bm25-retrieval.md) | Selection rationale, current ranking rules, verification and remaining misses |
 | [PostgreSQL retrieval migration](knowledge-postgres.md) | Fresh setup, SQLite transition, storage design and verification |
 | [Evaluation](../evaluation/README.md) | Direct and chat-service runners, manual review and numeric-check limits |
 | [Backend checks](backend-ci.md) | Locked offline CI reproduction with disposable PostgreSQL |
@@ -54,7 +55,7 @@ their scope and any later decisions.
 Issue #47 recovers the exact reviewed demo/SHAP originals in
 [frozen references](../knowledge/references/README.md), retaining the existing
 source hashes and passage text. Current setup guides can now evolve separately.
-Fresh ingestion uses PostgreSQL index ID `reviewed-v3` after migration 005. Legacy
+Fresh ingestion uses PostgreSQL BM25 index ID `reviewed-bm25-v1` after migrations through 006. Existing vector indexes remain intact. Legacy
 SQLite files are preserved but are no longer used for retrieval. The corpus and
 source hashes are unchanged; see the knowledge guide for preparation and verification.
 
@@ -68,3 +69,11 @@ source hashes are unchanged; see the knowledge guide for preparation and verific
 Documentation provenance: the earlier #47 refresh used main `e58278d` on 22 October 2026. Current consistency notes were reconciled in #55 on 24 November 2026.
 
 - [Retrieval wording and overview routing](retrieval-routing.md): bounded fallback, preserved boundaries and one-off live acceptance.
+
+- [Local embedding comparison](../evaluation/embedding-comparison/README.md): dated
+  four-model CPU/retrieval experiment, frozen settings and limits; no production
+  encoder replacement.
+
+- [Expanded embedding investigation](../evaluation/embedding-comparison/expanded-study/report.md):
+  six encoders, lexical baseline, grouped calibration and fresh confirmation;
+  research recommendations are separate from the deployed MiniLM configuration.

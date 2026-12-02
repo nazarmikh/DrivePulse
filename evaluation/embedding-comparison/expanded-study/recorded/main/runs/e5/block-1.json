@@ -1,0 +1,126 @@
+{
+  "model": "e5",
+  "block": 1,
+  "runtime": "ONNX Runtime 1.23.2 CPU float32",
+  "load_seconds": 0.528462699992815,
+  "peak_process_rss_bytes": 276537344,
+  "timing_ms": [
+    14.708900009281933,
+    15.29320000554435,
+    14.97600000584498,
+    16.065899981185794,
+    14.855499990517274,
+    14.884500007610768,
+    15.362600010121241,
+    15.39389998652041,
+    19.05220001935959,
+    13.422099989838898,
+    12.181300000520423,
+    18.185900000389665,
+    13.716000015847385,
+    17.071600013878196,
+    18.70250000501983,
+    16.57479998539202,
+    17.20859998022206,
+    15.260299987858161,
+    17.86959997843951,
+    15.211999998427927,
+    14.357800013385713,
+    17.3748999950476,
+    20.42069999151863,
+    14.7374999942258,
+    16.926899988902733,
+    15.6649999844376,
+    15.194599982351065,
+    17.38489998388104,
+    15.619399986462668,
+    15.66060000914149,
+    14.974799996707588,
+    16.124999994644895,
+    16.77299998118542,
+    15.010299975983799,
+    12.514700007159263,
+    18.966800009366125,
+    15.268399991327897,
+    16.801799996756017,
+    18.39850001852028,
+    18.43249998637475,
+    16.792999987956136,
+    15.294299984816462,
+    16.87399999354966,
+    13.770199991995469,
+    13.411099993390962,
+    13.386499980697408,
+    19.31569998851046,
+    15.564400004222989
+  ],
+  "median_ms": 15.591899995342828,
+  "p95_ms": 19.022310015861876,
+  "max_input_tokens_seen": 31,
+  "prefixes": [
+    "query: ",
+    "passage: "
+  ],
+  "dimensions": 384,
+  "batch_padding_max_abs_error": null,
+  "corpus_seconds": null,
+  "all_query_seconds": null,
+  "model_identity": {
+    "model_id": "intfloat/e5-small-v2",
+    "revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "bytes": 711396,
+        "published_lfs_sha256": null
+      },
+      "tokenizer_config.json": {
+        "sha256": "ae83fa6ca0333117ff12606020af925d648667ef70d92ff7f27d781ba0ca4544",
+        "bytes": 314,
+        "published_lfs_sha256": null
+      },
+      "config.json": {
+        "sha256": "5dfb0363cd0243be179c03bcaafd1542d0fbb95e8cbcf575fff3e229342adc2f",
+        "bytes": 615,
+        "published_lfs_sha256": null
+      },
+      "model.onnx": {
+        "sha256": "4b8205be2a3c5fc53c6534d76a2012064f7309c162b806f2889c6ec8ec4fdcba",
+        "bytes": 133093468,
+        "published_lfs_sha256": "4b8205be2a3c5fc53c6534d76a2012064f7309c162b806f2889c6ec8ec4fdcba"
+      },
+      "1_Pooling/config.json": {
+        "sha256": "987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0",
+        "bytes": 200,
+        "published_lfs_sha256": null
+      },
+      "special_tokens_map.json": {
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "bytes": 125,
+        "published_lfs_sha256": null
+      },
+      "sentence_bert_config.json": {
+        "sha256": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529",
+        "bytes": 57,
+        "published_lfs_sha256": null
+      },
+      "README.md": {
+        "sha256": "0d57eda4766cc7ac045f2bf7e700286ea5a8360bb9b57278f67f9b8ef60b0b24",
+        "bytes": 67791,
+        "published_lfs_sha256": null
+      }
+    },
+    "license": "MIT"
+  },
+  "input_hashes": {
+    "protocol.json": "f3ff521a3cca6e1b27ac33c3b27a941bf3894ade3f50836b306c00e09b1f8f60",
+    "cases.json": "446560efda37a7b953f9e410fed5531f9cb359de65b6808a757a980d0f278c2c",
+    "needs.json": "718bebea07ea09095e577bb5a76d13fa447f02d27d36e3cf8573490179859a15",
+    "corpus.json": "20e69a39cbf825298d6f23923b20811a0247580ad87edb7e15072d8a90eee5fe",
+    "label-audit.json": "7422307cf40f7a3b947f2262fbf08656c19c7505c9c97d809d7e288d8e790bf8"
+  },
+  "model_files_bytes": 133873966,
+  "study_source_sha256": "d124360da415996c26295ba54c457247ef8915dfc42d2a34a0622d51c771098b",
+  "baseline_source_sha256": "94f02b5502c811accc42298d2fa98ce41371df4f25237d480e2a8fd1f6accb5f",
+  "retrieval_source_sha256": "ad06ffddd28868b76afefac38a31b70401c8a8a033cdd8d75a0bf3f7efe6d3e7"
+}

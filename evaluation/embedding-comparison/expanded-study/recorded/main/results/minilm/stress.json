@@ -1,0 +1,146 @@
+{
+  "cutoff": 0.3981946259737015,
+  "metrics": {
+    "macro_complete": 1.0,
+    "macro_ndcg": 0.6158730245750532,
+    "macro_correct_empty": null,
+    "utility": null,
+    "positive_cases": 4,
+    "complete_cases": 4,
+    "negative_cases": 0,
+    "nonempty_unsupported": 0,
+    "part_hits": 4,
+    "part_count": 4,
+    "macro_mrr": 0.8
+  },
+  "cases": [
+    {
+      "id": "caveat:0",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 1.0,
+      "returned": [
+        "smartmontools-smartctl-7-5:vendor-units",
+        "drivepulse-feature-dictionary-v1:smart-194",
+        "toshiba-mg07-manual-r02:ambient-temperature",
+        "toshiba-mg08-manual-r03:ambient-temperature",
+        "drivepulse-feature-dictionary-v1:smart-220"
+      ],
+      "uncut": [
+        "smartmontools-smartctl-7-5:vendor-units",
+        "drivepulse-feature-dictionary-v1:smart-194",
+        "toshiba-mg07-manual-r02:ambient-temperature",
+        "toshiba-mg08-manual-r03:ambient-temperature",
+        "drivepulse-feature-dictionary-v1:smart-220"
+      ],
+      "scores": [
+        0.5425068140029907,
+        0.5325979590415955,
+        0.5073565244674683,
+        0.4998200833797455,
+        0.499789297580719
+      ]
+    },
+    {
+      "id": "caveat:1",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "returned": [
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-3",
+        "drivepulse-feature-dictionary-v1:smart-193",
+        "drivepulse-feature-dictionary-v1:smart-192",
+        "drivepulse-feature-dictionary-v1:smart-222"
+      ],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-3",
+        "drivepulse-feature-dictionary-v1:smart-193",
+        "drivepulse-feature-dictionary-v1:smart-192",
+        "drivepulse-feature-dictionary-v1:smart-222"
+      ],
+      "scores": [
+        0.4988003969192505,
+        0.4748813211917877,
+        0.4623534083366394,
+        0.44754576683044434,
+        0.4366249740123749
+      ]
+    },
+    {
+      "id": "caveat:2",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 0.2,
+      "ndcg": 0.23719771276929622,
+      "returned": [
+        "toshiba-mg08-manual-r03:model-table",
+        "toshiba-mg08-manual-r03:ambient-temperature",
+        "toshiba-mg07-manual-r02:model-table",
+        "toshiba-mg07-manual-r02:ambient-temperature",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ],
+      "uncut": [
+        "toshiba-mg08-manual-r03:model-table",
+        "toshiba-mg08-manual-r03:ambient-temperature",
+        "toshiba-mg07-manual-r02:model-table",
+        "toshiba-mg07-manual-r02:ambient-temperature",
+        "smartmontools-smartctl-7-5:vendor-units"
+      ],
+      "scores": [
+        0.5343826413154602,
+        0.5219956636428833,
+        0.5150284767150879,
+        0.5072586536407471,
+        0.4939260482788086
+      ]
+    },
+    {
+      "id": "caveat:3",
+      "group": "caveat-conversion",
+      "category": "caveats",
+      "supported": true,
+      "complete": true,
+      "part_hits": 1,
+      "part_count": 1,
+      "rr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "returned": [
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-9",
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "drivepulse-feature-dictionary-v1:smart-3"
+      ],
+      "uncut": [
+        "drivepulse-feature-dictionary-v1:smart-222",
+        "drivepulse-feature-dictionary-v1:smart-226",
+        "drivepulse-feature-dictionary-v1:smart-9",
+        "drivepulse-feature-dictionary-v1:smart-220",
+        "drivepulse-feature-dictionary-v1:smart-3"
+      ],
+      "scores": [
+        0.5513291358947754,
+        0.549088180065155,
+        0.5400776267051697,
+        0.5252284407615662,
+        0.5195261836051941
+      ]
+    }
+  ]
+}

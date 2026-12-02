@@ -1,0 +1,794 @@
+[
+  {
+    "id": "toshiba-mg07-manual-r02:model-table",
+    "category": "hardware",
+    "queries": [
+      "Which interface, capacity and logical sector format are listed for MG07ACA14TA?",
+      "For MG07, what interface and sector layout accompany its 14-terabyte capacity?",
+      "I have MG07ACA14TA. Is its capacity decimal TB, and is this exact suffix 4Kn or 512e?",
+      "Does the MG07ACA14TA row describe the same sector arrangement as the TE variant? What does it actually list?"
+    ],
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:model-table"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "Model-number table, selected row:\nModel | Interface | Formatted capacity | Sector format\nMG07ACA14TA | SATA-3.3 | 14 TB | 4Kn\nCapacity uses decimal TB (10^12 bytes). This exact A-suffix model uses 4Kn; do not substitute the TE/512e variant.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "toshiba-mg07-manual-r02:ambient-temperature",
+    "category": "hardware",
+    "queries": [
+      "What ambient temperature range is allowed for MG07ACA14TA, and is it a SMART 194 decoding rule?",
+      "Which surrounding-air temperature limits apply to MG07? Is condensation allowed?",
+      "How hot or cold may the air around MG07ACA14TA be during operation?",
+      "Can the operating-temperature specification for MG07 tell me how to unpack its raw thermometer reading?"
+    ],
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:ambient-temperature"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "TOSHIBA MG07ACA14TA: specified operating ambient temperature is 5 to 55 degrees Celsius, with no condensation. This is an ambient operating specification, not a decoding rule for SMART 194 raw temperature values.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "toshiba-mg07-manual-r02:workload",
+    "category": "hardware",
+    "queries": [
+      "What annual workload rating applies to MG07ACA14TA, and what kinds of host traffic count?",
+      "For MG07, does the yearly workload allowance include read and verification commands as well as writes?",
+      "How much data activity per year is MG07ACA14TA rated for? Does that promise a particular lifespan?",
+      "When the MG07 manual gives a TB/year rating, which operations are included in that total?"
+    ],
+    "parts": [
+      [
+        "toshiba-mg07-manual-r02:workload"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "TOSHIBA MG07ACA14TA: rated annual workload is 550 TB/year. The manual defines workload as data written, read or verified by host commands. This specification is not a guarantee of a particular drive lifespan.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "toshiba-mg08-manual-r03:model-table",
+    "category": "hardware",
+    "queries": [
+      "Which interface, capacity and logical sector format are listed for MG08ACA16TA?",
+      "For MG08, what interface and sector layout accompany its 16-terabyte capacity?",
+      "I have MG08ACA16TA. Is its capacity decimal TB, and is this exact suffix 4Kn or 512e?",
+      "Does the MG08ACA16TA row describe the same sector arrangement as the TE variant? What does it actually list?"
+    ],
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:model-table"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "Model-number table, selected row:\nModel | Interface | Formatted capacity | Sector format\nMG08ACA16TA | SATA-3.3 | 16 TB | 4Kn\nCapacity uses decimal TB (10^12 bytes). This exact A-suffix model uses 4Kn; do not substitute the TE/512e variant.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "toshiba-mg08-manual-r03:ambient-temperature",
+    "category": "hardware",
+    "queries": [
+      "What ambient temperature range is allowed for MG08ACA16TA, and is it a SMART 194 decoding rule?",
+      "Which surrounding-air temperature limits apply to MG08? Is condensation allowed?",
+      "How hot or cold may the air around MG08ACA16TA be during operation?",
+      "Can the operating-temperature specification for MG08 tell me how to unpack its raw thermometer reading?"
+    ],
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:ambient-temperature"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "TOSHIBA MG08ACA16TA: specified operating ambient temperature is 5 to 55 degrees Celsius, with no condensation. This is an ambient operating specification, not a decoding rule for SMART 194 raw temperature values.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "toshiba-mg08-manual-r03:workload",
+    "category": "hardware",
+    "queries": [
+      "What annual workload rating applies to MG08ACA16TA, and what kinds of host traffic count?",
+      "For MG08, does the yearly workload allowance include read and verification commands as well as writes?",
+      "How much data activity per year is MG08ACA16TA rated for? Does that promise a particular lifespan?",
+      "When the MG08 manual gives a TB/year rating, which operations are included in that total?"
+    ],
+    "parts": [
+      [
+        "toshiba-mg08-manual-r03:workload"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "TOSHIBA MG08ACA16TA: rated annual workload is 550 TB/year. The manual defines workload as data written, read or verified by host commands. This specification is not a guarantee of a particular drive lifespan.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "smartmontools-smartctl-7-5:vendor-units",
+    "category": "interpretation",
+    "queries": [
+      "Who defines raw SMART physical units, and are raw values the same as normalized values?",
+      "Does smartctl compute the manufacturer health indicator, or report values from the disk?",
+      "Can I turn an unprocessed health-register reading into a physical measurement using the SMART standard alone?",
+      "Is a familiar attribute label enough to prove how a Toshiba drive encodes the number it returns?"
+    ],
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:vendor-units"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-feature-dictionary-v1:smart-3",
+      "drivepulse-feature-dictionary-v1:smart-194"
+    ],
+    "label_evidence": "SMART raw-value conversion to physical units is not defined by the SMART standard. Device vendors may use different encodings. Normalized attribute values and vendor thresholds are distinct from raw measurements. smartctl reports these values from the device; it does not calculate them. A generic SMART name does not establish a Toshiba-specific raw unit.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "smartmontools-smartctl-7-5:pre-fail",
+    "category": "diagnostics",
+    "queries": [
+      "Does the Pre-fail SMART type alone mean that failure is imminent?",
+      "How does the device normalized-value threshold differ from our model alert cutoff?",
+      "The health report labels a field Pre-fail. Is that by itself proof the disk will break soon?",
+      "For the manufacturer failure threshold, which reported value is compared with it?"
+    ],
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:pre-fail"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "The Pre-fail type alone does not mean imminent disk failure. Interpretation also depends on the current normalized value and its manufacturer threshold. The normalized value is compared with that threshold. This device SMART threshold is distinct from the DrivePulse model research-alert threshold.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "smartmontools-smartctl-7-5:self-test",
+    "category": "diagnostics",
+    "queries": [
+      "Can smartctl run a device self-test and report its result log?",
+      "Where can a technician inspect drive self-test evidence using smartctl?",
+      "Which diagnostic capability supplies device test logs rather than a model risk estimate?",
+      "Does the smartctl self-test reference itself prescribe automatic replacement or establish vendor raw units?"
+    ],
+    "parts": [
+      [
+        "smartmontools-smartctl-7-5:self-test"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "smartctl supports device self-tests and reports the self-test log. Diagnostic test results and logs are device evidence, not a calibrated model probability. This reference does not establish vendor-specific SMART raw encodings or automatic maintenance instructions.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-model-card-v1:intended-use",
+    "category": "model_scope",
+    "queries": [
+      "What does the seven-day LightGBM research score mean, and is it a failure probability?",
+      "Does the retained HDD predictor estimate remaining useful life?",
+      "If the number is very high, can I read it as the percentage chance this disk dies within a week?",
+      "Can this prediction and its inputs prove the physical failure cause or prescribe maintenance?"
+    ],
+    "parts": [
+      [
+        "drivepulse-model-card-v1:intended-use"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-model-card-v1:limitations",
+      "drivepulse-shap-contract-v1:raw-log-odds"
+    ],
+    "label_evidence": "The retained shared seven-day LightGBM model uses precomputed as-of Gold-v1 feature snapshots for TOSHIBA MG07ACA14TA and MG08ACA16TA. Its score is uncalibrated: a high score is not a percentage chance of drive failure. It does not estimate remaining useful life. Raw SMART observations, model-derived features and SHAP model attribution do not establish physical failure causes or maintenance recommendations.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-model-card-v1:limitations",
+    "category": "model_scope",
+    "queries": [
+      "Does a public recorded failure establish that the disk was repaired or produce proven financial savings?",
+      "Can research flags alone determine which disks to replace?",
+      "What evidence supports a claim that acting on this score will save money?",
+      "Do the available research records establish maintenance history or the causal benefit of an intervention?"
+    ],
+    "parts": [
+      [
+        "drivepulse-model-card-v1:limitations"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-model-card-v1:intended-use",
+      "drivepulse-shap-contract-v1:raw-log-odds"
+    ],
+    "label_evidence": "Whether a particular drive was repaired is unknown: public recorded failure does not establish repairs or maintenance history. The model card does not claim calibrated probabilities, physical failure causes, causal maintenance benefit or proven financial savings. Retain the economic decision of no additional model-driven maintenance action. Research flags cannot determine what to replace.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-model-card-v1:strict-slope",
+    "category": "feature_engineering",
+    "queries": [
+      "Did the strict-slope NULL correction change the ordered list of 79 inputs?",
+      "What finite-value and calendar-history requirements accompany the strict slope correction?",
+      "If one of the seven observations is nonfinite, what should the corrected slope contain?",
+      "Does verifying exported feature snapshots prove that a production raw-data feature pipeline exists?"
+    ],
+    "parts": [
+      [
+        "drivepulse-model-card-v1:strict-slope"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-feature-dictionary-v1:model-input"
+    ],
+    "label_evidence": "The strict-slope-NULL correction preserves all 79 feature names and their order. OLS slopes require 7 or 30 consecutive calendar observations and 7 or 30 finite values; otherwise the slope is NULL. This is a snapshot feature contract, not proof that a production feature-generation pipeline exists.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-3",
+    "category": "raw_smart",
+    "queries": [
+      "Does SMART 3 have a verified millisecond unit or a vendor-specific raw time encoding?",
+      "How is the current spin-up-time raw measurement supplied to the model?",
+      "Can I safely read the spin-up timer number as milliseconds?",
+      "Are we rescaling the raw spin-up timing register, or using its present number directly?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-3"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 3 / smart_3_raw: smart_3_spin_up_time_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-specific raw time encoding; milliseconds NOT established. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-4",
+    "category": "raw_smart",
+    "queries": [
+      "What is SMART 4 start-stop count, and is its current raw value normalized?",
+      "Which current-value input represents start and stop events?",
+      "How does the prediction input represent the number of spindle starts and stops?",
+      "Is the start-stop usage measurement cast directly to a floating-point feature?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-4"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 4 / smart_4_raw: smart_4_start_stop_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: event count, approximate usage counter. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-5",
+    "category": "raw_smart",
+    "queries": [
+      "How is SMART 5 reallocated-sectors raw represented, and what is its unit caveat?",
+      "Does the reallocated-sector feature use a normalized health value or the raw number?",
+      "Can I treat the retired-sector reading as an independently decoded physical count?",
+      "What number enters the predictor for already reallocated sectors, and is vendor dependence retained?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-5"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 5 / smart_5_raw: smart_5_reallocated_sectors_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: sector-count-like; encoding/vendor dependence remains. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-9",
+    "category": "raw_smart",
+    "queries": [
+      "Is SMART 9 power-on-hours raw an independently verified physical-hours encoding?",
+      "How is the current power-on-time reading converted into a model feature?",
+      "Does the hours label prove the raw powered-on duration is decoded correctly for Toshiba?",
+      "Is the power-on usage register normalized before inference?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-9"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 9 / smart_9_raw: smart_9_power_on_hours_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: nominal hours; vendor encoding not independently established. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-12",
+    "category": "raw_smart",
+    "queries": [
+      "What does the SMART 12 power-cycle raw feature represent?",
+      "How is the current power-cycle count supplied to the predictor?",
+      "Which feature records how often power has been cycled, without a health-score normalization?",
+      "Does the power-cycle event input use the observed raw value cast to double?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-12"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 12 / smart_12_raw: smart_12_power_cycle_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: event count. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-192",
+    "category": "raw_smart",
+    "queries": [
+      "What is SMART 192 power-off-retract raw, and does it establish repair?",
+      "Does the power-off retract counter prove a maintenance intervention took place?",
+      "How does the predictor consume the raw power-loss head-retract event reading?",
+      "Can a change in the power-off retract register be interpreted as evidence the disk was fixed?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-192"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 192 / smart_192_raw: smart_192_power_off_retract_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor event encoding; not evidence of repair. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-193",
+    "category": "raw_smart",
+    "queries": [
+      "What does SMART 193 load-cycle raw measure, and are decreases cleaned?",
+      "How are downward changes in the load-cycle count handled?",
+      "If the head load-cycle register falls, does preprocessing force it to keep increasing?",
+      "Is the load-cycle measurement normalized or passed through as its current raw number?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-193"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 193 / smart_193_raw: smart_193_load_cycle_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: cycle count; decreases may occur and are not cleaned. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-194",
+    "category": "raw_smart",
+    "queries": [
+      "Is SMART 194 raw temperature guaranteed to be Celsius on the supported firmware?",
+      "What caveat applies to interpreting the raw temperature-like model input?",
+      "Can I use the familiar temperature field name to prove its physical unit and bit packing?",
+      "Are the raw thermometer readings decoded or normalized before the predictor receives them?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-194"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 194 / smart_194_raw: smart_194_temperature_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: temperature-like raw value; commonly Celsius, firmware-specific packing not verified. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-196",
+    "category": "raw_smart",
+    "queries": [
+      "What is SMART 196 reallocation-event count in the feature dictionary?",
+      "How is the current reallocation-event raw register encoded as a model input?",
+      "Does the relocation-event count retain vendor-specific interpretation details?",
+      "Are reallocation events supplied as the current raw reading or as a normalized health score?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-196"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 196 / smart_196_raw: smart_196_reallocation_event_count_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: event count; vendor-specific details. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-197",
+    "category": "raw_smart",
+    "queries": [
+      "Is SMART 197 pending sectors a guaranteed cumulative counter?",
+      "What is the interpretation caveat for the current pending-sector raw feature?",
+      "Must the waiting-to-be-reassessed sector reading always rise, or is it a state rather than a lifetime total?",
+      "How does the pending-sector state enter the model, and does the dictionary establish a physical diagnosis?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-197"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 197 / smart_197_raw: smart_197_pending_sectors_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: sector-count-like state; not a guaranteed cumulative counter. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-198",
+    "category": "raw_smart",
+    "queries": [
+      "What is SMART 198 offline-uncorrectable raw and its encoding limitation?",
+      "Does the offline-uncorrectable model input have a universal verified unit?",
+      "How should I describe the uncorrectable-offline reading without inventing a Toshiba physical conversion?",
+      "Is the offline uncorrectable error state normalized before scoring?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-198"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 198 / smart_198_raw: smart_198_offline_uncorrectable_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-dependent error/sector-count-like state. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-199",
+    "category": "raw_smart",
+    "queries": [
+      "Does SMART 199 UDMA CRC raw necessarily mean media deterioration?",
+      "What does the interface CRC error-event feature describe?",
+      "Can link-level checksum errors alone establish damage to the recording surface?",
+      "Is the UDMA error-event raw reading interpreted as a physical failure diagnosis?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-199"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 199 / smart_199_raw: smart_199_udma_crc_errors_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: interface error-event count; not necessarily media degradation. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-220",
+    "category": "raw_smart",
+    "queries": [
+      "What physical unit is established for SMART 220 disk-shift raw?",
+      "What uncertainty does the dictionary retain for the disk-shift measurement?",
+      "Can I convert the platter-shift reading to a known physical distance?",
+      "Is the disk-shift register interpreted in verified physical units, or retained as a vendor-specific raw feature?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-220"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 220 / smart_220_raw: smart_220_disk_shift_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-specific measurement, units unknown. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-222",
+    "category": "raw_smart",
+    "queries": [
+      "Is SMART 222 loaded-hours raw independently verified as elapsed physical hours?",
+      "What caveat accompanies the loaded-hours usage counter?",
+      "Does a raw increase in the loaded-duration register prove that exact amount of wall-clock time passed?",
+      "How is loaded-hours usage supplied to the predictor without claiming its vendor encoding is decoded?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-222"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 222 / smart_222_raw: smart_222_loaded_hours_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: usage-like raw counter; vendor details uncertain. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:smart-226",
+    "category": "raw_smart",
+    "queries": [
+      "What physical unit is established for SMART 226 load-in-time raw?",
+      "How does the dictionary qualify the load-in-time value?",
+      "Can the loading-time register be safely converted to seconds from its name?",
+      "Is the head load-in timing measurement kept raw or decoded into a known unit?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:smart-226"
+      ]
+    ],
+    "contextual": [
+      "smartmontools-smartctl-7-5:vendor-units"
+    ],
+    "label_evidence": "SMART 226 / smart_226_raw: smart_226_load_in_time_raw. Type: double. Definition: Current raw value at t cast to DOUBLE; no normalization. Units/encoding: vendor-specific raw time encoding, units unknown. These are approximate vendor-aware descriptions, not physical diagnoses; all inputs use raw SMART, never normalized SMART.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:consecutive-history",
+    "category": "feature_engineering",
+    "queries": [
+      "How is history_days_available defined and when do the seven- and thirty-day indicators turn on?",
+      "Does a missing calendar date reset consecutive history even if older rows exist?",
+      "Can a present daily observation with a NULL measurement still count towards the history run?",
+      "Does having enough observed dates by itself guarantee a finite OLS slope?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:consecutive-history"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-demo-evidence-v1:missing-data",
+      "drivepulse-feature-dictionary-v1:ols-slopes"
+    ],
+    "label_evidence": "history_days_available is min(consecutive calendar observations ending at prediction date t, 30); an absent date restarts the run. has_7d_history and has_30d_history are 1 iff that run has at least 7 or 30 observations, otherwise 0. Observation presence is distinct from a finite measurement: a row with a NULL value still counts as an observation. A full finite consecutive window is separately required for OLS slopes.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:delta-history",
+    "category": "feature_engineering",
+    "queries": [
+      "What endpoints and consecutive-date rules define delta_1d, delta_7d and delta_30d?",
+      "Why does a thirty-day endpoint difference require 31 observation dates?",
+      "Can the end-to-end change stay valid when one intervening day is absent?",
+      "Are downward endpoint differences removed as if they meant a repair?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:delta-history"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-demo-evidence-v1:exploration-window"
+    ],
+    "label_evidence": "A delta_1d, delta_7d or delta_30d is x(t)-x(t-k), k=1,7,30. Both finite endpoints must belong to the same consecutive calendar run; a NULL endpoint or interior absent date makes the delta NULL even if the older endpoint exists. Delta30 needs t-30 through t (31 observation dates), whereas a 30-day aggregate uses t-29 through t. Negative deltas are retained, not interpreted as repairs.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:ols-slopes",
+    "category": "feature_engineering",
+    "queries": [
+      "What calendar windows and finite-measurement requirements define the seven- and thirty-day OLS slopes?",
+      "Does the trend fit use calendar days or the positions of whichever rows happen to be present?",
+      "What happens to a weekly trend coefficient if one of its required readings is missing?",
+      "Are the fitted slope units raw encoding per day or SHAP log-odds?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:ols-slopes"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-model-card-v1:strict-slope"
+    ],
+    "label_evidence": "slope_7d uses t-6..t; slope_30d uses t-29..t. Ordinary least squares uses calendar date in days as x: sum((x-mean(x))*(y-mean(y)))/sum((x-mean(x))**2). Require the full 7 or 30 consecutive calendar observations AND 7 or 30 finite measurements; otherwise NULL. Units are the corresponding raw encoding per calendar day, not SHAP log-odds or verified physical units.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:rolling-aggregates",
+    "category": "feature_engineering",
+    "queries": [
+      "How do rolling means, maxima and sample standard deviations treat NULL readings?",
+      "Which dates are included in a seven-day aggregate and in a thirty-day aggregate?",
+      "Does the variability calculation divide by the sample count minus one?",
+      "What does a rolling window return when all readings are NULL, or when variability has only one finite reading?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:rolling-aggregates"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "mean_7d/max_7d/std_7d use t-6..t; 30d variants use t-29..t. Require 7 or 30 consecutive calendar observations. Historical Spark aggregates ignore NULL measurements: mean is the finite-value mean, max the finite maximum; all-NULL windows return NULL. std is sample standard deviation (ddof=1), NULL with fewer than two finite values. These SMART 3/194 features keep the original raw units; they are not physical-unit conversions. A NULL measurement differs from an absent observation date.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:positive-transitions",
+    "category": "feature_engineering",
+    "queries": [
+      "How many adjacent transitions can positive_changes_7d and positive_changes_30d count?",
+      "Does a positive-change feature count rises between neighboring readings or just the endpoint difference?",
+      "Is a pair containing a blank reading counted as a measured zero change?",
+      "How are negative adjacent changes handled in the rising-event counts?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:positive-transitions"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "positive_changes_7d counts positive adjacent finite differences inside t-6..t (6 transitions); positive_changes_30d uses t-29..t (29 transitions). Require 7 or 30 consecutive observations respectively. A NULL adjacent difference counts as not positive, not as a measured zero change. Negative differences do not count positive and are not cleaned. This is a count of positive transitions, not a difference between endpoints or a physical failure count.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:increase-recency",
+    "category": "feature_engineering",
+    "queries": [
+      "What does days_since_last_increase_30d return when no positive finite adjacent change is available?",
+      "Does an absent observation restart the run used to locate the last rise?",
+      "Can a NULL last-increase age be read as zero days since a rise?",
+      "What is the allowed day-age range of the latest positive step within the trailing window?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:increase-recency"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "days_since_last_increase_30d is calendar days since the most recent positive adjacent change in the 29 transitions ending at t (increase dates t-28..t). Use the available consecutive history if shorter. Output is 0..28, or NULL when no positive finite adjacent change is available. An absent date restarts the consecutive run; NULL is not zero days and does not establish a repair or a healthy drive.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-feature-dictionary-v1:model-input",
+    "category": "model_scope",
+    "queries": [
+      "How many ordered model features exist and are capacity or SMART 191 among them?",
+      "Is hardware model identity represented categorically with a saved category order?",
+      "Are the predictor inputs just sensor readings, or do they include history indicators and the hardware category?",
+      "Does checking an exported snapshot mean the application can generate production features from arbitrary raw data?"
+    ],
+    "parts": [
+      [
+        "drivepulse-feature-dictionary-v1:model-input"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-demo-evidence-v1:telemetry-features"
+    ],
+    "label_evidence": "The saved input has 79 ordered features. model is the native unordered categorical input with a saved two-model category order; history indicators and current raw SMART values are separate fields. Capacity and telemetry SMART 191 are not model inputs. A current raw feature is cast to DOUBLE without normalization; the feature snapshot and its pipeline version define the input. Exported-snapshot verification is not a production raw-to-feature generator.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-shap-contract-v1:raw-log-odds",
+    "category": "shap",
+    "queries": [
+      "How do the baseline, all 79 SHAP contributions and sigmoid reconstruct the stored score?",
+      "Can only the largest five feature attributions reconstruct the complete prediction?",
+      "Does a positive attribution add percentage points, or act on the raw model margin?",
+      "Can the decomposition of model output establish the mechanical cause or prescribe maintenance?"
+    ],
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:raw-log-odds"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-model-card-v1:intended-use"
+    ],
+    "label_evidence": "Native LightGBM SHAP contributions and the fitted baseline are raw log-odds, not probability percentage points or SMART units. Baseline plus all 79 contributions reconstructs the raw model margin. Applying sigmoid gives the stored uncalibrated score; a returned top-N subset alone cannot reconstruct it. Attribution explains model output, not physical failure causes or maintenance actions.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-shap-contract-v1:exact-references",
+    "category": "shap",
+    "queries": [
+      "Which prediction, snapshot, model and pipeline references bind a stored explanation?",
+      "Does opening an explanation trigger new SHAP computation or inference?",
+      "What should happen if an explanation matching the exact saved prediction cannot be found?",
+      "Which version and checksum links prevent attaching an old explanation to a different scored snapshot?"
+    ],
+    "parts": [
+      [
+        "drivepulse-shap-contract-v1:exact-references"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "A stored explanation is tied to the exact prediction, feature snapshot checksum, model checksum and pipeline version. Missing matching explanations are explicitly unavailable. Reading a stored explanation does not calculate SHAP or trigger fresh inference.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-demo-evidence-v1:saved-status",
+    "category": "dataset",
+    "queries": [
+      "Is a model threshold crossing the same record as an emitted operational research alert?",
+      "Can missing emission be taken as proof the alert was suppressed by cooldown?",
+      "Does the saved day contain enough resumable state to replay the original alert stream?",
+      "Which parts of alert state are unknown when cooldown suppression was not exported?"
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:saved-status"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "A model threshold crossing and a saved emitted research alert are separate records. Crossing uses the saved family threshold; emission is the recorded operational status from the original stream. A non-emission does not establish cooldown suppression: suppressed_by_cooldown is NULL because it was not exported. The stream is saved_operational_status_only with NULL resumable cooldown state. Do not replay this single day or infer missing state. Scores remain separate from policy decisions.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-demo-evidence-v1:exploration-window",
+    "category": "dataset",
+    "queries": [
+      "What is historical today, which telemetry dates are visible, and what is the warm-up date?",
+      "Does requesting a longer normal SMART history reveal the warm-up row?",
+      "Can this fixed snapshot supply an earlier daily prediction or replay the fleet each day?",
+      "Why is an older observation available for a thirty-day endpoint calculation but absent from ordinary exploration?"
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:exploration-window"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "Historical today is 15 May 2026. Visible telemetry exploration is 16 April through 15 May inclusive. Separate 15 April warm-up supports a delta30 endpoint where available; standard MCP history excludes warm-up even for a longer requested window. Earlier saved predictions and daily replay are not supplied by the fixed-date dataset. Historical changes of observed raw measurements require the stored telemetry tool; comparisons of drives require separate bounded calls with exact drive/date/snapshot context.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-demo-evidence-v1:missing-data",
+    "category": "dataset",
+    "queries": [
+      "How do absent dates, present NULL measurements and actual zero readings differ?",
+      "Are missing daily observations interpolated or filled with placeholder rows?",
+      "If there is no value for a day, may the assistant replace it with zero?",
+      "Does an incomplete measurement history establish that the disk is healthy or physically broken?"
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:missing-data"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "Absent observation dates remain absent: no interpolation or placeholder row is supplied. A present observation can have a NULL measurement. A real measured zero is retained as zero, not substituted for either kind of missing evidence. Missing history is not evidence of health or a physical failure. Row presence and finite values have different derived-feature requirements; consult the feature dictionary and exact stored snapshot.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-demo-evidence-v1:telemetry-features",
+    "category": "dataset",
+    "queries": [
+      "How do the 16 stored SMART measurements differ from the model snapshot and its SHAP features?",
+      "Why is SMART 191 available for investigation but absent from model feature contributions?",
+      "Can a sensor field name by itself prove its physical unit or a failure cause?",
+      "Are observed raw records, engineered inputs and attribution scores interchangeable evidence?"
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:telemetry-features"
+      ]
+    ],
+    "contextual": [
+      "drivepulse-feature-dictionary-v1:model-input"
+    ],
+    "label_evidence": "Stored telemetry includes 16 raw SMART measurements, including SMART 191 for investigation. The model has its exact 79-feature snapshot; SMART 191 and capacity are not model inputs and have no model-feature SHAP contribution. Observed raw telemetry, calculated features and model attributions are distinct evidence. Physical units and vendor raw packing remain unverified where the handoff supplies no encoding. A telemetry field name does not establish a physical diagnosis.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  },
+  {
+    "id": "drivepulse-demo-evidence-v1:demo-limits",
+    "category": "dataset",
+    "queries": [
+      "Is the fixed-date investigation sample a representative live fleet?",
+      "Does all flagged in this export mean every drive in the complete raw fleet?",
+      "May the assistant inspect later failure outcomes or infer a maintenance action from research flags?",
+      "What happens when the requested source, drive, date or snapshot does not match the stored context?"
+    ],
+    "parts": [
+      [
+        "drivepulse-demo-evidence-v1:demo-limits"
+      ]
+    ],
+    "contextual": [],
+    "label_evidence": "This is a fixed-date investigation sample, not a representative fleet or a daily monitoring pipeline. All flagged means all saved flags in the eligible scoring population, not all drives in the raw fleet. Historical today is 15 May 2026; future outcomes are not application evidence. Reads require the correct source, drive, prediction date and optional exact snapshot; a mismatched context returns missing evidence rather than another record. Research flags do not establish maintenance actions or recorded failures.",
+    "label_review": "Source-first self-review: each variant asks a fact/caveat stated in the quoted evidence. No independent human adjudication."
+  }
+]

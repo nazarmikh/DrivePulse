@@ -1,0 +1,60 @@
+{
+  "scope": "Paired group-bootstrap descriptive intervals conditional on the same agent-authored corpus; not independent human validation.",
+  "replicates": 10000,
+  "comparisons": {
+    "minilm": {
+      "arctic_minus_model": 0.09182142484964595,
+      "paired_group_bootstrap_95_interval": [
+        0.0007319046687898612,
+        0.1837238893341912
+      ]
+    },
+    "arctic": {
+      "arctic_minus_model": 0.0,
+      "paired_group_bootstrap_95_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "e5": {
+      "arctic_minus_model": 0.01583145251710305,
+      "paired_group_bootstrap_95_interval": [
+        -0.046676959302093236,
+        0.07892607873838518
+      ]
+    },
+    "bm25": {
+      "arctic_minus_model": -0.14220778269163947,
+      "paired_group_bootstrap_95_interval": [
+        -0.237389116539941,
+        -0.044568921393569425
+      ]
+    }
+  },
+  "complementarity": {
+    "arctic_complete_bm25_incomplete": [
+      "fresh:toshiba-mg07-manual-r02:ambient-temperature",
+      "fresh:toshiba-mg08-manual-r03:ambient-temperature",
+      "fresh:drivepulse-model-card-v1:limitations",
+      "fresh:drivepulse-feature-dictionary-v1:smart-5",
+      "fresh:drivepulse-feature-dictionary-v1:smart-194",
+      "fresh:drivepulse-feature-dictionary-v1:smart-196"
+    ],
+    "bm25_complete_arctic_incomplete": [
+      "fresh:smartmontools-smartctl-7-5:vendor-units",
+      "fresh:drivepulse-model-card-v1:intended-use",
+      "fresh:drivepulse-feature-dictionary-v1:smart-4",
+      "fresh:drivepulse-feature-dictionary-v1:smart-9",
+      "fresh:drivepulse-feature-dictionary-v1:smart-192",
+      "fresh:drivepulse-feature-dictionary-v1:smart-193",
+      "fresh:drivepulse-feature-dictionary-v1:smart-197",
+      "fresh:drivepulse-feature-dictionary-v1:smart-199",
+      "fresh:drivepulse-feature-dictionary-v1:smart-220",
+      "fresh:drivepulse-feature-dictionary-v1:smart-222",
+      "fresh:drivepulse-feature-dictionary-v1:delta-history",
+      "fresh:drivepulse-demo-evidence-v1:exploration-window",
+      "fresh:drivepulse-demo-evidence-v1:demo-limits"
+    ]
+  },
+  "interpretation": "Arctic is the practical small-encoder recommendation; BM25 is the stronger measured standalone retriever. Complementarity does not prove an untested hybrid policy."
+}

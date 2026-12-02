@@ -36,4 +36,5 @@ if __name__ == "__main__":
         build_server(backend).run()
     finally:
         if knowledge is not None:
-            knowledge.embedder.close()
+            from drivepulse.knowledge.configuration import close_index
+            close_index(knowledge)

@@ -260,9 +260,13 @@ def prepare(c):
     # Resolve the declared date from the installed packaged dataset, without
     # independently inventing source IDs, stream IDs or selecting an arbitrary row.
     raw = run([sys.executable,'-c', 'from drivepulse.prediction.demo import DEMO_DATE; print(DEMO_DATE)'],env=env)
+    knowledge = json.loads(run([sys.executable, '-m', 'drivepulse.knowledge', 'ingest',
+        '--corpus', str(ROOT/'knowledge'), '--retriever', 'bm25'], env=env))
     if not all(isinstance(result.get(k),str) and result[k] for k in ('source_id','stream_id')):
         raise Problem('Demo importer did not return exact source and stream references.')
-    return url, {'source_id':result['source_id'],'stream_id':result['stream_id'],'date':raw}, result
+    result['knowledge'] = knowledge
+    return url, {'source_id':result['source_id'],'stream_id':result['stream_id'],'date':raw,
+                 'knowledge_index_id':knowledge['index_id']}, result
 
 
 def process_running(record):
@@ -412,6 +416,7 @@ def start(c):
         env={**backend_environment(),'DRIVEPULSE_DATABASE_URL':url,
              'DRIVEPULSE_SOURCE_ID':refs['source_id'],'DRIVEPULSE_ALERT_STREAM_ID':refs['stream_id'],
              'DRIVEPULSE_DEMO_DATE':refs['date'],'DRIVEPULSE_CHAT_PROVIDER':'scripted',
+             'DRIVEPULSE_KNOWLEDGE_INDEX_ID':refs['knowledge_index_id'],
              'DRIVEPULSE_SCRIPT_SCENARIO':'normal','DRIVEPULSE_CHAT_PORT':str(c['api_port']),
              'DRIVEPULSE_CHAT_ORIGINS':f"http://127.0.0.1:{c['frontend_port']}"}
         print('Starting the scripted backend...',flush=True)

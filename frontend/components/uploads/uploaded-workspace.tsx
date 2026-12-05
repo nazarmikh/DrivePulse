@@ -8,6 +8,7 @@ import { LogoMark } from '@/components/brand/logo'
 import { Sidebar } from '@/components/workspace/sidebar'
 import { WorkspaceModeSwitch, useWorkspaceModes } from '@/components/workspace/workspace-modes'
 import { AssistantMarkdown } from '@/components/workspace/assistant-markdown'
+import { provisionalChatTitle } from '@/lib/chat/title'
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from '@/components/ui/sheet'
 import { uploadRequest, watchUpload, currentAttempt, mode, type Report, type Preview, type Chat, type Attempt } from '@/lib/uploads'
 
@@ -25,6 +26,7 @@ export function UploadedWorkspace() {
   const [source, setSource] = useState<{ title: string; body: string } | null>(null)
   const activeId = useRef<string | null>(null), viewport = useRef<HTMLDivElement>(null), fileInput = useRef<HTMLInputElement>(null)
   const fileVersion = useRef(0), sourceVersion = useRef(0)
+  const currentTitle = navigation?.history.find(c => c.workspace === 'uploads' && c.id === chat?.id)?.title || chat?.title
   const active = currentAttempt(chat), draftKey = chat?.id || 'new', draft = drafts[draftKey] || ''
   const setDraft = (value: string) => setDrafts(v => ({ ...v, [draftKey]: value }))
   const refreshList = useCallback(async () => { setChats(await uploadRequest<Chat[]>('/conversations')); void refreshHistory?.() }, [refreshHistory])
@@ -106,7 +108,7 @@ export function UploadedWorkspace() {
     await perform(async () => {
       let current = chat
       if (!current) {
-        current = await uploadRequest<Chat>('/conversations', { method: 'POST', body: JSON.stringify({ title: question.slice(0, 200) }) })
+        current = await uploadRequest<Chat>('/conversations', { method: 'POST', body: JSON.stringify({ title: provisionalChatTitle(question), auto_title: true }) })
         activeId.current = current.id; setChat(current); if (rememberChat) rememberChat('uploads', current.id); else window.history.replaceState(null, '', '/uploads?chat=' + current.id)
       }
       try { await uploadRequest('/conversations/' + current.id + '/messages', { method: 'POST', body: JSON.stringify({ request_id: requestId, text: question, context }) }) }
@@ -138,7 +140,7 @@ export function UploadedWorkspace() {
     <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}><SheetContent side="left" className="w-72 gap-0 bg-background p-0"><SheetTitle className="sr-only">Chat navigation</SheetTitle><SheetDescription className="sr-only">Start a new chat or open a saved research or uploaded-report conversation.</SheetDescription>{sidebar}</SheetContent></Sheet>
     <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
       <WorkspaceModeSwitch owner="uploads" hasMessages={Boolean(chat?.messages?.length)} ready={ready} busy={pending} />
-      <ChatHeader title={chat?.title || 'Your HDD reports'} subtitle="Uploaded evidence · no prediction model or SHAP" onOpenSidebar={() => setSidebarOpen(true)} />
+      <ChatHeader title={currentTitle || 'Your HDD reports'} subtitle="Uploaded evidence · no prediction model or SHAP" onOpenSidebar={() => setSidebarOpen(true)} />
       <ProviderBanner provider={mode === 'anthropic' ? 'anthropic' : 'scripted'} connection={connection} />
       {error && <p role="alert" className="shrink-0 px-4 py-2 text-sm text-destructive sm:px-6">{error}</p>}
       <div ref={viewport} data-testid="uploaded-scroll" className="scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 py-8 sm:px-6">

@@ -240,3 +240,25 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 360, height: 800 
     await page.screenshot({ path: `test-results/http/consistent-uploaded-${viewport.width}.png`, fullPage: true })
   })
 }
+
+
+test('shows the provisional title and updates the header and sidebar after the answer', async ({ page }) => {
+  const question = 'Can you help me figure out whether the temperature changed after I moved this drive into a different bay yesterday?'
+  let generated = false
+  await page.route('**/uploads/conversations', async route => {
+    if (route.request().method() !== 'GET') return route.continue()
+    const response = await route.fetch()
+    const rows = await response.json() as { title: string; title_pending?: boolean }[]
+    const chats = rows.map(row => ({ ...row, title_pending: !generated,
+      title: generated ? 'Temperature after the bay move' : row.title }))
+    await route.fulfill({ response, json: chats })
+  })
+  await page.goto('/workspace?mode=uploads')
+  await page.getByRole('textbox', { name: 'Ask about uploaded reports' }).fill(question)
+  await page.getByRole('button', { name: 'Send message', exact: true }).click()
+  await expect(page.getByRole('heading', { name: /^Can you help.*…$/ })).toBeVisible()
+  await expect(page.locator('[data-attempt-status=completed]')).toHaveCount(1)
+  generated = true
+  await expect(page.getByRole('heading', { name: 'Temperature after the bay move' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Temperature after the bay move Saved locally/ })).toBeVisible()
+})

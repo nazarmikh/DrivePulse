@@ -321,7 +321,7 @@ async def test_origin_guards_and_migrations_preserve_evidence(database):
     migrate(database[0])
     with connect(database[0]) as c:
         assert c.execute('SELECT count(*) AS n FROM predictions').fetchone()['n']==before==266
-        assert c.execute('SELECT count(*) AS n FROM schema_migrations').fetchone()['n']==7
+        assert c.execute('SELECT count(*) AS n FROM schema_migrations').fetchone()['n']==8
 
 
 async def test_tcp_stream_disconnect_replay_and_stop_race(database):

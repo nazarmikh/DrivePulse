@@ -25,6 +25,7 @@ class Body(BaseModel):
 
 class NewChat(Body):
     title: str = Field(default='New chat', min_length=1, max_length=200)
+    auto_title: bool = False
 
 
 class Submit(Body):
@@ -104,7 +105,8 @@ def create_app(service, *, upload_service=None, origins=('http://localhost:3000'
         item = await body(request, NewChat)
         if not item.title.strip():
             raise ChatError('invalid_request', 422)
-        return Json(await asyncio.to_thread(service.store.create, item.title), status_code=201)
+        return Json(await asyncio.to_thread(service.store.create, item.title,
+                                          auto_title=item.auto_title and service.titles is not None), status_code=201)
 
     async def chat(request):
         ident = UUID(request.path_params['id'])

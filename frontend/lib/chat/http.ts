@@ -75,7 +75,7 @@ export class HttpChatRepository implements ChatRepository {
       selectedContext: messages.filter(m => m.role === 'user').at(-1)?.context || [] }
   }
   async list() { return Promise.all((await this.request<StoredChat[]>('/conversations')).map(c => this.decode(c))) }
-  async create(title: string) { return this.decode(await this.request<StoredChat>('/conversations', { method: 'POST', body: JSON.stringify({ title: title.slice(0, 200) }) })) }
+  async create(title: string) { return this.decode(await this.request<StoredChat>('/conversations', { method: 'POST', body: JSON.stringify({ title: title.slice(0, 200), auto_title: true }) })) }
   async read(id: string) { return this.decode(await this.request<StoredChat>('/conversations/' + id)) }
   async delete(id: string) { await this.request('/conversations/' + id, { method: 'DELETE' }) }
   async submit(id: string, text: string, context: DriveContext[], requestId: string) {

@@ -6,6 +6,10 @@ The frontend uses this contract; opt-in live setup is in [live workspace](live-w
 
 ## Resources
 - POST /conversations {"title":"Investigation"} -> 201 conversation.
+  Browser clients can add `"auto_title":true` to mark the supplied title provisional.
+  A live workspace can generate one replacement after the first successful answer.
+  The conversation list exposes `title_pending` so the sidebar can refresh while a
+  title is outstanding. See [automatic chat titles](chat-titles.md).
 - GET /conversations -> all conversation summaries, newest first (no hidden paging).
 - GET /conversations/{id} -> conversation, ordered user messages, every attempt
   including retries, accumulated text, trusted citations, status and usage.

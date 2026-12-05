@@ -11,10 +11,11 @@ from drivepulse.storage.database import connect, migrate
 from .store import ChatStore, ChatError, ACTIVE
 from .budgets import Limits, BudgetExceeded
 from .tool_results import compact_json, oversize_error
+from .titles import title_request
 
 
 class ChatService:
-    def __init__(self, url, backend, provider_factory, evidence, *, limits=None, model='claude-haiku-5-5', effort=None, provider_mode='anthropic', workspace='research', server_builder=build_server, system_prompt=SYSTEM_PROMPT):
+    def __init__(self, url, backend, provider_factory, evidence, *, limits=None, model='claude-haiku-5-5', effort=None, provider_mode='anthropic', workspace='research', server_builder=build_server, system_prompt=SYSTEM_PROMPT, titles=None):
         field = Settings.model_fields['llm_effort']
         self.effort = TypeAdapter(field.annotation).validate_python(field.default if effort is None else effort)
         if provider_mode not in ('anthropic', 'scripted'):
@@ -25,6 +26,8 @@ class ChatService:
         self.backend, self.provider_factory, self.evidence = backend, provider_factory, evidence
         self.limits, self.model = limits or Limits(), model
         self.jobs = {}
+        self.titles = titles if provider_mode == 'anthropic' else None
+        self.title_jobs = {}
         self.lock = None
         self.dispatcher = None
 
@@ -55,7 +58,7 @@ class ChatService:
         if self.dispatcher:
             self.dispatcher.cancel()
             await asyncio.gather(self.dispatcher, return_exceptions=True)
-        tasks = [task for _, task in self.jobs.values()]
+        tasks = [task for _, task in self.jobs.values()] + list(self.title_jobs.values())
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
@@ -109,9 +112,47 @@ class ChatService:
         tasks = [task for cid, task in self.jobs.values() if cid == chat]
         for task in tasks:
             task.cancel()
+        title_job = self.title_jobs.get(chat)
+        if title_job:
+            title_job.cancel()
+            tasks.append(title_job)
         await asyncio.gather(*tasks, return_exceptions=True)
 
+    def start_title(self, chat):
+        if self.titles is None or chat in self.title_jobs:
+            return
+        job = asyncio.create_task(self.generate_title(chat))
+        self.title_jobs[chat] = job
+        job.add_done_callback(lambda _: self.title_jobs.pop(chat, None))
+
+    async def generate_title(self, chat):
+        title = None
+        first = None
+        try:
+            first = await asyncio.to_thread(self.store.claim_title, chat)
+            if not first:
+                return
+            request = title_request(self.model, first['text'], self.store.workspace, first['context'])
+            title = await self.titles.generate(self.provider_factory, request)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            # A title failure is independent of the completed chat answer.
+            pass
+        finally:
+            if first:
+                await asyncio.to_thread(self.store.finish_title, chat, title)
+
     async def run(self, a):
+        if self.titles is None:
+            await self.answer(a)
+        else:
+            async with self.titles.answering():
+                completed = await self.answer(a)
+            if completed:
+                self.start_title(a['conversation_id'])
+
+    async def answer(self, a):
         provider = None
         known = {'input_tokens': 0, 'output_tokens': 0, 'model_calls': 0, 'partial': True}
         if self.provider_mode == 'scripted':
@@ -213,7 +254,8 @@ class ChatService:
                 await emit(result.answer)
             known['partial'] = False
             status = 'incomplete' if result.limit_reached or result.stop_reason != 'end_turn' else 'completed'
-            await asyncio.to_thread(self.store.terminal, a['id'], status, result.stop_reason, usage=known, trace=trace)
+            saved = await asyncio.to_thread(self.store.terminal, a['id'], status, result.stop_reason, usage=known, trace=trace)
+            return saved and status == 'completed' and conversation['title_state'] == 'provisional'
         except asyncio.CancelledError:
             await asyncio.to_thread(self.store.terminal, a['id'], 'interrupted', 'backend_shutdown', usage=known, trace=trace)
         except (BudgetExceeded, asyncio.TimeoutError) as error:

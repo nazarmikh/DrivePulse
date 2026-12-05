@@ -5,6 +5,7 @@ from .http import create_app
 from .context import EvidenceContext
 from .provider import AnthropicProvider
 from .budgets import Limits
+from .titles import ChatTitles
 
 
 def load_knowledge(database_url, index_id, model_dir=None):
@@ -54,10 +55,11 @@ def main():
         # AnthropicProvider always enforces the shared project allowance itself,
         # including callers outside this CLI (for example the chat evaluation path).
         factory = lambda: AnthropicProvider(os.environ['ANTHROPIC_API_KEY'])
+    titles = ChatTitles() if mode == 'anthropic' else None
     service = ChatService(os.environ[required[0]], tools,
         factory, EvidenceContext(backend, knowledge),
         limits=limits, model='scripted-local' if mode == 'scripted' else os.environ.get('LLM_MODEL','claude-haiku-5-5'),
-        effort=os.environ.get('LLM_EFFORT'), provider_mode=mode)
+        effort=os.environ.get('LLM_EFFORT'), provider_mode=mode, titles=titles)
     from drivepulse.uploads.factory import uploaded_service
     upload_factory=factory
     if mode=='scripted':
@@ -65,7 +67,7 @@ def main():
         upload_factory=lambda: UploadedScriptedProvider(scenario)
     upload = uploaded_service(os.environ[required[0]],upload_factory,knowledge=knowledge,limits=limits,
         model='scripted-local' if mode=='scripted' else os.environ.get('LLM_MODEL','claude-haiku-5-5'),
-        effort=os.environ.get('LLM_EFFORT'),provider_mode=mode)
+        effort=os.environ.get('LLM_EFFORT'),provider_mode=mode,titles=titles)
     app = create_app(service, upload_service=upload, origins=tuple(os.environ.get('DRIVEPULSE_CHAT_ORIGINS','http://localhost:3000,http://127.0.0.1:3000').split(',')))
     try:
         uvicorn.run(app, host='127.0.0.1', port=int(os.environ.get('DRIVEPULSE_CHAT_PORT','8000')))

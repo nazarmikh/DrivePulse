@@ -49,7 +49,8 @@ example timestamp and is not a current diagnostic result or research prediction.
 The UI previews model, observation time, available attributes and missing fields
 before import. It asks for an absent exact model and explicit HDD confirmation
 when rotation rate is unavailable. Firmware, serial, family and logs may be
-missing. An optional report label names that observation. Reports on the same drive may
+missing. When the optional report label is blank, the browser uses the uploaded
+filename as the observation label. Reports on the same drive may
 have different labels; the shared drive alias is retained separately. A label
 is not a substitute for verified hardware identity. Optional manually supplied timestamps
 must include a timezone and are labelled user-supplied. Unknown observation time

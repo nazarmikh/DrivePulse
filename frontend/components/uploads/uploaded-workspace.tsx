@@ -20,7 +20,8 @@ export function UploadedWorkspace() {
   const [reports, setReports] = useState<Report[]>([]), [chats, setChats] = useState<Chat[]>([]), [chat, setChat] = useState<Chat | null>(null)
   const [selected, setSelected] = useState<string[]>([]), [drafts, setDrafts] = useState<Record<string, string>>({})
   const [error, setError] = useState(''), [connection, setConnection] = useState(''), [pending, setPending] = useState(false)
-  const [preview, setPreview] = useState<Preview | null>(null), [raw, setRaw] = useState<ArrayBuffer | null>(null), [model, setModel] = useState(''), [label, setLabel] = useState('')
+  const [preview, setPreview] = useState<Preview | null>(null), [model, setModel] = useState(''), [label, setLabel] = useState('')
+  const [pendingReport, setPendingReport] = useState<{ bytes: ArrayBuffer; filename: string } | null>(null)
   const [time, setTime] = useState(''), [target, setTarget] = useState(''), [hdd, setHdd] = useState(false), [next, setNext] = useState<number | null>(null)
   const [source, setSource] = useState<{ title: string; body: string } | null>(null)
   const activeId = useRef<string | null>(null), viewport = useRef<HTMLDivElement>(null), fileInput = useRef<HTMLInputElement>(null)
@@ -77,26 +78,28 @@ export function UploadedWorkspace() {
     if (!file) return
     if (fileInput.current) fileInput.current.value = '' // Allow retry/cancel and reselect of the same file.
     const version = ++fileVersion.current
-    setPreview(null); setRaw(null); setError('')
+    setPreview(null); setPendingReport(null); setError('')
     try {
       if (!file.name.toLowerCase().endsWith('.json') || file.size > 2 * 1024 * 1024) throw new Error('Choose a smartctl .json report up to 2 MiB')
       const bytes = await file.arrayBuffer(), value = await uploadRequest<Preview>('/reports/preview', { method: 'POST', body: bytes })
       if (version !== fileVersion.current) return
-      setRaw(bytes); setPreview(value); setModel(value.model || ''); setLabel(''); setTime(''); setTarget(''); setHdd(false)
+      const name = Array.from(file.name)
+      const filename = name.length <= 200 ? file.name : name.slice(0, 194).join('') + '…' + file.name.slice(-5)
+      setPendingReport({ bytes, filename }); setPreview(value); setModel(value.model || ''); setLabel(''); setTime(''); setTarget(''); setHdd(false)
     } catch (e) { if (version === fileVersion.current) setError(String(e)) }
   }
   async function confirmImport() {
-    if (!preview || !raw) return
+    if (!preview || !pendingReport) return
     setPending(true)
     await perform(async () => {
       const q = new URLSearchParams({ confirmed: 'true' })
       if (!preview.model) q.set('model', model)
-      if (label) q.set('label', label)
+      q.set('label', label.trim() || pendingReport.filename)
       if (time) q.set('observed_at', time)
       if (target) q.set('drive_id', target)
       if (hdd) q.set('confirm_hdd', 'true')
-      const result = await uploadRequest<{ report: Report }>('/reports?' + q, { method: 'POST', body: raw })
-      await loadReports(); setSelected(old => [...new Set([...old, result.report.report_id])].slice(0, 10)); setPreview(null); setRaw(null)
+      const result = await uploadRequest<{ report: Report }>('/reports?' + q, { method: 'POST', body: pendingReport.bytes })
+      await loadReports(); setSelected(old => [...new Set([...old, result.report.report_id])].slice(0, 10)); setPreview(null); setPendingReport(null)
       if (fileInput.current) fileInput.current.value = ''
     }); setPending(false)
   }
@@ -145,11 +148,11 @@ export function UploadedWorkspace() {
         <div className="mx-auto max-w-3xl">
           {preview && <section aria-label="Report preview" className="mb-6 rounded-xl border border-border bg-card p-4"><h2 className="font-semibold">Preview report</h2><p>{preview.model || 'Model missing'} · {preview.attribute_count} SMART {preview.attribute_count === 1 ? 'attribute' : 'attributes'}</p><p className="text-sm">{observed(preview.observed_at)}</p><ul className="my-3 list-disc pl-5 text-sm text-muted-foreground">{preview.warnings.map(w => <li key={w}>{w}</li>)}</ul>
             {!preview.model && <label className="mb-2 block text-sm">Exact model<input aria-label="Exact model" value={model} onChange={e => setModel(e.target.value)} className="mt-1 w-full rounded border p-2" maxLength={200} /></label>}
-            <label className="mb-2 block text-sm">Optional report label<input aria-label="Optional report label" value={label} onChange={e => setLabel(e.target.value)} className="mt-1 w-full rounded border p-2" maxLength={200} /></label>
+            <label className="mb-2 block text-sm">Optional report label<input aria-label="Optional report label" placeholder={pendingReport?.filename} value={label} onChange={e => setLabel(e.target.value)} className="mt-1 w-full rounded border p-2" maxLength={200} /></label>
             {!preview.observed_at && <label className="mb-2 block text-sm">Observation time (optional, ISO with timezone)<input aria-label="Observation time" placeholder="2026-12-01T10:00:00+01:00" value={time} onChange={e => setTime(e.target.value)} className="mt-1 w-full rounded border p-2" /></label>}
             {!preview.serial && <label className="mb-2 block text-sm">Associate with drive<select aria-label="Associate with drive" value={target} onChange={e => setTarget(e.target.value)} className="mt-1 w-full rounded border p-2"><option value="">Create a separate drive</option>{identities.map(r => <option key={r.drive_id} value={r.drive_id}>{r.drive_label || r.label} · {r.model}</option>)}</select></label>}
             {preview.media_confirm_required && <label className="mb-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={hdd} onChange={e => setHdd(e.target.checked)} />I confirm this report is from a rotating HDD</label>}
-            <div className="flex gap-2"><button type="button" className={action} disabled={pending || !model.trim() || (preview.media_confirm_required && !hdd)} onClick={() => void confirmImport()}>Confirm import</button><button type="button" className={action} disabled={pending} onClick={() => { ++fileVersion.current; setPreview(null); setRaw(null) }}>Cancel import</button></div>
+            <div className="flex gap-2"><button type="button" className={action} disabled={pending || !model.trim() || (preview.media_confirm_required && !hdd)} onClick={() => void confirmImport()}>Confirm import</button><button type="button" className={action} disabled={pending} onClick={() => { ++fileVersion.current; setPreview(null); setPendingReport(null) }}>Cancel import</button></div>
           </section>}
           <details open={!chat?.messages?.length} className="mb-6 rounded-xl border border-border p-4"><summary className="cursor-pointer text-sm font-medium">Choose uploaded reports ({selected.length}/10)</summary><p className="mt-2 text-xs text-muted-foreground">smartctl JSON · ATA/SATA HDDs · up to 2 MiB per file. One report is one observation. <a href="/examples/smartctl-hdd.json" download className="workspace-action rounded underline">Download redacted example</a></p>
             {!reports.length && <p className="mt-3 text-sm">Upload a report to investigate your HDD. No predictions or SHAP are required.</p>}

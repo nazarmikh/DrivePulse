@@ -283,7 +283,7 @@ def test_additive_migration_preserves_previous_evidence_and_statuses(package):
             assert conn.execute("SELECT state FROM alert_streams WHERE stream_id='old-stream'").fetchone()["state"] is None
             applied = conn.execute("SELECT name,sha256 FROM schema_migrations ORDER BY name").fetchall()
             expected = sorted(migration_root.glob("*.sql"))
-            assert [p.name for p in expected] == ["001_prediction_evidence.sql", "002_fixed_date_datasets.sql", "003_stored_explanations.sql", "004_chat.sql", "005_knowledge_index.sql", "006_lexical_knowledge.sql", "007_uploaded_reports.sql"]
+            assert [p.name for p in expected] == ["001_prediction_evidence.sql", "002_fixed_date_datasets.sql", "003_stored_explanations.sql", "004_chat.sql", "005_knowledge_index.sql", "006_lexical_knowledge.sql", "007_uploaded_reports.sql", "008_chat_titles.sql"]
             assert applied == [{"name": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in expected]
     finally:
         drop_schema(url, schema)

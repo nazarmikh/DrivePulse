@@ -1,6 +1,6 @@
 import type { WorkspaceMode } from '@/components/workspace/workspace-modes'
 
-export type HistoryChat = { id: string; title: string; updated_at: string; workspace: WorkspaceMode }
+export type HistoryChat = { id: string; title: string; updated_at: string; title_pending?: boolean; workspace: WorkspaceMode }
 const base = process.env.NEXT_PUBLIC_DRIVEPULSE_API_URL || 'http://127.0.0.1:8000'
 const provider = process.env.NEXT_PUBLIC_DRIVEPULSE_PROVIDER || 'scripted'
 

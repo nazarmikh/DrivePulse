@@ -28,6 +28,12 @@ export function WorkspaceShell() {
       [(modes[index] === 'research' ? 'Research' : 'Uploaded') + ' chats could not be loaded.'] : []).join(' '))
   }, [historyEnabled])
   useEffect(() => { void refreshHistory(); return () => { ++historyVersion.current } }, [refreshHistory])
+  const titlePending = history.some(chat => chat.title_pending)
+  useEffect(() => {
+    if (!titlePending) return
+    const timer = setInterval(() => { void refreshHistory() }, 3000)
+    return () => clearInterval(timer)
+  }, [titlePending, refreshHistory])
   const [mode, setMode] = useState<WorkspaceMode | null>(null)
   const [visited, setVisited] = useState<WorkspaceMode[]>([])
   const [restore, setRestore] = useState<ModeNavigation['restore']>(null)

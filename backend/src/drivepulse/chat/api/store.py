@@ -24,13 +24,19 @@ class ChatStore:
         if workspace not in ('research','uploads'): raise ValueError('Unknown workspace')
         self.url, self.workspace = url, workspace
 
-    def create(self, title):
+    def create(self, title, *, auto_title=False):
         with connect(self.url) as c:
-            return c.execute('INSERT INTO chat_conversations(id,title,workspace) VALUES (%s,%s,%s) RETURNING *', (uuid4(), title,self.workspace)).fetchone()
+            return c.execute('''INSERT INTO chat_conversations(id,title,workspace,title_state)
+                VALUES (%s,%s,%s,%s) RETURNING *''',
+                (uuid4(), title, self.workspace, 'provisional' if auto_title else None)).fetchone()
 
     def list(self):
         with connect(self.url) as c:
-            return c.execute('SELECT * FROM chat_conversations WHERE workspace=%s ORDER BY updated_at DESC,id',(self.workspace,)).fetchall()
+            return c.execute('''SELECT c.*, (c.title_state = 'generating' OR
+                (c.title_state = 'provisional' AND EXISTS (SELECT 1 FROM chat_attempts a
+                    WHERE a.conversation_id=c.id AND a.status IN ('queued','running','completed'))))
+                IS TRUE AS title_pending FROM chat_conversations c
+                WHERE c.workspace=%s ORDER BY c.updated_at DESC,c.id''', (self.workspace,)).fetchall()
 
     def read(self, chat_id):
         with connect(self.url) as c:
@@ -162,8 +168,27 @@ class ChatStore:
         return self.event(attempt_id, 'terminal', {'status': status, 'stop_reason': reason,
             'error_code': error, 'incomplete': status != 'completed', 'usage': usage}, status=status, **fields)
 
+    def claim_title(self, chat):
+        with connect(self.url) as c:
+            claimed = c.execute('''UPDATE chat_conversations SET title_state='generating'
+                WHERE id=%s AND workspace=%s AND title_state='provisional' RETURNING id''',
+                (chat, self.workspace)).fetchone()
+            if claimed:
+                return c.execute('''SELECT text,context FROM chat_messages
+                    WHERE conversation_id=%s ORDER BY ordinal LIMIT 1''', (chat,)).fetchone()
+
+    def finish_title(self, chat, title):
+        with connect(self.url) as c:
+            c.execute('''UPDATE chat_conversations SET title=coalesce(%s,title),title_state=%s
+                WHERE id=%s AND workspace=%s AND title_state='generating' ''',
+                (title, 'generated' if title else 'fallback', chat, self.workspace))
+
     def recover(self):
         with connect(self.url) as c:
+            c.execute('''UPDATE chat_conversations SET title_state='fallback'
+                WHERE workspace=%s AND (title_state='generating' OR
+                    (title_state='provisional' AND EXISTS (SELECT 1 FROM chat_attempts a
+                        WHERE a.conversation_id=chat_conversations.id AND a.status='completed')))''', (self.workspace,))
             ids = c.execute("SELECT a.id FROM chat_attempts a JOIN chat_conversations c ON c.id=a.conversation_id WHERE c.workspace=%s AND a.status IN ('queued','running')",(self.workspace,)).fetchall()
         for a in ids:
             self.terminal(a['id'], 'interrupted', 'backend_restart')

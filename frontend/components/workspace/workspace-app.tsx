@@ -7,6 +7,7 @@ import { FixtureRepository } from '@/lib/chat/fixture'
 import { HttpChatRepository } from '@/lib/chat/http'
 import { ProviderBanner } from './provider-banner'
 import { activeAttempt } from '@/lib/chat/repository'
+import { provisionalChatTitle } from '@/lib/chat/title'
 import type { Conversation, DemoDrive, FrontendChatService, SourceReference } from '@/lib/demo/types'
 import { ChatHeader } from './chat-header'
 import { Composer } from './composer'
@@ -44,6 +45,7 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
   const chooseButton = useRef<HTMLButtonElement>(null), selectedDrives = useRef<HTMLDivElement>(null)
   const active = conversations.find(c => c.id === activeId)
   const attempt = active && activeAttempt(active)
+  const currentTitle = navigation?.history.find(c => c.workspace === 'research' && c.id === activeId)?.title || active?.title
   function put(c: Conversation, preserveSelection = false) { setConversations(prev => { const old = prev.find(p => p.id === c.id); const value = preserveSelection && old ? { ...c, selectedContext: old.selectedContext } : c; return old ? prev.map(p => p.id === c.id ? value : p) : [value, ...prev] }) }
   function update(id: string, fn: (c: Conversation) => Conversation) { setConversations(prev => prev.map(c => c.id === id ? fn(c) : c)) }
   function locate(id: string) { setActiveId(id); setSidebarOpen(false); if (!fixture) { if (rememberChat) rememberChat('research', id); else window.history.replaceState(null, '', `?chat=${id}`) } }
@@ -114,7 +116,7 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
     sending.current.add(original.id); setSubmitting(original.id); setError('')
     let persistedId = original.id
     try {
-      const chat = original.persisted ? original : await repository.create(text.slice(0, 200))
+      const chat = original.persisted ? original : await repository.create(provisionalChatTitle(text))
       // Keep an empty persisted chat after a rejected submission, allowing safe correction.
       if (!original.persisted) { put({ ...chat, selectedContext: context }); persistedId = chat.id; sending.current.add(chat.id); setSubmitting(chat.id); setDrafts(prev => ({ ...prev, [chat.id]: prev[original.id] ?? '' })); setActiveId(prev => prev === original.id ? chat.id : prev) }
       const signature = JSON.stringify([text, context])
@@ -147,7 +149,7 @@ export function WorkspaceApp({ service }: { service?: FrontendChatService }) {
   return <div className="fixed inset-0 flex h-dvh overflow-hidden bg-background">
     <aside className="hidden w-64 shrink-0 border-r border-border lg:block">{sidebar}</aside>
     <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}><SheetContent side="left" className="w-72 gap-0 bg-background p-0"><SheetTitle className="sr-only">Chat navigation</SheetTitle><SheetDescription className="sr-only">Start a new chat or reopen a recent conversation.</SheetDescription>{error && <p role="alert" className="shrink-0 px-4 py-2 text-sm text-destructive sm:px-6">{error}</p>}{sidebar}</SheetContent></Sheet>
-    <main className="flex min-h-0 min-w-0 flex-1 flex-col"><WorkspaceModeSwitch owner="research" hasMessages={Boolean(active?.messages.length)} ready={ready} busy={submitting === activeId} /><ChatHeader ready={ready} chooseButtonRef={chooseButton} title={active?.title ?? 'New chat'} onOpenSidebar={() => setSidebarOpen(true)} onChooseDrives={() => setPickerOpen(true)} />
+    <main className="flex min-h-0 min-w-0 flex-1 flex-col"><WorkspaceModeSwitch owner="research" hasMessages={Boolean(active?.messages.length)} ready={ready} busy={submitting === activeId} /><ChatHeader ready={ready} chooseButtonRef={chooseButton} title={currentTitle ?? 'New chat'} onOpenSidebar={() => setSidebarOpen(true)} onChooseDrives={() => setPickerOpen(true)} />
       <ProviderBanner provider={repository.kind} connection={connection} />
       {error && <p role="alert" className="shrink-0 px-4 py-2 text-sm text-destructive sm:px-6">{error}</p>}
       <div ref={messageViewport} data-testid="chat-scroll" className={'scrollbar-thin min-h-0 flex-1 overscroll-y-contain ' + (active?.messages.length ? 'overflow-y-auto' : 'overflow-hidden [container-type:size]')}>

@@ -60,7 +60,9 @@ class SpendingLedger:
     def reserve(self, request):
         if request.get('model') != 'claude-haiku-5-5':
             raise BudgetExceeded('unpriced_model')
-        if any(k not in {'model','max_tokens','system','tools','messages','output_config'} for k in request):
+        if any(k not in {'model','max_tokens','system','tools','messages','output_config','thinking'} for k in request):
+            raise BudgetExceeded('unpriced_request')
+        if 'thinking' in request and request['thinking'] != {'type': 'disabled'}:
             raise BudgetExceeded('unpriced_request')
         # Text/JSON only. No images, hosted tools, caching or regional multipliers.
         # One input token per UTF-8 byte plus framing reserve, at the higher Haiku tier.

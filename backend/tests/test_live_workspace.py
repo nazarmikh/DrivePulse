@@ -43,6 +43,16 @@ def test_non_text_requests_not_priced(tmp_path,kind):
     with pytest.raises(BudgetExceeded,match='unpriced_request'): SpendingLedger(tmp_path/'budget').reserve(r)
 
 
+def test_disabled_thinking_is_priceable_and_other_controls_remain_rejected(tmp_path):
+    ledger = SpendingLedger(tmp_path/'budget')
+    with pytest.raises(BudgetExceeded, match='unpriced_request'):
+        ledger.reserve(request(thinking={'type':'adaptive'}))
+    ident = ledger.reserve(request(thinking={'type':'disabled'}))
+    ledger.settle(ident, SimpleNamespace(input_tokens=200, output_tokens=20))
+    assert ledger.status()['charged_estimate_usd'] == .00003
+    assert ledger.status()['calls'] == 1
+
+
 def test_atomic_reservation_blocks_parallel_or_unresolved_calls(tmp_path):
     ledger = SpendingLedger(tmp_path/'budget')
     def attempt(_):

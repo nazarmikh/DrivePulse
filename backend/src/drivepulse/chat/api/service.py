@@ -1,6 +1,7 @@
 """Generation ownership is independent of streaming clients."""
 import asyncio
 import json
+import logging
 from pydantic import TypeAdapter
 from drivepulse.config import Settings
 from mcp import Client
@@ -11,7 +12,10 @@ from drivepulse.storage.database import connect, migrate
 from .store import ChatStore, ChatError, ACTIVE
 from .budgets import Limits, BudgetExceeded
 from .tool_results import compact_json, oversize_error
-from .titles import title_request
+from .titles import TitleUnavailable, fallback_title, title_request
+
+
+logger = logging.getLogger(__name__)
 
 
 class ChatService:
@@ -126,22 +130,28 @@ class ChatService:
         job.add_done_callback(lambda _: self.title_jobs.pop(chat, None))
 
     async def generate_title(self, chat):
-        title = None
-        first = None
+        first = await asyncio.to_thread(self.store.claim_title, chat)
+        if not first:
+            return
+        workspace = self.store.workspace
+        title = fallback_title(workspace, first['context'])
+        fallback_reason = 'cancelled'
         try:
-            first = await asyncio.to_thread(self.store.claim_title, chat)
-            if not first:
-                return
-            request = title_request(self.model, first['text'], self.store.workspace, first['context'])
+            request = title_request(self.model, first['text'], workspace, first['context'])
             title = await self.titles.generate(self.provider_factory, request)
-        except asyncio.CancelledError:
-            raise
+            fallback_reason = None
+        except TitleUnavailable as error:
+            fallback_reason = str(error)
+        except TimeoutError:
+            fallback_reason = 'timeout'
+        except BudgetExceeded:
+            fallback_reason = 'budget_unavailable'
         except Exception:
-            # A title failure is independent of the completed chat answer.
-            pass
+            fallback_reason = 'provider_error'
         finally:
-            if first:
-                await asyncio.to_thread(self.store.finish_title, chat, title)
+            await asyncio.to_thread(self.store.finish_title, chat, title, generated=fallback_reason is None)
+            if fallback_reason is not None:
+                logger.warning('chat_title_fallback workspace=%s reason=%s', workspace, fallback_reason)
 
     async def run(self, a):
         if self.titles is None:

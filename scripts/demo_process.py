@@ -39,7 +39,14 @@ def identity(pid):
 def save(path, value):
     temporary = path.with_suffix('.tmp')
     temporary.write_text(json.dumps(value), encoding='utf-8')
-    temporary.replace(path)
+    for attempt in range(40):  # Windows refuses a replace while another process briefly has the file open
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if attempt == 39:
+                raise
+            time.sleep(0.05)
 
 
 class WindowsJob:

@@ -64,7 +64,14 @@ def read(path):
 def save(path, data):
     temporary = path.with_suffix('.tmp')
     temporary.write_text(json.dumps(data, indent=2), encoding='utf-8')
-    temporary.replace(path)
+    for attempt in range(40):  # Windows refuses a replace while another process briefly has the file open
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if attempt == 39:
+                raise
+            time.sleep(0.05)
 
 
 def config(path):
@@ -379,8 +386,9 @@ def backend_ready(c, refs):
 
 def frontend_ready(c):
     _,_,body=http(c['frontend_port'],'/workspace')
-    # Distinguish a reachable Next app from an unrelated HTTP server.
-    return b'DrivePulse' in body and b'Choose drives' in body
+    # The workspace renders in the browser, so the server HTML only carries the page title and a loading
+    # placeholder. The launcher separately verifies the stored drives through the API before reporting success.
+    return b'DrivePulse' in body and b'Workspace' in body
 
 
 def start(c):

@@ -20,7 +20,8 @@ compact tables, and avoids unsolicited contributor/measurement dumps. Explicitly
 requested evidence, citations, missing-data handling and research limitations remain
 required. Existing answers change formatting only; the new structure applies to
 future generations. Prompt quality is not established by offline fake-provider tests;
-the owner's live end-to-end review remains #51 and shares the cumulative US$2 allowance.
+the [live acceptance record](live-acceptance.md) summarizes the owner’s live
+checks and the cumulative US$2 allowance.
 
 Drive-name/serial mapping is deferred. Selected drives remain attached after sending;
 new selection edits do not alter earlier per-message contexts. No new tools, schemas,

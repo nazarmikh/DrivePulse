@@ -70,7 +70,7 @@ configured evidence/index and an Anthropic key. Current defaults are
 chat-service evaluation are supported; see [evaluation](../evaluation/README.md),
 [effort comparison](../docs/effort-comparison.md) and [chat-path evaluation](../docs/chat-path-evaluation.md).
 Later bounded real HTTP reviews are in [answer presentation review](../docs/answer-presentation-review.md);
-real-provider lifecycle acceptance remains partial under #51.
+the [live acceptance record](../docs/live-acceptance.md) summarizes the manual lifecycle checks and their limits.
 
 For complete offline checks use [backend CI reproduction](../docs/backend-ci.md),
 with disposable PostgreSQL and verified embedding files. The strict runner rejects

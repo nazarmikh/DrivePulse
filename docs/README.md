@@ -9,12 +9,13 @@ not claims about today's complete suite.
 | Guide | Use it for |
 | --- | --- |
 | [Live workspace](live-workspace.md) | Explicit Anthropic setup, readiness and US$2 acceptance allowance |
-| [Live acceptance](live-acceptance.md) | Completed bounded HTTP reviews and remaining live lifecycle checks |
+| [Live acceptance](live-acceptance.md) | Live HTTP reviews, the manual lifecycle check and coverage limits |
 | [Local demo](local-demo.md) | First-run Windows setup and one-command scripted start/status/stop |
 | [Frontend](../frontend/README.md) | UI behavior, manual launch and browser checks |
 | [Backend](../backend/README.md) | Runtime modes, entry points and dependencies |
 | [Frontend integration](frontend-chat-integration.md) | HTTP wiring, exact context and scripted lifecycle |
 | [Answer presentation](answer-presentation.md) | Markdown, exact source inspection and response guidance |
+| [Chat titles](chat-titles.md) | Automatic live titles, local fallbacks, duplicate numbering and verification |
 | [Live review](answer-presentation-review.md) | Recorded real-provider results and remaining model-quality limits |
 | [Consistency review](consistency-review.md) | Provider labels, current documentation and offline UI verification |
 | [Current screenshots](screenshots/README.md) | Sanitized shared desktop/mobile UI captures |
@@ -57,13 +58,12 @@ their scope and any later decisions.
 Issue #47 recovers the exact reviewed demo/SHAP originals in
 [frozen references](../knowledge/references/README.md), retaining the existing
 source hashes and passage text. Current setup guides can now evolve separately.
-Fresh ingestion uses PostgreSQL BM25 index ID `reviewed-bm25-v1` after migrations through 006. Existing vector indexes remain intact. Legacy
+Fresh ingestion uses PostgreSQL BM25 index ID `reviewed-bm25-v1` after applying the repository migrations, currently through 008. Existing vector indexes remain intact. Legacy
 SQLite files are preserved but are no longer used for retrieval. The corpus and
 source hashes are unchanged; see the knowledge guide for preparation and verification.
 
 ## Future documentation updates
 
-- **For #51 completion:** record remaining live Stop/retry/reconnect and cancellation-usage checks; preserve already recorded answer-review results. Scripted tests alone do not close this item.
 - **For later prompt/model changes:** attach the tested revision and cases to new results; do not present old evaluations as current guarantees.
 - **Before any public deployment:** document the actual hosting, authentication, ownership, usage limits, secrets, retention, backup/restore and operational procedures that are implemented. These are not current local-demo capabilities.
 - **At final academic handoff:** record the release revision, reproduction steps, independently reviewed acceptance cases and supported/untested environments. Link dated test/evaluation reports instead of inventing a permanent total-test count.
@@ -78,4 +78,4 @@ Documentation provenance: the earlier #47 refresh used main `e58278d` on 22 Octo
 
 - [Expanded embedding investigation](../evaluation/embedding-comparison/expanded-study/report.md):
   six encoders, lexical baseline, grouped calibration and fresh confirmation;
-  research recommendations are separate from the deployed MiniLM configuration.
+  the application now defaults to BM25, with MiniLM retained for legacy indexes and regression checks.

@@ -51,7 +51,7 @@ outcomes remain outside application retrieval. Authoritative reference-download
 auditing remains an explicit separate preparation operation from #17.
 
 Document-ingestion and retrieval tests now also use unique schemas in that
-PostgreSQL service. They apply migrations through 006, exercise the PostgreSQL knowledge
+PostgreSQL service. They apply the repository migrations, currently through 008, and exercise the PostgreSQL knowledge
 CLI and repeat-safe ingestion, and make no SQLite document index. The private
 spending-ledger SQLite tests remain separate.
 

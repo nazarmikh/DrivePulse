@@ -6,6 +6,11 @@ live mode. This separate path is local only: no authentication or user isolation
 
 ## Setup
 
+Use a Git checkout for live mode. The launcher locates the shared spending
+ledger using the checkout’s Git metadata. The extracted submission ZIP supports
+the [scripted demo](local-demo.md). To use Anthropic, use a checkout of the matching
+revision and keep using that checkout’s existing ledger.
+
 From the repository root, install locked dependencies as in `local-demo.md`.
 Copy `backend/.env.live.example` to the ignored `backend/.env`. Paste the key only
 in `ANTHROPIC_API_KEY` there. Never put it in a frontend file or a `NEXT_PUBLIC_*`
@@ -126,4 +131,6 @@ Offline tests use fake providers in both expected browser modes, local HTTP/SSE
 and disposable PostgreSQL. A browser saying live mode under a test harness is a
 **transport-contract test**, not proof of model quality or a paid API run. The
 test server rejects real SDK construction and non-loopback network access.
-Bounded real-provider HTTP answers and source checks have run; see [live review](answer-presentation-review.md). These do not establish universal grounding or complete lifecycle acceptance. Real-provider Stop/retry/reconnect and cancellation timing remain under [#51](live-acceptance.md).
+The [live acceptance record](live-acceptance.md) covers bounded live HTTP answer
+reviews and the manual Stop, retry and reload check. Restart recovery during a
+live request and provider billing reconciliation were outside that check.

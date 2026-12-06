@@ -157,7 +157,7 @@ $env:DRIVEPULSE_ALERT_STREAM_ID = $demo.stream_id
 $env:DRIVEPULSE_CHAT_PROVIDER = 'anthropic' # intentional paid use; browser must explicitly match anthropic mode
 $env:ANTHROPIC_API_KEY = '<your key; only needed for an intentional real run>'
 # Optional reviewed index; without it document retrieval reports unavailable.
-# First follow knowledge/README.md from backend/: apply migrations through 006 and ingest:
+# First follow knowledge/README.md from backend/: apply all migrations and ingest:
 # python -m drivepulse.prediction migrate
 # python -m drivepulse.knowledge ingest --corpus ../knowledge --index-id reviewed-bm25-v1
 # Preserve old SQLite files; they are not application retrieval stores anymore.
@@ -363,7 +363,7 @@ the correct batches, grounds its prose or completes within 180 seconds. Live pro
 stream/cancellation behavior, usage incurred in interrupted requests and account
 access remain unverified; cancellation cannot undo already incurred usage.
 
-Preparation and chat setup use PostgreSQL BM25 index ID `reviewed-bm25-v1`, without embedding files. Apply migrations through 006 and explicitly ingest before starting retrieval; startup never writes an index. Old SQLite files remain untouched.
+Preparation and chat setup use PostgreSQL BM25 index ID `reviewed-bm25-v1`, without embedding files. Apply all repository migrations, currently through 008, and explicitly ingest before starting retrieval; startup never writes an index. Old SQLite files remain untouched.
 Example commands above resolve from `backend/`; see [storage migration](knowledge-postgres.md).
 
 ### Reproducing offline verification

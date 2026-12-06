@@ -8,7 +8,8 @@ a chat workspace for investigating one drive or comparing selected drives.
 historical evidence, MCP tools, local reference retrieval and offline/real-provider
 evaluation tooling. The default local demo uses explicitly labelled **scripted test responses**.
 An opt-in [live workspace](docs/live-workspace.md) connects the browser to Anthropic;
-bounded real-provider HTTP reviews are recorded in [answer presentation review](docs/answer-presentation-review.md). Live lifecycle acceptance remains partial under #51.
+bounded real-provider HTTP reviews and the manual Stop, retry and reload check
+are recorded in the [live acceptance guide](docs/live-acceptance.md).
 
 ## Try the local demo
 
@@ -22,6 +23,10 @@ setup, run from the repository root:
 .\scripts\local-demo.ps1 stop
 ```
 
+The submitted source ZIP can run this scripted demo after extraction. For live
+Anthropic mode, use a Git checkout so the launcher can find the shared spending
+ledger.
+
 Open the workspace URL printed by the launcher. It starts the scripted stack and
 uses the packaged dataset; no Databricks access, temporary ZIP or LLM key is needed.
 Persistent database volumes and saved chats are preserved. Stop affects only
@@ -32,6 +37,7 @@ launcher-owned resources. Manual commands are in the [frontend integration guide
 - Next.js homepage, documentation and responsive chat workspace with optional multi-drive selection.
 - PostgreSQL conversations, messages, generation attempts and replayable HTTP/SSE events.
 - Streaming, explicit Stop, retry, chat reopening/deletion and bounded full history.
+- [Automatic chat titles](docs/chat-titles.md) for new chats after the first completed live answer.
 - Packaged fixed-date telemetry, exact feature snapshots, stored predictions and separately prepared native SHAP explanations.
 - Bounded MCP access to stored evidence and reviewed reference passages, with exact context and source references.
 - Fleet discovery across the demo: per-family score rankings, combined flag/history/SMART-change filters, counts and verified follow-up references; see [fleet investigation](docs/fleet-discovery.md).
@@ -84,12 +90,13 @@ and historical reports. Python **3.11–3.12** is supported; CI uses 3.11.16. Th
 Windows launcher supports Node 22/24 and the exact pnpm version in
 `frontend/package.json`. Backend dependencies are locked in `backend/uv.lock`.
 
-## Evaluation status and remaining work
+## Evaluation status
 
 Chat-service evaluation, tool-result consistency, prompt tuning, numerical-check
 tightening and harder questions landed through #37, #40 and #42. Opt-in live
-workspace integration landed in #50; remaining end-to-end lifecycle acceptance is tracked in #51. A passing
-numeric/citation check does not establish answer correctness.
+workspace integration landed in #50. The [live acceptance record](docs/live-acceptance.md)
+describes what was exercised before #51 closed and the remaining limits. A passing
+numeric or citation check does not establish answer correctness.
 
 The approved homepage refresh, automatic drive search and interaction refinements
 landed in PR #46. The original palette is retained.

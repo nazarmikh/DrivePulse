@@ -1,11 +1,12 @@
 # Evaluation
 
-Current implementation (24 November 2026): direct-agent and chat-service evaluation,
+Direct-agent and chat-service evaluation,
 harder computed-answer cases and numeric-check tightening landed through #37, #40
 and #42. The default model is `claude-haiku-5-5` at `low` effort. In-process chat-service
-evaluation does not exercise the HTTP/SSE lifecycle. Bounded live HTTP reviews and
-remaining #51 checks are recorded in [live acceptance](../docs/live-acceptance.md)
-and [answer presentation review](../docs/answer-presentation-review.md).
+evaluation does not exercise the HTTP/SSE lifecycle. The
+[live acceptance record](../docs/live-acceptance.md) covers the separate manual
+lifecycle check. See the [answer presentation review](../docs/answer-presentation-review.md)
+for bounded real-provider answer evaluation.
 
 Live runs cost money and use the local repository allowance; separate clones have
 separate counters. Dry runs and mutation checks make no provider calls. Commands

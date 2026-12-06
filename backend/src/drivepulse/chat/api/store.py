@@ -177,11 +177,22 @@ class ChatStore:
                 return c.execute('''SELECT text,context FROM chat_messages
                     WHERE conversation_id=%s ORDER BY ordinal LIMIT 1''', (chat,)).fetchone()
 
-    def finish_title(self, chat, title):
+    def finish_title(self, chat, title, *, generated):
         with connect(self.url) as c:
-            c.execute('''UPDATE chat_conversations SET title=coalesce(%s,title),title_state=%s
+            # Both workspaces share a sidebar. Serialize display-title claims across them.
+            c.execute('SELECT pg_advisory_xact_lock(hashtext(%s), hashtext(%s))',
+                      ('drivepulse.chat', 'display_titles'))
+            candidate = title
+            number = 2
+            while c.execute('''SELECT EXISTS (
+                SELECT 1 FROM chat_conversations WHERE id<>%s AND lower(title)=lower(%s)
+            ) AS taken''', (chat, candidate)).fetchone()['taken']:
+                prefix = f'{number} · '
+                candidate = prefix + title[:64-len(prefix)].rstrip()
+                number += 1
+            c.execute('''UPDATE chat_conversations SET title=%s,title_state=%s
                 WHERE id=%s AND workspace=%s AND title_state='generating' ''',
-                (title, 'generated' if title else 'fallback', chat, self.workspace))
+                (candidate, 'generated' if generated else 'fallback', chat, self.workspace))
 
     def recover(self):
         with connect(self.url) as c:

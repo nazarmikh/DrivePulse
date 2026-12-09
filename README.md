@@ -51,6 +51,8 @@ Anthropic key and cost money; see [evaluation](evaluation/README.md).
 
 ## Historical evidence and limits
 
+The packaged historical demo dataset is derived from [Backblaze Drive Stats](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data).
+
 Historical today is **15 May 2026**. The curated sample contains **266 Toshiba
 MG07ACA14TA/MG08ACA16TA drives**, 7,779 visible observations from 16 April through
 15 May, and 261 separate warm-up observations. Gaps and NULLs are preserved. The
